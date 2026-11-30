@@ -813,7 +813,7 @@
   const kk = {
     x: 19.5*TW, y: 12.5*TW + 4,
     moving: false, path: [], facing: 1,
-    activeRoom: 'fortune',
+    activeRoom: 'fortune', dest: 'fortune',
     waitUntil: 0,
     bubbleUntil: 0,
     lastUser: 0,
@@ -940,8 +940,10 @@
     }
     kk.path = path;
     kk.moving = true;
+    kk.dest = id;
     kk.facing = path[0].x > kk.x ? 1 : -1;
     if (fromUser) kk.lastUser = performance.now();
+    updateNowLine();
   }
 
   function updateKkabi(dt, time){
@@ -1110,7 +1112,9 @@
   const elStatMemoSub = document.getElementById('statMemoSub');
 
   function updateNowLine(){
-    const r = roomById(kk.activeRoom);
+    const here = roomById(kk.activeRoom);
+    const there = (kk.moving && kk.dest) ? roomById(kk.dest) : here;
+    const r = there || here;
     if (!r) return;
     elNowText.innerHTML = kk.moving
       ? '까비가 <b>' + r.name + '</b>(으)로 걸어가는 중…'
