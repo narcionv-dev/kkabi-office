@@ -399,9 +399,9 @@
   ];
 
   const ROUTINES = [
-    {room:'schedule', h:7,  m:5,  label:'아침 브리핑'},
-    {room:'fortune',  h:8,  m:30, label:'오늘의 사주'},
-    {room:'rewards',  h:10, m:0,  label:'클릭 적립'}
+    {room:'schedule', h:7,  m:5,  label:'아침 브리핑', short:'브리핑'},
+    {room:'fortune',  h:8,  m:30, label:'오늘의 사주', short:'사주'},
+    {room:'rewards',  h:10, m:0,  label:'클릭 적립', short:'적립'},
   ];
 
   /* =========================================================
@@ -1143,7 +1143,7 @@
       if (!best || o.diff < best.diff) best = {...o, rt};
     }
     if (best){
-      elStatNext.textContent = (best.days ? '내일 ' : '오늘 ') + pad(best.rt.h) + ':' + pad(best.rt.m) + ' ' + best.rt.label;
+      elStatNext.textContent = (best.days ? '내일 ' : '오늘 ') + pad(best.rt.h) + ':' + pad(best.rt.m) + ' ' + (best.rt.short || best.rt.label);
       elStatCount.textContent = fmtDur(best.diff) + ' 후';
     }
 
