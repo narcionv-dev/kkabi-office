@@ -342,7 +342,7 @@
   const ROOMS = [
     {
       id:'fortune', name:'사주·운세실', short:'사주', emoji:'🔮',
-      accent:'#8C6BD8', soft:'#F1EAFF', floor1:'#F3ECFF', floor2:'#EDE3FC',
+      accent:'#8C6BD8', soft:'#F1EAFF', floor1:'#EDE3FF', floor2:'#E3D6FA',
       x0:1,y0:1,x1:17,y1:10, doorRow:10, doorX:8, doorW:3, spot:[11.5,8],
       role:'매일 08:30 · 오늘의 사주',
       desc:'매일 아침 오늘의 일진과 흐름을 정리해 전해 드리는 방이에요. 하루를 여는 첫 소식이 여기서 나가요.',
@@ -356,7 +356,7 @@
     },
     {
       id:'rewards', name:'적립·리뷰실', short:'적립', emoji:'🪙',
-      accent:'#D9922B', soft:'#FDF1DA', floor1:'#FBF0DB', floor2:'#F7E8CC',
+      accent:'#D9922B', soft:'#FDF1DA', floor1:'#FAEBD2', floor2:'#F3E0BE',
       x0:22,y0:1,x1:38,y1:10, doorRow:10, doorX:28, doorW:3, spot:[27,9],
       role:'매일 10:00 · 클릭 적립',
       desc:'매일 10:00 클릭 적립을 챙기고, 쇼핑 리뷰와 구매확정을 놓치지 않게 관리하는 방이에요.',
@@ -370,7 +370,7 @@
     },
     {
       id:'event', name:'응모·당첨실', short:'응모', emoji:'🎁',
-      accent:'#E4638C', soft:'#FFE9F0', floor1:'#FDE9EF', floor2:'#FBDDE7',
+      accent:'#E4638C', soft:'#FFE9F0', floor1:'#FBE0E9', floor2:'#F6D0DE',
       x0:1,y0:15,x1:17,y1:24, doorRow:15, doorX:8, doorW:3, spot:[8.5,18],
       role:'수시 · 응모와 당첨 확인',
       desc:'공공기관 퀴즈와 기프티콘 이벤트를 찾아 응모하고, 12월 발표 일정을 기다렸다가 확인하는 방이에요.',
@@ -384,7 +384,7 @@
     },
     {
       id:'schedule', name:'일정·브리핑실', short:'일정', emoji:'📅',
-      accent:'#3E93C7', soft:'#E3F1FA', floor1:'#E8F2F8', floor2:'#DCEAF3',
+      accent:'#3E93C7', soft:'#E3F1FA', floor1:'#DFEDF6', floor2:'#CEE3EF',
       x0:22,y0:15,x1:38,y1:24, doorRow:15, doorX:28, doorW:3, spot:[30,19],
       role:'매일 07:05 · 아침 브리핑',
       desc:'아침 브리핑으로 날씨와 일정을 정리하고, 하루 계획을 미리 챙겨 두는 방이에요.',
@@ -532,6 +532,11 @@
     for (const r of ROOMS){
       const ix = (r.x0+1)*TW, iy = (r.y0+1)*TW;
       const iw = (r.x1-r.x0-1)*TW, ih = (r.y1-r.y0-1)*TW;
+      g.fillStyle = 'rgba(80,50,35,.07)';
+      g.fillRect(ix, iy, iw, 6);
+      g.fillRect(ix, iy, 6, ih);
+      g.fillStyle = 'rgba(255,255,255,.35)';
+      g.fillRect(ix, iy+ih-4, iw, 4);
       g.strokeStyle = hexA(r.accent, .42);
       g.lineWidth = 3;
       g.strokeRect(ix+2, iy+2, iw-4, ih-4);
@@ -551,9 +556,9 @@
       for (let x=0; x<COLS; x++){
         if (!wall[y][x]) continue;
         const X = x*TW, Y = y*TW;
-        px(X, Y, TW, TW, '#5B4437');
-        px(X, Y, TW, 6, '#7A5B49');
-        px(X, Y, TW, 1, '#8E6E58');
+        px(X, Y, TW, TW, '#4F3A2F');
+        px(X, Y, TW, 6, '#6B4F3E');
+        px(X, Y, TW, 1, '#7E6150');
         px(X, Y+6, TW, 1, 'rgba(0,0,0,.18)');
         px(X, Y+TW-3, TW, 3, 'rgba(0,0,0,.22)');
         if ((x+y) % 2 === 0) px(X+TW/2, Y+6, 1, TW-6, 'rgba(0,0,0,.10)');
