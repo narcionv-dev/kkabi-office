@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="까비">
+  <rect width="64" height="64" rx="14" fill="#FFF6E9"/>
+  <rect x="1.2" y="1.2" width="61.6" height="61.6" rx="13" fill="none" stroke="#EAD7BF" stroke-width="1.6"/>
+  <path d="M14 18h36v34h-9V27H14z" fill="#E4402F" stroke="#8E1B14" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="25" cy="22.5" r="3.1" fill="#FFFDF8"/>
+  <circle cx="34" cy="22.5" r="3.1" fill="#FFFDF8"/>
+  <circle cx="25.6" cy="23" r="1.4" fill="#33261F"/>
+  <circle cx="34.6" cy="23" r="1.4" fill="#33261F"/>
+  <path d="M40 15c3.2-3.8 8-3.4 9.4-1.2-3.2 3.7-7.5 3.8-9.4 1.2z" fill="#63A85B" stroke="#3F7A3B" stroke-width="1.2"/>
+</svg>
