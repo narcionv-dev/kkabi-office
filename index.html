@@ -208,7 +208,6 @@
   @media (max-width: 860px){
     .cols{grid-template-columns:minmax(0,1fr)}
     .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .panel{order:2}
   }
   @media (max-width: 520px){
     .wrap{padding:14px 11px 30px}
@@ -1016,7 +1015,7 @@
     b.dataset.room = r.id;
     b.style.setProperty('--tag', r.accent);
     b.style.left = (((r.x0 + r.x1 + 1)/2) / COLS * 100) + '%';
-    b.style.top = ((r.y0 + 1.55) / ROWS * 100) + '%';
+    b.style.top = ((r.y0 + 0.5) / ROWS * 100) + '%';
     b.textContent = r.emoji + ' ' + r.name;
     b.addEventListener('click', () => {
       setActiveRoom(r.id, true);
