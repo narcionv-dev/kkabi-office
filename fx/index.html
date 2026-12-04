@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>실시간 환율 계산기</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --card-sub: #f8fafc;
+      --text: #111827;
+      --text-sub: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-text: #1d4ed8;
+      --chip-bg: #f3f4f6;
+      --chip-hover: #e5e7eb;
+      --good: #059669;
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --card-sub: #162032;
+        --text: #f8fafc;
+        --text-sub: #94a3b8;
+        --border: #334155;
+        --accent: #3b82f6;
+        --accent-soft: rgba(59, 130, 246, 0.16);
+        --accent-text: #60a5fa;
+        --chip-bg: #273449;
+        --chip-hover: #334155;
+        --good: #34d399;
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+      }
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+    }
+    .container { max-width: 1040px; margin: 0 auto; }
+    .header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .title-wrap h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .updated-at { font-size: 12px; color: var(--text-sub); margin-top: 2px; }
+    .refresh-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      font-family: inherit; font-size: 13px; font-weight: 600;
+      padding: 8px 12px; border-radius: 12px; cursor: pointer; white-space: nowrap;
+      box-shadow: var(--shadow);
+    }
+    .refresh-btn.loading .spin { display: inline-block; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .layout { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+    @media (min-width: 820px) { .layout { grid-template-columns: 1.05fr 0.95fr; gap: 20px; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+    }
+    .currency-box {
+      background: var(--card-sub); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 14px; transition: border-color 0.15s;
+    }
+    .currency-box:focus-within { border-color: var(--accent); }
+    .box-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .box-label { font-size: 11px; font-weight: 700; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.04em; }
+    .select-wrap { position: relative; display: inline-flex; align-items: center; }
+    .currency-select {
+      appearance: none; border: 1px solid var(--border); background: var(--card); color: var(--text);
+      font-family: inherit; font-size: 14px; font-weight: 700;
+      padding: 6px 28px 6px 10px; border-radius: 10px; cursor: pointer; max-width: 220px;
+    }
+    .select-arrow { position: absolute; right: 10px; pointer-events: none; font-size: 10px; color: var(--text-sub); }
+    .amount-row { display: flex; align-items: center; gap: 8px; }
+    .amount-input {
+      width: 100%; border: none; background: transparent; color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 26px; font-weight: 700; outline: none; padding: 2px 0; min-width: 0;
+    }
+    .clear-btn {
+      border: none; background: var(--chip-bg); color: var(--text-sub);
+      width: 26px; height: 26px; border-radius: 50%; font-size: 14px;
+      cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .sub-unit {
+      font-size: 12px; color: var(--text-sub); margin-top: 4px; min-height: 17px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip-btn {
+      border: none; background: var(--chip-bg); color: var(--text);
+      font-family: inherit; font-size: 12px; font-weight: 600;
+      padding: 6px 10px; border-radius: 9px; cursor: pointer;
+    }
+    .swap-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0; }
+    .rate-pill {
+      font-size: 12px; font-weight: 600; color: var(--accent-text); background: var(--accent-soft);
+      padding: 6px 11px; border-radius: 999px; flex: 1; text-align: center;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .swap-btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      width: 38px; height: 38px; border-radius: 12px; font-size: 17px; font-weight: 700;
+      cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .summary-bar {
+      margin-top: 12px; padding: 10px 12px; background: var(--card-sub);
+      border: 1px solid var(--border); border-radius: 12px;
+      font-size: 13px; font-weight: 600; color: var(--text); text-align: center;
+      user-select: text; -webkit-user-select: text;
+    }
+    .fee-section { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+    .fee-toggle {
+      width: 100%; background: none; border: none; color: var(--text-sub);
+      font-family: inherit; font-size: 12.5px; font-weight: 600;
+      display: flex; align-items: center; justify-content: space-between; cursor: pointer; padding: 2px 0;
+    }
+    .fee-panel { display: none; margin-top: 10px; }
+    .fee-panel.open { display: block; }
+    .fee-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fee-chip {
+      border: 1px solid var(--border); background: var(--card-sub); color: var(--text);
+      font-family: inherit; font-size: 12px; font-weight: 600;
+      padding: 6px 10px; border-radius: 9px; cursor: pointer;
+    }
+    .fee-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .fee-note { font-size: 12px; color: var(--text-sub); margin-top: 8px; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .panel-title { font-size: 15px; font-weight: 800; margin: 0; }
+    .search-input {
+      width: 145px; border: 1px solid var(--border); background: var(--card-sub); color: var(--text);
+      font-family: inherit; font-size: 13px; padding: 7px 10px; border-radius: 10px; outline: none;
+    }
+    .multi-list { display: flex; flex-direction: column; gap: 8px; max-height: 520px; overflow-y: auto; }
+    .multi-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; background: var(--card-sub); border: 1px solid var(--border);
+      border-radius: 12px; cursor: pointer;
+    }
+    .multi-item.is-target { border-color: var(--accent); background: var(--accent-soft); }
+    .multi-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .fav-btn { border: none; background: none; font-size: 15px; padding: 2px; cursor: pointer; color: var(--text-sub); line-height: 1; }
+    .fav-btn.on { color: #f59e0b; }
+    .flag { font-size: 20px; line-height: 1; }
+    .cur-meta { min-width: 0; }
+    .cur-code { font-size: 13.5px; font-weight: 700; }
+    .cur-name { font-size: 11.5px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .multi-right { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .multi-val { font-size: 14.5px; font-weight: 700; }
+    .multi-rate { font-size: 11px; color: var(--text-sub); font-family: inherit; }
+    .toast {
+      position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px); background: rgba(17, 24, 39, 0.92); color: #fff;
+      font-size: 13px; font-weight: 600; padding: 9px 16px; border-radius: 999px;
+      opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="title-wrap">
+        <h1>💱 실시간 환율 계산기</h1>
+        <div class="updated-at" id="updatedAt">실시간 환율 불러오는 중...</div>
+      </div>
+      <button class="refresh-btn" id="refreshBtn" type="button">
+        <span class="spin">↻</span> 새로고침
+      </button>
+    </div>
+
+    <div class="layout">
+      <div class="card">
+        <div class="currency-box">
+          <div class="box-top">
+            <span class="box-label">보내는 금액</span>
+            <div class="select-wrap">
+              <select class="currency-select" id="fromSelect"></select>
+              <span class="select-arrow">▼</span>
+            </div>
+          </div>
+          <div class="amount-row">
+            <input type="text" inputmode="decimal" class="amount-input" id="fromInput" value="100" autocomplete="off" />
+            <button class="clear-btn" id="clearBtn" type="button" title="지우기">×</button>
+          </div>
+          <div class="sub-unit"><span id="fromKorean"></span></div>
+          <div class="quick-chips" id="quickChips"></div>
+        </div>
+
+        <div class="swap-row">
+          <div class="rate-pill" id="ratePill">1 USD = ... KRW</div>
+          <button class="swap-btn" id="swapBtn" type="button" title="통화 바꾸기">⇅</button>
+        </div>
+
+        <div class="currency-box">
+          <div class="box-top">
+            <span class="box-label">받는 금액</span>
+            <div class="select-wrap">
+              <select class="currency-select" id="toSelect"></select>
+              <span class="select-arrow">▼</span>
+            </div>
+          </div>
+          <div class="amount-row">
+            <input type="text" inputmode="decimal" class="amount-input" id="toInput" value="" autocomplete="off" />
+          </div>
+          <div class="sub-unit">
+            <span id="toKorean"></span>
+            <span id="feeAppliedBadge"></span>
+          </div>
+        </div>
+
+        <div class="summary-bar" id="summaryBar">100 USD = ... KRW</div>
+
+        <div class="fee-section">
+          <button class="fee-toggle" id="feeToggle" type="button">
+            <span>⚙️ 환전 수수료 · 카드 수수료 반영</span>
+            <span id="feeArrow">▼</span>
+          </button>
+          <div class="fee-panel" id="feePanel">
+            <div class="fee-presets" id="feePresets">
+              <button class="fee-chip" data-pct="0" type="button">기준율 (0%)</button>
+              <button class="fee-chip" data-pct="0.18" type="button">우대 90% (+0.18%)</button>
+              <button class="fee-chip" data-pct="0.35" type="button">우대 80% (+0.35%)</button>
+              <button class="fee-chip" data-pct="1.2" type="button">해외결제 (+1.2%)</button>
+              <button class="fee-chip" data-pct="1.75" type="button">일반환전 (+1.75%)</button>
+            </div>
+            <div class="fee-note" id="feeNote">현재 매매기준율 그대로 계산 중입니다.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-head">
+          <h2 class="panel-title">🌍 주요 통화 한눈에 보기</h2>
+          <input type="text" class="search-input" id="searchInput" placeholder="통화 검색 (예: 엔, IDR)" autocomplete="off" />
+        </div>
+        <div class="multi-list" id="multiList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">최신 환율을 불러왔어요</div>
+
+  <script>
+    const CURRENCY_META = {
+      KRW: { name: "대한민국 원", flag: "🇰🇷", unit100: false },
+      USD: { name: "미국 달러", flag: "🇺🇸", unit100: false },
+      JPY: { name: "일본 엔", flag: "🇯🇵", unit100: true },
+      EUR: { name: "유럽 유로", flag: "🇪🇺", unit100: false },
+      CNY: { name: "중국 위안", flag: "🇨🇳", unit100: false },
+      IDR: { name: "인도네시아 루피아", flag: "🇮🇩", unit100: true },
+      INR: { name: "인도 루피", flag: "🇮🇳", unit100: false },
+      TWD: { name: "대만 달러", flag: "🇹🇼", unit100: false },
+      VND: { name: "베트남 동", flag: "🇻🇳", unit100: true },
+      THB: { name: "태국 바트", flag: "🇹🇭", unit100: false },
+      GBP: { name: "영국 파운드", flag: "🇬🇧", unit100: false },
+      HKD: { name: "홍콩 달러", flag: "🇭🇰", unit100: false },
+      SGD: { name: "싱가포르 달러", flag: "🇸🇬", unit100: false },
+      AUD: { name: "호주 달러", flag: "🇦🇺", unit100: false },
+      CAD: { name: "캐나다 달러", flag: "🇨🇦", unit100: false },
+      CHF: { name: "스위스 프랑", flag: "🇨🇭", unit100: false },
+      PHP: { name: "필리핀 페소", flag: "🇵🇭", unit100: false },
+      MYR: { name: "말레이시아 링깃", flag: "🇲🇾", unit100: false },
+      NZD: { name: "뉴질랜드 달러", flag: "🇳🇿", unit100: false },
+      TRY: { name: "튀르키예 리라", flag: "🇹🇷", unit100: false },
+      MXN: { name: "멕시코 페소", flag: "🇲🇽", unit100: false },
+      BRL: { name: "브라질 헤알", flag: "🇧🇷", unit100: false }
+    };
+    const PRIORITY_ORDER = ["KRW", "USD", "JPY", "EUR", "CNY", "IDR", "INR", "TWD", "VND", "THB", "GBP", "HKD", "SGD", "AUD", "CAD", "CHF", "PHP", "MYR"];
+
+    let rates = { USD: 1, KRW: 1415, JPY: 150, EUR: 0.95, CNY: 7.25 };
+    let fromCur = localStorage.getItem("fx_from") || "USD";
+    let toCur = localStorage.getItem("fx_to") || "KRW";
+    let fromAmountStr = localStorage.getItem("fx_amount") || "100";
+    let feePct = parseFloat(localStorage.getItem("fx_fee_pct") || "0") || 0;
+    let favs = (() => {
+      try {
+        const s = JSON.parse(localStorage.getItem("fx_favs") || "null");
+        if (Array.isArray(s) && s.length) return s;
+      } catch (e) {}
+      return ["KRW", "USD", "JPY", "EUR", "CNY", "IDR", "INR"];
+    })();
+    let lastEdited = "from";
+
+    const fromSelect = document.getElementById("fromSelect");
+    const toSelect = document.getElementById("toSelect");
+    const fromInput = document.getElementById("fromInput");
+    const toInput = document.getElementById("toInput");
+    const fromKorean = document.getElementById("fromKorean");
+    const toKorean = document.getElementById("toKorean");
+    const ratePill = document.getElementById("ratePill");
+    const updatedAtEl = document.getElementById("updatedAt");
+    const quickChips = document.getElementById("quickChips");
+    const multiList = document.getElementById("multiList");
+    const searchInput = document.getElementById("searchInput");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const feeToggle = document.getElementById("feeToggle");
+    const feePanel = document.getElementById("feePanel");
+    const feeArrow = document.getElementById("feeArrow");
+    const feePresets = document.getElementById("feePresets");
+    const feeNote = document.getElementById("feeNote");
+    const feeAppliedBadge = document.getElementById("feeAppliedBadge");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+    function getMeta(code) { return CURRENCY_META[code] || { name: code, flag: "🏳️", unit100: false }; }
+    function parseNum(str) {
+      const cleaned = String(str || "").replace(/,/g, "").replace(/[^\d.]/g, "");
+      if (!cleaned) return 0;
+      const parts = cleaned.split(".");
+      const normalized = parts.length > 2 ? parts[0] + "." + parts.slice(1).join("") : cleaned;
+      const num = parseFloat(normalized);
+      return Number.isFinite(num) ? num : 0;
+    }
+    function formatNum(num, code) {
+      if (!Number.isFinite(num)) return "";
+      const zeroDec = ["KRW", "JPY", "VND", "IDR"].includes(code);
+      const decimals = zeroDec ? (num > 0 && num < 10 ? 2 : 0) : 2;
+      return num.toLocaleString("ko-KR", { minimumFractionDigits: 0, maximumFractionDigits: decimals });
+    }
+    function formatKoreanUnit(num, code) {
+      if (!num || num <= 0) return "";
+      const unitLabel = code === "KRW" ? "원" : code;
+      if (num >= 100000000) {
+        const eok = Math.floor(num / 100000000);
+        const man = Math.floor((num % 100000000) / 10000);
+        return `약 ${eok}억${man ? " " + man.toLocaleString() + "만" : ""} ${unitLabel}`;
+      }
+      if (num >= 10000) {
+        const man = (num / 10000).toFixed(num >= 100000 ? 0 : 1).replace(/\.0$/, "");
+        return `약 ${Number(man).toLocaleString()}만 ${unitLabel}`;
+      }
+      return "";
+    }
+    function getSortedCodes() {
+      const all = Object.keys(rates);
+      const pSet = new Set(PRIORITY_ORDER);
+      const rest = all.filter(c => !pSet.has(c)).sort();
+      return [...PRIORITY_ORDER.filter(c => rates[c] !== undefined), ...rest];
+    }
+    function populateSelects() {
+      const codes = getSortedCodes();
+      const build = (sel) => codes.map(c => {
+        const m = getMeta(c);
+        return `<option value="${c}" ${c === sel ? "selected" : ""}>${m.flag} ${c} · ${m.name}</option>`;
+      }).join("");
+      fromSelect.innerHTML = build(fromCur);
+      toSelect.innerHTML = build(toCur);
+    }
+    function renderQuickChips() {
+      const big = ["KRW", "JPY", "VND", "IDR"].includes(fromCur);
+      const steps = big
+        ? [{ label: "+1만", val: 10000 }, { label: "+5만", val: 50000 }, { label: "+10만", val: 100000 }, { label: "+100만", val: 1000000 }]
+        : [{ label: "+10", val: 10 }, { label: "+50", val: 50 }, { label: "+100", val: 100 }, { label: "+500", val: 500 }];
+      quickChips.innerHTML = steps.map(s => `<button class="chip-btn" data-add="${s.val}" type="button">${s.label}</button>`).join("");
+    }
+    function getUnitRate(from, to) {
+      return (!rates[from] || !rates[to]) ? 1 : rates[to] / rates[from];
+    }
+    function updateRatePill() {
+      const raw = getUnitRate(fromCur, toCur);
+      const m = getMeta(fromCur);
+      if (m.unit100 && raw < 10) {
+        ratePill.textContent = `100 ${fromCur} = ${formatNum(raw * 100, toCur)} ${toCur}`;
+      } else {
+        const dp = raw < 1 ? 4 : 2;
+        ratePill.textContent = `1 ${fromCur} = ${raw.toLocaleString("ko-KR", { maximumFractionDigits: dp })} ${toCur}`;
+      }
+    }
+    function updateFeeUI() {
+      feePresets.querySelectorAll(".fee-chip").forEach(btn => {
+        btn.classList.toggle("active", Math.abs(parseFloat(btn.dataset.pct) - feePct) < 0.001);
+      });
+      if (feePct > 0) {
+        feeNote.textContent = `기준 환율에 +${feePct}% 수수료를 반영해 계산 중입니다.`;
+        feeAppliedBadge.textContent = `수수료 +${feePct}% 적용`;
+      } else {
+        feeNote.textContent = "현재 매매기준율(수수료 0%)로 계산 중입니다.";
+        feeAppliedBadge.textContent = "";
+      }
+    }
+    function recalculate() {
+      const baseRate = getUnitRate(fromCur, toCur);
+      const mul = 1 + feePct / 100;
+      if (lastEdited === "from") {
+        const val = parseNum(fromInput.value);
+        const res = val * baseRate * mul;
+        toInput.value = val ? formatNum(res, toCur) : "";
+        fromKorean.textContent = formatKoreanUnit(val, fromCur);
+        toKorean.textContent = formatKoreanUnit(res, toCur);
+      } else {
+        const val = parseNum(toInput.value);
+        const res = baseRate ? val / (baseRate * mul) : 0;
+        fromInput.value = val ? formatNum(res, fromCur) : "";
+        fromKorean.textContent = formatKoreanUnit(res, fromCur);
+        toKorean.textContent = formatKoreanUnit(val, toCur);
+      }
+      updateRatePill();
+      document.getElementById("summaryBar").textContent = `${fromInput.value || "0"} ${fromCur} = ${toInput.value || "0"} ${toCur}`;
+      renderMultiList();
+    }
+    function formatInputLive(el) {
+      const raw = el.value;
+      if (!raw) return;
+      const cleaned = raw.replace(/,/g, "").replace(/[^\d.]/g, "");
+      const parts = cleaned.split(".");
+      const intPart = parts[0] ? Number(parts[0]).toLocaleString("ko-KR") : "0";
+      el.value = parts.length > 1 ? `${intPart}.${parts[1].slice(0, 4)}` : intPart;
+    }
+    function renderMultiList() {
+      const q = searchInput.value.trim().toLowerCase();
+      const baseAmount = parseNum(fromInput.value);
+      const mul = 1 + feePct / 100;
+      const favSet = new Set(favs);
+      const allCodes = getSortedCodes().filter(c => c !== fromCur);
+      const filtered = allCodes.filter(c => {
+        if (!q) return favSet.has(c) || PRIORITY_ORDER.slice(0, 12).includes(c);
+        const m = getMeta(c);
+        return c.toLowerCase().includes(q) || m.name.toLowerCase().includes(q);
+      });
+      filtered.sort((a, b) => (favSet.has(a) ? 0 : 1) - (favSet.has(b) ? 0 : 1));
+      multiList.innerHTML = filtered.slice(0, 24).map(code => {
+        const m = getMeta(code);
+        const unitRate = getUnitRate(fromCur, code);
+        const converted = baseAmount * unitRate * mul;
+        const rateStr = m.unit100 && unitRate < 1
+          ? `100 ${fromCur} = ${(unitRate * 100).toFixed(2)} ${code}`
+          : `1 ${fromCur} = ${unitRate < 1 ? unitRate.toFixed(4) : formatNum(unitRate, code)} ${code}`;
+        return `
+          <div class="multi-item ${code === toCur ? "is-target" : ""}" data-code="${code}">
+            <div class="multi-left">
+              <button class="fav-btn ${favSet.has(code) ? "on" : ""}" data-fav="${code}" type="button">★</button>
+              <span class="flag">${m.flag}</span>
+              <div class="cur-meta"><div class="cur-code">${code}</div><div class="cur-name">${m.name}</div></div>
+            </div>
+            <div class="multi-right">
+              <div class="multi-val">${baseAmount ? formatNum(converted, code) : "0"} ${code}</div>
+              <div class="multi-rate">${rateStr}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+    function applyData(ratesMap, updatedLabel) {
+      rates = ratesMap;
+      updatedAtEl.textContent = updatedLabel;
+      populateSelects();
+      renderQuickChips();
+      updateFeeUI();
+      recalculate();
+    }
+    async function fetchRates(showMsg = false) {
+      refreshBtn.classList.add("loading");
+      try {
+        const res = await fetch("https://open.er-api.com/v6/latest/USD");
+        const data = await res.json();
+        if (data && data.result === "success" && data.rates) {
+          const ts = data.time_last_update_unix ? new Date(data.time_last_update_unix * 1000) : new Date();
+          const label = "기준: " + ts.toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+          try { localStorage.setItem("fx_rates_cache", JSON.stringify({ rates: data.rates, label, at: Date.now() })); } catch (e) {}
+          applyData(data.rates, label);
+          if (showMsg) showToast("최신 환율을 불러왔어요");
+        }
+      } catch (e) {
+        if (showMsg) showToast("네트워크 연결을 확인해 주세요");
+      } finally {
+        refreshBtn.classList.remove("loading");
+      }
+    }
+
+    fromInput.addEventListener("input", () => {
+      lastEdited = "from"; formatInputLive(fromInput);
+      localStorage.setItem("fx_amount", fromInput.value); recalculate();
+    });
+    toInput.addEventListener("input", () => {
+      lastEdited = "to"; formatInputLive(toInput);
+      recalculate(); localStorage.setItem("fx_amount", fromInput.value);
+    });
+    fromSelect.addEventListener("change", () => {
+      fromCur = fromSelect.value; localStorage.setItem("fx_from", fromCur);
+      lastEdited = "from"; renderQuickChips(); recalculate();
+    });
+    toSelect.addEventListener("change", () => {
+      toCur = toSelect.value; localStorage.setItem("fx_to", toCur);
+      lastEdited = "from"; recalculate();
+    });
+    document.getElementById("swapBtn").addEventListener("click", () => {
+      const p = fromCur; fromCur = toCur; toCur = p;
+      localStorage.setItem("fx_from", fromCur); localStorage.setItem("fx_to", toCur);
+      fromSelect.value = fromCur; toSelect.value = toCur;
+      lastEdited = "from"; renderQuickChips(); recalculate();
+    });
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      fromInput.value = ""; toInput.value = ""; fromKorean.textContent = ""; toKorean.textContent = "";
+      localStorage.setItem("fx_amount", ""); renderMultiList(); fromInput.focus();
+    });
+    quickChips.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-add]");
+      if (!btn) return;
+      const next = parseNum(fromInput.value) + parseFloat(btn.dataset.add);
+      lastEdited = "from"; fromInput.value = next.toLocaleString("ko-KR");
+      localStorage.setItem("fx_amount", fromInput.value); recalculate();
+    });
+    feeToggle.addEventListener("click", () => {
+      const open = feePanel.classList.toggle("open");
+      feeArrow.textContent = open ? "▲" : "▼";
+    });
+    feePresets.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-pct]");
+      if (!btn) return;
+      feePct = parseFloat(btn.dataset.pct) || 0;
+      localStorage.setItem("fx_fee_pct", String(feePct)); updateFeeUI(); recalculate();
+    });
+    searchInput.addEventListener("input", renderMultiList);
+    multiList.addEventListener("click", (e) => {
+      const favBtn = e.target.closest("[data-fav]");
+      if (favBtn) {
+        e.stopPropagation();
+        const code = favBtn.dataset.fav;
+        favs = favs.includes(code) ? favs.filter(c => c !== code) : [...favs, code];
+        localStorage.setItem("fx_favs", JSON.stringify(favs)); renderMultiList(); return;
+      }
+      const item = e.target.closest("[data-code]");
+      if (!item) return;
+      toCur = item.dataset.code; toSelect.value = toCur;
+      localStorage.setItem("fx_to", toCur); lastEdited = "from"; recalculate();
+    });
+    refreshBtn.addEventListener("click", () => fetchRates(true));
+
+    // Init
+    fromInput.value = fromAmountStr;
+    try {
+      const cached = JSON.parse(localStorage.getItem("fx_rates_cache") || "null");
+      if (cached && cached.rates) applyData(cached.rates, cached.label || "저장된 환율");
+    } catch (e) {}
+    if (updatedAtEl.textContent === "실시간 환율 불러오는 중...") {
+      applyData(rates, "실시간 환율 불러오는 중...");
+    }
+    fetchRates(false);
+  </script>
+</body>
+</html>
