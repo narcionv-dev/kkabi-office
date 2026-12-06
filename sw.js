@@ -1,5 +1,5 @@
 /* 까비 비서실 - 오프라인 캐시 */
-const CACHE = 'kkabi-office-v17';
+const CACHE = 'kkabi-office-v18';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './favicon.svg', './icons/icon-192.png', './icons/icon-512.png', './fx/', './fx/index.html', './lens/', './lens/index.html', './lens/assets/scene-daily.webp', './lens/assets/scene-daily.jpg', './lens/assets/scene-drive.webp', './lens/assets/scene-drive.jpg'];
 
 /* 설치 시에는 브라우저 HTTP 캐시를 건너뛰고 받아, 방금 배포된 화면이 담기게 한다. */
@@ -27,6 +27,18 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  /* 화면(navigation)은 네트워크를 먼저 본다 — 새로 배포한 화면이 옛 캐시에 가려지지 않게.
+     오프라인이거나 실패하면 캐시로 되돌아간다. */
+  if (req.mode === 'navigate') {
+    e.respondWith(
+      fetch(req).then(res => {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+        return res;
+      }).catch(() => caches.match(req).then(hit => hit || caches.match('./index.html')))
+    );
+    return;
+  }
   e.respondWith(
     caches.match(req).then(hit => hit || fetch(req).then(res => {
       const copy = res.clone();
