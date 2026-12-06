@@ -3014,7 +3014,8 @@
     /* 수평 경선 굴절력 P = S + C·sin²(axis), 새그(두께 증가) = K·|P|·y²/(2(n−1)) */
     function ltcSag(absP, y, n) {
       const m = y / 1000;
-      return (LTC_K * absP * m * m) / (2 * (n - 1)) * 1000;
+      const p = Math.abs(absP);
+      return (LTC_K * p * m * m) / (2 * (n - 1)) * 1000;
     }
 
     function ltcCompute(st) {
