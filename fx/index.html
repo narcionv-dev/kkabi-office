@@ -421,51 +421,161 @@
     .range-viewer { position: relative; margin-top: 12px; }
     .range-lens {
       position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden;
-      border-radius: 30% 30% 38% 38% / 30% 30% 36% 36%;
-      border: 3px solid #1f2937; background: #dbe7f2;
-      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55), var(--shadow);
-      isolation: isolate;
+      border-radius: 18px; background: #0b1220;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+      isolation: isolate; container-type: inline-size;
+      --rim: clamp(5px, 1.95cqw, 14px);
+      --fog-blur: 3cqw;
+      --fog-bright: 0.94;
+      --fog-rx: 28%;
+      --fog-ry: 65.5%;
+      --fog-core: 84%;
     }
-    @media (prefers-color-scheme: dark) { .range-lens { border-color: #0b1220; } }
-    .range-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    .range-hg {
-      position: absolute; top: 11%; height: 78%; pointer-events: none;
-      transition: width 0.55s cubic-bezier(0.4, 0, 0.2, 1), left 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    .range-lens[data-scene="daily"] { --scene-img: url("assets/scene-daily.webp"); }
+    .range-lens[data-scene="drive"] { --scene-img: url("assets/scene-drive.webp"); }
+    .scene-switch {
+      display: flex; gap: 5px; padding: 4px; background: var(--chip-bg);
+      border-radius: 12px; margin-bottom: 10px; flex: none;
     }
-    .range-blur {
-      position: absolute; top: -2px; bottom: -2px; width: 33%; pointer-events: none;
-      background-color: rgba(17, 24, 39, 0.42);
-      transition: width 0.55s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.55s ease,
-        -webkit-backdrop-filter 0.55s ease, backdrop-filter 0.55s ease;
+    .scene-btn {
+      flex: 1; border: none; background: transparent; color: var(--text-sub);
+      font-family: inherit; font-size: clamp(11.5px, 3.2vw, 13.5px); font-weight: 800;
+      padding: 9px 6px; border-radius: 9px; cursor: pointer; touch-action: manipulation;
+      white-space: nowrap;
     }
-    .range-blur.left {
-      left: -2px;
-      -webkit-mask-image: linear-gradient(to right, #000 42%, transparent 100%);
-      mask-image: linear-gradient(to right, #000 42%, transparent 100%);
+    .scene-btn.on { background: var(--card); color: var(--accent-text); box-shadow: var(--shadow); }
+
+    /* ── 테 바깥 실사 배경 (크게 흐림) ── */
+    .scene-stack { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+    .scene-shot { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 0.5s ease; }
+    .scene-shot.on { opacity: 1; }
+    .scene-shot .scene-img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transform: scale(1.18);
+      filter: blur(2.3cqw) saturate(0.9) brightness(0.86);
+      user-select: none; -webkit-user-drag: none;
     }
-    .range-blur.right {
-      right: -2px;
-      -webkit-mask-image: linear-gradient(to left, #000 42%, transparent 100%);
-      mask-image: linear-gradient(to left, #000 42%, transparent 100%);
+    .gs-veil {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background:
+        radial-gradient(118% 100% at 44% 30%, rgba(255, 255, 255, 0.16), rgba(6, 11, 20, 0) 62%),
+        linear-gradient(180deg, rgba(6, 11, 20, 0.12), rgba(6, 11, 20, 0.34));
     }
-    .range-edge {
-      position: absolute; top: 9%; bottom: 9%; width: 0; pointer-events: none;
-      border-left: 1.5px dashed rgba(255, 255, 255, 0.92);
-      filter: drop-shadow(0 0 3px rgba(15, 23, 42, 0.55));
-      transition: left 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* ── 안경테 · 안경알 ── */
+    .gs-glasses { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+    /* 양옆 다리 연결부(힌지)만 살짝 — 안경알 한 개가 단독으로 놓인다 */
+    .gs-hinge {
+      position: absolute; top: calc(50% - 10.9cqw); width: 2.7%; height: 5.6cqw; border-radius: 999px;
+      background: linear-gradient(180deg, #545b68 0%, #23262e 38%, #0b0d11 76%, #262a32 100%);
+      box-shadow: 0 2px 7px rgba(4, 8, 16, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.26);
     }
-    .range-arrow {
-      position: absolute; top: 63%; height: 0; pointer-events: none;
-      border-top: 2.5px solid #dc2626;
-      filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.45));
-      transition: width 0.55s cubic-bezier(0.4, 0, 0.2, 1), left 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    .gs-hinge--l { left: 5.8%; transform: rotate(-5deg); transform-origin: 100% 50%; }
+    .gs-hinge--r { right: 5.8%; transform: rotate(5deg); transform-origin: 0% 50%; }
+    .gs-lens { position: absolute; }
+    /* 한 개짜리 안경알 — 스테이지 가로·세로 정중앙. 크기는 cqw 기준이라 화면·모달 어디서든 같고,
+       배경(--bg-size)은 안경알 높이에 딱 맞춰 16:9 비율 그대로 그려진다(좌우만 잘림). */
+    .gs-lens--main {
+      left: 50%; top: 50%; width: 82cqw; height: 55.5cqw;
+      transform: translate(-50%, -50%);
+      --bg-size: 98.6cqw 55.5cqw;
     }
-    .range-arrow::before, .range-arrow::after {
-      content: ""; position: absolute; top: -6.5px; width: 0; height: 0;
-      border-top: 5.5px solid transparent; border-bottom: 5.5px solid transparent;
+    .gs-rim {
+      position: absolute; inset: calc(-1 * var(--rim));
+      border-radius: calc(24% + var(--rim)) calc(24% + var(--rim)) calc(28% + var(--rim)) calc(28% + var(--rim))
+        / calc(26% + var(--rim)) calc(26% + var(--rim)) calc(32% + var(--rim)) calc(32% + var(--rim));
+      background: linear-gradient(150deg, #565d6a 0%, #262a33 12%, #14171d 34%, #080a0e 60%, #171a21 82%, #3f4551 100%);
+      box-shadow:
+        inset 0 calc(var(--rim) * 0.42) calc(var(--rim) * 0.4) rgba(255, 255, 255, 0.3),
+        inset 0 calc(var(--rim) * -0.55) calc(var(--rim) * 0.9) rgba(0, 0, 0, 0.9),
+        inset calc(var(--rim) * 0.25) 0 calc(var(--rim) * 0.6) rgba(255, 255, 255, 0.08),
+        0 calc(var(--rim) * 0.6) calc(var(--rim) * 1.6) rgba(4, 8, 16, 0.55),
+        0 1px 2px rgba(0, 0, 0, 0.6);
     }
-    .range-arrow::before { left: 0; border-right: 9px solid #dc2626; }
-    .range-arrow::after { right: 0; border-left: 9px solid #dc2626; }
+    .gs-glass {
+      position: absolute; inset: 0; overflow: hidden; isolation: isolate;
+      border-radius: 26% 26% 30% 30% / 28% 28% 34% 34%;
+      background: #0b1018;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55);
+    }
+    .gs-sharp {
+      position: absolute; inset: 0;
+      background-image: var(--scene-img, none);
+      background-size: var(--bg-size); background-position: 50% 50%; background-repeat: no-repeat;
+      filter: saturate(1.06) contrast(1.04) brightness(1.02);
+    }
+    /* 열쇠구멍(모래시계)형 주변부 흐림 — 위(원경)는 넓고, 누진대(중간거리)는 좁은 허리,
+       아래(근경)로 다시 벌어지는 실루엣.
+       SVG(data:image/svg+xml) + feGaussianBlur 마스크는 모바일 브라우저·웹뷰에서 통째로
+       무시되는 경우가 있어, 표준 CSS radial-gradient 마스크 두 장(좌·우)만으로 같은 모양을 만든다.
+       · 왼쪽 레이어는 0% 58%(누진대 높이)를 중심으로 안쪽으로 파고드는 타원,
+       · 오른쪽 레이어는 100% 58%를 중심으로 파고드는 타원이고,
+       · 두 마스크를 겹쳐 합성하지 않으므로 mask-composite 호환성 문제가 없다.
+       마스크 색은 불투명 흰색 → 투명이라 alpha·luminance 어느 해석에서도 결과가 같다. */
+    .gs-fog { position: absolute; inset: 0; opacity: 0; }
+    /* 마스크를 못 쓰는 브라우저에서는 흐림 레이어를 끈다 — 안경알 전체가 뿌옇게 덮이는 것 방지 */
+    @supports ((-webkit-mask-image: radial-gradient(#fff, transparent)) or (mask-image: radial-gradient(#fff, transparent))) {
+      .gs-fog { opacity: 1; }
+    }
+    .gs-fog-l, .gs-fog-r {
+      position: absolute; inset: 0;
+      -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+      -webkit-mask-position: 0 0; mask-position: 0 0;
+      -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    }
+    .gs-fog-l {
+      -webkit-mask-image: radial-gradient(ellipse var(--fog-rx, 28%) var(--fog-ry, 65.5%) at 0% 58%, #fff 0%, #fff var(--fog-core, 84%), rgba(255, 255, 255, 0) 100%);
+      mask-image: radial-gradient(ellipse var(--fog-rx, 28%) var(--fog-ry, 65.5%) at 0% 58%, #fff 0%, #fff var(--fog-core, 84%), rgba(255, 255, 255, 0) 100%);
+    }
+    .gs-fog-r {
+      -webkit-mask-image: radial-gradient(ellipse var(--fog-rx, 28%) var(--fog-ry, 65.5%) at 100% 58%, #fff 0%, #fff var(--fog-core, 84%), rgba(255, 255, 255, 0) 100%);
+      mask-image: radial-gradient(ellipse var(--fog-rx, 28%) var(--fog-ry, 65.5%) at 100% 58%, #fff 0%, #fff var(--fog-core, 84%), rgba(255, 255, 255, 0) 100%);
+    }
+    /* 흐림 사본 — 마스크에 잘리지 않도록 바깥으로 넉넉히 넘겨 그리고 그 부분까지 번지게 한다 */
+    .gs-fog-l::before, .gs-fog-r::before {
+      content: ""; position: absolute;
+      inset: calc(-2.6 * var(--fog-blur));
+      background-image: var(--scene-img, none);
+      background-size: var(--bg-size); background-position: 50% 50%; background-repeat: no-repeat;
+      filter: blur(var(--fog-blur)) saturate(0.87) brightness(var(--fog-bright, 0.94));
+    }
+    .gs-gloss {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        linear-gradient(116deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.05) 23%, rgba(255, 255, 255, 0) 37%),
+        radial-gradient(62% 38% at 19% 5%, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0) 72%);
+      box-shadow:
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.3),
+        inset 0 3px 8px rgba(6, 12, 22, 0.3),
+        inset 0 -4px 10px rgba(6, 12, 22, 0.22);
+    }
+    .gs-caption {
+      position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%);
+      z-index: 5; pointer-events: none;
+      display: inline-flex; align-items: baseline; gap: 5px; white-space: nowrap;
+      background: rgba(10, 16, 28, 0.34); border: 1px solid rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.95); border-radius: 999px;
+      padding: 4px 12px; font-size: clamp(9.5px, 2.45cqw, 12px); font-weight: 800; letter-spacing: 0.01em;
+      -webkit-backdrop-filter: blur(9px) saturate(1.15); backdrop-filter: blur(9px) saturate(1.15);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+    .gs-caption b { color: #d7e8ff; font-variant-numeric: tabular-nums; }
+
+    /* ── 거리 구간 칩 ── */
+    .zone-chips { display: flex; gap: 6px; margin-top: 8px; }
+    .zone-chip {
+      flex: 1; display: flex; align-items: baseline; justify-content: center; gap: 4px;
+      background: var(--card-sub); border: 1px solid var(--border); border-radius: 10px;
+      padding: 5px 4px; font-size: 10.5px; font-weight: 700; color: var(--text-sub); white-space: nowrap;
+    }
+    .zone-chip::before {
+      content: ""; width: 5px; height: 5px; border-radius: 50%; background: #3b82f6;
+      flex: none; align-self: center;
+    }
+    .zone-chip[data-zone="mid"]::before { background: #f59e0b; }
+    .zone-chip[data-zone="near"]::before { background: #10b981; }
+    .zone-chip i { font-style: normal; font-weight: 800; }
+    .zone-chip b { color: var(--text); font-weight: 800; font-variant-numeric: tabular-nums; }
     .range-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
     .range-stat { background: var(--card-sub); border: 1px solid var(--border); border-radius: 12px; padding: 8px 11px; }
     .rs-k { display: block; font-size: 10px; font-weight: 800; color: var(--text-sub); letter-spacing: 0.04em; }
@@ -548,9 +658,6 @@
     .cmp-adv { font-size: 10.5px; line-height: 1.35; color: var(--text-sub); overflow-wrap: anywhere; }
 
     /* ── 큰 화면에서 더 시원하게 ── */
-    @media (min-width: 820px) {
-      .range-lens { aspect-ratio: 16 / 9.4; }
-    }
     @media (min-width: 1180px) {
       body { padding-left: 28px; padding-right: 28px; }
       .header { margin-bottom: 16px; }
@@ -623,15 +730,26 @@
       flex: 1; min-height: 0; width: 100%; max-width: 1480px; margin: 0 auto;
       display: flex; flex-direction: column; gap: 10px;
     }
-    .viewer-modal-body .range-viewer { flex: 1; min-height: 0; margin-top: 0; display: flex; flex-direction: column; gap: 10px; }
-    .viewer-modal-body .range-lens { flex: 1; min-height: 0; height: auto; aspect-ratio: auto; border-radius: 24px; }
-    .viewer-modal-body .range-stats { flex: none; margin-top: 0; }
-    .viewer-modal-body .range-meter { flex: none; margin-top: 0; }
-    .viewer-modal-body .range-note { flex: none; margin-top: 0; font-size: 12.5px; }
-    .viewer-modal-body .grade-nav { flex: none; margin-top: 0; }
-    .viewer-modal-body .grade-steps { flex: none; margin-top: 0; }
+    .viewer-modal-body { justify-content: center; }
+    .viewer-modal-body .range-viewer {
+      flex: 1; min-height: 0; width: 100%; max-width: 1220px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .viewer-modal-body .range-lens {
+      flex: none; height: auto; aspect-ratio: 16 / 10;
+      width: min(100%, calc((100vh - 352px) * 1.6)); margin: 0 auto;
+      border-radius: 22px;
+    }
+    .viewer-modal-body .range-stats, .viewer-modal-body .range-meter { display: none; }
+    .viewer-modal-body .range-note { flex: none; margin-top: 0; font-size: 12.5px; text-align: center; }
+    .viewer-modal-body .scene-switch { width: 100%; max-width: 620px; margin: 0 auto; }
+    .viewer-modal-body .grade-nav { flex: none; margin-top: 0; max-width: 620px; width: 100%; margin-left: auto; margin-right: auto; }
+    .viewer-modal-body .grade-steps { flex: none; margin-top: 0; max-width: 620px; width: 100%; margin-left: auto; margin-right: auto; }
     .viewer-modal-body .gnav-btn { padding: 12px 8px; font-size: 14px; }
     .viewer-modal-body .gstep { padding: 12px 0; font-size: 14px; }
+    .viewer-modal-body .scene-switch { margin-bottom: 0; }
+    .viewer-modal-body .gs-caption { font-size: 13px; padding: 6px 15px; }
+    .viewer-modal-body .zone-chips { display: none; }
   </style>
 </head>
 <body>
@@ -867,101 +985,57 @@
 
         <div class="card" id="lensViewerCard">
           <div class="panel-head">
-            <h2 class="panel-title">📖 Progressive Catalog</h2>
+            <h2 class="panel-title">👓 실사 시야 비교</h2>
             <div class="head-actions">
               <span class="viewer-grade-badge" id="viewerGradeBadge">Grade 4</span>
               <button class="expand-btn" id="viewerExpandBtn" type="button" aria-haspopup="dialog">⛶ 크게 보기</button>
             </div>
           </div>
-          <div class="catalog-note">등급을 바꾸면 <b>선명한 시야 폭</b>과 <b>주변부 흐림</b>이 바로 바뀌어요.</div>
+          <div class="catalog-note">등급을 넘기면 <b>모래시계 모양</b>의 선명 구간(위 원경 · 가운데 좁은 누진대 · 아래 근경)이 스르륵 넓어지고 주변부 흐림도 함께 바뀌어요. 사진을 좌우로 밀어도 넘어가요.</div>
 
           <div class="range-viewer">
-            <div class="range-lens" id="rangeLens">
-              <svg class="range-scene" viewBox="0 0 420 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-                <defs>
-                  <linearGradient id="rSky" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#9ecdf2"/><stop offset="1" stop-color="#e8f4fc"/>
-                  </linearGradient>
-                  <linearGradient id="rWall" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#f0f3f7"/><stop offset="1" stop-color="#d3dde7"/>
-                  </linearGradient>
-                  <linearGradient id="rDesk" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#c9a37a"/><stop offset="1" stop-color="#a37c56"/>
-                  </linearGradient>
-                  <clipPath id="rWin"><rect x="70" y="36" width="132" height="96" rx="5"/></clipPath>
-                </defs>
-                <rect width="420" height="260" fill="url(#rWall)"/>
-                <!-- 원거리: 창밖 풍경 -->
-                <g clip-path="url(#rWin)">
-                  <rect x="70" y="36" width="132" height="96" fill="url(#rSky)"/>
-                  <circle cx="176" cy="62" r="9" fill="#ffd166"/>
-                  <path d="M70 112 L96 92 L118 106 L142 86 L168 106 L202 94 L202 132 L70 132 Z" fill="#8fb6d3"/>
-                  <rect x="84" y="100" width="14" height="32" fill="#7fa8c6"/>
-                  <rect x="106" y="108" width="10" height="24" fill="#8fb6d3"/>
-                  <rect x="130" y="104" width="12" height="28" fill="#7fa8c6"/>
-                </g>
-                <rect x="70" y="36" width="132" height="96" rx="5" fill="none" stroke="#93a9bf" stroke-width="5"/>
-                <line x1="136" y1="38" x2="136" y2="131" stroke="#93a9bf" stroke-width="4"/>
-                <line x1="72" y1="84" x2="200" y2="84" stroke="#93a9bf" stroke-width="4"/>
-                <!-- 중간거리: 모니터 -->
-                <rect x="214" y="102" width="118" height="72" rx="7" fill="#22303f"/>
-                <rect x="220" y="108" width="106" height="60" rx="3" fill="#eef5fc"/>
-                <g fill="#a9c0d8">
-                  <rect x="227" y="116" width="66" height="5" rx="2.5"/>
-                  <rect x="227" y="127" width="50" height="5" rx="2.5"/>
-                  <rect x="227" y="138" width="60" height="5" rx="2.5"/>
-                  <rect x="227" y="149" width="40" height="5" rx="2.5"/>
-                </g>
-                <rect x="262" y="174" width="22" height="9" fill="#1a2431"/>
-                <rect x="242" y="182" width="62" height="6" rx="3" fill="#1a2431"/>
-                <!-- 책상 -->
-                <rect x="0" y="190" width="420" height="70" fill="url(#rDesk)"/>
-                <rect x="0" y="190" width="420" height="4" fill="#b98f66"/>
-                <!-- 근거리: 책 -->
-                <rect x="50" y="200" width="104" height="50" rx="4" fill="#f7f2e7" stroke="#d9cfb9" stroke-width="2"/>
-                <line x1="66" y1="216" x2="138" y2="216" stroke="#cbbfa6" stroke-width="3"/>
-                <line x1="66" y1="226" x2="122" y2="226" stroke="#d8cebb" stroke-width="3"/>
-                <line x1="66" y1="236" x2="130" y2="236" stroke="#d8cebb" stroke-width="3"/>
-                <!-- 근거리: 스마트폰 -->
-                <rect x="306" y="192" width="54" height="66" rx="9" fill="#101826"/>
-                <rect x="311" y="197" width="44" height="56" rx="5" fill="#dbeafe"/>
-                <rect x="317" y="204" width="32" height="4" rx="2" fill="#93c5fd"/>
-                <rect x="317" y="213" width="24" height="4" rx="2" fill="#bfdbfe"/>
-                <rect x="317" y="222" width="28" height="4" rx="2" fill="#bfdbfe"/>
-                <rect x="317" y="231" width="20" height="4" rx="2" fill="#dbeafe"/>
-                <!-- 구역 라벨 -->
-                <g font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="11" font-weight="700">
-                  <rect x="78" y="44" width="46" height="18" rx="9" fill="#0f172a" opacity=".6"/>
-                  <text x="101" y="57" fill="#fff" text-anchor="middle">원거리</text>
-                  <rect x="238" y="66" width="62" height="18" rx="9" fill="#0f172a" opacity=".6"/>
-                  <text x="269" y="79" fill="#fff" text-anchor="middle">중간거리</text>
-                  <rect x="186" y="202" width="46" height="18" rx="9" fill="#0f172a" opacity=".6"/>
-                  <text x="209" y="215" fill="#fff" text-anchor="middle">근거리</text>
-                </g>
-              </svg>
-              <svg class="range-hg" id="rangeHg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                <defs>
-                  <linearGradient id="hgG" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#ffffff" stop-opacity=".5"/>
-                    <stop offset=".5" stop-color="#ffffff" stop-opacity=".14"/>
-                    <stop offset="1" stop-color="#ffffff" stop-opacity=".46"/>
-                  </linearGradient>
-                </defs>
-                <path d="M6 4 H94 C94 34 60 42 60 50 C60 58 94 66 94 96 H6 C6 66 40 58 40 50 C40 42 6 34 6 4 Z"
-                      fill="url(#hgG)" stroke="rgba(255,255,255,.85)" stroke-width="1.4" stroke-dasharray="4 4"/>
-              </svg>
-              <div class="range-blur left" id="rangeBlurL"></div>
-              <div class="range-blur right" id="rangeBlurR"></div>
-              <div class="range-edge" id="rangeEdgeL"></div>
-              <div class="range-edge" id="rangeEdgeR"></div>
-              <div class="range-arrow" id="rangeArrow"></div>
+            <div class="scene-switch" role="group" aria-label="상황 선택">
+              <button class="scene-btn on" data-scene="daily" type="button" aria-pressed="true">🏙️ 일상 · 스마트폰</button>
+              <button class="scene-btn" data-scene="drive" type="button" aria-pressed="false">🚗 운전 · 실외</button>
+            </div>
+            <div class="range-lens" id="rangeLens" data-scene="daily">
+              <div class="scene-stack">
+                <picture class="scene-shot on" id="shotDaily">
+                  <source type="image/webp" srcset="assets/scene-daily.webp" />
+                  <img class="scene-img" src="assets/scene-daily.jpg" alt="일상 장면 — 창밖 도심 원경, 모니터 중간거리, 손에 든 스마트폰 근거리" decoding="async" />
+                </picture>
+                <picture class="scene-shot" id="shotDrive">
+                  <source type="image/webp" srcset="assets/scene-drive.webp" />
+                  <img class="scene-img" src="assets/scene-drive.jpg" alt="운전 장면 — 고속도로 표지판 원경, 내비게이션 화면 중간거리, 계기판 근거리" decoding="async" />
+                </picture>
+              </div>
+              <div class="gs-veil"></div>
+              <div class="gs-glasses" aria-hidden="true">
+                <span class="gs-hinge gs-hinge--l"></span>
+                <span class="gs-hinge gs-hinge--r"></span>
+                <div class="gs-lens gs-lens--main">
+                  <span class="gs-rim"></span>
+                  <span class="gs-glass">
+                    <span class="gs-sharp"></span>
+                    <span class="gs-fog"><span class="gs-fog-l"></span><span class="gs-fog-r"></span></span>
+                    <span class="gs-gloss"></span>
+                  </span>
+                </div>
+              </div>
+              <span class="gs-caption" id="lensBadge">Grade 4 · 일반 누진 다초점</span>
+            </div>
+
+            <div class="zone-chips" id="zoneChips" role="group" aria-label="원거리·중간거리·근거리 구간">
+              <span class="zone-chip" data-zone="far"><i>원거리</i><b>5m+</b></span>
+              <span class="zone-chip" data-zone="mid"><i>중간거리</i><b>60cm</b></span>
+              <span class="zone-chip" data-zone="near"><i>근거리</i><b>40cm</b></span>
             </div>
 
             <div class="range-stats" aria-live="polite">
               <div class="range-stat">
                 <span class="rs-k">유효 시야 폭</span>
-                <span class="rs-v" id="rangeWidthVal">66%</span>
-                <span class="rs-sub" id="rangeWidthSub">G1 34% → G7 93%</span>
+                <span class="rs-v" id="rangeWidthVal">44%</span>
+                <span class="rs-sub" id="rangeWidthSub">G1 19% → G7 84%</span>
               </div>
               <div class="range-stat">
                 <span class="rs-k">주변부 왜곡</span>
@@ -976,8 +1050,8 @@
           </div>
 
           <div class="grade-nav" id="gradeNav">
-            <button class="gnav-btn" id="gradePrev" type="button">◀ 한 단계 내리기</button>
-            <button class="gnav-btn" id="gradeNext" type="button">다음 등급 (올리기) ▶</button>
+            <button class="gnav-btn" id="gradePrev" type="button">◀ 이전 등급</button>
+            <button class="gnav-btn" id="gradeNext" type="button">다음 등급 ▶</button>
           </div>
           <div class="grade-steps" id="gradeSteps" role="tablist" aria-label="누진 렌즈 등급">
             <button class="gstep ref" data-g="1" type="button" role="tab" aria-selected="false">G1</button>
@@ -1006,7 +1080,7 @@
 
   <div class="viewer-modal" id="viewerModal" hidden role="dialog" aria-modal="true" aria-label="시야 변화 뷰어 크게 보기">
     <div class="viewer-modal-bar">
-      <div class="viewer-modal-title">📖 시야 변화 뷰어 · <b id="modalGradeLabel">Grade 4</b></div>
+      <div class="viewer-modal-title">👓 실사 시야 비교 · <b id="modalGradeLabel">Grade 4</b></div>
       <button class="modal-close-btn" id="viewerModalClose" type="button">✕ 닫기</button>
     </div>
     <div class="viewer-modal-body" id="viewerModalBody"></div>
@@ -1891,16 +1965,93 @@
       }
     ];
 
-    /* 등급별 시야 시뮬레이션 값 — width: 선명 구간 폭(%), blur: 주변부 흐림(px), tint: 주변부 어둡기 */
+    /* 등급별 시야 시뮬레이션 값 — width: 선명 구간 폭(%), blur: 주변부 흐림(cqw), tint: 주변부 흐림 밀도(어둡기) */
     const LENS_VIEW = {
-      1: { width: 34, blur: 9.0, tint: 0.64, distortion: "높음", note: "선명한 구간이 좁아 먼 곳·가까운 곳을 볼 때 고개를 크게 움직여야 해요." },
-      2: { width: 45, blur: 7.3, tint: 0.55, distortion: "높음", note: "먼 곳은 편해지지만 가운데 선명 구간은 아직 좁은 편이에요." },
-      3: { width: 56, blur: 5.8, tint: 0.46, distortion: "보통", note: "일상 사용은 충분하지만 중간거리 확장 기술은 없어요." },
-      4: { width: 66, blur: 4.4, tint: 0.36, distortion: "보통", note: "매장 응대·모니터 보기 같은 중간거리가 넓어져요." },
-      5: { width: 75, blur: 3.1, tint: 0.27, distortion: "낮음", note: "왜곡이 크게 줄어 첫 누진·민감한 눈도 편해요." },
-      6: { width: 84, blur: 1.9, tint: 0.17, distortion: "매우 낮음", note: "고도수에서도 양옆이 덜 흐리고 중간거리가 가장 넓어요." },
-      7: { width: 93, blur: 0.8, tint: 0.08, distortion: "최소", note: "어느 거리든 고개를 거의 움직이지 않아도 또렷해요." }
+      1: { width: 19, blur: 3.2, tint: 0.64, distortion: "높음", note: "선명한 구간이 좁아 먼 곳·가까운 곳을 볼 때 고개를 크게 움직여야 해요." },
+      2: { width: 26, blur: 2.75, tint: 0.55, distortion: "높음", note: "먼 곳은 편해지지만 가운데 선명 구간은 아직 좁은 편이에요." },
+      3: { width: 34, blur: 2.3, tint: 0.46, distortion: "보통", note: "일상 사용은 충분하지만 중간거리 확장 기술은 없어요." },
+      4: { width: 44, blur: 1.75, tint: 0.36, distortion: "보통", note: "매장 응대·모니터 보기 같은 중간거리가 넓어져요." },
+      5: { width: 56, blur: 1.3, tint: 0.27, distortion: "낮음", note: "왜곡이 크게 줄어 첫 누진·민감한 눈도 편해요." },
+      6: { width: 70, blur: 0.85, tint: 0.17, distortion: "매우 낮음", note: "고도수에서도 양옆이 덜 흐리고 중간거리가 가장 넓어요." },
+      7: { width: 84, blur: 0.4, tint: 0.08, distortion: "최소", note: "어느 거리든 고개를 거의 움직이지 않아도 또렷해요." }
     };
+
+    /* 등급별 모래시계(열쇠구멍) 시야 — 안경알 가로 대비 %.
+       top: 원경(화면 위) 폭, waist: 중간거리 목 폭, bottom: 근경(화면 아래) 폭.
+       등급이 올라갈수록 목이 넓어지고 상·하단도 같이 벌어져 결국 안경알 전체가 맑아진다. */
+    const LENS_HOURGLASS = {
+      1: { top: 48, waist: 19, bottom: 28 },
+      2: { top: 56, waist: 26, bottom: 36 },
+      3: { top: 64, waist: 34, bottom: 45 },
+      4: { top: 74, waist: 44, bottom: 56 },
+      5: { top: 84, waist: 56, bottom: 68 },
+      6: { top: 92, waist: 70, bottom: 80 },
+      7: { top: 100, waist: 84, bottom: 92 }
+    };
+
+    /* CSS 마스크 기하 — 모두 "안경알 가로 100% 기준, 안쪽으로 파고드는 깊이"로 계산한다.
+       목(중간거리)에서의 깊이 rx 와 상단(원경)에서의 깊이 dt 만 알면,
+       좌우 타원 마스크의 반지름(rx, ry)과 경계가 번지는 비율이 그대로 정해진다. */
+    const FOG_CY = 58;       /* 타원 중심 y(%) — 누진대(허리)가 가장 좁아지는 높이 */
+    const FOG_FEATHER = 4.5; /* 경계가 번지는 폭 — 안경알 가로 대비 % */
+
+    function fogGeometry(state) {
+      const rx = Math.max(4, (100 - state.waist) / 2);            /* 목에서 파고드는 깊이 */
+      const dt = Math.max(0, (100 - state.top) / 2);              /* 상단에서 파고드는 깊이 */
+      const ratio = Math.min(0.94, dt / rx);
+      /* 상단 y=0 에서 깊이가 dt 가 되도록 세로 반지름을 잡는다 → 위는 넓고 선명, 아래로 갈수록 스며든다 */
+      const ry = FOG_CY / Math.sqrt(1 - ratio * ratio);
+      /* 번짐은 등급과 무관하게 화면상 일정 폭이 되도록 rx 대비 비율로 환산 */
+      const core = Math.min(90, Math.max(34, 100 - (FOG_FEATHER / rx) * 100));
+      return { rx, ry, core };
+    }
+
+    let hourglassNow = null;
+    let hourglassRaf = 0;
+    const reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+
+    function hourglassTarget(g) {
+      const p = LENS_HOURGLASS[g] || LENS_HOURGLASS[4];
+      const v = LENS_VIEW[g] || LENS_VIEW[4];
+      return { top: p.top, waist: p.waist, bottom: p.bottom, blur: v.blur, bright: 1 - v.tint * 0.26 };
+    }
+
+    function paintHourglass(state) {
+      const geo = fogGeometry(state);
+      const st = rangeLensEl.style;
+      st.setProperty("--fog-rx", geo.rx.toFixed(2) + "%");
+      st.setProperty("--fog-ry", geo.ry.toFixed(2) + "%");
+      st.setProperty("--fog-core", geo.core.toFixed(2) + "%");
+      st.setProperty("--fog-blur", state.blur.toFixed(2) + "cqw");
+      st.setProperty("--fog-bright", state.bright.toFixed(3));
+    }
+
+    /* 등급 사이를 280ms ease-out으로 보간 — 마스크가 스르륵 넓어지거나 좁아진다 */
+    function renderHourglass(g, animate) {
+      const target = hourglassTarget(g);
+      cancelAnimationFrame(hourglassRaf);
+      if (!hourglassNow || animate === false || reduceMotion.matches) {
+        hourglassNow = target;
+        paintHourglass(hourglassNow);
+        return;
+      }
+      const from = hourglassNow;
+      const t0 = performance.now(), dur = 280;
+      const ease = k => 1 - Math.pow(1 - k, 3);
+      const step = now => {
+        const k = Math.min(1, (now - t0) / dur), e = ease(k);
+        hourglassNow = {
+          top: from.top + (target.top - from.top) * e,
+          waist: from.waist + (target.waist - from.waist) * e,
+          bottom: from.bottom + (target.bottom - from.bottom) * e,
+          blur: from.blur + (target.blur - from.blur) * e,
+          bright: from.bright + (target.bright - from.bright) * e
+        };
+        paintHourglass(hourglassNow);
+        if (k < 1) hourglassRaf = requestAnimationFrame(step);
+      };
+      hourglassRaf = requestAnimationFrame(step);
+    }
 
     const lensPriceTable = document.getElementById("lensPriceTable");
     const lensPriceBody = document.getElementById("lensPriceBody");
@@ -1918,12 +2069,8 @@
     const lensTypesEl = document.getElementById("lensTypes");
 
     const rangeLensEl = document.getElementById("rangeLens");
-    const rangeBlurLEl = document.getElementById("rangeBlurL");
-    const rangeBlurREl = document.getElementById("rangeBlurR");
-    const rangeEdgeLEl = document.getElementById("rangeEdgeL");
-    const rangeEdgeREl = document.getElementById("rangeEdgeR");
-    const rangeHgEl = document.getElementById("rangeHg");
-    const rangeArrowEl = document.getElementById("rangeArrow");
+    const lensBadgeEl = document.getElementById("lensBadge");
+    const zoneChipsEl = document.getElementById("zoneChips");
     const rangeWidthValEl = document.getElementById("rangeWidthVal");
     const rangeWidthSubEl = document.getElementById("rangeWidthSub");
     const rangeDistortValEl = document.getElementById("rangeDistortVal");
@@ -1945,7 +2092,7 @@
     const gradeNavEl = document.getElementById("gradeNav");
     const viewerBlockEl = document.querySelector("#lensViewerCard .range-viewer");
 
-    let lensSel = { brand: "essilor", hoyaType: "clear", index: "1.6", grade: null, view: 4, transitions: false, color: false, upgrade: false, extra: 0 };
+    let lensSel = { brand: "essilor", hoyaType: "clear", index: "1.6", grade: null, view: 4, scene: "daily", transitions: false, color: false, upgrade: false, extra: 0 };
     (function restoreLensSel() {
       try {
         const saved = JSON.parse(localStorage.getItem("lens_sel") || "null");
@@ -1960,6 +2107,7 @@
         if (lensSel.grade) lensSel.view = Number(lensSel.grade.replace("GRADE", ""));
         lensSel.transitions = saved.transitions === true;
         lensSel.color = saved.color === true;
+        lensSel.scene = saved.scene === "drive" ? "drive" : "daily";
         const extra = Number(saved.extra);
         lensSel.extra = Number.isFinite(extra) && extra > 0 ? Math.round(extra) : 0;
       } catch (e) {}
@@ -2017,24 +2165,43 @@
       return Number.isFinite(g) ? Math.min(7, Math.max(1, Math.round(g))) : 4;
     }
 
-    function renderLensViewer() {
+    /* 실사 장면별 거리 값과 구역별 시야 폭 비율 (누진대는 중간거리가 가장 좁음) */
+    const SCENES = {
+      daily: { zones: ["5m+", "60cm", "40cm"], tops: [15, 44, 78] },
+      drive: { zones: ["50m+", "70cm", "50cm"], tops: [14, 64, 85] }
+    };
+
+    function currentScene() {
+      return lensSel.scene === "drive" ? "drive" : "daily";
+    }
+
+    function renderScene() {
+      const scene = currentScene();
+      const shotDaily = document.getElementById("shotDaily");
+      const shotDrive = document.getElementById("shotDrive");
+      if (shotDaily) shotDaily.classList.toggle("on", scene === "daily");
+      if (shotDrive) shotDrive.classList.toggle("on", scene === "drive");
+      document.querySelectorAll(".scene-btn").forEach(btn => {
+        const on = btn.dataset.scene === scene;
+        btn.classList.toggle("on", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      const dist = SCENES[scene].zones;
+      if (zoneChipsEl) {
+        zoneChipsEl.querySelectorAll(".zone-chip b").forEach((el, i) => {
+          if (dist[i]) el.textContent = dist[i];
+        });
+      }
+      rangeLensEl.setAttribute("data-scene", scene);
+    }
+
+    function renderLensViewer(options) {
       const g = currentViewGrade();
       const v = LENS_VIEW[g];
-      const side = (100 - v.width) / 2;
-      const blurScale = viewerModal && !viewerModal.hidden ? 1.8 : 1;
-
-      [rangeBlurLEl, rangeBlurREl].forEach(el => {
-        el.style.width = side + "%";
-        el.style.backgroundColor = `rgba(17, 24, 39, ${v.tint})`;
-        el.style.backdropFilter = `blur(${(v.blur * blurScale).toFixed(1)}px)`;
-        el.style.webkitBackdropFilter = `blur(${(v.blur * blurScale).toFixed(1)}px)`;
-      });
-      rangeHgEl.style.width = (v.width * 0.94) + "%";
-      rangeHgEl.style.left = (50 - v.width * 0.47) + "%";
-      rangeEdgeLEl.style.left = (50 - v.width / 2) + "%";
-      rangeEdgeREl.style.left = (50 + v.width / 2) + "%";
-      rangeArrowEl.style.width = (v.width * 0.68) + "%";
-      rangeArrowEl.style.left = (50 - v.width * 0.34) + "%";
+      /* 안경알 안 주변부 흐림: 등급별 모래시계(열쇠구멍) 마스크로 원경·근경은 넓게, 누진대는 좁게 남긴다. */
+      renderHourglass(g, !(options && options.instant));
+      if (lensBadgeEl) lensBadgeEl.innerHTML = `Grade ${g} · 일반 누진 다초점`;
+      renderScene();
 
       rangeWidthValEl.textContent = `${v.width}%`;
       rangeWidthSubEl.textContent = `G1 ${LENS_VIEW[1].width}% → G7 ${LENS_VIEW[7].width}%`;
@@ -2264,6 +2431,49 @@
       setViewGrade(Number(row.dataset.grade), true);
     });
 
+    document.querySelectorAll(".scene-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const next = btn.dataset.scene === "drive" ? "drive" : "daily";
+        if (next === currentScene()) return;
+        lensSel.scene = next;
+        persistLensSel();
+        renderScene();
+        showToast(next === "drive" ? "🚗 운전 · 실외 장면" : "🏙️ 일상 · 스마트폰 장면");
+      });
+    });
+
+    /* 사진을 좌우로 밀어 등급 넘기기 */
+    (function bindViewerSwipe() {
+      let sx = 0, sy = 0, tracking = false;
+      rangeLensEl.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) { tracking = false; return; }
+        tracking = true;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+      }, { passive: true });
+      rangeLensEl.addEventListener("touchend", (e) => {
+        if (!tracking) return;
+        tracking = false;
+        const t = e.changedTouches && e.changedTouches[0];
+        if (!t) return;
+        const dx = t.clientX - sx;
+        const dy = t.clientY - sy;
+        if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+        setViewGrade(currentViewGrade() + (dx < 0 ? 1 : -1), true);
+      }, { passive: true });
+    })();
+
+    /* 키보드 ← → 로 등급 넘기기 (매장에서 보여줄 때) */
+    document.addEventListener("keydown", (e) => {
+      if (currentTab !== "lens") return;
+      if (viewerModal && !viewerModal.hidden) return;
+      const el = e.target;
+      const tag = (el && el.tagName) || "";
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || (el && el.isContentEditable)) return;
+      if (e.key === "ArrowLeft") { e.preventDefault(); setViewGrade(currentViewGrade() - 1, true); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); setViewGrade(currentViewGrade() + 1, true); }
+    });
+
     /* ── ⛶ 크게 보기 모달 ── */
     let viewerModalAnchors = [];
     function openViewerModal() {
@@ -2315,7 +2525,7 @@
       lensExtraInput.focus();
     });
     lensResetBtn.addEventListener("click", () => {
-      lensSel = { brand: "essilor", hoyaType: "clear", index: "1.6", grade: null, view: 4, transitions: false, color: false, upgrade: false, extra: 0 };
+      lensSel = { brand: "essilor", hoyaType: "clear", index: "1.6", grade: null, view: 4, scene: "daily", transitions: false, color: false, upgrade: false, extra: 0 };
       lensExtraInput.value = "";
       try { localStorage.removeItem("lens_sel"); } catch (e) {}
       buildLensTable(true);
