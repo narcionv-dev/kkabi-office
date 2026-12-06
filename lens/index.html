@@ -1267,7 +1267,7 @@
     <div class="viewer-modal-body" id="viewerModalBody"></div>
   </div>
 
-  <div class="toast" id="toast">최신 환율을 불러왔어요</div>
+  <div class="toast" id="toast" data-i18n="toastRates">최신 환율을 불러왔어요</div>
 
   <script>
     /* ───────── 🌐 언어 (KO / EN) ───────── */
@@ -2677,7 +2677,7 @@
       if (lensSel.color) parts.push("Color");
       if (lensSel.extra > 0) parts.push(t("sumFrame", { amount: fmtN(lensSel.extra) }));
       lensSummaryEl.textContent = parts.length ? parts.join(" + ") : t("pickPrompt");
-      lensTotalEl.innerHTML = `${fmtN(total)}<span>${t("won")}</span>`;
+      lensTotalEl.innerHTML = `${fmtN(total)}<span>${isEn() ? " " : ""}${t("won")}</span>`;
 
       const rows = [];
       if (base) rows.push([t("bdLens", { index: lensSel.index, grade: lensGradeLabel() }), base]);
@@ -3062,6 +3062,7 @@
       calcSubtitleEl.textContent = t("subCalc");
       lensSubtitleEl.textContent = t("subLens");
       updatedAtEl.textContent = rateLabelText();
+      populateSelects();
       renderQuickChips();
       updateFeeUI();
       recalculate();
