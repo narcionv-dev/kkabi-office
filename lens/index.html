@@ -427,7 +427,7 @@
       box-shadow: 0 12px 30px rgba(15, 23, 42, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
       isolation: isolate; container-type: inline-size;
       --rim: clamp(5px, 1.95cqw, 14px);
-      --fog-blur: 3cqw; --fog-rx: 28%; --fog-ry: 52%; --fog-stop: 60%; --fog-cy: 66%;
+      --fog-blur: 3cqw; --fog-rx: 28%; --fog-ry: 52%; --fog-stop: 60%; --fog-cy: 58%;
     }
     .range-lens[data-scene="daily"] { --scene-img: url("assets/scene-daily.webp"); }
     .range-lens[data-scene="drive"] { --scene-img: url("assets/scene-drive.webp"); }
@@ -2703,7 +2703,7 @@
       const st = rangeLensEl.style;
       st.setProperty("--fog-rx", fogRx.toFixed(2) + "%");
       st.setProperty("--fog-stop", fogStop.toFixed(1) + "%");
-      st.setProperty("--fog-ry", (48 + (v.width - 34) * 0.12).toFixed(1) + "%");
+      st.setProperty("--fog-ry", (52 + (v.width - 34) * 0.08).toFixed(1) + "%");
       st.setProperty("--fog-blur", v.blur.toFixed(2) + "cqw");
       if (lensBadgeEl) lensBadgeEl.innerHTML = t("stageCaption", { g });
       renderScene();
