@@ -2561,12 +2561,12 @@
       const half = pct => (pct / 100) * HG_W / 2;
       const hT = half(p.top), hW = half(p.waist), hB = half(p.bottom);
       const yN1 = HG_H * 0.40, yN2 = HG_H * 0.52, yN3 = HG_H * 0.62;
-      const hN1 = hW + (hT - hW) * 0.05;
+      const hN1 = hW + (hT - hW) * 0.08;
       const hN2 = hW + (hB - hW) * 0.06;
       const x = v => (HG_CX + v).toFixed(1);
       return [
         `M ${x(hT)} 0`,
-        `C ${x(hT * 0.86)} ${(HG_H * 0.12).toFixed(1)} ${x(hW + (hT - hW) * 0.36)} ${(HG_H * 0.25).toFixed(1)} ${x(hN1)} ${yN1.toFixed(1)}`,
+        `C ${x(hT)} ${(HG_H * 0.13).toFixed(1)} ${x(hW + (hT - hW) * 0.62)} ${(HG_H * 0.27).toFixed(1)} ${x(hN1)} ${yN1.toFixed(1)}`,
         `C ${x(hN1 * 0.985)} ${(HG_H * 0.445).toFixed(1)} ${x(hW)} ${(HG_H * 0.475).toFixed(1)} ${x(hW)} ${yN2.toFixed(1)}`,
         `C ${x(hW)} ${(HG_H * 0.565).toFixed(1)} ${x(hN2 * 0.99)} ${(HG_H * 0.592).toFixed(1)} ${x(hN2)} ${yN3.toFixed(1)}`,
         `C ${x(hW + (hB - hW) * 0.38)} ${(HG_H * 0.76).toFixed(1)} ${x(hB * 0.9)} ${(HG_H * 0.89).toFixed(1)} ${x(hB)} ${HG_H}`,
@@ -2574,7 +2574,7 @@
         `C ${x(-hB * 0.9)} ${(HG_H * 0.89).toFixed(1)} ${x(-(hW + (hB - hW) * 0.38))} ${(HG_H * 0.76).toFixed(1)} ${x(-hN2)} ${yN3.toFixed(1)}`,
         `C ${x(-hN2 * 0.99)} ${(HG_H * 0.592).toFixed(1)} ${x(-hW)} ${(HG_H * 0.565).toFixed(1)} ${x(-hW)} ${yN2.toFixed(1)}`,
         `C ${x(-hW)} ${(HG_H * 0.475).toFixed(1)} ${x(-hN1 * 0.985)} ${(HG_H * 0.445).toFixed(1)} ${x(-hN1)} ${yN1.toFixed(1)}`,
-        `C ${x(-(hW + (hT - hW) * 0.36))} ${(HG_H * 0.25).toFixed(1)} ${x(-hT * 0.86)} ${(HG_H * 0.12).toFixed(1)} ${x(-hT)} 0`,
+        `C ${x(-(hW + (hT - hW) * 0.62))} ${(HG_H * 0.27).toFixed(1)} ${x(-hT)} ${(HG_H * 0.13).toFixed(1)} ${x(-hT)} 0`,
         "Z"
       ].join(" ");
     }
