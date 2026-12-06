@@ -428,6 +428,7 @@
       isolation: isolate; container-type: inline-size;
       --rim: clamp(5px, 1.95cqw, 14px);
       --fog-blur: 3cqw; --fog-rx: 28%; --fog-ry: 52%; --fog-stop: 60%; --fog-cy: 64%;
+      --fog-bright: 0.94;
     }
     .range-lens[data-scene="daily"] { --scene-img: url("assets/scene-daily.webp"); }
     .range-lens[data-scene="drive"] { --scene-img: url("assets/scene-drive.webp"); }
@@ -520,7 +521,7 @@
       inset: calc(-2.6 * var(--fog-blur));
       background-image: var(--scene-img, none);
       background-size: var(--bg-size); background-position: 50% 50%; background-repeat: no-repeat;
-      filter: blur(var(--fog-blur)) saturate(0.87) brightness(0.94);
+      filter: blur(var(--fog-blur)) saturate(0.87) brightness(var(--fog-bright, 0.94));
     }
     .gs-gloss {
       position: absolute; inset: 0; pointer-events: none;
@@ -2528,15 +2529,15 @@
       }
     ];
 
-    /* 등급별 시야 시뮬레이션 값 — width: 선명 구간 폭(%), blur: 주변부 흐림(px), tint: 주변부 어둡기 */
+    /* 등급별 시야 시뮬레이션 값 — width: 선명 구간 폭(%), blur: 주변부 흐림(cqw), tint: 주변부 흐림 밀도(어둡기) */
     const LENS_VIEW = {
-      1: { width: 34, blur: 3.2, tint: 0.64, dist: "distHigh", note: "선명한 구간이 좁아 먼 곳·가까운 곳을 볼 때 고개를 크게 움직여야 해요.", noteEn: "The clear zone is narrow, so you turn your head a lot to look far and near." },
-      2: { width: 45, blur: 2.75, tint: 0.55, dist: "distHigh", note: "먼 곳은 편해지지만 가운데 선명 구간은 아직 좁은 편이에요.", noteEn: "Distance is easier, but the clear zone in the middle is still fairly narrow." },
-      3: { width: 56, blur: 2.3, tint: 0.46, dist: "distMid", note: "일상 사용은 충분하지만 중간거리 확장 기술은 없어요.", noteEn: "Enough for daily use, but there is no extended-intermediate technology." },
-      4: { width: 66, blur: 1.75, tint: 0.36, dist: "distMid", note: "매장 응대·모니터 보기 같은 중간거리가 넓어져요.", noteEn: "The intermediate range widens — counters, monitors and the like." },
-      5: { width: 75, blur: 1.3, tint: 0.27, dist: "distLow", note: "왜곡이 크게 줄어 첫 누진·민감한 눈도 편해요.", noteEn: "Distortion drops sharply, so a first progressive or sensitive eyes feel comfortable." },
-      6: { width: 84, blur: 0.85, tint: 0.17, dist: "distVeryLow", note: "고도수에서도 양옆이 덜 흐리고 중간거리가 가장 넓어요.", noteEn: "Even at a high prescription the sides blur less, and the mid-range is widest." },
-      7: { width: 93, blur: 0.4, tint: 0.08, dist: "distMin", note: "어느 거리든 고개를 거의 움직이지 않아도 또렷해요.", noteEn: "Any distance stays sharp with almost no head movement." }
+      1: { width: 29, blur: 3.2, tint: 0.64, dist: "distHigh", note: "선명한 구간이 좁아 먼 곳·가까운 곳을 볼 때 고개를 크게 움직여야 해요.", noteEn: "The clear zone is narrow, so you turn your head a lot to look far and near." },
+      2: { width: 39, blur: 2.75, tint: 0.55, dist: "distHigh", note: "먼 곳은 편해지지만 가운데 선명 구간은 아직 좁은 편이에요.", noteEn: "Distance is easier, but the clear zone in the middle is still fairly narrow." },
+      3: { width: 48, blur: 2.3, tint: 0.46, dist: "distMid", note: "일상 사용은 충분하지만 중간거리 확장 기술은 없어요.", noteEn: "Enough for daily use, but there is no extended-intermediate technology." },
+      4: { width: 57, blur: 1.75, tint: 0.36, dist: "distMid", note: "매장 응대·모니터 보기 같은 중간거리가 넓어져요.", noteEn: "The intermediate range widens — counters, monitors and the like." },
+      5: { width: 65, blur: 1.3, tint: 0.27, dist: "distLow", note: "왜곡이 크게 줄어 첫 누진·민감한 눈도 편해요.", noteEn: "Distortion drops sharply, so a first progressive or sensitive eyes feel comfortable." },
+      6: { width: 72, blur: 0.85, tint: 0.17, dist: "distVeryLow", note: "고도수에서도 양옆이 덜 흐리고 중간거리가 가장 넓어요.", noteEn: "Even at a high prescription the sides blur less, and the mid-range is widest." },
+      7: { width: 78, blur: 0.4, tint: 0.08, dist: "distMin", note: "어느 거리든 고개를 거의 움직이지 않아도 또렷해요.", noteEn: "Any distance stays sharp with almost no head movement." }
     };
 
     const lensPriceTable = document.getElementById("lensPriceTable");
@@ -2694,8 +2695,9 @@
       const st = rangeLensEl.style;
       st.setProperty("--fog-rx", fogRx.toFixed(2) + "%");
       st.setProperty("--fog-stop", fogStop.toFixed(1) + "%");
-      st.setProperty("--fog-ry", (46 + (v.width - 34) * 0.1).toFixed(1) + "%");
+      st.setProperty("--fog-ry", (46 + (v.width - 30) * 0.1).toFixed(1) + "%");
       st.setProperty("--fog-blur", v.blur.toFixed(2) + "cqw");
+      st.setProperty("--fog-bright", (1 - v.tint * 0.26).toFixed(3));
       if (lensBadgeEl) lensBadgeEl.innerHTML = t("stageCaption", { g });
       renderScene();
 
