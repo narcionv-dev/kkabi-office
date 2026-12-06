@@ -6,7 +6,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#2563eb" />
-  <title>까비 계산기 — 환율 · 일반</title>
+  <title>까비 계산기 — 환율 · 일반 · 렌즈</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -262,6 +262,128 @@
       font-size: 11.5px; color: var(--text-sub); margin-top: 12px; line-height: 1.6;
       border-top: 1px dashed var(--border); padding-top: 10px;
     }
+
+    /* ── 👓 렌즈 견적 ── */
+    .tab { font-size: clamp(11.5px, 3.3vw, 14px); line-height: 1.25; }
+    .lens-hint { font-size: 12px; color: var(--text-sub); margin-bottom: 10px; }
+    .lens-table-wrap { overflow-x: auto; margin: 0 -2px; padding: 0 2px 4px; -webkit-overflow-scrolling: touch; }
+    .lens-table { width: 100%; border-collapse: separate; border-spacing: 4px; min-width: 288px; }
+    .lens-table th { font-size: 10.5px; font-weight: 800; color: var(--text-sub); padding: 2px; letter-spacing: 0.02em; text-align: center; }
+    .lens-table th.row-head { font-size: 13px; color: var(--text); }
+    .lens-table td { padding: 0; }
+    .price-cell {
+      width: 100%; display: block; text-align: center;
+      border: 1.5px solid var(--border); background: var(--card-sub); color: var(--text);
+      font-family: inherit; font-size: clamp(11.5px, 3.1vw, 13.5px); font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 12px 2px; border-radius: 11px; cursor: pointer; touch-action: manipulation;
+      transition: transform 0.06s ease, background 0.12s ease, border-color 0.12s ease;
+    }
+    .price-cell:active { transform: scale(0.96); }
+    .price-cell.selected {
+      background: var(--accent); border-color: var(--accent); color: #fff;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.32);
+    }
+    .lens-section { margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px; }
+    .lens-section-title {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+      font-size: 13px; font-weight: 800; margin-bottom: 8px;
+    }
+    .lens-section-title span { font-size: 11px; font-weight: 600; color: var(--text-sub); }
+    .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .opt-btn {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+      border: 1.5px solid var(--border); background: var(--card-sub); color: var(--text);
+      font-family: inherit; padding: 10px 12px; border-radius: 12px; cursor: pointer;
+      text-align: left; touch-action: manipulation;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .opt-btn:active { transform: scale(0.98); }
+    .opt-top { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 6px; }
+    .opt-name { font-size: 13.5px; font-weight: 800; }
+    .opt-tick { font-size: 12px; font-weight: 900; color: transparent; }
+    .opt-sub { font-size: 11.5px; color: var(--text-sub); font-weight: 600; }
+    .opt-sub b { color: var(--text); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .opt-btn.on { border-color: var(--accent); background: var(--accent-soft); }
+    .opt-btn.on .opt-name { color: var(--accent-text); }
+    .opt-btn.on .opt-tick { color: var(--accent); }
+    .extra-row { display: flex; align-items: center; gap: 8px; }
+    .extra-input {
+      flex: 1; min-width: 0; border: 1px solid var(--border); background: var(--card-sub); color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 18px; font-weight: 700; padding: 10px 12px; border-radius: 12px; outline: none;
+    }
+    .extra-input:focus { border-color: var(--accent); }
+    .extra-unit { font-size: 13px; font-weight: 700; color: var(--text-sub); }
+    .quote-box {
+      margin-top: 14px; padding: 14px; border-radius: 16px;
+      background: var(--accent-soft); border: 1px solid transparent;
+    }
+    .quote-label { font-size: 10.5px; font-weight: 800; color: var(--accent-text); letter-spacing: 0.06em; text-transform: uppercase; }
+    .quote-summary { font-size: 13px; font-weight: 700; color: var(--text); margin-top: 3px; word-break: keep-all; }
+    .quote-total {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(27px, 7.6vw, 34px); font-weight: 800; color: var(--text);
+      letter-spacing: -0.02em; margin: 1px 0 6px; font-variant-numeric: tabular-nums;
+    }
+    .quote-total span { font-size: 16px; font-weight: 700; margin-left: 3px; color: var(--text-sub); }
+    .quote-breakdown {
+      display: flex; flex-direction: column; gap: 4px;
+      border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 4px;
+    }
+    .bd-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--text-sub); font-weight: 600; }
+    .bd-row b { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .quote-fx-label { font-size: 10.5px; font-weight: 800; color: var(--text-sub); margin: 12px 0 6px; letter-spacing: 0.04em; }
+    .fx-preview { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fx-chip {
+      display: inline-flex; align-items: center; gap: 3px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px 9px; font-size: 11px; font-weight: 600; color: var(--text-sub);
+    }
+    .fx-chip b { font-size: 12.5px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+    .fx-empty { font-size: 12px; color: var(--text-sub); }
+    .fx-note { font-size: 10.5px; color: var(--text-sub); margin-top: 6px; }
+    .quote-box .apply-btn { margin-top: 12px; }
+    .apply-btn:disabled { opacity: 0.45; cursor: default; }
+    .catalog-note { font-size: 12px; color: var(--text-sub); margin-bottom: 10px; }
+    .catalog { display: flex; flex-direction: column; gap: 10px; }
+    .grade-card {
+      border: 1.5px solid var(--border); background: var(--card-sub);
+      border-radius: 14px; padding: 12px 13px;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .grade-card.selectable { cursor: pointer; }
+    .grade-card.selectable:active { transform: scale(0.995); }
+    .grade-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .grade-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .grade-name { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+    .grade-tag {
+      font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+      background: var(--chip-bg); color: var(--text-sub); white-space: nowrap;
+    }
+    .grade-card.selectable .grade-tag { color: var(--accent-text); background: var(--accent-soft); }
+    .grade-card.selected .grade-tag { background: var(--accent); color: #fff; }
+    .scores { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 12px; margin: 10px 0 8px; }
+    .score-label { display: flex; justify-content: space-between; gap: 6px; font-size: 10.5px; font-weight: 700; color: var(--text-sub); margin-bottom: 3px; }
+    .score-label b { color: var(--text); font-weight: 800; }
+    .score-bar { height: 5px; border-radius: 3px; background: var(--chip-bg); overflow: hidden; }
+    .score-fill { height: 100%; border-radius: 3px; background: var(--accent); }
+    .grade-line { font-size: 12px; line-height: 1.45; margin-top: 4px; overflow-wrap: anywhere; }
+    .grade-line .k { display: block; font-size: 10px; font-weight: 800; color: var(--text-sub); letter-spacing: 0.05em; text-transform: uppercase; }
+    .pros-block { margin-top: 9px; }
+    .pros-title { font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; margin-bottom: 3px; }
+    .pros-title.pro { color: var(--good); }
+    .pros-title.con { color: #d97706; }
+    .pros { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+    .pros li { position: relative; padding-left: 14px; font-size: 12px; line-height: 1.45; color: var(--text); word-break: keep-all; }
+    .pros li::before { position: absolute; left: 0; top: 0; font-weight: 900; font-size: 11px; }
+    .pros.pro li::before { content: "✔"; color: var(--good); }
+    .pros.con li::before { content: "▪"; color: #d97706; }
+    .catalog-option {
+      margin-top: 12px; padding: 10px 12px; border: 1px dashed var(--border); border-radius: 12px;
+      font-size: 11.5px; color: var(--text-sub); line-height: 1.5;
+    }
+    .catalog-option b { color: var(--text); }
   </style>
 </head>
 <body>
@@ -271,6 +393,7 @@
         <h1 id="pageTitle">💱 실시간 환율 계산기</h1>
         <div class="updated-at" id="updatedAt">실시간 환율 불러오는 중...</div>
         <div class="updated-at" id="calcSubtitle" hidden>사칙연산 · 괄호 · % · 환율 연동</div>
+        <div class="updated-at" id="lensSubtitle" hidden>누진다초점 · 옵션 · 안경테 견적</div>
       </div>
       <button class="refresh-btn" id="refreshBtn" type="button">
         <span class="spin">↻</span> 새로고침
@@ -280,6 +403,7 @@
     <div class="tabbar" role="tablist" aria-label="계산기 선택">
       <button class="tab active" data-tab="fx" type="button" role="tab" aria-selected="true">💱 환율 계산기</button>
       <button class="tab" data-tab="calc" type="button" role="tab" aria-selected="false">🧮 일반 계산기</button>
+      <button class="tab" data-tab="lens" type="button" role="tab" aria-selected="false">👓 렌즈 견적</button>
     </div>
 
     <section class="panel" id="panelFx">
@@ -406,6 +530,75 @@
             계산 결과를 위 버튼으로 환율 계산기에 그대로 넘길 수 있어요.<br />
             키보드: 숫자 · + − × ÷ · Enter(=) · Backspace · Esc
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panelLens" hidden>
+      <div class="layout">
+        <div class="card">
+          <div class="panel-head">
+            <h2 class="panel-title">💲 누진 렌즈 가격표</h2>
+            <button class="clear-history" id="lensResetBtn" type="button">초기화</button>
+          </div>
+          <div class="lens-hint">원하는 가격 칸을 누르면 바로 선택돼요 · 단위: 원(KRW)</div>
+          <div class="lens-table-wrap">
+            <table class="lens-table" id="lensPriceTable">
+              <thead>
+                <tr>
+                  <th class="row-head">굴절률</th>
+                  <th>GRADE4</th>
+                  <th>GRADE5</th>
+                  <th>GRADE6</th>
+                  <th>GRADE7</th>
+                </tr>
+              </thead>
+              <tbody id="lensPriceBody"></tbody>
+            </table>
+          </div>
+
+          <div class="lens-section">
+            <div class="lens-section-title">➕ 옵션 <span>추가 금액</span></div>
+            <div class="opt-grid" id="lensOptions">
+              <button class="opt-btn" data-opt="transitions" type="button" aria-pressed="false">
+                <span class="opt-top"><span class="opt-name">Transitions</span><span class="opt-tick">✓</span></span>
+                <span class="opt-sub">변색 · <b>+200,000원</b></span>
+              </button>
+              <button class="opt-btn" data-opt="color" type="button" aria-pressed="false">
+                <span class="opt-top"><span class="opt-name">Color</span><span class="opt-tick">✓</span></span>
+                <span class="opt-sub">컬러 · <b>+40,000원</b></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lens-section">
+            <div class="lens-section-title">🕶️ 안경테 / 추가 금액 <span>선택 · 기본 0원</span></div>
+            <div class="extra-row">
+              <input type="text" inputmode="numeric" class="extra-input" id="lensExtra" placeholder="0" autocomplete="off" aria-label="안경테 또는 추가 금액" />
+              <span class="extra-unit">원</span>
+              <button class="clear-btn" id="lensExtraClear" type="button" title="지우기">×</button>
+            </div>
+          </div>
+
+          <div class="quote-box">
+            <div class="quote-label">견적 합계</div>
+            <div class="quote-summary" id="lensSummary">가격표에서 굴절률과 GRADE를 선택하세요</div>
+            <div class="quote-total" id="lensTotal">0<span>원</span></div>
+            <div id="lensBreakdownWrap" hidden><div class="quote-breakdown" id="lensBreakdown"></div></div>
+            <div class="quote-fx-label">현재 환율 기준 외화 환산</div>
+            <div class="fx-preview" id="lensFxPreview"></div>
+            <div class="fx-note" id="lensFxNote"></div>
+            <button class="apply-btn" id="lensApplyBtn" type="button">➡️ 환율 계산기에 적용</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="panel-head">
+            <h2 class="panel-title">📖 Progressive Catalog</h2>
+          </div>
+          <div class="catalog-note">Grade 4~7 카드를 누르면 위 가격표가 바로 선택돼요 · Grade 1~3은 참고용</div>
+          <div class="catalog" id="lensCatalog"></div>
+          <div class="catalog-option"><b>Option</b> · Anti Blue-ray, Transitions, Polarized, Sunglasses lens</div>
         </div>
       </div>
     </section>
@@ -625,6 +818,7 @@
       renderQuickChips();
       updateFeeUI();
       recalculate();
+      renderLens();
     }
     async function fetchRates(showMsg = false) {
       refreshBtn.classList.add("loading");
@@ -708,8 +902,10 @@
     const tabButtons = Array.from(document.querySelectorAll(".tab"));
     const panelFx = document.getElementById("panelFx");
     const panelCalc = document.getElementById("panelCalc");
+    const panelLens = document.getElementById("panelLens");
     const pageTitleEl = document.getElementById("pageTitle");
     const calcSubtitleEl = document.getElementById("calcSubtitle");
+    const lensSubtitleEl = document.getElementById("lensSubtitle");
     const calcExprEl = document.getElementById("calcExpr");
     const calcLiveEl = document.getElementById("calcLive");
     const calcKeysEl = document.getElementById("calcKeys");
@@ -719,7 +915,12 @@
     const CALC_PREC = { "+": 1, "-": 1, "*": 2, "/": 2 };
     const CALC_OPS = ["+", "−", "×", "÷"];
 
-    let currentTab = (location.hash === "#calc" || localStorage.getItem("fx_tab") === "calc") ? "calc" : "fx";
+    let currentTab = (() => {
+      const h = String(location.hash || "").replace("#", "");
+      if (h === "calc" || h === "lens" || h === "fx") return h;
+      const saved = localStorage.getItem("fx_tab");
+      return (saved === "calc" || saved === "lens") ? saved : "fx";
+    })();
     let calcExprRaw = "";
     let calcAns = null;
     let calcJustEvaluated = false;
@@ -746,25 +947,35 @@
       if (!calcApplyCur.value) calcApplyCur.value = "KRW";
     }
 
+    const TAB_META = {
+      fx: { title: "💱 실시간 환율 계산기", doc: "실시간 환율 계산기 — 까비 계산기" },
+      calc: { title: "🧮 일반 계산기", doc: "일반 계산기 — 까비 계산기" },
+      lens: { title: "👓 렌즈 견적", doc: "누진 렌즈 견적 — 까비 계산기" }
+    };
+
     function switchTab(tab) {
-      currentTab = tab === "calc" ? "calc" : "fx";
+      currentTab = (tab === "calc" || tab === "lens") ? tab : "fx";
       try { localStorage.setItem("fx_tab", currentTab); } catch (e) {}
       const isFx = currentTab === "fx";
+      const isCalc = currentTab === "calc";
+      const isLens = currentTab === "lens";
       tabButtons.forEach(btn => {
         const on = btn.dataset.tab === currentTab;
         btn.classList.toggle("active", on);
         btn.setAttribute("aria-selected", on ? "true" : "false");
       });
       panelFx.hidden = !isFx;
-      panelCalc.hidden = isFx;
-      pageTitleEl.textContent = isFx ? "💱 실시간 환율 계산기" : "🧮 일반 계산기";
-      document.title = isFx ? "실시간 환율 계산기 — 까비 계산기" : "일반 계산기 — 까비 계산기";
+      panelCalc.hidden = !isCalc;
+      panelLens.hidden = !isLens;
+      pageTitleEl.textContent = TAB_META[currentTab].title;
+      document.title = TAB_META[currentTab].doc;
       updatedAtEl.hidden = !isFx;
-      calcSubtitleEl.hidden = isFx;
+      calcSubtitleEl.hidden = !isCalc;
+      lensSubtitleEl.hidden = !isLens;
       refreshBtn.hidden = !isFx;
-      if (isFx) recalculate(); else renderCalc();
+      if (isFx) recalculate(); else if (isCalc) renderCalc(); else renderLens();
       if (window.history && history.replaceState) {
-        history.replaceState(null, "", location.pathname + location.search + (isFx ? "" : "#calc"));
+        history.replaceState(null, "", location.pathname + location.search + (isFx ? "" : "#" + currentTab));
       }
       window.scrollTo(0, 0);
     }
@@ -1166,6 +1377,284 @@
       else if (k === "Backspace" || k === "Delete") { e.preventDefault(); calcKey("back"); }
       else if (k === "Escape") { e.preventDefault(); calcKey("ac"); }
     });
+
+    /* ───────── 👓 렌즈 견적 ───────── */
+    const LENS_INDEXES = ["1.56", "1.6", "1.67"];
+    const LENS_GRADES = ["GRADE4", "GRADE5", "GRADE6", "GRADE7"];
+    const LENS_PRICES = {
+      "1.56": { GRADE4: 200000, GRADE5: 300000, GRADE6: 400000, GRADE7: 600000 },
+      "1.6":  { GRADE4: 280000, GRADE5: 400000, GRADE6: 500000, GRADE7: 700000 },
+      "1.67": { GRADE4: 350000, GRADE5: 500000, GRADE6: 600000, GRADE7: 800000 }
+    };
+    const LENS_OPTIONS = {
+      transitions: { name: "Transitions", ko: "변색", price: 200000 },
+      color: { name: "Color", ko: "컬러", price: 40000 }
+    };
+    const LENS_FX_CODES = ["USD", "JPY", "CNY", "EUR", "TWD", "HKD"];
+
+    const LENS_CATALOG = [
+      {
+        grade: 1, scores: [3, 2, 3, 2],
+        advantage: "Basic Distortion Control Tech",
+        recommended: "Person looking for reasonable price",
+        pros: ["가장 낮은 가격대 — 부담 없이 시작", "기본 왜곡 제어 기술 적용"],
+        cons: ["중간거리 시야 2/5 — 실내·모니터 등 중간거리가 가장 좁음", "왜곡 제어 2/5 — 주변부 왜곡이 커서 적응이 필요한 편"]
+      },
+      {
+        grade: 2, scores: [4, 3, 4, 3],
+        advantage: "Decent range of Distance View / Reasonable Price",
+        recommended: "Person looking for reasonable price",
+        pros: ["거리 시야 4/5 — 먼 곳이 한결 편해짐", "가격과 성능의 균형이 좋은 편"],
+        cons: ["중간거리 3/5 — 컴퓨터·실내 작업엔 다소 좁음", "왜곡 제어 3/5 — 주변부 왜곡이 남아 있음"]
+      },
+      {
+        grade: 3, scores: [4, 4, 5, 4],
+        advantage: "Wide range of Distance View",
+        recommended: "Person looking for reasonable price",
+        pros: ["거리 시야 4/5 · 근거리 5/5 — 일상 사용에 편안", "중간거리도 4/5로 고른 편"],
+        cons: ["Grade 4와 성능 점수는 같지만 '중간거리 확장' 기술은 없음", "왜곡 제어 4/5 — 고도수·민감한 눈엔 Grade 5가 유리"]
+      },
+      {
+        grade: 4, scores: [4, 4, 5, 4],
+        advantage: "Extended Intermediate View",
+        recommended: "Actively Moving Eyes",
+        pros: ["중간거리 시야 확장 — 매장 응대·모니터 작업에 유리", "눈을 많이 움직이며 일하는 분께 적합", "Grade 5~7보다 가격대가 낮음"],
+        cons: ["고도수·민감한 눈은 Grade 5 이상이 유리", "왜곡 제어 4/5 — Grade 5의 5/5보다 한 단계 낮음"]
+      },
+      {
+        grade: 5, scores: [4, 4, 5, 5],
+        advantage: "Minimized Distortion Wide & Soft Tech",
+        recommended: "High Prescripted · Sensitive Eyes · Early Adaptation",
+        pros: ["왜곡 제어 5/5 — 주변부 왜곡 최소화", "부드러운 적응 — 첫 다초점·민감한 눈에 추천", "고도수(High Prescription)에도 안정적"],
+        cons: ["양안 최적화·최대 시야 범위는 Grade 7이 더 높음", "Grade 4보다 가격이 높음"]
+      },
+      {
+        grade: 6, scores: [4.5, 5, 4.5, 4],
+        advantage: "Softer Transition with Less Distortion (For High Prescripted)",
+        recommended: "OVER ADD +2.00 · Comfy Use · Failed Experience · Multi Tasker",
+        pros: ["중간거리 시야 5/5 — 가장 넓은 중간 시야", "OVER ADD +2.00 이상 고도수에서도 부드러운 전환·적은 왜곡", "다초점 실패 경험·멀티태스킹 사용자에 추천"],
+        cons: ["왜곡 제어 4/5 — Grade 5·7보다 주변부 왜곡이 조금 남음", "가격대가 높은 편"]
+      },
+      {
+        grade: 7, scores: [5, 5, 5, 5],
+        advantage: "Harmonized Vision Control / Binocular Optimization",
+        recommended: "Two Different Eyes · Widest View Range · Leisure Sport · Least Distortion · Ultimate Version",
+        pros: ["전 항목 5/5 — 가장 넓고 균형 잡힌 시야", "양안 최적화 — 두 눈 도수가 다른 경우에 유리", "스포츠·레저, 최소 왜곡이 필요한 최고급형"],
+        cons: ["가격대가 가장 높음"]
+      }
+    ];
+
+    const lensPriceTable = document.getElementById("lensPriceTable");
+    const lensPriceBody = document.getElementById("lensPriceBody");
+    const lensOptionsEl = document.getElementById("lensOptions");
+    const lensExtraInput = document.getElementById("lensExtra");
+    const lensExtraClear = document.getElementById("lensExtraClear");
+    const lensSummaryEl = document.getElementById("lensSummary");
+    const lensTotalEl = document.getElementById("lensTotal");
+    const lensBreakdownWrap = document.getElementById("lensBreakdownWrap");
+    const lensBreakdownEl = document.getElementById("lensBreakdown");
+    const lensFxPreviewEl = document.getElementById("lensFxPreview");
+    const lensFxNoteEl = document.getElementById("lensFxNote");
+    const lensApplyBtn = document.getElementById("lensApplyBtn");
+    const lensResetBtn = document.getElementById("lensResetBtn");
+    const lensCatalogEl = document.getElementById("lensCatalog");
+
+    let lensSel = { index: "1.6", grade: null, transitions: false, color: false, extra: 0 };
+    (function restoreLensSel() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("lens_sel") || "null");
+        if (!saved || typeof saved !== "object") return;
+        if (LENS_INDEXES.includes(saved.index)) lensSel.index = saved.index;
+        if (LENS_GRADES.includes(saved.grade)) lensSel.grade = saved.grade;
+        lensSel.transitions = saved.transitions === true;
+        lensSel.color = saved.color === true;
+        const extra = Number(saved.extra);
+        lensSel.extra = Number.isFinite(extra) && extra > 0 ? Math.round(extra) : 0;
+      } catch (e) {}
+    })();
+
+    function persistLensSel() {
+      try { localStorage.setItem("lens_sel", JSON.stringify(lensSel)); } catch (e) {}
+    }
+    function lensBasePrice() {
+      if (!lensSel.grade) return 0;
+      return (LENS_PRICES[lensSel.index] || {})[lensSel.grade] || 0;
+    }
+    function lensOptionsPrice() {
+      let sum = 0;
+      if (lensSel.transitions) sum += LENS_OPTIONS.transitions.price;
+      if (lensSel.color) sum += LENS_OPTIONS.color.price;
+      return sum;
+    }
+    function lensTotalPrice() { return lensBasePrice() + lensOptionsPrice() + (lensSel.extra || 0); }
+    function lensGradeLabel() { return lensSel.grade ? `Grade ${lensSel.grade.replace("GRADE", "")}` : ""; }
+
+    function buildLensTable() {
+      lensPriceBody.innerHTML = LENS_INDEXES.map(idx => `
+        <tr>
+          <th class="row-head">${idx}</th>
+          ${LENS_GRADES.map(g => `<td><button class="price-cell" type="button" data-index="${idx}" data-grade="${g}" aria-pressed="false">${LENS_PRICES[idx][g].toLocaleString("ko-KR")}</button></td>`).join("")}
+        </tr>
+      `).join("");
+    }
+
+    function lensScoreRow(label, val) {
+      const pct = (Math.max(0, Math.min(5, val)) / 5) * 100;
+      const shown = Number.isInteger(val) ? String(val) : val.toFixed(1);
+      return `<div>
+        <div class="score-label"><span>${label}</span><b>${shown}/5</b></div>
+        <div class="score-bar"><div class="score-fill" style="width:${pct}%"></div></div>
+      </div>`;
+    }
+
+    function renderLensCatalog() {
+      lensCatalogEl.innerHTML = LENS_CATALOG.map(item => {
+        const code = "GRADE" + item.grade;
+        const selectable = LENS_GRADES.includes(code);
+        const on = selectable && lensSel.grade === code;
+        const tag = !selectable ? "참고용" : (on ? "✓ 선택됨" : "눌러서 선택");
+        return `<div class="grade-card ${selectable ? "selectable" : "ref"} ${on ? "selected" : ""}"${selectable ? ` data-grade="${code}"` : ""}>
+          <div class="grade-head">
+            <span class="grade-name">Grade ${item.grade}</span>
+            <span class="grade-tag">${tag}</span>
+          </div>
+          <div class="scores">
+            ${lensScoreRow("Distance", item.scores[0])}
+            ${lensScoreRow("Intermediate", item.scores[1])}
+            ${lensScoreRow("Near", item.scores[2])}
+            ${lensScoreRow("Distortion Control", item.scores[3])}
+          </div>
+          <div class="grade-line"><span class="k">Advantage</span>${escapeHtml(item.advantage)}</div>
+          <div class="grade-line"><span class="k">Recommended Patient</span>${escapeHtml(item.recommended)}</div>
+          <div class="pros-block">
+            <div class="pros-title pro">장점</div>
+            <ul class="pros pro">${item.pros.map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
+          </div>
+          <div class="pros-block">
+            <div class="pros-title con">아쉬운 점</div>
+            <ul class="pros con">${item.cons.map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    function renderLensFx(total) {
+      if (!total || !rates.KRW) {
+        lensFxPreviewEl.innerHTML = '<span class="fx-empty">렌즈를 선택하면 주요 외화로 환산해 드려요.</span>';
+        lensFxNoteEl.textContent = "";
+        return;
+      }
+      const usdAmount = total / rates.KRW;
+      lensFxPreviewEl.innerHTML = LENS_FX_CODES.filter(c => rates[c]).map(c => {
+        const m = getMeta(c);
+        return `<span class="fx-chip">${m.flag} <b>${formatNum(usdAmount * rates[c], c)}</b> ${c}</span>`;
+      }).join("");
+      lensFxNoteEl.textContent = `기준: 1 USD = ${formatNum(rates.KRW, "KRW")} KRW (매매기준율)`;
+    }
+
+    function renderLens() {
+      lensPriceBody.querySelectorAll(".price-cell").forEach(cell => {
+        const on = !!lensSel.grade && cell.dataset.index === lensSel.index && cell.dataset.grade === lensSel.grade;
+        cell.classList.toggle("selected", on);
+        cell.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      lensOptionsEl.querySelectorAll("[data-opt]").forEach(btn => {
+        const on = !!lensSel[btn.dataset.opt];
+        btn.classList.toggle("on", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      const extraText = lensSel.extra > 0 ? lensSel.extra.toLocaleString("ko-KR") : "";
+      if (document.activeElement !== lensExtraInput && lensExtraInput.value !== extraText) {
+        lensExtraInput.value = extraText;
+      }
+      renderLensCatalog();
+
+      const base = lensBasePrice();
+      const total = lensTotalPrice();
+      const parts = [];
+      if (lensSel.grade) parts.push(`${lensSel.index} · ${lensGradeLabel()}`);
+      if (lensSel.transitions) parts.push("Transitions");
+      if (lensSel.color) parts.push("Color");
+      if (lensSel.extra > 0) parts.push(`안경테 ${lensSel.extra.toLocaleString("ko-KR")}원`);
+      lensSummaryEl.textContent = parts.length ? parts.join(" + ") : "가격표에서 굴절률과 GRADE를 선택하세요";
+      lensTotalEl.innerHTML = `${total.toLocaleString("ko-KR")}<span>원</span>`;
+
+      const rows = [];
+      if (base) rows.push([`렌즈 ${lensSel.index} · ${lensGradeLabel()}`, base]);
+      if (lensSel.transitions) rows.push(["Transitions (변색)", LENS_OPTIONS.transitions.price]);
+      if (lensSel.color) rows.push(["Color (컬러)", LENS_OPTIONS.color.price]);
+      if (lensSel.extra > 0) rows.push(["안경테 / 추가 금액", lensSel.extra]);
+      lensBreakdownEl.innerHTML = rows.map(([k, v]) => `<div class="bd-row"><span>${escapeHtml(k)}</span><b>${v.toLocaleString("ko-KR")}원</b></div>`).join("");
+      lensBreakdownWrap.hidden = !rows.length;
+      lensApplyBtn.disabled = !total;
+      renderLensFx(total);
+    }
+
+    lensPriceTable.addEventListener("click", (e) => {
+      const cell = e.target.closest(".price-cell");
+      if (!cell) return;
+      lensSel.index = cell.dataset.index;
+      lensSel.grade = cell.dataset.grade;
+      persistLensSel();
+      renderLens();
+    });
+    lensOptionsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-opt]");
+      if (!btn) return;
+      const key = btn.dataset.opt;
+      lensSel[key] = !lensSel[key];
+      persistLensSel();
+      renderLens();
+    });
+    lensCatalogEl.addEventListener("click", (e) => {
+      const card = e.target.closest("[data-grade]");
+      if (!card) return;
+      const code = card.dataset.grade;
+      if (!LENS_GRADES.includes(code)) return;
+      lensSel.grade = code;
+      persistLensSel();
+      renderLens();
+      showToast(`${lensSel.index} · ${lensGradeLabel()} 선택했어요`);
+    });
+    lensExtraInput.addEventListener("input", () => {
+      const digits = lensExtraInput.value.replace(/[^\d]/g, "").slice(0, 9);
+      lensSel.extra = digits ? Number(digits) : 0;
+      const formatted = digits ? Number(digits).toLocaleString("ko-KR") : "";
+      if (lensExtraInput.value !== formatted) lensExtraInput.value = formatted;
+      persistLensSel();
+      renderLens();
+    });
+    lensExtraClear.addEventListener("click", () => {
+      lensSel.extra = 0;
+      lensExtraInput.value = "";
+      persistLensSel();
+      renderLens();
+      lensExtraInput.focus();
+    });
+    lensResetBtn.addEventListener("click", () => {
+      lensSel = { index: "1.6", grade: null, transitions: false, color: false, extra: 0 };
+      lensExtraInput.value = "";
+      try { localStorage.removeItem("lens_sel"); } catch (e) {}
+      renderLens();
+      showToast("견적을 초기화했어요");
+    });
+    lensApplyBtn.addEventListener("click", () => {
+      const total = lensTotalPrice();
+      if (!total) { showToast("먼저 렌즈를 선택해 주세요"); return; }
+      fromCur = "KRW";
+      fromSelect.value = "KRW";
+      try { localStorage.setItem("fx_from", "KRW"); } catch (e) {}
+      fromInput.value = total.toLocaleString("ko-KR");
+      lastEdited = "from";
+      try { localStorage.setItem("fx_amount", fromInput.value); } catch (e) {}
+      renderQuickChips();
+      recalculate();
+      switchTab("fx");
+      showToast(`${total.toLocaleString("ko-KR")}원을 환율 계산기에 넣었어요`);
+    });
+
+    buildLensTable();
+    renderLens();
 
     renderCalc();
     renderCalcHistory();
