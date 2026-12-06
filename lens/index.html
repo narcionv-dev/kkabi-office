@@ -727,7 +727,7 @@
     .ltc-compare-hint { font-size: 10.5px; color: var(--text-sub); }
     .ltc-bars { display: flex; flex-direction: column; gap: 4px; margin-top: 9px; }
     .ltc-bar-row {
-      display: grid; grid-template-columns: 46px minmax(0, 1fr) 56px; align-items: center; gap: 8px;
+      display: grid; grid-template-columns: 46px minmax(0, 1fr) 60px; align-items: center; gap: 8px;
       border: 1px solid transparent; background: transparent; border-radius: 9px; padding: 5px 6px;
       font-family: inherit; color: var(--text); cursor: pointer; text-align: left; touch-action: manipulation;
     }
@@ -736,6 +736,7 @@
     .ltc-bar-idx { font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
     .ltc-bar-track { display: block; height: 9px; border-radius: 999px; background: var(--chip-bg); overflow: hidden; }
     .ltc-bar-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #93c5fd, #2563eb); transition: width 0.25s ease; }
+    .ltc-bar-val { font-size: 12px; font-weight: 800; color: var(--text-sub); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .ltc-note { margin: 9px 0 0; font-size: 11.5px; font-weight: 700; line-height: 1.5; color: var(--accent-text); word-break: keep-all; }
     .ltc-pulse { animation: ltcPulse 0.5s ease; }
     @keyframes ltcPulse {
@@ -3053,7 +3054,7 @@
         heights.push(h);
         if (h > maxT) maxT = h;
       }
-      const tk = (band * 0.78) / maxT;
+      const tk = (band * 0.74) / maxT;
       const topPts = [], botPts = [];
       for (let i = 0; i <= N; i++) {
         const x = px((st.a * i) / N);
@@ -3081,7 +3082,7 @@
         </defs>
         <line x1="${padL - 12}" y1="${cy}" x2="${W - padR + 12}" y2="${cy}" stroke="#94a3b8" stroke-opacity=".35" stroke-dasharray="3 5" stroke-width="1"/>
         <polygon points="${topPts.join(" ")} ${botPts.join(" ")}" fill="url(#ltcGrad)" stroke="#2563eb" stroke-width="1.3" stroke-linejoin="round"/>
-        <line x1="${ocX}" y1="${cy - halfMax - 12}" x2="${ocX}" y2="${cy + halfMax + 12}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 4"/>
+        <line x1="${ocX}" y1="${cy - halfMax - 12}" x2="${ocX}" y2="${cy + halfMax + 6}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 4"/>
         <circle cx="${ocX}" cy="${cy}" r="2.6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
         ${tick(dimX, cy - (edgeV * tk) / 2, dimX, cy + (edgeV * tk) / 2)}
         ${tick(dimX - 4, cy - (edgeV * tk) / 2, dimX + 4, cy - (edgeV * tk) / 2)}
