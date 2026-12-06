@@ -308,6 +308,32 @@
     .opt-btn.on { border-color: var(--accent); background: var(--accent-soft); }
     .opt-btn.on .opt-name { color: var(--accent-text); }
     .opt-btn.on .opt-tick { color: var(--accent); }
+
+    /* ── 🏷️ 브랜드 탭 (Essilor / HOYA) ── */
+    .brand-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px;
+      background: var(--chip-bg); border-radius: 14px; margin-bottom: 8px;
+    }
+    .brand-tab {
+      display: flex; flex-direction: column; align-items: center; gap: 1px;
+      border: 1.5px solid transparent; background: transparent; color: var(--text-sub);
+      font-family: inherit; padding: 8px 6px; border-radius: 11px; cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .brand-tab .brand-name { font-size: 14.5px; font-weight: 800; letter-spacing: 0.02em; color: inherit; }
+    .brand-tab .brand-sub { font-size: 10.5px; font-weight: 600; color: var(--text-sub); }
+    .brand-tab.on { background: var(--card); border-color: var(--accent); color: var(--accent-text); box-shadow: var(--shadow); }
+    .brand-tab.on .brand-sub { color: var(--accent-text); opacity: 0.78; }
+    .hoya-types { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+    .type-tab {
+      border: 1.5px solid var(--border); background: var(--card-sub); color: var(--text-sub);
+      font-family: inherit; font-size: 11.5px; font-weight: 800; padding: 9px 4px;
+      border-radius: 11px; cursor: pointer; touch-action: manipulation; white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .type-tab.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+    .grade-price span.gp-brand { background: var(--accent-soft); border-color: transparent; color: var(--accent-text); }
     .extra-row { display: flex; align-items: center; gap: 8px; }
     .extra-input {
       flex: 1; min-width: 0; border: 1px solid var(--border); background: var(--card-sub); color: var(--text);
@@ -1028,6 +1054,20 @@
             <h2 class="panel-title" data-i18n="priceTitle">💲 누진 렌즈 가격표</h2>
             <button class="clear-history" id="lensResetBtn" type="button" data-i18n="reset">초기화</button>
           </div>
+          <div class="brand-tabs" role="tablist" aria-label="브랜드 선택" data-i18n-aria="brandAria">
+            <button class="brand-tab on" type="button" role="tab" data-brand="essilor" aria-selected="true">
+              <span class="brand-name">Essilor</span>
+              <span class="brand-sub" data-i18n="brandEssilorSub">일반 누진</span>
+            </button>
+            <button class="brand-tab" type="button" role="tab" data-brand="hoya" aria-selected="false">
+              <span class="brand-name">HOYA</span>
+              <span class="brand-sub" data-i18n="brandHoyaSub">일반 · 변색</span>
+            </button>
+          </div>
+          <div class="hoya-types" id="hoyaTypes" hidden>
+            <button class="type-tab on" type="button" data-hoya="clear" aria-pressed="true" data-i18n="hoyaClear">HOYA (일반)</button>
+            <button class="type-tab" type="button" data-hoya="tran" aria-pressed="false" data-i18n="hoyaTran">HOYA TRAN (변색)</button>
+          </div>
           <div class="lens-hint" data-i18n="priceHint">원하는 가격 칸을 누르면 바로 선택돼요 · 단위: 원(KRW)</div>
           <div class="lens-table-wrap">
             <table class="lens-table" id="lensPriceTable">
@@ -1047,13 +1087,17 @@
           <div class="lens-section">
             <div class="lens-section-title"><span class="lst-main" data-i18n="optTitle">➕ 옵션</span> <span data-i18n="optExtra">추가 금액</span></div>
             <div class="opt-grid" id="lensOptions">
-              <button class="opt-btn" data-opt="transitions" type="button" aria-pressed="false">
+              <button class="opt-btn" data-opt="transitions" data-brand-opt="essilor" type="button" aria-pressed="false">
                 <span class="opt-top"><span class="opt-name">Transitions</span><span class="opt-tick">✓</span></span>
                 <span class="opt-sub" data-i18n-html="optTransitionsSub">변색 · <b>+200,000원</b></span>
               </button>
               <button class="opt-btn" data-opt="color" type="button" aria-pressed="false">
                 <span class="opt-top"><span class="opt-name">Color</span><span class="opt-tick">✓</span></span>
                 <span class="opt-sub" data-i18n-html="optColorSub">컬러 · <b>+30,000원</b></span>
+              </button>
+              <button class="opt-btn" data-opt="upgrade" data-brand-opt="hoya" type="button" aria-pressed="false" hidden>
+                <span class="opt-top"><span class="opt-name">UPGRADE TRANSITION</span><span class="opt-tick">✓</span></span>
+                <span class="opt-sub" data-i18n-html="optUpgradeSub">변색 업그레이드 · <b>+40,000원</b></span>
               </button>
             </div>
           </div>
@@ -1299,9 +1343,12 @@
         ariaMul: "곱하기", ariaSub: "빼기", ariaAdd: "더하기", ariaParen: "괄호", ariaDot: "소수점", ariaEq: "계산하기",
         priceTitle: "💲 누진 렌즈 가격표", reset: "초기화",
         priceHint: "원하는 가격 칸을 누르면 바로 선택돼요 · 단위: 원(KRW)",
+        brandAria: "브랜드 선택", brandEssilorSub: "일반 누진", brandHoyaSub: "일반 · 변색",
+        hoyaClear: "HOYA (일반)", hoyaTran: "HOYA TRAN (변색)",
         thIndex: "굴절률",
         optTitle: "➕ 옵션", optExtra: "추가 금액",
         optTransitionsSub: "변색 · <b>+200,000원</b>", optColorSub: "컬러 · <b>+30,000원</b>",
+        optUpgradeSub: "변색 업그레이드 · <b>+40,000원</b>",
         frameTitle: "🕶️ 안경테 / 추가 금액", frameOpt: "선택 · 기본 0원", frameAria: "안경테 또는 추가 금액", won: "원",
         quoteLabel: "견적 합계", pickPrompt: "가격표에서 굴절률과 GRADE를 선택하세요",
         fxPreviewLabel: "현재 환율 기준 외화 환산", applyToFx: "➡️ 환율 계산기에 적용",
@@ -1324,8 +1371,8 @@
         priceRef: "가격표에는 Grade 4~7만 있어요 (참고용 등급)",
         fxEmpty: "렌즈를 선택하면 주요 외화로 환산해 드려요.",
         fxNote: "기준: 1 USD = {rate} KRW (매매기준율)",
-        bdLens: "렌즈 {index} · {grade}", bdTransitions: "Transitions (변색)", bdColor: "Color (컬러)", bdFrame: "안경테 / 추가 금액",
-        sumFrame: "안경테 {amount}원",
+        bdLens: "{brand} {index} · {grade}", bdTransitions: "Transitions (변색)", bdColor: "Color (컬러)", bdUpgrade: "UPGRADE TRANSITION (변색 업그레이드)", bdFrame: "안경테 / 추가 금액",
+        sumFrame: "안경테 {amount}원", sumUpgrade: "UPGRADE TRANSITION {amount}원",
         toastGrade: "Grade {g} · 유효 시야 {w}%",
         toastSceneDaily: "🏙️ 일상 · 스마트폰 장면", toastSceneDrive: "🚗 운전 · 실외 장면",
         toastGradeApplied: "{index} · Grade {g} 가격표에 적용했어요",
@@ -1408,9 +1455,12 @@
         ariaMul: "Multiply", ariaSub: "Subtract", ariaAdd: "Add", ariaParen: "Parentheses", ariaDot: "Decimal point", ariaEq: "Equals",
         priceTitle: "💲 Progressive Lens Price List", reset: "Reset",
         priceHint: "Tap a price cell to select it · Prices in KRW",
+        brandAria: "Choose a brand", brandEssilorSub: "Standard progressive", brandHoyaSub: "Clear · Photochromic",
+        hoyaClear: "HOYA (Clear)", hoyaTran: "HOYA TRAN (Photochromic)",
         thIndex: "Index",
         optTitle: "➕ Options", optExtra: "extra cost",
         optTransitionsSub: "Photochromic · <b>+200,000 KRW</b>", optColorSub: "Tint · <b>+30,000 KRW</b>",
+        optUpgradeSub: "Upgrade to Transition · <b>+40,000 KRW</b>",
         frameTitle: "🕶️ Frame / Extra", frameOpt: "optional · 0 KRW", frameAria: "Frame or extra amount", won: "KRW",
         quoteLabel: "Estimated total", pickPrompt: "Pick an index and a grade in the price table",
         fxPreviewLabel: "Converted at today's rate", applyToFx: "➡️ Apply to FX converter",
@@ -1433,8 +1483,8 @@
         priceRef: "Only Grades 4–7 are priced (reference grade)",
         fxEmpty: "Pick a lens and we'll convert the total into major currencies.",
         fxNote: "Base: 1 USD = {rate} KRW (base rate)",
-        bdLens: "Lens {index} · {grade}", bdTransitions: "Transitions (photochromic)", bdColor: "Color (tint)", bdFrame: "Frame / extra",
-        sumFrame: "Frame {amount} KRW",
+        bdLens: "{brand} {index} · {grade}", bdTransitions: "Transitions (photochromic)", bdColor: "Color (tint)", bdUpgrade: "Upgrade Transition (photochromic)", bdFrame: "Frame / extra",
+        sumFrame: "Frame {amount} KRW", sumUpgrade: "UPGRADE TRANSITION {amount} KRW",
         toastGrade: "Grade {g} · clear field {w}%",
         toastSceneDaily: "🏙️ Daily · smartphone scene", toastSceneDrive: "🚗 Driving · outdoor scene",
         toastGradeApplied: "{index} · Grade {g} applied to the price table",
@@ -2313,15 +2363,35 @@
     /* ───────── 👓 렌즈 견적 ───────── */
     const LENS_INDEXES = ["1.56", "1.6", "1.67"];
     const LENS_GRADES = ["GRADE4", "GRADE5", "GRADE6", "GRADE7"];
+    /* 브랜드별 가격표 — Essilor(기존) / HOYA 일반 / HOYA TRAN(변색) */
     const LENS_PRICES = {
       "1.56": { GRADE4: 200000, GRADE5: 300000, GRADE6: 400000, GRADE7: 600000 },
       "1.6":  { GRADE4: 280000, GRADE5: 400000, GRADE6: 500000, GRADE7: 700000 },
       "1.67": { GRADE4: 350000, GRADE5: 500000, GRADE6: 600000, GRADE7: 800000 }
     };
+    const LENS_PRICES_HOYA = {
+      "1.56": { GRADE4: 220000, GRADE5: 330000, GRADE6: 430000, GRADE7: 530000 },
+      "1.6":  { GRADE4: 300000, GRADE5: 430000, GRADE6: 530000, GRADE7: 630000 },
+      "1.67": { GRADE4: 380000, GRADE5: 530000, GRADE6: 630000, GRADE7: 730000 }
+    };
+    const LENS_PRICES_HOYA_TRAN = {
+      "1.56": { GRADE4: 310000, GRADE5: 420000, GRADE6: 520000, GRADE7: 620000 },
+      "1.6":  { GRADE4: 390000, GRADE5: 520000, GRADE6: 620000, GRADE7: 720000 },
+      "1.67": { GRADE4: 470000, GRADE5: 620000, GRADE6: 720000, GRADE7: 820000 }
+    };
     const LENS_OPTIONS = {
       transitions: { name: "Transitions", ko: "변색", price: 200000 },
-      color: { name: "Color", ko: "컬러", price: 30000 }
+      color: { name: "Color", ko: "컬러", price: 30000 },
+      upgrade: { name: "UPGRADE TRANSITION", ko: "변색 업그레이드", price: 40000 }
     };
+    function lensPriceTableOf(sel) {
+      if (sel.brand !== "hoya") return LENS_PRICES;
+      return sel.hoyaType === "tran" ? LENS_PRICES_HOYA_TRAN : LENS_PRICES_HOYA;
+    }
+    function lensBrandLabel(sel) {
+      if (sel.brand !== "hoya") return "Essilor";
+      return sel.hoyaType === "tran" ? "HOYA TRAN" : "HOYA";
+    }
     const LENS_FX_CODES = ["USD", "SGD", "JPY", "CNY", "EUR", "TWD", "HKD"];
 
     const LENS_CATALOG = [
@@ -2414,6 +2484,7 @@
     const lensFxNoteEl = document.getElementById("lensFxNote");
     const lensApplyBtn = document.getElementById("lensApplyBtn");
     const lensResetBtn = document.getElementById("lensResetBtn");
+    const hoyaTypesEl = document.getElementById("hoyaTypes");
 
     const rangeLensEl = document.getElementById("rangeLens");
     const rangeBlurLEl = document.getElementById("rangeBlurL");
@@ -2443,11 +2514,14 @@
     const gradeNavEl = document.getElementById("gradeNav");
     const viewerBlockEl = document.querySelector("#lensViewerCard .range-viewer");
 
-    let lensSel = { index: "1.6", grade: null, view: 4, scene: "daily", transitions: false, color: false, extra: 0 };
+    let lensSel = { brand: "essilor", hoyaType: "clear", index: "1.6", grade: null, view: 4, scene: "daily", transitions: false, color: false, upgrade: false, extra: 0 };
     (function restoreLensSel() {
       try {
         const saved = JSON.parse(localStorage.getItem("lens_sel") || "null");
         if (!saved || typeof saved !== "object") return;
+        if (saved.brand === "hoya" || saved.brand === "essilor") lensSel.brand = saved.brand;
+        if (saved.hoyaType === "tran" || saved.hoyaType === "clear") lensSel.hoyaType = saved.hoyaType;
+        lensSel.upgrade = saved.upgrade === true;
         if (LENS_INDEXES.includes(saved.index)) lensSel.index = saved.index;
         if (LENS_GRADES.includes(saved.grade)) lensSel.grade = saved.grade;
         const savedView = Number(saved.view);
@@ -2466,22 +2540,31 @@
     }
     function lensBasePrice() {
       if (!lensSel.grade) return 0;
-      return (LENS_PRICES[lensSel.index] || {})[lensSel.grade] || 0;
+      return (lensPriceTableOf(lensSel)[lensSel.index] || {})[lensSel.grade] || 0;
     }
     function lensOptionsPrice() {
       let sum = 0;
-      if (lensSel.transitions) sum += LENS_OPTIONS.transitions.price;
+      if (lensSel.brand === "hoya") {
+        if (lensSel.upgrade) sum += LENS_OPTIONS.upgrade.price;
+      } else if (lensSel.transitions) {
+        sum += LENS_OPTIONS.transitions.price;
+      }
       if (lensSel.color) sum += LENS_OPTIONS.color.price;
       return sum;
     }
     function lensTotalPrice() { return lensBasePrice() + lensOptionsPrice() + (lensSel.extra || 0); }
     function lensGradeLabel() { return lensSel.grade ? `Grade ${lensSel.grade.replace("GRADE", "")}` : ""; }
 
-    function buildLensTable() {
+    let lensTableKey = "";
+    function buildLensTable(force) {
+      const key = lensSel.brand + "·" + lensSel.hoyaType;
+      if (!force && key === lensTableKey) return;
+      lensTableKey = key;
+      const table = lensPriceTableOf(lensSel);
       lensPriceBody.innerHTML = LENS_INDEXES.map(idx => `
         <tr>
           <th class="row-head">${idx}</th>
-          ${LENS_GRADES.map(g => `<td><button class="price-cell" type="button" data-index="${idx}" data-grade="${g}" aria-pressed="false">${LENS_PRICES[idx][g].toLocaleString("ko-KR")}</button></td>`).join("")}
+          ${LENS_GRADES.map(g => `<td><button class="price-cell" type="button" data-index="${idx}" data-grade="${g}" aria-pressed="false">${table[idx][g].toLocaleString("ko-KR")}</button></td>`).join("")}
         </tr>
       `).join("");
     }
@@ -2599,8 +2682,9 @@
       const g = currentViewGrade();
       const item = LENS_CATALOG.find(x => x.grade === g) || LENS_CATALOG[3];
       const code = "GRADE" + item.grade;
+      const table = lensPriceTableOf(lensSel);
       const priceRow = LENS_GRADES.includes(code)
-        ? `<div class="grade-price">${LENS_INDEXES.map(idx => `<span>${idx} <b>${fmtN(LENS_PRICES[idx][code])}${isEn() ? " KRW" : "원"}</b></span>`).join("")}</div>`
+        ? `<div class="grade-price"><span class="gp-brand">${escapeHtml(lensBrandLabel(lensSel))}</span>${LENS_INDEXES.map(idx => `<span>${idx} <b>${fmtN(table[idx][code])}${isEn() ? " KRW" : "원"}</b></span>`).join("")}</div>`
         : `<div class="grade-price ref">${t("priceRef")}</div>`;
       const prosList = isEn() ? (item.prosEn || item.pros) : item.pros;
       const consList = isEn() ? (item.consEn || item.cons) : item.cons;
@@ -2653,6 +2737,21 @@
     }
 
     function renderLens() {
+      buildLensTable();
+      document.querySelectorAll(".brand-tab").forEach(btn => {
+        const on = btn.dataset.brand === lensSel.brand;
+        btn.classList.toggle("on", on);
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      if (hoyaTypesEl) hoyaTypesEl.hidden = lensSel.brand !== "hoya";
+      document.querySelectorAll(".type-tab").forEach(btn => {
+        const on = btn.dataset.hoya === lensSel.hoyaType;
+        btn.classList.toggle("on", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      lensOptionsEl.querySelectorAll("[data-brand-opt]").forEach(btn => {
+        btn.hidden = btn.dataset.brandOpt !== lensSel.brand;
+      });
       lensPriceBody.querySelectorAll(".price-cell").forEach(cell => {
         const on = !!lensSel.grade && cell.dataset.index === lensSel.index && cell.dataset.grade === lensSel.grade;
         cell.classList.toggle("selected", on);
@@ -2673,16 +2772,24 @@
       const base = lensBasePrice();
       const total = lensTotalPrice();
       const parts = [];
-      if (lensSel.grade) parts.push(`${lensSel.index} · ${lensGradeLabel()}`);
-      if (lensSel.transitions) parts.push("Transitions");
+      if (lensSel.grade) parts.push(`${lensBrandLabel(lensSel)} ${lensSel.index} · ${lensGradeLabel()}`);
+      if (lensSel.brand === "hoya") {
+        if (lensSel.upgrade) parts.push(t("sumUpgrade", { amount: fmtN(LENS_OPTIONS.upgrade.price) }));
+      } else if (lensSel.transitions) {
+        parts.push("Transitions");
+      }
       if (lensSel.color) parts.push("Color");
       if (lensSel.extra > 0) parts.push(t("sumFrame", { amount: fmtN(lensSel.extra) }));
       lensSummaryEl.textContent = parts.length ? parts.join(" + ") : t("pickPrompt");
       lensTotalEl.innerHTML = `${fmtN(total)}<span>${isEn() ? " " : ""}${t("won")}</span>`;
 
       const rows = [];
-      if (base) rows.push([t("bdLens", { index: lensSel.index, grade: lensGradeLabel() }), base]);
-      if (lensSel.transitions) rows.push([t("bdTransitions"), LENS_OPTIONS.transitions.price]);
+      if (base) rows.push([t("bdLens", { brand: lensBrandLabel(lensSel), index: lensSel.index, grade: lensGradeLabel() }), base]);
+      if (lensSel.brand === "hoya") {
+        if (lensSel.upgrade) rows.push([t("bdUpgrade"), LENS_OPTIONS.upgrade.price]);
+      } else if (lensSel.transitions) {
+        rows.push([t("bdTransitions"), LENS_OPTIONS.transitions.price]);
+      }
       if (lensSel.color) rows.push([t("bdColor"), LENS_OPTIONS.color.price]);
       if (lensSel.extra > 0) rows.push([t("bdFrame"), lensSel.extra]);
       lensBreakdownEl.innerHTML = rows.map(([k, v]) => `<div class="bd-row"><span>${escapeHtml(k)}</span><b>${fmtN(v)}${isEn() ? " KRW" : "원"}</b></div>`).join("");
@@ -2707,6 +2814,24 @@
       lensSel[key] = !lensSel[key];
       persistLensSel();
       renderLens();
+    });
+    document.querySelectorAll(".brand-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const next = btn.dataset.brand === "hoya" ? "hoya" : "essilor";
+        if (next === lensSel.brand) return;
+        lensSel.brand = next;
+        persistLensSel();
+        renderLens();
+      });
+    });
+    document.querySelectorAll(".type-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const next = btn.dataset.hoya === "tran" ? "tran" : "clear";
+        if (next === lensSel.hoyaType) return;
+        lensSel.hoyaType = next;
+        persistLensSel();
+        renderLens();
+      });
     });
     function setViewGrade(next, announce) {
       const g = Math.min(7, Math.max(1, Math.round(next)));
@@ -3143,9 +3268,10 @@
       lensExtraInput.focus();
     });
     lensResetBtn.addEventListener("click", () => {
-      lensSel = { index: "1.6", grade: null, view: 4, scene: "daily", transitions: false, color: false, extra: 0 };
+      lensSel = { brand: "essilor", hoyaType: "clear", index: "1.6", grade: null, view: 4, scene: "daily", transitions: false, color: false, upgrade: false, extra: 0 };
       lensExtraInput.value = "";
       try { localStorage.removeItem("lens_sel"); } catch (e) {}
+      buildLensTable(true);
       renderLens();
       showToast(t("toastReset"));
     });
