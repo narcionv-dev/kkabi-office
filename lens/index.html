@@ -1,0 +1,2316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="icon" href="../favicon.svg" />
+  <title>까비 렌즈 가이드 — 누진 다초점 시야 · 견적</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --card-sub: #f8fafc;
+      --text: #111827;
+      --text-sub: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-text: #1d4ed8;
+      --chip-bg: #f3f4f6;
+      --chip-hover: #e5e7eb;
+      --good: #059669;
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --card-sub: #162032;
+        --text: #f8fafc;
+        --text-sub: #94a3b8;
+        --border: #334155;
+        --accent: #3b82f6;
+        --accent-soft: rgba(59, 130, 246, 0.16);
+        --accent-text: #60a5fa;
+        --chip-bg: #273449;
+        --chip-hover: #334155;
+        --good: #34d399;
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+      }
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+    }
+    .container { max-width: 1360px; margin: 0 auto; }
+    .header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .title-wrap h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .updated-at { font-size: 12px; color: var(--text-sub); margin-top: 2px; }
+    .refresh-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      font-family: inherit; font-size: 13px; font-weight: 600;
+      padding: 8px 12px; border-radius: 12px; cursor: pointer; white-space: nowrap;
+      box-shadow: var(--shadow);
+    }
+    .refresh-btn.loading .spin { display: inline-block; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .layout { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+    @media (min-width: 820px) { .layout { grid-template-columns: 1.05fr 0.95fr; gap: 20px; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+    }
+    .currency-box {
+      background: var(--card-sub); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 14px; transition: border-color 0.15s;
+    }
+    .currency-box:focus-within { border-color: var(--accent); }
+    .box-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .box-label { font-size: 11px; font-weight: 700; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.04em; }
+    .select-wrap { position: relative; display: inline-flex; align-items: center; }
+    .currency-select {
+      appearance: none; border: 1px solid var(--border); background: var(--card); color: var(--text);
+      font-family: inherit; font-size: 14px; font-weight: 700;
+      padding: 6px 28px 6px 10px; border-radius: 10px; cursor: pointer; max-width: 220px;
+    }
+    .select-arrow { position: absolute; right: 10px; pointer-events: none; font-size: 10px; color: var(--text-sub); }
+    .amount-row { display: flex; align-items: center; gap: 8px; }
+    .amount-input {
+      width: 100%; border: none; background: transparent; color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 26px; font-weight: 700; outline: none; padding: 2px 0; min-width: 0;
+    }
+    .clear-btn {
+      border: none; background: var(--chip-bg); color: var(--text-sub);
+      width: 26px; height: 26px; border-radius: 50%; font-size: 14px;
+      cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .sub-unit {
+      font-size: 12px; color: var(--text-sub); margin-top: 4px; min-height: 17px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip-btn {
+      border: none; background: var(--chip-bg); color: var(--text);
+      font-family: inherit; font-size: 12px; font-weight: 600;
+      padding: 6px 10px; border-radius: 9px; cursor: pointer;
+    }
+    .swap-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0; }
+    .rate-pill {
+      font-size: 12px; font-weight: 600; color: var(--accent-text); background: var(--accent-soft);
+      padding: 6px 11px; border-radius: 999px; flex: 1; text-align: center;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .swap-btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      width: 38px; height: 38px; border-radius: 12px; font-size: 17px; font-weight: 700;
+      cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .summary-bar {
+      margin-top: 12px; padding: 10px 12px; background: var(--card-sub);
+      border: 1px solid var(--border); border-radius: 12px;
+      font-size: 13px; font-weight: 600; color: var(--text); text-align: center;
+      user-select: text; -webkit-user-select: text;
+    }
+    .fee-section { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+    .fee-toggle {
+      width: 100%; background: none; border: none; color: var(--text-sub);
+      font-family: inherit; font-size: 12.5px; font-weight: 600;
+      display: flex; align-items: center; justify-content: space-between; cursor: pointer; padding: 2px 0;
+    }
+    .fee-panel { display: none; margin-top: 10px; }
+    .fee-panel.open { display: block; }
+    .fee-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fee-chip {
+      border: 1px solid var(--border); background: var(--card-sub); color: var(--text);
+      font-family: inherit; font-size: 12px; font-weight: 600;
+      padding: 6px 10px; border-radius: 9px; cursor: pointer;
+    }
+    .fee-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .fee-note { font-size: 12px; color: var(--text-sub); margin-top: 8px; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .panel-title { font-size: 15px; font-weight: 800; margin: 0; }
+    .search-input {
+      width: 145px; border: 1px solid var(--border); background: var(--card-sub); color: var(--text);
+      font-family: inherit; font-size: 13px; padding: 7px 10px; border-radius: 10px; outline: none;
+    }
+    .multi-list { display: flex; flex-direction: column; gap: 8px; max-height: 520px; overflow-y: auto; }
+    .multi-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; background: var(--card-sub); border: 1px solid var(--border);
+      border-radius: 12px; cursor: pointer;
+    }
+    .multi-item.is-target { border-color: var(--accent); background: var(--accent-soft); }
+    .multi-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .fav-btn { border: none; background: none; font-size: 15px; padding: 2px; cursor: pointer; color: var(--text-sub); line-height: 1; }
+    .fav-btn.on { color: #f59e0b; }
+    .flag { font-size: 20px; line-height: 1; }
+    .cur-meta { min-width: 0; }
+    .cur-code { font-size: 13.5px; font-weight: 700; }
+    .cur-name { font-size: 11.5px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .multi-right { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .multi-val { font-size: 14.5px; font-weight: 700; }
+    .multi-rate { font-size: 11px; color: var(--text-sub); font-family: inherit; }
+    .toast {
+      position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px); background: rgba(17, 24, 39, 0.92); color: #fff;
+      font-size: 13px; font-weight: 600; padding: 9px 16px; border-radius: 999px;
+      opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ── 탭 전환 ── */
+    [hidden] { display: none !important; }
+    .tabbar {
+      display: flex; gap: 5px; padding: 5px; background: var(--chip-bg);
+      border-radius: 14px; margin-bottom: 14px;
+    }
+    .tab {
+      flex: 1; border: none; background: transparent; color: var(--text-sub);
+      font-family: inherit; font-size: 14px; font-weight: 700;
+      padding: 10px 6px; border-radius: 10px; cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      touch-action: manipulation;
+    }
+    .tab.active { background: var(--card); color: var(--accent-text); box-shadow: var(--shadow); }
+
+    /* ── 일반 계산기 ── */
+    .calc-display {
+      background: var(--card-sub); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 14px 12px; min-height: 92px;
+      display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
+      overflow: hidden; margin-bottom: 14px;
+    }
+    .calc-expr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(24px, 6.4vw, 32px); font-weight: 700; letter-spacing: -0.01em;
+      text-align: right; white-space: nowrap; overflow-x: auto; overflow-y: hidden;
+      scrollbar-width: none; min-height: 42px;
+      display: flex; align-items: center; justify-content: flex-end;
+    }
+    .calc-expr::-webkit-scrollbar { display: none; }
+    .calc-live {
+      font-size: 15px; font-weight: 700; color: var(--accent-text); text-align: right;
+      min-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .key {
+      appearance: none; -webkit-appearance: none;
+      border: 1px solid var(--border); background: var(--card-sub); color: var(--text);
+      font-family: inherit; font-size: 22px; font-weight: 700;
+      min-height: 60px; border-radius: 14px; cursor: pointer;
+      touch-action: manipulation; user-select: none; -webkit-user-select: none;
+      transition: transform 0.06s ease, opacity 0.12s ease, background 0.12s ease;
+    }
+    .key:active { transform: scale(0.95); opacity: 0.78; }
+    .key-fn { background: var(--chip-bg); color: var(--text-sub); font-size: 17px; font-weight: 800; }
+    .key-op { background: var(--accent-soft); border-color: transparent; color: var(--accent-text); }
+    .key-eq { background: var(--accent); border-color: transparent; color: #fff; }
+    @media (min-width: 820px) {
+      .key { min-height: 64px; font-size: 23px; }
+    }
+    .calc-transfer { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--border); }
+    .transfer-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+    .transfer-label { font-size: 12px; font-weight: 700; color: var(--text-sub); }
+    .currency-select-sm { font-size: 12.5px; padding: 5px 26px 5px 9px; border-radius: 9px; max-width: 180px; }
+    .apply-btn {
+      width: 100%; border: none; background: var(--good); color: #fff;
+      font-family: inherit; font-size: 14.5px; font-weight: 800;
+      padding: 13px 12px; border-radius: 13px; cursor: pointer; touch-action: manipulation;
+      transition: transform 0.06s ease, opacity 0.12s ease;
+    }
+    .apply-btn:active { transform: scale(0.985); opacity: 0.86; }
+    .apply-link {
+      width: 100%; margin-top: 4px; background: none; border: none; color: var(--text-sub);
+      font-family: inherit; font-size: 12.5px; font-weight: 600;
+      padding: 7px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
+    }
+    .calc-history { display: flex; flex-direction: column; gap: 8px; max-height: 480px; overflow-y: auto; }
+    .hist-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      width: 100%; text-align: left; font-family: inherit;
+      padding: 10px 12px; background: var(--card-sub); border: 1px solid var(--border);
+      border-radius: 12px; cursor: pointer;
+    }
+    .hist-item:active { background: var(--chip-hover); }
+    .hist-expr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; color: var(--text-sub);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .hist-result {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px; font-weight: 800; white-space: nowrap;
+    }
+    .hist-empty { font-size: 12.5px; color: var(--text-sub); text-align: center; padding: 20px 4px; line-height: 1.6; }
+    .clear-history {
+      border: none; background: var(--chip-bg); color: var(--text-sub);
+      font-family: inherit; font-size: 12px; font-weight: 700;
+      padding: 6px 10px; border-radius: 9px; cursor: pointer;
+    }
+    .calc-tip {
+      font-size: 11.5px; color: var(--text-sub); margin-top: 12px; line-height: 1.6;
+      border-top: 1px dashed var(--border); padding-top: 10px;
+    }
+
+    /* ── 👓 렌즈 견적 ── */
+    .tab { font-size: clamp(11.5px, 3.3vw, 14px); line-height: 1.25; }
+    .lens-hint { font-size: 12px; color: var(--text-sub); margin-bottom: 10px; }
+    .lens-table-wrap { overflow-x: auto; margin: 0 -2px; padding: 0 2px 4px; -webkit-overflow-scrolling: touch; }
+    .lens-table { width: 100%; border-collapse: separate; border-spacing: 4px; min-width: 288px; }
+    .lens-table th { font-size: 10.5px; font-weight: 800; color: var(--text-sub); padding: 2px; letter-spacing: 0.02em; text-align: center; }
+    .lens-table th.row-head { font-size: 13px; color: var(--text); }
+    .lens-table td { padding: 0; }
+    .price-cell {
+      width: 100%; display: block; text-align: center; white-space: nowrap;
+      border: 1.5px solid var(--border); background: var(--card-sub); color: var(--text);
+      font-family: inherit; font-size: clamp(10.5px, 2.95vw, 13.5px); font-weight: 700;
+      font-variant-numeric: tabular-nums; letter-spacing: -0.01em;
+      padding: 12px 0; border-radius: 11px; cursor: pointer; touch-action: manipulation;
+      transition: transform 0.06s ease, background 0.12s ease, border-color 0.12s ease;
+    }
+    .price-cell:active { transform: scale(0.96); }
+    .price-cell.selected {
+      background: var(--accent); border-color: var(--accent); color: #fff;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.32);
+    }
+    .lens-section { margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px; }
+    .lens-section-title {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+      font-size: 13px; font-weight: 800; margin-bottom: 8px;
+    }
+    .lens-section-title span { font-size: 11px; font-weight: 600; color: var(--text-sub); }
+    .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .opt-btn {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+      border: 1.5px solid var(--border); background: var(--card-sub); color: var(--text);
+      font-family: inherit; padding: 10px 12px; border-radius: 12px; cursor: pointer;
+      text-align: left; touch-action: manipulation;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .opt-btn:active { transform: scale(0.98); }
+    .opt-top { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 6px; }
+    .opt-name { font-size: 13.5px; font-weight: 800; }
+    .opt-tick { font-size: 12px; font-weight: 900; color: transparent; }
+    .opt-sub { font-size: 11.5px; color: var(--text-sub); font-weight: 600; }
+    .opt-sub b { color: var(--text); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .opt-btn.on { border-color: var(--accent); background: var(--accent-soft); }
+    .opt-btn.on .opt-name { color: var(--accent-text); }
+    .opt-btn.on .opt-tick { color: var(--accent); }
+    .extra-row { display: flex; align-items: center; gap: 8px; }
+    .extra-input {
+      flex: 1; min-width: 0; border: 1px solid var(--border); background: var(--card-sub); color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 18px; font-weight: 700; padding: 10px 12px; border-radius: 12px; outline: none;
+    }
+    .extra-input:focus { border-color: var(--accent); }
+    .extra-unit { font-size: 13px; font-weight: 700; color: var(--text-sub); }
+    .quote-box {
+      margin-top: 14px; padding: 14px; border-radius: 16px;
+      background: var(--accent-soft); border: 1px solid transparent;
+    }
+    .quote-label { font-size: 10.5px; font-weight: 800; color: var(--accent-text); letter-spacing: 0.06em; text-transform: uppercase; }
+    .quote-summary { font-size: 13px; font-weight: 700; color: var(--text); margin-top: 3px; word-break: keep-all; }
+    .quote-total {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(27px, 7.6vw, 34px); font-weight: 800; color: var(--text);
+      letter-spacing: -0.02em; margin: 1px 0 6px; font-variant-numeric: tabular-nums;
+    }
+    .quote-total span { font-size: 16px; font-weight: 700; margin-left: 3px; color: var(--text-sub); }
+    .quote-breakdown {
+      display: flex; flex-direction: column; gap: 4px;
+      border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 4px;
+    }
+    .bd-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--text-sub); font-weight: 600; }
+    .bd-row b { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .quote-fx-label { font-size: 10.5px; font-weight: 800; color: var(--text-sub); margin: 12px 0 6px; letter-spacing: 0.04em; }
+    .fx-preview { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fx-chip {
+      display: inline-flex; align-items: center; gap: 3px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px 9px; font-size: 11px; font-weight: 600; color: var(--text-sub);
+    }
+    .fx-chip b { font-size: 12.5px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+    .fx-empty { font-size: 12px; color: var(--text-sub); }
+    .fx-note { font-size: 10.5px; color: var(--text-sub); margin-top: 6px; }
+    .quote-box .apply-btn { margin-top: 12px; }
+    .apply-btn:disabled { opacity: 0.45; cursor: default; }
+    .catalog-note { font-size: 12px; color: var(--text-sub); margin-bottom: 10px; }
+    .catalog { display: flex; flex-direction: column; gap: 10px; }
+    .grade-card {
+      border: 1.5px solid var(--border); background: var(--card-sub);
+      border-radius: 14px; padding: 12px 13px;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .grade-card.selectable { cursor: pointer; }
+    .grade-card.selectable:active { transform: scale(0.995); }
+    .grade-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .grade-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .grade-name { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+    .grade-tag {
+      font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+      background: var(--chip-bg); color: var(--text-sub); white-space: nowrap;
+    }
+    .grade-card.selectable .grade-tag { color: var(--accent-text); background: var(--accent-soft); }
+    .grade-card.selected .grade-tag { background: var(--accent); color: #fff; }
+    .scores { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 12px; margin: 10px 0 8px; }
+    .score-label { display: flex; justify-content: space-between; gap: 6px; font-size: 10.5px; font-weight: 700; color: var(--text-sub); margin-bottom: 3px; }
+    .score-label b { color: var(--text); font-weight: 800; }
+    .score-bar { height: 5px; border-radius: 3px; background: var(--chip-bg); overflow: hidden; }
+    .score-fill { height: 100%; border-radius: 3px; background: var(--accent); }
+    .grade-line { font-size: 12px; line-height: 1.45; margin-top: 4px; overflow-wrap: anywhere; }
+    .grade-line .k { display: block; font-size: 10px; font-weight: 800; color: var(--text-sub); letter-spacing: 0.05em; text-transform: uppercase; }
+    .pros-block { margin-top: 9px; }
+    .pros-title { font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; margin-bottom: 3px; }
+    .pros-title.pro { color: var(--good); }
+    .pros-title.con { color: #d97706; }
+    .pros { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+    .pros li { position: relative; padding-left: 14px; font-size: 12px; line-height: 1.45; color: var(--text); word-break: keep-all; }
+    .pros li::before { position: absolute; left: 0; top: 0; font-weight: 900; font-size: 11px; }
+    .pros.pro li::before { content: "✔"; color: var(--good); }
+    .pros.con li::before { content: "▪"; color: #d97706; }
+    .catalog-option {
+      margin-top: 12px; padding: 10px 12px; border: 1px dashed var(--border); border-radius: 12px;
+      font-size: 11.5px; color: var(--text-sub); line-height: 1.5;
+    }
+    .catalog-option b { color: var(--text); }
+
+    /* ── 단계별 시야 뷰어 ── */
+    .viewer-grade-badge {
+      font-size: 12px; font-weight: 800; color: var(--accent-text);
+      background: var(--accent-soft); border-radius: 999px; padding: 4px 10px;
+      white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .range-viewer { position: relative; margin-top: 12px; }
+    .range-lens {
+      position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden;
+      border-radius: 20px;
+      border: 3px solid #1f2937; background: #0f172a;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55), var(--shadow);
+      isolation: isolate;
+    }
+    @media (prefers-color-scheme: dark) { .range-lens { border-color: #0b1220; } }
+    .scene-switch {
+      display: flex; gap: 5px; padding: 4px; background: var(--chip-bg);
+      border-radius: 12px; margin-bottom: 10px; flex: none;
+    }
+    .scene-btn {
+      flex: 1; border: none; background: transparent; color: var(--text-sub);
+      font-family: inherit; font-size: clamp(11.5px, 3.2vw, 13.5px); font-weight: 800;
+      padding: 9px 6px; border-radius: 9px; cursor: pointer; touch-action: manipulation;
+      white-space: nowrap;
+    }
+    .scene-btn.on { background: var(--card); color: var(--accent-text); box-shadow: var(--shadow); }
+    .scene-stack { position: absolute; inset: 0; overflow: hidden; }
+    .scene-shot { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 0.5s ease; }
+    .scene-shot.on { opacity: 1; }
+    .scene-shot .scene-img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transform: scale(1.03); user-select: none; -webkit-user-drag: none;
+    }
+    .range-hg {
+      position: absolute; top: 11%; height: 78%; pointer-events: none; z-index: 4;
+      transition: width 0.55s cubic-bezier(0.4, 0, 0.2, 1), left 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .range-blur {
+      position: absolute; top: -2px; bottom: -2px; width: 33%; pointer-events: none; z-index: 3;
+      background-color: rgba(15, 23, 42, 0.42);
+      transition: width 0.55s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.55s ease,
+        -webkit-backdrop-filter 0.55s ease, backdrop-filter 0.55s ease;
+      will-change: width, backdrop-filter;
+    }
+    .range-blur::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 1px, rgba(255, 255, 255, 0) 1px 7px);
+      opacity: 0.55;
+    }
+    .range-blur.left {
+      left: -2px;
+      -webkit-mask-image: linear-gradient(to right, #000 42%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 42%, transparent 100%);
+    }
+    .range-blur.right {
+      right: -2px;
+      -webkit-mask-image: linear-gradient(to left, #000 42%, transparent 100%);
+      mask-image: linear-gradient(to left, #000 42%, transparent 100%);
+    }
+    .range-edge {
+      position: absolute; top: 9%; bottom: 9%; width: 0; pointer-events: none;
+      border-left: 1.5px dashed rgba(255, 255, 255, 0.92);
+      filter: drop-shadow(0 0 3px rgba(15, 23, 42, 0.55));
+      transition: left 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .range-arrow {
+      position: absolute; top: 63%; height: 0; pointer-events: none;
+      border-top: 2.5px solid #dc2626;
+      filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.45));
+      transition: width 0.55s cubic-bezier(0.4, 0, 0.2, 1), left 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .range-arrow::before, .range-arrow::after {
+      content: ""; position: absolute; top: -6.5px; width: 0; height: 0;
+      border-top: 5.5px solid transparent; border-bottom: 5.5px solid transparent;
+    }
+    .range-arrow::before { left: 0; border-right: 9px solid #dc2626; }
+    .range-arrow::after { right: 0; border-left: 9px solid #dc2626; }
+    .range-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .range-stat { background: var(--card-sub); border: 1px solid var(--border); border-radius: 12px; padding: 8px 11px; }
+    .rs-k { display: block; font-size: 10px; font-weight: 800; color: var(--text-sub); letter-spacing: 0.04em; }
+    .rs-v { display: block; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.25; }
+    .rs-sub { display: block; font-size: 10px; font-weight: 600; color: var(--text-sub); font-variant-numeric: tabular-nums; }
+    .range-meter { display: flex; gap: 3px; margin-top: 8px; }
+    .range-meter i { flex: 1; height: 4px; border-radius: 2px; background: var(--chip-bg); transition: background-color 0.3s ease; }
+    .range-meter i.on { background: var(--accent); }
+    .range-meter i:last-child.on { background: var(--good); }
+    .range-note { font-size: 11.5px; color: var(--text-sub); line-height: 1.5; margin-top: 6px; word-break: keep-all; }
+    .grade-nav { display: flex; gap: 8px; margin-top: 12px; }
+    .gnav-btn {
+      flex: 1; border: 1.5px solid var(--border); background: var(--card-sub); color: var(--text);
+      font-family: inherit; font-size: 12.5px; font-weight: 800;
+      padding: 10px 8px; border-radius: 12px; cursor: pointer; touch-action: manipulation;
+      transition: background 0.12s ease, border-color 0.12s ease, transform 0.06s ease;
+    }
+    .gnav-btn:active { transform: scale(0.98); }
+    .gnav-btn:disabled { opacity: 0.4; cursor: default; }
+    .grade-steps { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 8px; }
+    .gstep {
+      border: 1.5px solid var(--border); background: var(--card-sub); color: var(--text-sub);
+      font-family: inherit; font-size: 12.5px; font-weight: 800; padding: 9px 0;
+      border-radius: 10px; cursor: pointer; touch-action: manipulation;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .gstep.ref { border-style: dashed; }
+    .gstep:active { transform: scale(0.96); }
+    .gstep.on {
+      background: var(--accent); border-color: var(--accent); border-style: solid; color: #fff;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.3); transform: translateY(-1px);
+    }
+    .apply-grade-btn {
+      width: 100%; margin-top: 10px; border: none; border-radius: 12px; padding: 12px;
+      font-family: inherit; font-size: 13.5px; font-weight: 800;
+      background: var(--accent); color: #fff; cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      transition: transform 0.06s ease, background 0.2s ease;
+    }
+    .apply-grade-btn:active { transform: scale(0.985); }
+    .apply-grade-btn:disabled { background: var(--chip-bg); color: var(--text-sub); box-shadow: none; cursor: default; }
+    .range-tip { font-size: 10.5px; color: var(--text-sub); margin-top: 6px; text-align: center; word-break: keep-all; }
+    .viewer-detail { margin-top: 14px; }
+    .grade-card.current { border-color: var(--accent); background: var(--accent-soft); }
+    .grade-card.current .grade-tag { background: var(--accent); color: #fff; }
+    .grade-price { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .grade-price span {
+      font-size: 11px; font-weight: 600; color: var(--text-sub);
+      background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 3px 7px;
+    }
+    .grade-price span b { color: var(--text); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .grade-price.ref { display: block; font-size: 11px; color: var(--text-sub); font-weight: 600; }
+    .compare-wrap { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 10px; }
+    .compare-wrap summary {
+      cursor: pointer; list-style: none; font-size: 12.5px; font-weight: 800;
+      color: var(--accent-text); display: flex; align-items: center; gap: 6px;
+    }
+    .compare-wrap summary::-webkit-details-marker { display: none; }
+    .compare-wrap summary::before { content: "▸"; font-size: 10px; transition: transform 0.2s ease; }
+    .compare-wrap[open] summary::before { transform: rotate(90deg); }
+    .compare-list { display: flex; flex-direction: column; margin-top: 8px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .cmp-row {
+      display: grid; grid-template-columns: 30px 92px 1fr; align-items: center; gap: 8px;
+      width: 100%; text-align: left; border: none; border-bottom: 1px solid var(--border);
+      background: var(--card-sub); color: var(--text); font-family: inherit;
+      padding: 8px 10px; cursor: pointer;
+    }
+    .cmp-row:last-child { border-bottom: none; }
+    .cmp-row.cmp-head { background: var(--chip-bg); cursor: default; font-size: 9.5px; font-weight: 800; color: var(--text-sub); }
+    .cmp-g { font-size: 12px; font-weight: 800; color: var(--text-sub); }
+    .cmp-row.on { background: var(--accent-soft); }
+    .cmp-row.on .cmp-g { color: var(--accent-text); }
+    .cmp-scores { display: flex; gap: 3px; }
+    .cmp-scores i {
+      font-style: normal; font-size: 10px; font-weight: 800; color: var(--text-sub);
+      background: var(--card); border: 1px solid var(--border); border-radius: 5px;
+      width: 19px; text-align: center; padding: 1px 0; font-variant-numeric: tabular-nums;
+    }
+    .cmp-row.on .cmp-scores i { color: var(--accent-text); }
+    .cmp-adv { font-size: 10.5px; line-height: 1.35; color: var(--text-sub); overflow-wrap: anywhere; }
+
+    /* ── 큰 화면에서 더 시원하게 ── */
+    @media (min-width: 820px) {
+      .range-lens { aspect-ratio: 16 / 9.4; }
+    }
+    @media (min-width: 1180px) {
+      body { padding-left: 28px; padding-right: 28px; }
+      .header { margin-bottom: 16px; }
+      .title-wrap h1 { font-size: 22px; }
+      .updated-at { font-size: 12.5px; }
+      .card { padding: 20px 22px; }
+      .layout { gap: 24px; }
+      #panelLens .layout { grid-template-columns: 0.86fr 1.14fr; }
+      .lens-hint { font-size: 13px; }
+      .lens-table { border-spacing: 6px; }
+      .lens-table th { font-size: 12px; }
+      .lens-table th.row-head { font-size: 15px; }
+      .price-cell { font-size: 15px; padding: 16px 0; border-radius: 13px; }
+      .lens-section-title { font-size: 14.5px; }
+      .opt-btn { padding: 12px 14px; }
+      .opt-name { font-size: 15px; }
+      .opt-sub { font-size: 12.5px; }
+      .quote-summary { font-size: 14px; }
+      .quote-total { font-size: 40px; }
+      .bd-row { font-size: 12.5px; }
+      .fx-chip { padding: 7px 11px; }
+      .fx-chip b { font-size: 13.5px; }
+      .panel-title { font-size: 17px; }
+      .catalog-note { font-size: 13px; }
+      .range-stat { padding: 10px 14px; }
+      .rs-k { font-size: 11px; }
+      .rs-v { font-size: 21px; }
+      .rs-sub { font-size: 11px; }
+      .range-note { font-size: 13px; }
+      .gnav-btn { font-size: 14px; padding: 12px 8px; }
+      .gstep { font-size: 14px; padding: 11px 0; }
+      .grade-name { font-size: 16px; }
+      .grade-tag { font-size: 11px; }
+      .cmp-row { grid-template-columns: 34px 100px 1fr; padding: 10px 12px; }
+      .cmp-g { font-size: 13px; }
+      .multi-item { padding: 11px 14px; }
+      .multi-val { font-size: 15.5px; }
+      .cur-code { font-size: 14.5px; }
+      .cur-name { font-size: 12px; }
+      .key { min-height: 68px; }
+    }
+
+    /* ── ⛶ 크게 보기 모달 ── */
+    .head-actions { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    .expand-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      border: 1.5px solid var(--accent); background: var(--accent-soft); color: var(--accent-text);
+      font-family: inherit; font-size: 12.5px; font-weight: 800;
+      padding: 7px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+      touch-action: manipulation;
+    }
+    .expand-btn:active { transform: scale(0.97); }
+    body.modal-open { overflow: hidden; }
+    .viewer-modal {
+      position: fixed; inset: 0; z-index: 120;
+      display: flex; flex-direction: column; gap: 10px;
+      padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
+      background: var(--bg);
+    }
+    .viewer-modal-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .viewer-modal-title { font-size: 14px; font-weight: 800; }
+    .viewer-modal-title b { color: var(--accent-text); }
+    .modal-close-btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      font-family: inherit; font-size: 13px; font-weight: 800;
+      padding: 9px 15px; border-radius: 12px; cursor: pointer;
+      touch-action: manipulation; box-shadow: var(--shadow); white-space: nowrap;
+    }
+    .viewer-modal-body {
+      flex: 1; min-height: 0; width: 100%; max-width: 1480px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .viewer-modal-body .range-viewer { flex: 1; min-height: 0; margin-top: 0; display: flex; flex-direction: column; gap: 10px; }
+    .viewer-modal-body .range-lens { flex: 1; min-height: 0; height: auto; aspect-ratio: auto; border-radius: 24px; }
+    .viewer-modal-body .range-stats { flex: none; margin-top: 0; }
+    .viewer-modal-body .range-meter { flex: none; margin-top: 0; }
+    .viewer-modal-body .range-note { flex: none; margin-top: 0; font-size: 12.5px; }
+    .viewer-modal-body .grade-nav { flex: none; margin-top: 0; }
+    .viewer-modal-body .grade-steps { flex: none; margin-top: 0; }
+    .viewer-modal-body .gnav-btn { padding: 12px 8px; font-size: 14px; }
+    .viewer-modal-body .gstep { padding: 12px 0; font-size: 14px; }
+    .viewer-modal-body .scene-switch { margin-bottom: 0; }
+    .viewer-modal-body .zone-tag { font-size: 11px; padding: 4px 10px; }
+    .viewer-modal-body .zone-tag i { font-size: 9.5px; }
+    .viewer-modal-body .lens-badge { font-size: 12px; padding: 6px 13px; }
+
+    /* ── 거리 구역 가이드 · 배지 ── */
+    .zone { position: absolute; left: 0; right: 0; height: 0; z-index: 5; pointer-events: none; }
+    .zone-line {
+      position: absolute; left: 50%; top: 0; height: 0;
+      transform: translate(-50%, -50%);
+      border-top: 2px solid rgba(220, 38, 38, 0.95);
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+      transition: width 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .zone-line::before, .zone-line::after {
+      content: ""; position: absolute; top: -5.5px; width: 0; height: 0;
+      border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent;
+    }
+    .zone-line::before { left: -1px; border-right: 8px solid rgba(220, 38, 38, 0.95); }
+    .zone-line::after { right: -1px; border-left: 8px solid rgba(220, 38, 38, 0.95); }
+    .zone-tag {
+      position: absolute; left: 6%; top: -15px; transform: translateY(-100%);
+      display: inline-flex; align-items: baseline; gap: 4px;
+      background: rgba(15, 23, 42, 0.7); color: #fff; border-radius: 999px;
+      font-size: 9.5px; font-weight: 800; padding: 3px 8px; white-space: nowrap;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); letter-spacing: 0.01em;
+    }
+    .zone-tag i { font-style: normal; font-size: 8.5px; font-weight: 700; color: #cbd5e1; }
+    .lens-badge {
+      position: absolute; top: 3.5%; left: 50%; transform: translateX(-50%); z-index: 6;
+      display: inline-flex; align-items: baseline; gap: 5px; pointer-events: none;
+      background: rgba(15, 23, 42, 0.66); color: #fff;
+      font-size: 10.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      white-space: nowrap; letter-spacing: 0.01em;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+    }
+    .lens-badge b { color: #93c5fd; font-variant-numeric: tabular-nums; }
+    .beta-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      border: 1px dashed var(--border); background: var(--card); color: var(--text-sub);
+      font-size: 11.5px; font-weight: 700; padding: 7px 11px; border-radius: 999px;
+      text-decoration: none; white-space: nowrap; box-shadow: var(--shadow);
+    }
+    .beta-link:active { transform: scale(0.97); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="title-wrap">
+        <h1 id="pageTitle">👓 렌즈 견적 &amp; 시야 체험</h1>
+        <div class="updated-at" id="updatedAt" hidden>실시간 환율 불러오는 중...</div>
+        <div class="updated-at" id="calcSubtitle" hidden>사칙연산 · 괄호 · % · 환율 연동</div>
+        <div class="updated-at" id="lensSubtitle">누진다초점 · 실사 시야 비교 · 견적 계산</div>
+      </div>
+      <button class="refresh-btn" id="refreshBtn" type="button" hidden>
+        <span class="spin">↻</span> 새로고침
+      </button>
+      <a class="beta-link" id="betaLink" href="../fx/">↗ 베타 버전(/fx/)</a>
+    </div>
+
+    <div class="tabbar" role="tablist" aria-label="메뉴 선택">
+      <button class="tab active" data-tab="lens" type="button" role="tab" aria-selected="true">👓 렌즈 시야·견적</button>
+      <button class="tab" data-tab="fx" type="button" role="tab" aria-selected="false">💱 환율 계산</button>
+      <button class="tab" data-tab="calc" type="button" role="tab" aria-selected="false">🧮 일반 계산</button>
+    </div>
+
+    <section class="panel" id="panelFx" hidden>
+    <div class="layout">
+      <div class="card">
+        <div class="currency-box">
+          <div class="box-top">
+            <span class="box-label">보내는 금액</span>
+            <div class="select-wrap">
+              <select class="currency-select" id="fromSelect"></select>
+              <span class="select-arrow">▼</span>
+            </div>
+          </div>
+          <div class="amount-row">
+            <input type="text" inputmode="decimal" class="amount-input" id="fromInput" value="100" autocomplete="off" />
+            <button class="clear-btn" id="clearBtn" type="button" title="지우기">×</button>
+          </div>
+          <div class="sub-unit"><span id="fromKorean"></span></div>
+          <div class="quick-chips" id="quickChips"></div>
+        </div>
+
+        <div class="swap-row">
+          <div class="rate-pill" id="ratePill">1 USD = ... KRW</div>
+          <button class="swap-btn" id="swapBtn" type="button" title="통화 바꾸기">⇅</button>
+        </div>
+
+        <div class="currency-box">
+          <div class="box-top">
+            <span class="box-label">받는 금액</span>
+            <div class="select-wrap">
+              <select class="currency-select" id="toSelect"></select>
+              <span class="select-arrow">▼</span>
+            </div>
+          </div>
+          <div class="amount-row">
+            <input type="text" inputmode="decimal" class="amount-input" id="toInput" value="" autocomplete="off" />
+          </div>
+          <div class="sub-unit">
+            <span id="toKorean"></span>
+            <span id="feeAppliedBadge"></span>
+          </div>
+        </div>
+
+        <div class="summary-bar" id="summaryBar">100 USD = ... KRW</div>
+
+        <div class="fee-section">
+          <button class="fee-toggle" id="feeToggle" type="button">
+            <span>⚙️ 환전 수수료 · 카드 수수료 반영</span>
+            <span id="feeArrow">▼</span>
+          </button>
+          <div class="fee-panel" id="feePanel">
+            <div class="fee-presets" id="feePresets">
+              <button class="fee-chip" data-pct="0" type="button">기준율 (0%)</button>
+              <button class="fee-chip" data-pct="0.18" type="button">우대 90% (+0.18%)</button>
+              <button class="fee-chip" data-pct="0.35" type="button">우대 80% (+0.35%)</button>
+              <button class="fee-chip" data-pct="1.2" type="button">해외결제 (+1.2%)</button>
+              <button class="fee-chip" data-pct="1.75" type="button">일반환전 (+1.75%)</button>
+            </div>
+            <div class="fee-note" id="feeNote">현재 매매기준율 그대로 계산 중입니다.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-head">
+          <h2 class="panel-title">🌍 주요 통화 한눈에 보기</h2>
+          <input type="text" class="search-input" id="searchInput" placeholder="통화 검색 (예: 엔, IDR)" autocomplete="off" />
+        </div>
+        <div class="multi-list" id="multiList"></div>
+      </div>
+    </div>
+    </section>
+
+    <section class="panel" id="panelCalc" hidden>
+      <div class="layout">
+        <div class="card">
+          <div class="calc-display">
+            <div class="calc-expr" id="calcExpr" aria-live="polite">0</div>
+            <div class="calc-live" id="calcLive"></div>
+          </div>
+          <div class="calc-keys" id="calcKeys">
+            <button class="key key-fn" data-k="ac" type="button" aria-label="전체 지우기">AC</button>
+            <button class="key key-fn" data-k="back" type="button" aria-label="한 글자 지우기">⌫</button>
+            <button class="key key-fn" data-k="pct" type="button" aria-label="퍼센트">%</button>
+            <button class="key key-op" data-k="op" data-v="÷" type="button" aria-label="나누기">÷</button>
+            <button class="key" data-k="num" data-v="7" type="button">7</button>
+            <button class="key" data-k="num" data-v="8" type="button">8</button>
+            <button class="key" data-k="num" data-v="9" type="button">9</button>
+            <button class="key key-op" data-k="op" data-v="×" type="button" aria-label="곱하기">×</button>
+            <button class="key" data-k="num" data-v="4" type="button">4</button>
+            <button class="key" data-k="num" data-v="5" type="button">5</button>
+            <button class="key" data-k="num" data-v="6" type="button">6</button>
+            <button class="key key-op" data-k="op" data-v="−" type="button" aria-label="빼기">−</button>
+            <button class="key" data-k="num" data-v="1" type="button">1</button>
+            <button class="key" data-k="num" data-v="2" type="button">2</button>
+            <button class="key" data-k="num" data-v="3" type="button">3</button>
+            <button class="key key-op" data-k="op" data-v="+" type="button" aria-label="더하기">+</button>
+            <button class="key key-fn" data-k="paren" type="button" aria-label="괄호">( )</button>
+            <button class="key" data-k="num" data-v="0" type="button">0</button>
+            <button class="key" data-k="dot" type="button" aria-label="소수점">.</button>
+            <button class="key key-eq" data-k="eq" type="button" aria-label="계산하기">=</button>
+          </div>
+
+          <div class="calc-transfer">
+            <div class="transfer-top">
+              <span class="transfer-label">이 결과를 환율 계산기에 적용</span>
+              <div class="select-wrap">
+                <select class="currency-select currency-select-sm" id="calcApplyCur" aria-label="적용 통화"></select>
+                <span class="select-arrow">▼</span>
+              </div>
+            </div>
+            <button class="apply-btn" id="applyFromBtn" type="button">➡️ 보내는 금액으로 적용</button>
+            <button class="apply-link" id="applyToBtn" type="button">받는 금액으로 적용</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="panel-head">
+            <h2 class="panel-title">🕘 최근 계산</h2>
+            <button class="clear-history" id="clearHistoryBtn" type="button">전체 지우기</button>
+          </div>
+          <div class="calc-history" id="calcHistory"></div>
+          <div class="calc-tip">
+            계산 결과를 위 버튼으로 환율 계산기에 그대로 넘길 수 있어요.<br />
+            키보드: 숫자 · + − × ÷ · Enter(=) · Backspace · Esc
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panelLens">
+      <div class="layout">
+        <div class="card">
+          <div class="panel-head">
+            <h2 class="panel-title">💲 누진 렌즈 가격표</h2>
+            <button class="clear-history" id="lensResetBtn" type="button">초기화</button>
+          </div>
+          <div class="lens-hint">원하는 가격 칸을 누르면 바로 선택돼요 · 단위: 원(KRW)</div>
+          <div class="lens-table-wrap">
+            <table class="lens-table" id="lensPriceTable">
+              <thead>
+                <tr>
+                  <th class="row-head">굴절률</th>
+                  <th>GRADE4</th>
+                  <th>GRADE5</th>
+                  <th>GRADE6</th>
+                  <th>GRADE7</th>
+                </tr>
+              </thead>
+              <tbody id="lensPriceBody"></tbody>
+            </table>
+          </div>
+
+          <div class="lens-section">
+            <div class="lens-section-title">➕ 옵션 <span>추가 금액</span></div>
+            <div class="opt-grid" id="lensOptions">
+              <button class="opt-btn" data-opt="transitions" type="button" aria-pressed="false">
+                <span class="opt-top"><span class="opt-name">Transitions</span><span class="opt-tick">✓</span></span>
+                <span class="opt-sub">변색 · <b>+200,000원</b></span>
+              </button>
+              <button class="opt-btn" data-opt="color" type="button" aria-pressed="false">
+                <span class="opt-top"><span class="opt-name">Color</span><span class="opt-tick">✓</span></span>
+                <span class="opt-sub">컬러 · <b>+30,000원</b></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lens-section">
+            <div class="lens-section-title">🕶️ 안경테 / 추가 금액 <span>선택 · 기본 0원</span></div>
+            <div class="extra-row">
+              <input type="text" inputmode="numeric" class="extra-input" id="lensExtra" placeholder="0" autocomplete="off" aria-label="안경테 또는 추가 금액" />
+              <span class="extra-unit">원</span>
+              <button class="clear-btn" id="lensExtraClear" type="button" title="지우기">×</button>
+            </div>
+          </div>
+
+          <div class="quote-box">
+            <div class="quote-label">견적 합계</div>
+            <div class="quote-summary" id="lensSummary">가격표에서 굴절률과 GRADE를 선택하세요</div>
+            <div class="quote-total" id="lensTotal">0<span>원</span></div>
+            <div id="lensBreakdownWrap" hidden><div class="quote-breakdown" id="lensBreakdown"></div></div>
+            <div class="quote-fx-label">현재 환율 기준 외화 환산</div>
+            <div class="fx-preview" id="lensFxPreview"></div>
+            <div class="fx-note" id="lensFxNote"></div>
+            <button class="apply-btn" id="lensApplyBtn" type="button">➡️ 환율 계산기에 적용</button>
+          </div>
+        </div>
+
+        <div class="card" id="lensViewerCard">
+          <div class="panel-head">
+            <h2 class="panel-title">👓 실사 시야 비교</h2>
+            <div class="head-actions">
+              <span class="viewer-grade-badge" id="viewerGradeBadge">Grade 4</span>
+              <button class="expand-btn" id="viewerExpandBtn" type="button" aria-haspopup="dialog">⛶ 크게 보기</button>
+            </div>
+          </div>
+          <div class="catalog-note">등급을 넘기면 <b>선명 구간</b>과 <b>주변부 흐림</b>이 실제 사진 위에서 바로 바뀌어요. 사진을 좌우로 밀어도 넘어가요.</div>
+
+          <div class="range-viewer">
+            <div class="scene-switch" role="group" aria-label="상황 선택">
+              <button class="scene-btn on" data-scene="daily" type="button" aria-pressed="true">🏙️ 일상 · 스마트폰</button>
+              <button class="scene-btn" data-scene="drive" type="button" aria-pressed="false">🚗 운전 · 실외</button>
+            </div>
+            <div class="range-lens" id="rangeLens">
+              <div class="scene-stack">
+                <picture class="scene-shot on" id="shotDaily">
+                  <source type="image/webp" srcset="assets/scene-daily.webp" />
+                  <img class="scene-img" src="assets/scene-daily.jpg" alt="일상 장면 — 창밖 도심 원경, 모니터 중간거리, 손에 든 스마트폰 근거리" decoding="async" />
+                </picture>
+                <picture class="scene-shot" id="shotDrive">
+                  <source type="image/webp" srcset="assets/scene-drive.webp" />
+                  <img class="scene-img" src="assets/scene-drive.jpg" alt="운전 장면 — 고속도로 표지판 원경, 내비게이션 화면 중간거리, 계기판 근거리" decoding="async" />
+                </picture>
+              </div>
+              <svg class="range-hg" id="rangeHg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="hgG" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#ffffff" stop-opacity=".16"/>
+                    <stop offset=".5" stop-color="#ffffff" stop-opacity=".03"/>
+                    <stop offset="1" stop-color="#ffffff" stop-opacity=".15"/>
+                  </linearGradient>
+                </defs>
+                <path d="M6 4 H94 C94 34 60 42 60 50 C60 58 94 66 94 96 H6 C6 66 40 58 40 50 C40 42 6 34 6 4 Z"
+                      fill="url(#hgG)" stroke="rgba(255,255,255,.9)" stroke-width="1.3" stroke-dasharray="5 5"/>
+              </svg>
+              <div class="range-blur left" id="rangeBlurL"></div>
+              <div class="range-blur right" id="rangeBlurR"></div>
+              <div class="range-edge" id="rangeEdgeL"></div>
+              <div class="range-edge" id="rangeEdgeR"></div>
+              <div class="zone" data-zone="far" id="zoneFar" style="top:18%">
+                <span class="zone-line"></span>
+                <span class="zone-tag">원거리 <i>5m+</i></span>
+              </div>
+              <div class="zone" data-zone="mid" id="zoneMid" style="top:48%">
+                <span class="zone-line"></span>
+                <span class="zone-tag">중간거리 <i>60cm</i></span>
+              </div>
+              <div class="zone" data-zone="near" id="zoneNear" style="top:78%">
+                <span class="zone-line"></span>
+                <span class="zone-tag">근거리 <i>40cm</i></span>
+              </div>
+              <span class="lens-badge" id="lensBadge">Grade 4 · 선명 구간 <b>66%</b></span>
+            </div>
+
+            <div class="range-stats" aria-live="polite">
+              <div class="range-stat">
+                <span class="rs-k">유효 시야 폭</span>
+                <span class="rs-v" id="rangeWidthVal">66%</span>
+                <span class="rs-sub" id="rangeWidthSub">G1 34% → G7 93%</span>
+              </div>
+              <div class="range-stat">
+                <span class="rs-k">주변부 왜곡</span>
+                <span class="rs-v" id="rangeDistortVal">보통</span>
+                <span class="rs-sub">G1 높음 → G7 최소</span>
+              </div>
+            </div>
+            <div class="range-meter" id="rangeMeter" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="range-note" id="rangeNote"></div>
+          </div>
+
+          <div class="grade-nav" id="gradeNav">
+            <button class="gnav-btn" id="gradePrev" type="button">◀ 이전 등급</button>
+            <button class="gnav-btn" id="gradeNext" type="button">다음 등급 ▶</button>
+          </div>
+          <div class="grade-steps" id="gradeSteps" role="tablist" aria-label="누진 렌즈 등급">
+            <button class="gstep ref" data-g="1" type="button" role="tab" aria-selected="false">G1</button>
+            <button class="gstep ref" data-g="2" type="button" role="tab" aria-selected="false">G2</button>
+            <button class="gstep ref" data-g="3" type="button" role="tab" aria-selected="false">G3</button>
+            <button class="gstep" data-g="4" type="button" role="tab" aria-selected="false">G4</button>
+            <button class="gstep" data-g="5" type="button" role="tab" aria-selected="false">G5</button>
+            <button class="gstep" data-g="6" type="button" role="tab" aria-selected="false">G6</button>
+            <button class="gstep" data-g="7" type="button" role="tab" aria-selected="false">G7</button>
+          </div>
+          <button class="apply-grade-btn" id="gradeApplyBtn" type="button">이 등급(Grade 4) 가격표에 적용</button>
+          <div class="range-tip" id="gradeApplyTip">누르면 위 가격표에서 이 등급이 바로 선택돼요.</div>
+
+          <div class="viewer-detail" id="gradeDetail"></div>
+
+          <details class="compare-wrap">
+            <summary>전체 7단계 한눈에 비교</summary>
+            <div class="compare-list" id="gradeCompare"></div>
+          </details>
+
+          <div class="catalog-option"><b>Option</b> · Anti Blue-ray, Transitions, Polarized, Sunglasses lens</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="viewer-modal" id="viewerModal" hidden role="dialog" aria-modal="true" aria-label="시야 변화 뷰어 크게 보기">
+    <div class="viewer-modal-bar">
+      <div class="viewer-modal-title">👓 실사 시야 비교 · <b id="modalGradeLabel">Grade 4</b></div>
+      <button class="modal-close-btn" id="viewerModalClose" type="button">✕ 닫기</button>
+    </div>
+    <div class="viewer-modal-body" id="viewerModalBody"></div>
+  </div>
+
+  <div class="toast" id="toast">최신 환율을 불러왔어요</div>
+
+  <script>
+    const CURRENCY_META = {
+      KRW: { name: "대한민국 원", flag: "🇰🇷", unit100: false },
+      USD: { name: "미국 달러", flag: "🇺🇸", unit100: false },
+      JPY: { name: "일본 엔", flag: "🇯🇵", unit100: true },
+      EUR: { name: "유럽 유로", flag: "🇪🇺", unit100: false },
+      CNY: { name: "중국 위안", flag: "🇨🇳", unit100: false },
+      IDR: { name: "인도네시아 루피아", flag: "🇮🇩", unit100: true },
+      INR: { name: "인도 루피", flag: "🇮🇳", unit100: false },
+      TWD: { name: "대만 달러", flag: "🇹🇼", unit100: false },
+      VND: { name: "베트남 동", flag: "🇻🇳", unit100: true },
+      THB: { name: "태국 바트", flag: "🇹🇭", unit100: false },
+      GBP: { name: "영국 파운드", flag: "🇬🇧", unit100: false },
+      HKD: { name: "홍콩 달러", flag: "🇭🇰", unit100: false },
+      SGD: { name: "싱가포르 달러", flag: "🇸🇬", unit100: false },
+      AUD: { name: "호주 달러", flag: "🇦🇺", unit100: false },
+      CAD: { name: "캐나다 달러", flag: "🇨🇦", unit100: false },
+      CHF: { name: "스위스 프랑", flag: "🇨🇭", unit100: false },
+      PHP: { name: "필리핀 페소", flag: "🇵🇭", unit100: false },
+      MYR: { name: "말레이시아 링깃", flag: "🇲🇾", unit100: false },
+      NZD: { name: "뉴질랜드 달러", flag: "🇳🇿", unit100: false },
+      TRY: { name: "튀르키예 리라", flag: "🇹🇷", unit100: false },
+      MXN: { name: "멕시코 페소", flag: "🇲🇽", unit100: false },
+      BRL: { name: "브라질 헤알", flag: "🇧🇷", unit100: false }
+    };
+    const PRIORITY_ORDER = ["KRW", "USD", "JPY", "EUR", "CNY", "IDR", "INR", "TWD", "VND", "THB", "GBP", "HKD", "SGD", "AUD", "CAD", "CHF", "PHP", "MYR"];
+
+    let rates = { USD: 1, KRW: 1415, JPY: 150, EUR: 0.95, CNY: 7.25 };
+    let fromCur = localStorage.getItem("fx_from") || "USD";
+    let toCur = localStorage.getItem("fx_to") || "KRW";
+    let fromAmountStr = localStorage.getItem("fx_amount") || "100";
+    let feePct = parseFloat(localStorage.getItem("fx_fee_pct") || "0") || 0;
+    let favs = (() => {
+      try {
+        const s = JSON.parse(localStorage.getItem("fx_favs") || "null");
+        if (Array.isArray(s) && s.length) return s;
+      } catch (e) {}
+      return ["KRW", "USD", "JPY", "EUR", "CNY", "IDR", "INR"];
+    })();
+    let lastEdited = "from";
+
+    const fromSelect = document.getElementById("fromSelect");
+    const toSelect = document.getElementById("toSelect");
+    const fromInput = document.getElementById("fromInput");
+    const toInput = document.getElementById("toInput");
+    const fromKorean = document.getElementById("fromKorean");
+    const toKorean = document.getElementById("toKorean");
+    const ratePill = document.getElementById("ratePill");
+    const updatedAtEl = document.getElementById("updatedAt");
+    const quickChips = document.getElementById("quickChips");
+    const multiList = document.getElementById("multiList");
+    const searchInput = document.getElementById("searchInput");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const feeToggle = document.getElementById("feeToggle");
+    const feePanel = document.getElementById("feePanel");
+    const feeArrow = document.getElementById("feeArrow");
+    const feePresets = document.getElementById("feePresets");
+    const feeNote = document.getElementById("feeNote");
+    const feeAppliedBadge = document.getElementById("feeAppliedBadge");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+    function getMeta(code) { return CURRENCY_META[code] || { name: code, flag: "🏳️", unit100: false }; }
+    function parseNum(str) {
+      const cleaned = String(str || "").replace(/,/g, "").replace(/[^\d.]/g, "");
+      if (!cleaned) return 0;
+      const parts = cleaned.split(".");
+      const normalized = parts.length > 2 ? parts[0] + "." + parts.slice(1).join("") : cleaned;
+      const num = parseFloat(normalized);
+      return Number.isFinite(num) ? num : 0;
+    }
+    function formatNum(num, code) {
+      if (!Number.isFinite(num)) return "";
+      const zeroDec = ["KRW", "JPY", "VND", "IDR"].includes(code);
+      const decimals = zeroDec ? (num > 0 && num < 10 ? 2 : 0) : 2;
+      return num.toLocaleString("ko-KR", { minimumFractionDigits: 0, maximumFractionDigits: decimals });
+    }
+    function formatKoreanUnit(num, code) {
+      if (!num || num <= 0) return "";
+      const unitLabel = code === "KRW" ? "원" : code;
+      if (num >= 100000000) {
+        const eok = Math.floor(num / 100000000);
+        const man = Math.floor((num % 100000000) / 10000);
+        return `약 ${eok}억${man ? " " + man.toLocaleString() + "만" : ""} ${unitLabel}`;
+      }
+      if (num >= 10000) {
+        const man = (num / 10000).toFixed(num >= 100000 ? 0 : 1).replace(/\.0$/, "");
+        return `약 ${Number(man).toLocaleString()}만 ${unitLabel}`;
+      }
+      return "";
+    }
+    function getSortedCodes() {
+      const all = Object.keys(rates);
+      const pSet = new Set(PRIORITY_ORDER);
+      const rest = all.filter(c => !pSet.has(c)).sort();
+      return [...PRIORITY_ORDER.filter(c => rates[c] !== undefined), ...rest];
+    }
+    function populateSelects() {
+      const codes = getSortedCodes();
+      const build = (sel) => codes.map(c => {
+        const m = getMeta(c);
+        return `<option value="${c}" ${c === sel ? "selected" : ""}>${m.flag} ${c} · ${m.name}</option>`;
+      }).join("");
+      fromSelect.innerHTML = build(fromCur);
+      toSelect.innerHTML = build(toCur);
+      populateCalcCurrency();
+    }
+    function renderQuickChips() {
+      const big = ["KRW", "JPY", "VND", "IDR"].includes(fromCur);
+      const steps = big
+        ? [{ label: "+1만", val: 10000 }, { label: "+5만", val: 50000 }, { label: "+10만", val: 100000 }, { label: "+100만", val: 1000000 }]
+        : [{ label: "+10", val: 10 }, { label: "+50", val: 50 }, { label: "+100", val: 100 }, { label: "+500", val: 500 }];
+      quickChips.innerHTML = steps.map(s => `<button class="chip-btn" data-add="${s.val}" type="button">${s.label}</button>`).join("");
+    }
+    function getUnitRate(from, to) {
+      return (!rates[from] || !rates[to]) ? 1 : rates[to] / rates[from];
+    }
+    function updateRatePill() {
+      const raw = getUnitRate(fromCur, toCur);
+      const m = getMeta(fromCur);
+      if (m.unit100 && raw < 10) {
+        ratePill.textContent = `100 ${fromCur} = ${formatNum(raw * 100, toCur)} ${toCur}`;
+      } else {
+        const dp = raw < 1 ? 4 : 2;
+        ratePill.textContent = `1 ${fromCur} = ${raw.toLocaleString("ko-KR", { maximumFractionDigits: dp })} ${toCur}`;
+      }
+    }
+    function updateFeeUI() {
+      feePresets.querySelectorAll(".fee-chip").forEach(btn => {
+        btn.classList.toggle("active", Math.abs(parseFloat(btn.dataset.pct) - feePct) < 0.001);
+      });
+      if (feePct > 0) {
+        feeNote.textContent = `기준 환율에 +${feePct}% 수수료를 반영해 계산 중입니다.`;
+        feeAppliedBadge.textContent = `수수료 +${feePct}% 적용`;
+      } else {
+        feeNote.textContent = "현재 매매기준율(수수료 0%)로 계산 중입니다.";
+        feeAppliedBadge.textContent = "";
+      }
+    }
+    function recalculate() {
+      const baseRate = getUnitRate(fromCur, toCur);
+      const mul = 1 + feePct / 100;
+      if (lastEdited === "from") {
+        const val = parseNum(fromInput.value);
+        const res = val * baseRate * mul;
+        toInput.value = val ? formatNum(res, toCur) : "";
+        fromKorean.textContent = formatKoreanUnit(val, fromCur);
+        toKorean.textContent = formatKoreanUnit(res, toCur);
+      } else {
+        const val = parseNum(toInput.value);
+        const res = baseRate ? val / (baseRate * mul) : 0;
+        fromInput.value = val ? formatNum(res, fromCur) : "";
+        fromKorean.textContent = formatKoreanUnit(res, fromCur);
+        toKorean.textContent = formatKoreanUnit(val, toCur);
+      }
+      updateRatePill();
+      document.getElementById("summaryBar").textContent = `${fromInput.value || "0"} ${fromCur} = ${toInput.value || "0"} ${toCur}`;
+      renderMultiList();
+    }
+    function formatInputLive(el) {
+      const raw = el.value;
+      if (!raw) return;
+      const cleaned = raw.replace(/,/g, "").replace(/[^\d.]/g, "");
+      const parts = cleaned.split(".");
+      const intPart = parts[0] ? Number(parts[0]).toLocaleString("ko-KR") : "0";
+      el.value = parts.length > 1 ? `${intPart}.${parts[1].slice(0, 4)}` : intPart;
+    }
+    function renderMultiList() {
+      const q = searchInput.value.trim().toLowerCase();
+      const baseAmount = parseNum(fromInput.value);
+      const mul = 1 + feePct / 100;
+      const favSet = new Set(favs);
+      const allCodes = getSortedCodes().filter(c => c !== fromCur);
+      const filtered = allCodes.filter(c => {
+        if (!q) return favSet.has(c) || PRIORITY_ORDER.slice(0, 13).includes(c);
+        const m = getMeta(c);
+        return c.toLowerCase().includes(q) || m.name.toLowerCase().includes(q);
+      });
+      filtered.sort((a, b) => (favSet.has(a) ? 0 : 1) - (favSet.has(b) ? 0 : 1));
+      multiList.innerHTML = filtered.slice(0, 24).map(code => {
+        const m = getMeta(code);
+        const unitRate = getUnitRate(fromCur, code);
+        const converted = baseAmount * unitRate * mul;
+        const rateStr = m.unit100 && unitRate < 1
+          ? `100 ${fromCur} = ${(unitRate * 100).toFixed(2)} ${code}`
+          : `1 ${fromCur} = ${unitRate < 1 ? unitRate.toFixed(4) : formatNum(unitRate, code)} ${code}`;
+        return `
+          <div class="multi-item ${code === toCur ? "is-target" : ""}" data-code="${code}">
+            <div class="multi-left">
+              <button class="fav-btn ${favSet.has(code) ? "on" : ""}" data-fav="${code}" type="button">★</button>
+              <span class="flag">${m.flag}</span>
+              <div class="cur-meta"><div class="cur-code">${code}</div><div class="cur-name">${m.name}</div></div>
+            </div>
+            <div class="multi-right">
+              <div class="multi-val">${baseAmount ? formatNum(converted, code) : "0"} ${code}</div>
+              <div class="multi-rate">${rateStr}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+    function applyData(ratesMap, updatedLabel) {
+      rates = ratesMap;
+      updatedAtEl.textContent = updatedLabel;
+      populateSelects();
+      renderQuickChips();
+      updateFeeUI();
+      recalculate();
+      renderLens();
+    }
+    async function fetchRates(showMsg = false) {
+      refreshBtn.classList.add("loading");
+      try {
+        const res = await fetch("https://open.er-api.com/v6/latest/USD");
+        const data = await res.json();
+        if (data && data.result === "success" && data.rates) {
+          const ts = data.time_last_update_unix ? new Date(data.time_last_update_unix * 1000) : new Date();
+          const label = "기준: " + ts.toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+          try { localStorage.setItem("fx_rates_cache", JSON.stringify({ rates: data.rates, label, at: Date.now() })); } catch (e) {}
+          applyData(data.rates, label);
+          if (showMsg) showToast("최신 환율을 불러왔어요");
+        }
+      } catch (e) {
+        if (showMsg) showToast("네트워크 연결을 확인해 주세요");
+      } finally {
+        refreshBtn.classList.remove("loading");
+      }
+    }
+
+    fromInput.addEventListener("input", () => {
+      lastEdited = "from"; formatInputLive(fromInput);
+      localStorage.setItem("fx_amount", fromInput.value); recalculate();
+    });
+    toInput.addEventListener("input", () => {
+      lastEdited = "to"; formatInputLive(toInput);
+      recalculate(); localStorage.setItem("fx_amount", fromInput.value);
+    });
+    fromSelect.addEventListener("change", () => {
+      fromCur = fromSelect.value; localStorage.setItem("fx_from", fromCur);
+      lastEdited = "from"; renderQuickChips(); recalculate();
+    });
+    toSelect.addEventListener("change", () => {
+      toCur = toSelect.value; localStorage.setItem("fx_to", toCur);
+      lastEdited = "from"; recalculate();
+    });
+    document.getElementById("swapBtn").addEventListener("click", () => {
+      const p = fromCur; fromCur = toCur; toCur = p;
+      localStorage.setItem("fx_from", fromCur); localStorage.setItem("fx_to", toCur);
+      fromSelect.value = fromCur; toSelect.value = toCur;
+      lastEdited = "from"; renderQuickChips(); recalculate();
+    });
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      fromInput.value = ""; toInput.value = ""; fromKorean.textContent = ""; toKorean.textContent = "";
+      localStorage.setItem("fx_amount", ""); renderMultiList(); fromInput.focus();
+    });
+    quickChips.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-add]");
+      if (!btn) return;
+      const next = parseNum(fromInput.value) + parseFloat(btn.dataset.add);
+      lastEdited = "from"; fromInput.value = next.toLocaleString("ko-KR");
+      localStorage.setItem("fx_amount", fromInput.value); recalculate();
+    });
+    feeToggle.addEventListener("click", () => {
+      const open = feePanel.classList.toggle("open");
+      feeArrow.textContent = open ? "▲" : "▼";
+    });
+    feePresets.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-pct]");
+      if (!btn) return;
+      feePct = parseFloat(btn.dataset.pct) || 0;
+      localStorage.setItem("fx_fee_pct", String(feePct)); updateFeeUI(); recalculate();
+    });
+    searchInput.addEventListener("input", renderMultiList);
+    multiList.addEventListener("click", (e) => {
+      const favBtn = e.target.closest("[data-fav]");
+      if (favBtn) {
+        e.stopPropagation();
+        const code = favBtn.dataset.fav;
+        favs = favs.includes(code) ? favs.filter(c => c !== code) : [...favs, code];
+        localStorage.setItem("fx_favs", JSON.stringify(favs)); renderMultiList(); return;
+      }
+      const item = e.target.closest("[data-code]");
+      if (!item) return;
+      toCur = item.dataset.code; toSelect.value = toCur;
+      localStorage.setItem("fx_to", toCur); lastEdited = "from"; recalculate();
+    });
+    refreshBtn.addEventListener("click", () => fetchRates(true));
+
+    /* ───────── 일반 계산기 ───────── */
+    const tabButtons = Array.from(document.querySelectorAll(".tab"));
+    const panelFx = document.getElementById("panelFx");
+    const panelCalc = document.getElementById("panelCalc");
+    const panelLens = document.getElementById("panelLens");
+    const pageTitleEl = document.getElementById("pageTitle");
+    const calcSubtitleEl = document.getElementById("calcSubtitle");
+    const lensSubtitleEl = document.getElementById("lensSubtitle");
+    const betaLinkEl = document.getElementById("betaLink");
+    const calcExprEl = document.getElementById("calcExpr");
+    const calcLiveEl = document.getElementById("calcLive");
+    const calcKeysEl = document.getElementById("calcKeys");
+    const calcHistoryEl = document.getElementById("calcHistory");
+    const calcApplyCur = document.getElementById("calcApplyCur");
+    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+    const CALC_PREC = { "+": 1, "-": 1, "*": 2, "/": 2 };
+    const CALC_OPS = ["+", "−", "×", "÷"];
+
+    let currentTab = (() => {
+      const h = String(location.hash || "").replace("#", "");
+      if (h === "calc" || h === "fx") return h;
+      return "lens";
+    })();
+    let calcExprRaw = "";
+    let calcAns = null;
+    let calcJustEvaluated = false;
+    let calcHistory = (() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem("fx_calc_history") || "[]");
+        return Array.isArray(saved)
+          ? saved.filter(x => x && typeof x.result === "number" && Number.isFinite(x.result)).slice(0, 12)
+          : [];
+      } catch (e) { return []; }
+    })();
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    }
+
+    function populateCalcCurrency() {
+      if (!calcApplyCur) return;
+      const prev = calcApplyCur.value || localStorage.getItem("fx_calc_cur") || "KRW";
+      calcApplyCur.innerHTML = getSortedCodes().map(c => {
+        const m = getMeta(c);
+        return `<option value="${c}" ${c === prev ? "selected" : ""}>${m.flag} ${c} · ${m.name}</option>`;
+      }).join("");
+      if (!calcApplyCur.value) calcApplyCur.value = "KRW";
+    }
+
+    const TAB_META = {
+      fx: { title: "💱 실시간 환율 계산기", doc: "실시간 환율 계산기 — 까비 계산기" },
+      calc: { title: "🧮 일반 계산기", doc: "일반 계산기 — 까비 계산기" },
+      lens: { title: "👓 렌즈 견적 & 시야 체험", doc: "까비 렌즈 가이드 — 누진 다초점 시야·견적" }
+    };
+
+    function switchTab(tab) {
+      currentTab = (tab === "calc" || tab === "fx") ? tab : "lens";
+      try { localStorage.setItem("lens_tab", currentTab); } catch (e) {}
+      const isFx = currentTab === "fx";
+      const isCalc = currentTab === "calc";
+      const isLens = currentTab === "lens";
+      tabButtons.forEach(btn => {
+        const on = btn.dataset.tab === currentTab;
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      panelFx.hidden = !isFx;
+      panelCalc.hidden = !isCalc;
+      panelLens.hidden = !isLens;
+      pageTitleEl.textContent = TAB_META[currentTab].title;
+      document.title = TAB_META[currentTab].doc;
+      updatedAtEl.hidden = !isFx;
+      calcSubtitleEl.hidden = !isCalc;
+      lensSubtitleEl.hidden = !isLens;
+      refreshBtn.hidden = !isFx;
+      if (betaLinkEl) betaLinkEl.hidden = !isLens;
+      if (isFx) recalculate(); else if (isCalc) renderCalc(); else renderLens();
+      if (window.history && history.replaceState) {
+        history.replaceState(null, "", location.pathname + location.search + (isLens ? "" : "#" + currentTab));
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function formatExprDisplay(raw) {
+      return String(raw).replace(/\d+(?:\.\d*)?/g, (m) => {
+        const parts = m.split(".");
+        const intPart = parts[0] ? Number(parts[0]).toLocaleString("ko-KR") : "0";
+        return parts.length > 1 ? intPart + "." + parts[1] : intPart;
+      });
+    }
+
+    function formatCalcNumber(num) {
+      if (!Number.isFinite(num)) return "0";
+      const rounded = Math.abs(num) < 1e10 ? Math.round(num * 1e8) / 1e8 : num;
+      const abs = Math.abs(rounded);
+      if (abs !== 0 && (abs < 1e-6 || abs >= 1e15)) {
+        return rounded.toExponential(4).replace(/\.?0+e/, "e");
+      }
+      return rounded.toLocaleString("ko-KR", { maximumFractionDigits: 8 });
+    }
+
+    function plainNumber(num) {
+      if (!Number.isFinite(num)) return null;
+      const rounded = Math.abs(num) < 1e10 ? Math.round(num * 1e8) / 1e8 : num;
+      if (Math.abs(rounded) >= 1e15) return null;
+      return String(rounded);
+    }
+
+    function balanceParens(raw) {
+      let open = 0;
+      for (const ch of raw) {
+        if (ch === "(") open++;
+        else if (ch === ")") open--;
+      }
+      return open > 0 ? raw + ")".repeat(open) : raw;
+    }
+
+    function tokenizeCalc(s) {
+      const tokens = [];
+      let i = 0;
+      while (i < s.length) {
+        const ch = s[i];
+        if ((ch >= "0" && ch <= "9") || ch === ".") {
+          let j = i;
+          while (j < s.length && ((s[j] >= "0" && s[j] <= "9") || s[j] === ".")) j++;
+          const rawNum = s.slice(i, j);
+          if ((rawNum.match(/\./g) || []).length > 1) throw new Error("invalid");
+          const num = parseFloat(rawNum);
+          if (!Number.isFinite(num)) throw new Error("invalid");
+          let value = num;
+          i = j;
+          while (s[i] === "%") { value /= 100; i++; }
+          tokens.push({ type: "num", value });
+        } else if ("+-*/".includes(ch)) {
+          const prev = tokens[tokens.length - 1];
+          const unaryOk = !prev || prev.type === "op" || prev.type === "lp";
+          if (unaryOk && (ch === "-" || ch === "+")) tokens.push({ type: "unary", value: ch });
+          else if (unaryOk) throw new Error("invalid");
+          else tokens.push({ type: "op", value: ch });
+          i++;
+        } else if (ch === "(") {
+          tokens.push({ type: "lp" });
+          i++;
+        } else if (ch === ")") {
+          tokens.push({ type: "rp" });
+          i++;
+        } else {
+          throw new Error("invalid");
+        }
+      }
+      return tokens;
+    }
+
+    function evaluateCalc(raw) {
+      try {
+        const s = String(raw)
+          .replace(/×/g, "*").replace(/÷/g, "/").replace(/[−–—]/g, "-")
+          .replace(/,/g, "").replace(/\s+/g, "");
+        if (!s) return { ok: false };
+        const tokens = tokenizeCalc(s);
+        const out = [];
+        const stack = [];
+        for (const tk of tokens) {
+          if (tk.type === "num") {
+            out.push(tk);
+          } else if (tk.type === "unary") {
+            stack.push(tk);
+          } else if (tk.type === "op") {
+            const curPrec = CALC_PREC[tk.value];
+            while (stack.length) {
+              const top = stack[stack.length - 1];
+              if (top.type !== "op" && top.type !== "unary") break;
+              const topPrec = top.type === "unary" ? 3 : CALC_PREC[top.value];
+              if (topPrec > curPrec || (topPrec === curPrec && top.type === "op")) out.push(stack.pop());
+              else break;
+            }
+            stack.push(tk);
+          } else if (tk.type === "lp") {
+            stack.push(tk);
+          } else if (tk.type === "rp") {
+            let found = false;
+            while (stack.length) {
+              const top = stack.pop();
+              if (top.type === "lp") { found = true; break; }
+              out.push(top);
+            }
+            if (!found) throw new Error("invalid");
+          }
+        }
+        while (stack.length) {
+          const top = stack.pop();
+          if (top.type === "lp") throw new Error("invalid");
+          out.push(top);
+        }
+
+        const st = [];
+        for (const tk of out) {
+          if (tk.type === "num") { st.push(tk.value); continue; }
+          if (tk.type === "unary") {
+            if (!st.length) throw new Error("invalid");
+            const a = st.pop();
+            st.push(tk.value === "-" ? -a : a);
+            continue;
+          }
+          if (st.length < 2) throw new Error("invalid");
+          const b = st.pop();
+          const a = st.pop();
+          if (tk.value === "+") st.push(a + b);
+          else if (tk.value === "-") st.push(a - b);
+          else if (tk.value === "*") st.push(a * b);
+          else {
+            if (b === 0) return { ok: false, err: "div0" };
+            st.push(a / b);
+          }
+        }
+        if (st.length !== 1) return { ok: false };
+        const v = st[0];
+        if (!Number.isFinite(v)) return { ok: false };
+        const rounded = Math.abs(v) < 1e10 ? Math.round(v * 1e8) / 1e8 : v;
+        return { ok: true, value: rounded };
+      } catch (e) {
+        return { ok: false };
+      }
+    }
+
+    function currentSegment(raw) {
+      const m = String(raw).match(/[\d.]*%?$/);
+      return m ? m[0] : "";
+    }
+
+    function renderCalc() {
+      const exprText = calcJustEvaluated && calcAns !== null
+        ? formatCalcNumber(calcAns)
+        : (calcExprRaw ? formatExprDisplay(calcExprRaw) : "0");
+      calcExprEl.textContent = exprText;
+      calcExprEl.scrollLeft = calcExprEl.scrollWidth;
+      let live = "";
+      if (!calcJustEvaluated && /[+−×÷%()]/.test(calcExprRaw)) {
+        const res = evaluateCalc(balanceParens(calcExprRaw));
+        if (res.ok) live = "= " + formatCalcNumber(res.value);
+      }
+      calcLiveEl.textContent = live;
+    }
+
+    function renderCalcHistory() {
+      if (!calcHistoryEl) return;
+      if (!calcHistory.length) {
+        calcHistoryEl.innerHTML = '<div class="hist-empty">아직 계산 이력이 없어요.<br>= 를 누르면 여기에 쌓여요.</div>';
+        return;
+      }
+      calcHistoryEl.innerHTML = calcHistory.map((h, i) => `
+        <button class="hist-item" data-hist="${i}" type="button">
+          <span class="hist-expr">${escapeHtml(h.expr)}</span>
+          <span class="hist-result">${escapeHtml(formatCalcNumber(h.result))}</span>
+        </button>
+      `).join("");
+    }
+
+    function pushCalcHistory(exprRaw, value) {
+      const item = { expr: formatExprDisplay(exprRaw), result: value };
+      if (calcHistory[0] && calcHistory[0].expr === item.expr) calcHistory[0] = item;
+      else calcHistory.unshift(item);
+      calcHistory = calcHistory.slice(0, 12);
+      try { localStorage.setItem("fx_calc_history", JSON.stringify(calcHistory)); } catch (e) {}
+      renderCalcHistory();
+    }
+
+    function currentCalcValue() {
+      if (calcJustEvaluated && calcAns !== null) return calcAns;
+      if (!calcExprRaw) return null;
+      const res = evaluateCalc(balanceParens(calcExprRaw));
+      return res.ok ? res.value : null;
+    }
+
+    function applyCalcToFx(target) {
+      const v = currentCalcValue();
+      if (v === null) { showToast("먼저 계산을 해 주세요"); return; }
+      const plain = plainNumber(v);
+      if (plain === null) { showToast("이 금액은 환율 계산기에 적용할 수 없어요"); return; }
+      const code = (calcApplyCur && calcApplyCur.value) || "KRW";
+      const text = Number(plain).toLocaleString("ko-KR", { maximumFractionDigits: 8 });
+      if (target === "to") {
+        toCur = code;
+        toSelect.value = code;
+        try { localStorage.setItem("fx_to", code); } catch (e) {}
+        toInput.value = text;
+        lastEdited = "to";
+      } else {
+        fromCur = code;
+        fromSelect.value = code;
+        try { localStorage.setItem("fx_from", code); } catch (e) {}
+        fromInput.value = text;
+        lastEdited = "from";
+        try { localStorage.setItem("fx_amount", text); } catch (e) {}
+      }
+      renderQuickChips();
+      recalculate();
+      switchTab("fx");
+      showToast(`${text} ${code} 적용했어요`);
+    }
+
+    function calcKey(kind, val) {
+      const last = calcExprRaw.slice(-1);
+      if (kind === "ac") {
+        calcExprRaw = "";
+        calcAns = null;
+        calcJustEvaluated = false;
+        renderCalc();
+        return;
+      }
+      if (kind === "back") {
+        if (calcJustEvaluated) {
+          calcExprRaw = "";
+          calcAns = null;
+          calcJustEvaluated = false;
+        } else {
+          calcExprRaw = calcExprRaw.slice(0, -1);
+        }
+        renderCalc();
+        return;
+      }
+      if (kind === "eq") {
+        if (calcJustEvaluated || !calcExprRaw) { renderCalc(); return; }
+        const trimmed = calcExprRaw.replace(/[+−×÷*/]+$/, "");
+        if (!trimmed) { renderCalc(); return; }
+        const target = balanceParens(trimmed);
+        const res = evaluateCalc(target);
+        if (!res.ok) {
+          showToast(res.err === "div0" ? "0으로는 나눌 수 없어요" : "계산식을 확인해 주세요");
+          return;
+        }
+        calcExprRaw = target;
+        calcAns = res.value;
+        calcJustEvaluated = true;
+        pushCalcHistory(target, res.value);
+        renderCalc();
+        return;
+      }
+      if (kind === "op") {
+        if (calcJustEvaluated) {
+          calcExprRaw = (calcAns !== null ? (plainNumber(calcAns) || "0") : "0") + val;
+          calcAns = null;
+          calcJustEvaluated = false;
+          renderCalc();
+          return;
+        }
+        if (!calcExprRaw) {
+          if (val === "−") calcExprRaw = "−";
+          renderCalc();
+          return;
+        }
+        if (CALC_OPS.includes(last)) {
+          if (calcExprRaw.length === 1 && last === "−") {
+            if (val !== "−") calcExprRaw = val;
+          } else {
+            calcExprRaw = calcExprRaw.slice(0, -1) + val;
+          }
+          renderCalc();
+          return;
+        }
+        if (last === "(") {
+          if (val === "−") calcExprRaw += val;
+          renderCalc();
+          return;
+        }
+        calcExprRaw += val;
+        renderCalc();
+        return;
+      }
+      if (kind === "num") {
+        if (calcJustEvaluated) {
+          calcExprRaw = "";
+          calcAns = null;
+          calcJustEvaluated = false;
+        }
+        if (last === "%") { calcExprRaw += "×" + val; renderCalc(); return; }
+        const seg = currentSegment(calcExprRaw);
+        if (seg === "0") calcExprRaw = calcExprRaw.slice(0, -1) + val;
+        else calcExprRaw += val;
+        renderCalc();
+        return;
+      }
+      if (kind === "dot") {
+        if (calcJustEvaluated) {
+          calcExprRaw = "";
+          calcAns = null;
+          calcJustEvaluated = false;
+        }
+        const seg = currentSegment(calcExprRaw);
+        if (seg.includes(".")) { renderCalc(); return; }
+        if (seg.endsWith("%")) calcExprRaw += "×0.";
+        else if (!seg) calcExprRaw += "0.";
+        else calcExprRaw += ".";
+        renderCalc();
+        return;
+      }
+      if (kind === "pct") {
+        if (calcJustEvaluated) {
+          calcExprRaw = "";
+          calcAns = null;
+          calcJustEvaluated = false;
+        }
+        const seg = currentSegment(calcExprRaw);
+        if (!seg || seg.includes("%") || seg === ".") { renderCalc(); return; }
+        calcExprRaw += "%";
+        renderCalc();
+        return;
+      }
+      if (kind === "paren") {
+        if (calcJustEvaluated) {
+          calcExprRaw = "";
+          calcAns = null;
+          calcJustEvaluated = false;
+        }
+        const opens = (calcExprRaw.match(/\(/g) || []).length;
+        const closes = (calcExprRaw.match(/\)/g) || []).length;
+        if (!calcExprRaw) calcExprRaw = "(";
+        else if (CALC_OPS.includes(last) || last === "(") calcExprRaw += "(";
+        else if (opens - closes > 0) calcExprRaw += ")";
+        else calcExprRaw += "×(";
+        renderCalc();
+        return;
+      }
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    calcKeysEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-k]");
+      if (!btn) return;
+      calcKey(btn.dataset.k, btn.dataset.v);
+    });
+    calcApplyCur.addEventListener("change", () => {
+      try { localStorage.setItem("fx_calc_cur", calcApplyCur.value); } catch (e) {}
+    });
+    document.getElementById("applyFromBtn").addEventListener("click", () => applyCalcToFx("from"));
+    document.getElementById("applyToBtn").addEventListener("click", () => applyCalcToFx("to"));
+    clearHistoryBtn.addEventListener("click", () => {
+      calcHistory = [];
+      try { localStorage.removeItem("fx_calc_history"); } catch (e) {}
+      renderCalcHistory();
+      showToast("계산 이력을 지웠어요");
+    });
+    calcHistoryEl.addEventListener("click", (e) => {
+      const item = e.target.closest("[data-hist]");
+      if (!item) return;
+      const h = calcHistory[Number(item.dataset.hist)];
+      if (!h) return;
+      calcExprRaw = "";
+      calcAns = h.result;
+      calcJustEvaluated = true;
+      renderCalc();
+      showToast("계산 결과를 불러왔어요");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (currentTab !== "calc") return;
+      const el = e.target;
+      const tag = (el && el.tagName) || "";
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || (el && el.isContentEditable)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = e.key;
+      if (/^[0-9]$/.test(k)) { e.preventDefault(); calcKey("num", k); }
+      else if (k === "." || k === ",") { e.preventDefault(); calcKey("dot"); }
+      else if (k === "+") { e.preventDefault(); calcKey("op", "+"); }
+      else if (k === "-") { e.preventDefault(); calcKey("op", "−"); }
+      else if (k === "*" || k === "x" || k === "X") { e.preventDefault(); calcKey("op", "×"); }
+      else if (k === "/") { e.preventDefault(); calcKey("op", "÷"); }
+      else if (k === "%") { e.preventDefault(); calcKey("pct"); }
+      else if (k === "(" || k === ")") {
+        e.preventDefault();
+        if (calcJustEvaluated) { calcExprRaw = ""; calcAns = null; calcJustEvaluated = false; }
+        calcExprRaw += k;
+        renderCalc();
+      }
+      else if (k === "Enter" || k === "=") { e.preventDefault(); calcKey("eq"); }
+      else if (k === "Backspace" || k === "Delete") { e.preventDefault(); calcKey("back"); }
+      else if (k === "Escape") { e.preventDefault(); calcKey("ac"); }
+    });
+
+    /* ───────── 👓 렌즈 견적 ───────── */
+    const LENS_INDEXES = ["1.56", "1.6", "1.67"];
+    const LENS_GRADES = ["GRADE4", "GRADE5", "GRADE6", "GRADE7"];
+    const LENS_PRICES = {
+      "1.56": { GRADE4: 200000, GRADE5: 300000, GRADE6: 400000, GRADE7: 600000 },
+      "1.6":  { GRADE4: 280000, GRADE5: 400000, GRADE6: 500000, GRADE7: 700000 },
+      "1.67": { GRADE4: 350000, GRADE5: 500000, GRADE6: 600000, GRADE7: 800000 }
+    };
+    const LENS_OPTIONS = {
+      transitions: { name: "Transitions", ko: "변색", price: 200000 },
+      color: { name: "Color", ko: "컬러", price: 30000 }
+    };
+    const LENS_FX_CODES = ["USD", "SGD", "JPY", "CNY", "EUR", "TWD", "HKD"];
+
+    const LENS_CATALOG = [
+      {
+        grade: 1, scores: [3, 2, 3, 2],
+        advantage: "Basic Distortion Control Tech",
+        recommended: "Person looking for reasonable price",
+        pros: ["가장 낮은 가격대 — 부담 없이 시작", "기본 왜곡 제어 기술 적용"],
+        cons: ["중간거리 시야 2/5 — 실내·모니터 등 중간거리가 가장 좁음", "왜곡 제어 2/5 — 주변부 왜곡이 커서 적응이 필요한 편"]
+      },
+      {
+        grade: 2, scores: [4, 3, 4, 3],
+        advantage: "Decent range of Distance View / Reasonable Price",
+        recommended: "Person looking for reasonable price",
+        pros: ["거리 시야 4/5 — 먼 곳이 한결 편해짐", "가격과 성능의 균형이 좋은 편"],
+        cons: ["중간거리 3/5 — 컴퓨터·실내 작업엔 다소 좁음", "왜곡 제어 3/5 — 주변부 왜곡이 남아 있음"]
+      },
+      {
+        grade: 3, scores: [4, 4, 5, 4],
+        advantage: "Wide range of Distance View",
+        recommended: "Person looking for reasonable price",
+        pros: ["거리 시야 4/5 · 근거리 5/5 — 일상 사용에 편안", "중간거리도 4/5로 고른 편"],
+        cons: ["Grade 4와 성능 점수는 같지만 '중간거리 확장' 기술은 없음", "왜곡 제어 4/5 — 고도수·민감한 눈엔 Grade 5가 유리"]
+      },
+      {
+        grade: 4, scores: [4, 4, 5, 4],
+        advantage: "Extended Intermediate View",
+        recommended: "Actively Moving Eyes",
+        pros: ["중간거리 시야 확장 — 매장 응대·모니터 작업에 유리", "눈을 많이 움직이며 일하는 분께 적합", "Grade 5~7보다 가격대가 낮음"],
+        cons: ["고도수·민감한 눈은 Grade 5 이상이 유리", "왜곡 제어 4/5 — Grade 5의 5/5보다 한 단계 낮음"]
+      },
+      {
+        grade: 5, scores: [4, 4, 5, 5],
+        advantage: "Minimized Distortion Wide & Soft Tech",
+        recommended: "High Prescripted · Sensitive Eyes · Early Adaptation",
+        pros: ["왜곡 제어 5/5 — 주변부 왜곡 최소화", "부드러운 적응 — 첫 다초점·민감한 눈에 추천", "고도수(High Prescription)에도 안정적"],
+        cons: ["양안 최적화·최대 시야 범위는 Grade 7이 더 높음", "Grade 4보다 가격이 높음"]
+      },
+      {
+        grade: 6, scores: [4.5, 5, 4.5, 4],
+        advantage: "Softer Transition with Less Distortion (For High Prescripted)",
+        recommended: "OVER ADD +2.00 · Comfy Use · Failed Experience · Multi Tasker",
+        pros: ["중간거리 시야 5/5 — 가장 넓은 중간 시야", "OVER ADD +2.00 이상 고도수에서도 부드러운 전환·적은 왜곡", "다초점 실패 경험·멀티태스킹 사용자에 추천"],
+        cons: ["왜곡 제어 4/5 — Grade 5·7보다 주변부 왜곡이 조금 남음", "가격대가 높은 편"]
+      },
+      {
+        grade: 7, scores: [5, 5, 5, 5],
+        advantage: "Harmonized Vision Control / Binocular Optimization",
+        recommended: "Two Different Eyes · Widest View Range · Leisure Sport · Least Distortion · Ultimate Version",
+        pros: ["전 항목 5/5 — 가장 넓고 균형 잡힌 시야", "양안 최적화 — 두 눈 도수가 다른 경우에 유리", "스포츠·레저, 최소 왜곡이 필요한 최고급형"],
+        cons: ["가격대가 가장 높음"]
+      }
+    ];
+
+    /* 등급별 시야 시뮬레이션 값 — width: 선명 구간 폭(%), blur: 주변부 흐림(px), tint: 주변부 어둡기 */
+    const LENS_VIEW = {
+      1: { width: 34, blur: 9.0, tint: 0.64, distortion: "높음", note: "선명한 구간이 좁아 먼 곳·가까운 곳을 볼 때 고개를 크게 움직여야 해요." },
+      2: { width: 45, blur: 7.3, tint: 0.55, distortion: "높음", note: "먼 곳은 편해지지만 가운데 선명 구간은 아직 좁은 편이에요." },
+      3: { width: 56, blur: 5.8, tint: 0.46, distortion: "보통", note: "일상 사용은 충분하지만 중간거리 확장 기술은 없어요." },
+      4: { width: 66, blur: 4.4, tint: 0.36, distortion: "보통", note: "매장 응대·모니터 보기 같은 중간거리가 넓어져요." },
+      5: { width: 75, blur: 3.1, tint: 0.27, distortion: "낮음", note: "왜곡이 크게 줄어 첫 누진·민감한 눈도 편해요." },
+      6: { width: 84, blur: 1.9, tint: 0.17, distortion: "매우 낮음", note: "고도수에서도 양옆이 덜 흐리고 중간거리가 가장 넓어요." },
+      7: { width: 93, blur: 0.8, tint: 0.08, distortion: "최소", note: "어느 거리든 고개를 거의 움직이지 않아도 또렷해요." }
+    };
+
+    const lensPriceTable = document.getElementById("lensPriceTable");
+    const lensPriceBody = document.getElementById("lensPriceBody");
+    const lensOptionsEl = document.getElementById("lensOptions");
+    const lensExtraInput = document.getElementById("lensExtra");
+    const lensExtraClear = document.getElementById("lensExtraClear");
+    const lensSummaryEl = document.getElementById("lensSummary");
+    const lensTotalEl = document.getElementById("lensTotal");
+    const lensBreakdownWrap = document.getElementById("lensBreakdownWrap");
+    const lensBreakdownEl = document.getElementById("lensBreakdown");
+    const lensFxPreviewEl = document.getElementById("lensFxPreview");
+    const lensFxNoteEl = document.getElementById("lensFxNote");
+    const lensApplyBtn = document.getElementById("lensApplyBtn");
+    const lensResetBtn = document.getElementById("lensResetBtn");
+
+    const rangeLensEl = document.getElementById("rangeLens");
+    const rangeBlurLEl = document.getElementById("rangeBlurL");
+    const rangeBlurREl = document.getElementById("rangeBlurR");
+    const rangeEdgeLEl = document.getElementById("rangeEdgeL");
+    const rangeEdgeREl = document.getElementById("rangeEdgeR");
+    const rangeHgEl = document.getElementById("rangeHg");
+    const lensBadgeEl = document.getElementById("lensBadge");
+    const rangeWidthValEl = document.getElementById("rangeWidthVal");
+    const rangeWidthSubEl = document.getElementById("rangeWidthSub");
+    const rangeDistortValEl = document.getElementById("rangeDistortVal");
+    const rangeMeterEl = document.getElementById("rangeMeter");
+    const rangeNoteEl = document.getElementById("rangeNote");
+    const viewerGradeBadgeEl = document.getElementById("viewerGradeBadge");
+    const gradeStepsEl = document.getElementById("gradeSteps");
+    const gradePrevBtn = document.getElementById("gradePrev");
+    const gradeNextBtn = document.getElementById("gradeNext");
+    const gradeApplyBtn = document.getElementById("gradeApplyBtn");
+    const gradeApplyTip = document.getElementById("gradeApplyTip");
+    const gradeDetailEl = document.getElementById("gradeDetail");
+    const gradeCompareEl = document.getElementById("gradeCompare");
+    const viewerExpandBtn = document.getElementById("viewerExpandBtn");
+    const viewerModal = document.getElementById("viewerModal");
+    const viewerModalBody = document.getElementById("viewerModalBody");
+    const viewerModalClose = document.getElementById("viewerModalClose");
+    const modalGradeLabel = document.getElementById("modalGradeLabel");
+    const gradeNavEl = document.getElementById("gradeNav");
+    const viewerBlockEl = document.querySelector("#lensViewerCard .range-viewer");
+
+    let lensSel = { index: "1.6", grade: null, view: 4, scene: "daily", transitions: false, color: false, extra: 0 };
+    (function restoreLensSel() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("lens_sel") || "null");
+        if (!saved || typeof saved !== "object") return;
+        if (LENS_INDEXES.includes(saved.index)) lensSel.index = saved.index;
+        if (LENS_GRADES.includes(saved.grade)) lensSel.grade = saved.grade;
+        const savedView = Number(saved.view);
+        if (Number.isFinite(savedView) && savedView >= 1 && savedView <= 7) lensSel.view = Math.round(savedView);
+        if (lensSel.grade) lensSel.view = Number(lensSel.grade.replace("GRADE", ""));
+        lensSel.transitions = saved.transitions === true;
+        lensSel.color = saved.color === true;
+        lensSel.scene = saved.scene === "drive" ? "drive" : "daily";
+        const extra = Number(saved.extra);
+        lensSel.extra = Number.isFinite(extra) && extra > 0 ? Math.round(extra) : 0;
+      } catch (e) {}
+    })();
+
+    function persistLensSel() {
+      try { localStorage.setItem("lens_sel", JSON.stringify(lensSel)); } catch (e) {}
+    }
+    function lensBasePrice() {
+      if (!lensSel.grade) return 0;
+      return (LENS_PRICES[lensSel.index] || {})[lensSel.grade] || 0;
+    }
+    function lensOptionsPrice() {
+      let sum = 0;
+      if (lensSel.transitions) sum += LENS_OPTIONS.transitions.price;
+      if (lensSel.color) sum += LENS_OPTIONS.color.price;
+      return sum;
+    }
+    function lensTotalPrice() { return lensBasePrice() + lensOptionsPrice() + (lensSel.extra || 0); }
+    function lensGradeLabel() { return lensSel.grade ? `Grade ${lensSel.grade.replace("GRADE", "")}` : ""; }
+
+    function buildLensTable() {
+      lensPriceBody.innerHTML = LENS_INDEXES.map(idx => `
+        <tr>
+          <th class="row-head">${idx}</th>
+          ${LENS_GRADES.map(g => `<td><button class="price-cell" type="button" data-index="${idx}" data-grade="${g}" aria-pressed="false">${LENS_PRICES[idx][g].toLocaleString("ko-KR")}</button></td>`).join("")}
+        </tr>
+      `).join("");
+    }
+
+    function lensScoreRow(label, val) {
+      const pct = (Math.max(0, Math.min(5, val)) / 5) * 100;
+      const shown = Number.isInteger(val) ? String(val) : val.toFixed(1);
+      return `<div>
+        <div class="score-label"><span>${label}</span><b>${shown}/5</b></div>
+        <div class="score-bar"><div class="score-fill" style="width:${pct}%"></div></div>
+      </div>`;
+    }
+
+    function currentViewGrade() {
+      const g = Number(lensSel.view);
+      return Number.isFinite(g) ? Math.min(7, Math.max(1, Math.round(g))) : 4;
+    }
+
+    /* 실사 장면별 거리 값과 구역별 시야 폭 비율 (누진대는 중간거리가 가장 좁음) */
+    const SCENES = {
+      daily: { zones: ["5m+", "60cm", "40cm"] },
+      drive: { zones: ["50m+", "70cm", "50cm"] }
+    };
+    const ZONE_DEFS = [
+      { id: "zoneFar", factor: 1.0 },
+      { id: "zoneMid", factor: 0.6 },
+      { id: "zoneNear", factor: 0.74 }
+    ];
+
+    function currentScene() {
+      return lensSel.scene === "drive" ? "drive" : "daily";
+    }
+
+    function renderScene() {
+      const scene = currentScene();
+      const shotDaily = document.getElementById("shotDaily");
+      const shotDrive = document.getElementById("shotDrive");
+      if (shotDaily) shotDaily.classList.toggle("on", scene === "daily");
+      if (shotDrive) shotDrive.classList.toggle("on", scene === "drive");
+      document.querySelectorAll(".scene-btn").forEach(btn => {
+        const on = btn.dataset.scene === scene;
+        btn.classList.toggle("on", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      const dist = SCENES[scene].zones;
+      ZONE_DEFS.forEach((z, i) => {
+        const row = document.getElementById(z.id);
+        const tag = row && row.querySelector(".zone-tag i");
+        if (tag) tag.textContent = dist[i];
+      });
+      rangeLensEl.setAttribute("data-scene", scene);
+    }
+
+    function renderLensViewer() {
+      const g = currentViewGrade();
+      const v = LENS_VIEW[g];
+      const side = (100 - v.width) / 2;
+      const blurScale = viewerModal && !viewerModal.hidden ? 1.8 : 1;
+      const blurCss = `blur(${(v.blur * blurScale).toFixed(1)}px) saturate(0.72)`;
+
+      [rangeBlurLEl, rangeBlurREl].forEach(el => {
+        el.style.width = side + "%";
+        el.style.backgroundColor = `rgba(15, 23, 42, ${v.tint})`;
+        el.style.backdropFilter = blurCss;
+        el.style.webkitBackdropFilter = blurCss;
+      });
+      rangeHgEl.style.width = (v.width * 0.95) + "%";
+      rangeHgEl.style.left = (50 - v.width * 0.475) + "%";
+      rangeEdgeLEl.style.left = (50 - v.width / 2) + "%";
+      rangeEdgeREl.style.left = (50 + v.width / 2) + "%";
+      ZONE_DEFS.forEach(z => {
+        const row = document.getElementById(z.id);
+        const line = row && row.querySelector(".zone-line");
+        if (line) line.style.width = Math.max(14, v.width * z.factor).toFixed(1) + "%";
+      });
+      if (lensBadgeEl) lensBadgeEl.innerHTML = `Grade ${g} · 선명 구간 <b>${v.width}%</b>`;
+      renderScene();
+
+      rangeWidthValEl.textContent = `${v.width}%`;
+      rangeWidthSubEl.textContent = `G1 ${LENS_VIEW[1].width}% → G7 ${LENS_VIEW[7].width}%`;
+      rangeDistortValEl.textContent = v.distortion;
+      rangeNoteEl.textContent = v.note;
+      viewerGradeBadgeEl.textContent = `Grade ${g}`;
+      modalGradeLabel.textContent = `Grade ${g}`;
+
+      Array.from(rangeMeterEl.children).forEach((bar, i) => {
+        bar.classList.toggle("on", i < g);
+      });
+      gradeStepsEl.querySelectorAll(".gstep").forEach(btn => {
+        const on = Number(btn.dataset.g) === g;
+        btn.classList.toggle("on", on);
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      gradePrevBtn.disabled = g <= 1;
+      gradeNextBtn.disabled = g >= 7;
+
+      const canApply = LENS_GRADES.includes("GRADE" + g);
+      gradeApplyBtn.disabled = !canApply;
+      gradeApplyBtn.textContent = canApply
+        ? `이 등급(Grade ${g}) 가격표에 적용`
+        : "Grade 1~3은 참고용 · 가격표 없음";
+      gradeApplyTip.textContent = canApply
+        ? "누르면 위 가격표에서 이 등급이 바로 선택돼요."
+        : "Grade 1~3은 가격표에 없는 참고 등급이에요.";
+
+      gradeCompareEl.querySelectorAll(".cmp-row[data-grade]").forEach(row => {
+        row.classList.toggle("on", Number(row.dataset.grade) === g);
+      });
+    }
+
+    function renderGradeDetail() {
+      const g = currentViewGrade();
+      const item = LENS_CATALOG.find(x => x.grade === g) || LENS_CATALOG[3];
+      const code = "GRADE" + item.grade;
+      const priceRow = LENS_GRADES.includes(code)
+        ? `<div class="grade-price">${LENS_INDEXES.map(idx => `<span>${idx} <b>${LENS_PRICES[idx][code].toLocaleString("ko-KR")}원</b></span>`).join("")}</div>`
+        : `<div class="grade-price ref">가격표에는 Grade 4~7만 있어요 (참고용 등급)</div>`;
+      gradeDetailEl.innerHTML = `<div class="grade-card current">
+        <div class="grade-head">
+          <span class="grade-name">Grade ${item.grade}</span>
+          <span class="grade-tag">현재 등급</span>
+        </div>
+        <div class="scores">
+          ${lensScoreRow("Distance", item.scores[0])}
+          ${lensScoreRow("Intermediate", item.scores[1])}
+          ${lensScoreRow("Near", item.scores[2])}
+          ${lensScoreRow("Distortion Control", item.scores[3])}
+        </div>
+        <div class="grade-line"><span class="k">Advantage</span>${escapeHtml(item.advantage)}</div>
+        <div class="grade-line"><span class="k">Recommended Patient</span>${escapeHtml(item.recommended)}</div>
+        ${priceRow}
+        <div class="pros-block">
+          <div class="pros-title pro">장점</div>
+          <ul class="pros pro">${item.pros.map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
+        </div>
+        <div class="pros-block">
+          <div class="pros-title con">아쉬운 점</div>
+          <ul class="pros con">${item.cons.map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
+        </div>
+      </div>`;
+    }
+
+    function buildLensCompare() {
+      gradeCompareEl.innerHTML = `<div class="cmp-row cmp-head"><span>G</span><span>D·I·N·왜곡</span><span>Advantage</span></div>` +
+        LENS_CATALOG.map(item => `<button class="cmp-row" type="button" data-grade="${item.grade}">
+          <span class="cmp-g">G${item.grade}</span>
+          <span class="cmp-scores">${item.scores.map(s => `<i>${Number.isInteger(s) ? s : s.toFixed(1)}</i>`).join("")}</span>
+          <span class="cmp-adv">${escapeHtml(item.advantage)}</span>
+        </button>`).join("");
+    }
+
+    function renderLensFx(total) {
+      if (!total || !rates.KRW) {
+        lensFxPreviewEl.innerHTML = '<span class="fx-empty">렌즈를 선택하면 주요 외화로 환산해 드려요.</span>';
+        lensFxNoteEl.textContent = "";
+        return;
+      }
+      const usdAmount = total / rates.KRW;
+      lensFxPreviewEl.innerHTML = LENS_FX_CODES.filter(c => rates[c]).map(c => {
+        const m = getMeta(c);
+        return `<span class="fx-chip">${m.flag} <b>${formatNum(usdAmount * rates[c], c)}</b> ${c}</span>`;
+      }).join("");
+      lensFxNoteEl.textContent = `기준: 1 USD = ${formatNum(rates.KRW, "KRW")} KRW (매매기준율)`;
+    }
+
+    function renderLens() {
+      lensPriceBody.querySelectorAll(".price-cell").forEach(cell => {
+        const on = !!lensSel.grade && cell.dataset.index === lensSel.index && cell.dataset.grade === lensSel.grade;
+        cell.classList.toggle("selected", on);
+        cell.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      lensOptionsEl.querySelectorAll("[data-opt]").forEach(btn => {
+        const on = !!lensSel[btn.dataset.opt];
+        btn.classList.toggle("on", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      const extraText = lensSel.extra > 0 ? lensSel.extra.toLocaleString("ko-KR") : "";
+      if (document.activeElement !== lensExtraInput && lensExtraInput.value !== extraText) {
+        lensExtraInput.value = extraText;
+      }
+      renderLensViewer();
+      renderGradeDetail();
+
+      const base = lensBasePrice();
+      const total = lensTotalPrice();
+      const parts = [];
+      if (lensSel.grade) parts.push(`${lensSel.index} · ${lensGradeLabel()}`);
+      if (lensSel.transitions) parts.push("Transitions");
+      if (lensSel.color) parts.push("Color");
+      if (lensSel.extra > 0) parts.push(`안경테 ${lensSel.extra.toLocaleString("ko-KR")}원`);
+      lensSummaryEl.textContent = parts.length ? parts.join(" + ") : "가격표에서 굴절률과 GRADE를 선택하세요";
+      lensTotalEl.innerHTML = `${total.toLocaleString("ko-KR")}<span>원</span>`;
+
+      const rows = [];
+      if (base) rows.push([`렌즈 ${lensSel.index} · ${lensGradeLabel()}`, base]);
+      if (lensSel.transitions) rows.push(["Transitions (변색)", LENS_OPTIONS.transitions.price]);
+      if (lensSel.color) rows.push(["Color (컬러)", LENS_OPTIONS.color.price]);
+      if (lensSel.extra > 0) rows.push(["안경테 / 추가 금액", lensSel.extra]);
+      lensBreakdownEl.innerHTML = rows.map(([k, v]) => `<div class="bd-row"><span>${escapeHtml(k)}</span><b>${v.toLocaleString("ko-KR")}원</b></div>`).join("");
+      lensBreakdownWrap.hidden = !rows.length;
+      lensApplyBtn.disabled = !total;
+      renderLensFx(total);
+    }
+
+    lensPriceTable.addEventListener("click", (e) => {
+      const cell = e.target.closest(".price-cell");
+      if (!cell) return;
+      lensSel.index = cell.dataset.index;
+      lensSel.grade = cell.dataset.grade;
+      lensSel.view = Number(cell.dataset.grade.replace("GRADE", ""));
+      persistLensSel();
+      renderLens();
+    });
+    lensOptionsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-opt]");
+      if (!btn) return;
+      const key = btn.dataset.opt;
+      lensSel[key] = !lensSel[key];
+      persistLensSel();
+      renderLens();
+    });
+    function setViewGrade(next, announce) {
+      const g = Math.min(7, Math.max(1, Math.round(next)));
+      if (g === currentViewGrade()) return;
+      lensSel.view = g;
+      persistLensSel();
+      renderLens();
+      if (announce) showToast(`Grade ${g} · 유효 시야 ${LENS_VIEW[g].width}%`);
+    }
+    gradeStepsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".gstep");
+      if (!btn) return;
+      setViewGrade(Number(btn.dataset.g), true);
+    });
+    gradePrevBtn.addEventListener("click", () => setViewGrade(currentViewGrade() - 1, true));
+    gradeNextBtn.addEventListener("click", () => setViewGrade(currentViewGrade() + 1, true));
+
+    document.querySelectorAll(".scene-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const next = btn.dataset.scene === "drive" ? "drive" : "daily";
+        if (next === currentScene()) return;
+        lensSel.scene = next;
+        persistLensSel();
+        renderScene();
+        showToast(next === "drive" ? "🚗 운전 · 실외 장면" : "🏙️ 일상 · 스마트폰 장면");
+      });
+    });
+
+    /* 사진을 좌우로 밀어 등급 넘기기 */
+    (function bindViewerSwipe() {
+      let sx = 0, sy = 0, tracking = false;
+      rangeLensEl.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) { tracking = false; return; }
+        tracking = true;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+      }, { passive: true });
+      rangeLensEl.addEventListener("touchend", (e) => {
+        if (!tracking) return;
+        tracking = false;
+        const t = e.changedTouches && e.changedTouches[0];
+        if (!t) return;
+        const dx = t.clientX - sx;
+        const dy = t.clientY - sy;
+        if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+        setViewGrade(currentViewGrade() + (dx < 0 ? 1 : -1), true);
+      }, { passive: true });
+    })();
+
+    /* 키보드 ← → 로 등급 넘기기 (매장에서 보여줄 때) */
+    document.addEventListener("keydown", (e) => {
+      if (currentTab !== "lens") return;
+      const el = e.target;
+      const tag = (el && el.tagName) || "";
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || (el && el.isContentEditable)) return;
+      if (e.key === "ArrowLeft") { e.preventDefault(); setViewGrade(currentViewGrade() - 1, true); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); setViewGrade(currentViewGrade() + 1, true); }
+    });
+    gradeApplyBtn.addEventListener("click", () => {
+      const g = currentViewGrade();
+      const code = "GRADE" + g;
+      if (!LENS_GRADES.includes(code)) return;
+      lensSel.grade = code;
+      persistLensSel();
+      renderLens();
+      const box = document.querySelector("#panelLens .quote-box");
+      if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+      showToast(`${lensSel.index} · Grade ${g} 가격표에 적용했어요`);
+    });
+    gradeCompareEl.addEventListener("click", (e) => {
+      const row = e.target.closest(".cmp-row[data-grade]");
+      if (!row) return;
+      setViewGrade(Number(row.dataset.grade), true);
+    });
+
+    /* ── ⛶ 크게 보기 모달 ── */
+    let viewerModalAnchors = [];
+    function openViewerModal() {
+      if (!viewerModal || !viewerModal.hidden) return;
+      const nodes = [viewerBlockEl, gradeNavEl, gradeStepsEl].filter(Boolean);
+      viewerModalAnchors = nodes.map(el => {
+        const mark = document.createComment("viewer-anchor");
+        el.parentNode.insertBefore(mark, el);
+        return { el, mark };
+      });
+      nodes.forEach(el => viewerModalBody.appendChild(el));
+      viewerModal.hidden = false;
+      document.body.classList.add("modal-open");
+      renderLensViewer();
+      viewerModalClose.focus({ preventScroll: true });
+    }
+    function closeViewerModal() {
+      if (!viewerModal || viewerModal.hidden) return;
+      viewerModalAnchors.forEach(({ el, mark }) => {
+        if (mark.parentNode) mark.parentNode.replaceChild(el, mark);
+      });
+      viewerModalAnchors = [];
+      viewerModal.hidden = true;
+      document.body.classList.remove("modal-open");
+      renderLensViewer();
+      if (viewerExpandBtn) viewerExpandBtn.focus({ preventScroll: true });
+    }
+    viewerExpandBtn.addEventListener("click", openViewerModal);
+    viewerModalClose.addEventListener("click", closeViewerModal);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && viewerModal && !viewerModal.hidden) {
+        e.preventDefault();
+        closeViewerModal();
+      }
+    });
+    lensExtraInput.addEventListener("input", () => {
+      const digits = lensExtraInput.value.replace(/[^\d]/g, "").slice(0, 9);
+      lensSel.extra = digits ? Number(digits) : 0;
+      const formatted = digits ? Number(digits).toLocaleString("ko-KR") : "";
+      if (lensExtraInput.value !== formatted) lensExtraInput.value = formatted;
+      persistLensSel();
+      renderLens();
+    });
+    lensExtraClear.addEventListener("click", () => {
+      lensSel.extra = 0;
+      lensExtraInput.value = "";
+      persistLensSel();
+      renderLens();
+      lensExtraInput.focus();
+    });
+    lensResetBtn.addEventListener("click", () => {
+      lensSel = { index: "1.6", grade: null, view: 4, scene: "daily", transitions: false, color: false, extra: 0 };
+      lensExtraInput.value = "";
+      try { localStorage.removeItem("lens_sel"); } catch (e) {}
+      renderLens();
+      showToast("견적을 초기화했어요");
+    });
+    lensApplyBtn.addEventListener("click", () => {
+      const total = lensTotalPrice();
+      if (!total) { showToast("먼저 렌즈를 선택해 주세요"); return; }
+      fromCur = "KRW";
+      fromSelect.value = "KRW";
+      try { localStorage.setItem("fx_from", "KRW"); } catch (e) {}
+      fromInput.value = total.toLocaleString("ko-KR");
+      lastEdited = "from";
+      try { localStorage.setItem("fx_amount", fromInput.value); } catch (e) {}
+      renderQuickChips();
+      recalculate();
+      switchTab("fx");
+      showToast(`${total.toLocaleString("ko-KR")}원을 환율 계산기에 넣었어요`);
+    });
+
+    buildLensTable();
+    buildLensCompare();
+    renderLens();
+
+    renderCalc();
+    renderCalcHistory();
+    switchTab(currentTab);
+
+    // Init
+    fromInput.value = fromAmountStr;
+    try {
+      const cached = JSON.parse(localStorage.getItem("fx_rates_cache") || "null");
+      if (cached && cached.rates) applyData(cached.rates, cached.label || "저장된 환율");
+    } catch (e) {}
+    if (updatedAtEl.textContent === "실시간 환율 불러오는 중...") {
+      applyData(rates, "실시간 환율 불러오는 중...");
+    }
+    fetchRates(false);
+  </script>
+</body>
+</html>
