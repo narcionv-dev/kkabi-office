@@ -6,7 +6,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#2563eb" />
-  <title>실시간 환율 계산기</title>
+  <title>까비 계산기 — 환율 · 일반</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -168,20 +168,121 @@
       opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 99;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ── 탭 전환 ── */
+    [hidden] { display: none !important; }
+    .tabbar {
+      display: flex; gap: 5px; padding: 5px; background: var(--chip-bg);
+      border-radius: 14px; margin-bottom: 14px;
+    }
+    .tab {
+      flex: 1; border: none; background: transparent; color: var(--text-sub);
+      font-family: inherit; font-size: 14px; font-weight: 700;
+      padding: 10px 6px; border-radius: 10px; cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      touch-action: manipulation;
+    }
+    .tab.active { background: var(--card); color: var(--accent-text); box-shadow: var(--shadow); }
+
+    /* ── 일반 계산기 ── */
+    .calc-display {
+      background: var(--card-sub); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 14px 12px; min-height: 92px;
+      display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
+      overflow: hidden; margin-bottom: 14px;
+    }
+    .calc-expr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(24px, 6.4vw, 32px); font-weight: 700; letter-spacing: -0.01em;
+      text-align: right; white-space: nowrap; overflow-x: auto; overflow-y: hidden;
+      scrollbar-width: none; min-height: 42px;
+      display: flex; align-items: center; justify-content: flex-end;
+    }
+    .calc-expr::-webkit-scrollbar { display: none; }
+    .calc-live {
+      font-size: 15px; font-weight: 700; color: var(--accent-text); text-align: right;
+      min-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .key {
+      appearance: none; -webkit-appearance: none;
+      border: 1px solid var(--border); background: var(--card-sub); color: var(--text);
+      font-family: inherit; font-size: 22px; font-weight: 700;
+      min-height: 60px; border-radius: 14px; cursor: pointer;
+      touch-action: manipulation; user-select: none; -webkit-user-select: none;
+      transition: transform 0.06s ease, opacity 0.12s ease, background 0.12s ease;
+    }
+    .key:active { transform: scale(0.95); opacity: 0.78; }
+    .key-fn { background: var(--chip-bg); color: var(--text-sub); font-size: 17px; font-weight: 800; }
+    .key-op { background: var(--accent-soft); border-color: transparent; color: var(--accent-text); }
+    .key-eq { background: var(--accent); border-color: transparent; color: #fff; }
+    @media (min-width: 820px) {
+      .key { min-height: 64px; font-size: 23px; }
+    }
+    .calc-transfer { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--border); }
+    .transfer-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+    .transfer-label { font-size: 12px; font-weight: 700; color: var(--text-sub); }
+    .currency-select-sm { font-size: 12.5px; padding: 5px 26px 5px 9px; border-radius: 9px; max-width: 180px; }
+    .apply-btn {
+      width: 100%; border: none; background: var(--good); color: #fff;
+      font-family: inherit; font-size: 14.5px; font-weight: 800;
+      padding: 13px 12px; border-radius: 13px; cursor: pointer; touch-action: manipulation;
+      transition: transform 0.06s ease, opacity 0.12s ease;
+    }
+    .apply-btn:active { transform: scale(0.985); opacity: 0.86; }
+    .apply-link {
+      width: 100%; margin-top: 4px; background: none; border: none; color: var(--text-sub);
+      font-family: inherit; font-size: 12.5px; font-weight: 600;
+      padding: 7px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
+    }
+    .calc-history { display: flex; flex-direction: column; gap: 8px; max-height: 480px; overflow-y: auto; }
+    .hist-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      width: 100%; text-align: left; font-family: inherit;
+      padding: 10px 12px; background: var(--card-sub); border: 1px solid var(--border);
+      border-radius: 12px; cursor: pointer;
+    }
+    .hist-item:active { background: var(--chip-hover); }
+    .hist-expr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; color: var(--text-sub);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .hist-result {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px; font-weight: 800; white-space: nowrap;
+    }
+    .hist-empty { font-size: 12.5px; color: var(--text-sub); text-align: center; padding: 20px 4px; line-height: 1.6; }
+    .clear-history {
+      border: none; background: var(--chip-bg); color: var(--text-sub);
+      font-family: inherit; font-size: 12px; font-weight: 700;
+      padding: 6px 10px; border-radius: 9px; cursor: pointer;
+    }
+    .calc-tip {
+      font-size: 11.5px; color: var(--text-sub); margin-top: 12px; line-height: 1.6;
+      border-top: 1px dashed var(--border); padding-top: 10px;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
       <div class="title-wrap">
-        <h1>💱 실시간 환율 계산기</h1>
+        <h1 id="pageTitle">💱 실시간 환율 계산기</h1>
         <div class="updated-at" id="updatedAt">실시간 환율 불러오는 중...</div>
+        <div class="updated-at" id="calcSubtitle" hidden>사칙연산 · 괄호 · % · 환율 연동</div>
       </div>
       <button class="refresh-btn" id="refreshBtn" type="button">
         <span class="spin">↻</span> 새로고침
       </button>
     </div>
 
+    <div class="tabbar" role="tablist" aria-label="계산기 선택">
+      <button class="tab active" data-tab="fx" type="button" role="tab" aria-selected="true">💱 환율 계산기</button>
+      <button class="tab" data-tab="calc" type="button" role="tab" aria-selected="false">🧮 일반 계산기</button>
+    </div>
+
+    <section class="panel" id="panelFx">
     <div class="layout">
       <div class="card">
         <div class="currency-box">
@@ -250,6 +351,64 @@
         <div class="multi-list" id="multiList"></div>
       </div>
     </div>
+    </section>
+
+    <section class="panel" id="panelCalc" hidden>
+      <div class="layout">
+        <div class="card">
+          <div class="calc-display">
+            <div class="calc-expr" id="calcExpr" aria-live="polite">0</div>
+            <div class="calc-live" id="calcLive"></div>
+          </div>
+          <div class="calc-keys" id="calcKeys">
+            <button class="key key-fn" data-k="ac" type="button" aria-label="전체 지우기">AC</button>
+            <button class="key key-fn" data-k="back" type="button" aria-label="한 글자 지우기">⌫</button>
+            <button class="key key-fn" data-k="pct" type="button" aria-label="퍼센트">%</button>
+            <button class="key key-op" data-k="op" data-v="÷" type="button" aria-label="나누기">÷</button>
+            <button class="key" data-k="num" data-v="7" type="button">7</button>
+            <button class="key" data-k="num" data-v="8" type="button">8</button>
+            <button class="key" data-k="num" data-v="9" type="button">9</button>
+            <button class="key key-op" data-k="op" data-v="×" type="button" aria-label="곱하기">×</button>
+            <button class="key" data-k="num" data-v="4" type="button">4</button>
+            <button class="key" data-k="num" data-v="5" type="button">5</button>
+            <button class="key" data-k="num" data-v="6" type="button">6</button>
+            <button class="key key-op" data-k="op" data-v="−" type="button" aria-label="빼기">−</button>
+            <button class="key" data-k="num" data-v="1" type="button">1</button>
+            <button class="key" data-k="num" data-v="2" type="button">2</button>
+            <button class="key" data-k="num" data-v="3" type="button">3</button>
+            <button class="key key-op" data-k="op" data-v="+" type="button" aria-label="더하기">+</button>
+            <button class="key key-fn" data-k="paren" type="button" aria-label="괄호">( )</button>
+            <button class="key" data-k="num" data-v="0" type="button">0</button>
+            <button class="key" data-k="dot" type="button" aria-label="소수점">.</button>
+            <button class="key key-eq" data-k="eq" type="button" aria-label="계산하기">=</button>
+          </div>
+
+          <div class="calc-transfer">
+            <div class="transfer-top">
+              <span class="transfer-label">이 결과를 환율 계산기에 적용</span>
+              <div class="select-wrap">
+                <select class="currency-select currency-select-sm" id="calcApplyCur" aria-label="적용 통화"></select>
+                <span class="select-arrow">▼</span>
+              </div>
+            </div>
+            <button class="apply-btn" id="applyFromBtn" type="button">➡️ 보내는 금액으로 적용</button>
+            <button class="apply-link" id="applyToBtn" type="button">받는 금액으로 적용</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="panel-head">
+            <h2 class="panel-title">🕘 최근 계산</h2>
+            <button class="clear-history" id="clearHistoryBtn" type="button">전체 지우기</button>
+          </div>
+          <div class="calc-history" id="calcHistory"></div>
+          <div class="calc-tip">
+            계산 결과를 위 버튼으로 환율 계산기에 그대로 넘길 수 있어요.<br />
+            키보드: 숫자 · + − × ÷ · Enter(=) · Backspace · Esc
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <div class="toast" id="toast">최신 환율을 불러왔어요</div>
@@ -363,6 +522,7 @@
       }).join("");
       fromSelect.innerHTML = build(fromCur);
       toSelect.innerHTML = build(toCur);
+      populateCalcCurrency();
     }
     function renderQuickChips() {
       const big = ["KRW", "JPY", "VND", "IDR"].includes(fromCur);
@@ -543,6 +703,473 @@
       localStorage.setItem("fx_to", toCur); lastEdited = "from"; recalculate();
     });
     refreshBtn.addEventListener("click", () => fetchRates(true));
+
+    /* ───────── 일반 계산기 ───────── */
+    const tabButtons = Array.from(document.querySelectorAll(".tab"));
+    const panelFx = document.getElementById("panelFx");
+    const panelCalc = document.getElementById("panelCalc");
+    const pageTitleEl = document.getElementById("pageTitle");
+    const calcSubtitleEl = document.getElementById("calcSubtitle");
+    const calcExprEl = document.getElementById("calcExpr");
+    const calcLiveEl = document.getElementById("calcLive");
+    const calcKeysEl = document.getElementById("calcKeys");
+    const calcHistoryEl = document.getElementById("calcHistory");
+    const calcApplyCur = document.getElementById("calcApplyCur");
+    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+    const CALC_PREC = { "+": 1, "-": 1, "*": 2, "/": 2 };
+    const CALC_OPS = ["+", "−", "×", "÷"];
+
+    let currentTab = (location.hash === "#calc" || localStorage.getItem("fx_tab") === "calc") ? "calc" : "fx";
+    let calcExprRaw = "";
+    let calcAns = null;
+    let calcJustEvaluated = false;
+    let calcHistory = (() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem("fx_calc_history") || "[]");
+        return Array.isArray(saved)
+          ? saved.filter(x => x && typeof x.result === "number" && Number.isFinite(x.result)).slice(0, 12)
+          : [];
+      } catch (e) { return []; }
+    })();
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    }
+
+    function populateCalcCurrency() {
+      if (!calcApplyCur) return;
+      const prev = calcApplyCur.value || localStorage.getItem("fx_calc_cur") || "KRW";
+      calcApplyCur.innerHTML = getSortedCodes().map(c => {
+        const m = getMeta(c);
+        return `<option value="${c}" ${c === prev ? "selected" : ""}>${m.flag} ${c} · ${m.name}</option>`;
+      }).join("");
+      if (!calcApplyCur.value) calcApplyCur.value = "KRW";
+    }
+
+    function switchTab(tab) {
+      currentTab = tab === "calc" ? "calc" : "fx";
+      try { localStorage.setItem("fx_tab", currentTab); } catch (e) {}
+      const isFx = currentTab === "fx";
+      tabButtons.forEach(btn => {
+        const on = btn.dataset.tab === currentTab;
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      panelFx.hidden = !isFx;
+      panelCalc.hidden = isFx;
+      pageTitleEl.textContent = isFx ? "💱 실시간 환율 계산기" : "🧮 일반 계산기";
+      document.title = isFx ? "실시간 환율 계산기 — 까비 계산기" : "일반 계산기 — 까비 계산기";
+      updatedAtEl.hidden = !isFx;
+      calcSubtitleEl.hidden = isFx;
+      refreshBtn.hidden = !isFx;
+      if (isFx) recalculate(); else renderCalc();
+      if (window.history && history.replaceState) {
+        history.replaceState(null, "", location.pathname + location.search + (isFx ? "" : "#calc"));
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function formatExprDisplay(raw) {
+      return String(raw).replace(/\d+(?:\.\d*)?/g, (m) => {
+        const parts = m.split(".");
+        const intPart = parts[0] ? Number(parts[0]).toLocaleString("ko-KR") : "0";
+        return parts.length > 1 ? intPart + "." + parts[1] : intPart;
+      });
+    }
+
+    function formatCalcNumber(num) {
+      if (!Number.isFinite(num)) return "0";
+      const rounded = Math.abs(num) < 1e10 ? Math.round(num * 1e8) / 1e8 : num;
+      const abs = Math.abs(rounded);
+      if (abs !== 0 && (abs < 1e-6 || abs >= 1e15)) {
+        return rounded.toExponential(4).replace(/\.?0+e/, "e");
+      }
+      return rounded.toLocaleString("ko-KR", { maximumFractionDigits: 8 });
+    }
+
+    function plainNumber(num) {
+      if (!Number.isFinite(num)) return null;
+      const rounded = Math.abs(num) < 1e10 ? Math.round(num * 1e8) / 1e8 : num;
+      if (Math.abs(rounded) >= 1e15) return null;
+      return String(rounded);
+    }
+
+    function balanceParens(raw) {
+      let open = 0;
+      for (const ch of raw) {
+        if (ch === "(") open++;
+        else if (ch === ")") open--;
+      }
+      return open > 0 ? raw + ")".repeat(open) : raw;
+    }
+
+    function tokenizeCalc(s) {
+      const tokens = [];
+      let i = 0;
+      while (i < s.length) {
+        const ch = s[i];
+        if ((ch >= "0" && ch <= "9") || ch === ".") {
+          let j = i;
+          while (j < s.length && ((s[j] >= "0" && s[j] <= "9") || s[j] === ".")) j++;
+          const rawNum = s.slice(i, j);
+          if ((rawNum.match(/\./g) || []).length > 1) throw new Error("invalid");
+          const num = parseFloat(rawNum);
+          if (!Number.isFinite(num)) throw new Error("invalid");
+          let value = num;
+          i = j;
+          while (s[i] === "%") { value /= 100; i++; }
+          tokens.push({ type: "num", value });
+        } else if ("+-*/".includes(ch)) {
+          const prev = tokens[tokens.length - 1];
+          const unaryOk = !prev || prev.type === "op" || prev.type === "lp";
+          if (unaryOk && (ch === "-" || ch === "+")) tokens.push({ type: "unary", value: ch });
+          else if (unaryOk) throw new Error("invalid");
+          else tokens.push({ type: "op", value: ch });
+          i++;
+        } else if (ch === "(") {
+          tokens.push({ type: "lp" });
+          i++;
+        } else if (ch === ")") {
+          tokens.push({ type: "rp" });
+          i++;
+        } else {
+          throw new Error("invalid");
+        }
+      }
+      return tokens;
+    }
+
+    function evaluateCalc(raw) {
+      try {
+        const s = String(raw)
+          .replace(/×/g, "*").replace(/÷/g, "/").replace(/[−–—]/g, "-")
+          .replace(/,/g, "").replace(/\s+/g, "");
+        if (!s) return { ok: false };
+        const tokens = tokenizeCalc(s);
+        const out = [];
+        const stack = [];
+        for (const tk of tokens) {
+          if (tk.type === "num") {
+            out.push(tk);
+          } else if (tk.type === "unary") {
+            stack.push(tk);
+          } else if (tk.type === "op") {
+            const curPrec = CALC_PREC[tk.value];
+            while (stack.length) {
+              const top = stack[stack.length - 1];
+              if (top.type !== "op" && top.type !== "unary") break;
+              const topPrec = top.type === "unary" ? 3 : CALC_PREC[top.value];
+              if (topPrec > curPrec || (topPrec === curPrec && top.type === "op")) out.push(stack.pop());
+              else break;
+            }
+            stack.push(tk);
+          } else if (tk.type === "lp") {
+            stack.push(tk);
+          } else if (tk.type === "rp") {
+            let found = false;
+            while (stack.length) {
+              const top = stack.pop();
+              if (top.type === "lp") { found = true; break; }
+              out.push(top);
+            }
+            if (!found) throw new Error("invalid");
+          }
+        }
+        while (stack.length) {
+          const top = stack.pop();
+          if (top.type === "lp") throw new Error("invalid");
+          out.push(top);
+        }
+
+        const st = [];
+        for (const tk of out) {
+          if (tk.type === "num") { st.push(tk.value); continue; }
+          if (tk.type === "unary") {
+            if (!st.length) throw new Error("invalid");
+            const a = st.pop();
+            st.push(tk.value === "-" ? -a : a);
+            continue;
+          }
+          if (st.length < 2) throw new Error("invalid");
+          const b = st.pop();
+          const a = st.pop();
+          if (tk.value === "+") st.push(a + b);
+          else if (tk.value === "-") st.push(a - b);
+          else if (tk.value === "*") st.push(a * b);
+          else {
+            if (b === 0) return { ok: false, err: "div0" };
+            st.push(a / b);
+          }
+        }
+        if (st.length !== 1) return { ok: false };
+        const v = st[0];
+        if (!Number.isFinite(v)) return { ok: false };
+        const rounded = Math.abs(v) < 1e10 ? Math.round(v * 1e8) / 1e8 : v;
+        return { ok: true, value: rounded };
+      } catch (e) {
+        return { ok: false };
+      }
+    }
+
+    function currentSegment(raw) {
+      const m = String(raw).match(/[\d.]*%?$/);
+      return m ? m[0] : "";
+    }
+
+    function renderCalc() {
+      const exprText = calcJustEvaluated && calcAns !== null
+        ? formatCalcNumber(calcAns)
+        : (calcExprRaw ? formatExprDisplay(calcExprRaw) : "0");
+      calcExprEl.textContent = exprText;
+      calcExprEl.scrollLeft = calcExprEl.scrollWidth;
+      let live = "";
+      if (!calcJustEvaluated && /[+−×÷%()]/.test(calcExprRaw)) {
+        const res = evaluateCalc(balanceParens(calcExprRaw));
+        if (res.ok) live = "= " + formatCalcNumber(res.value);
+      }
+      calcLiveEl.textContent = live;
+    }
+
+    function renderCalcHistory() {
+      if (!calcHistoryEl) return;
+      if (!calcHistory.length) {
+        calcHistoryEl.innerHTML = '<div class="hist-empty">아직 계산 이력이 없어요.<br>= 를 누르면 여기에 쌓여요.</div>';
+        return;
+      }
+      calcHistoryEl.innerHTML = calcHistory.map((h, i) => `
+        <button class="hist-item" data-hist="${i}" type="button">
+          <span class="hist-expr">${escapeHtml(h.expr)}</span>
+          <span class="hist-result">${escapeHtml(formatCalcNumber(h.result))}</span>
+        </button>
+      `).join("");
+    }
+
+    function pushCalcHistory(exprRaw, value) {
+      const item = { expr: formatExprDisplay(exprRaw), result: value };
+      if (calcHistory[0] && calcHistory[0].expr === item.expr) calcHistory[0] = item;
+      else calcHistory.unshift(item);
+      calcHistory = calcHistory.slice(0, 12);
+      try { localStorage.setItem("fx_calc_history", JSON.stringify(calcHistory)); } catch (e) {}
+      renderCalcHistory();
+    }
+
+    function currentCalcValue() {
+      if (calcJustEvaluated && calcAns !== null) return calcAns;
+      if (!calcExprRaw) return null;
+      const res = evaluateCalc(balanceParens(calcExprRaw));
+      return res.ok ? res.value : null;
+    }
+
+    function applyCalcToFx(target) {
+      const v = currentCalcValue();
+      if (v === null) { showToast("먼저 계산을 해 주세요"); return; }
+      const plain = plainNumber(v);
+      if (plain === null) { showToast("이 금액은 환율 계산기에 적용할 수 없어요"); return; }
+      const code = (calcApplyCur && calcApplyCur.value) || "KRW";
+      const text = Number(plain).toLocaleString("ko-KR", { maximumFractionDigits: 8 });
+      if (target === "to") {
+        toCur = code;
+        toSelect.value = code;
+        try { localStorage.setItem("fx_to", code); } catch (e) {}
+        toInput.value = text;
+        lastEdited = "to";
+      } else {
+        fromCur = code;
+        fromSelect.value = code;
+        try { localStorage.setItem("fx_from", code); } catch (e) {}
+        fromInput.value = text;
+        lastEdited = "from";
+        try { localStorage.setItem("fx_amount", text); } catch (e) {}
+      }
+      renderQuickChips();
+      recalculate();
+      switchTab("fx");
+      showToast(`${text} ${code} 적용했어요`);
+    }
+
+    function calcKey(kind, val) {
+      const last = calcExprRaw.slice(-1);
+      if (kind === "ac") {
+        calcExprRaw = "";
+        calcAns = null;
+        calcJustEvaluated = false;
+        renderCalc();
+        return;
+      }
+      if (kind === "back") {
+        if (calcJustEvaluated) {
+          calcExprRaw = "";
+          calcAns = null;
+          calcJustEvaluated = false;
+        } else {
+          calcExprRaw = calcExprRaw.slice(0, -1);
+        }
+        renderCalc();
+        return;
+      }
+      if (kind === "eq") {
+        if (calcJustEvaluated || !calcExprRaw) { renderCalc(); return; }
+        const trimmed = calcExprRaw.replace(/[+−×÷*/]+$/, "");
+        if (!trimmed) { renderCalc(); return; }
+        const target = balanceParens(trimmed);
+        const res = evaluateCalc(target);
+        if (!res.ok) {
+          showToast(res.err === "div0" ? "0으로는 나눌 수 없어요" : "계산식을 확인해 주세요");
+          return;
+        }
+        calcExprRaw = target;
+        calcAns = res.value;
+        calcJustEvaluated = true;
+        pushCalcHistory(target, res.value);
+        renderCalc();
+        return;
+      }
+      if (kind === "op") {
+        if (calcJustEvaluated) {
+          calcExprRaw = (calcAns !== null ? (plainNumber(calcAns) || "0") : "0") + val;
+          calcAns = null;
+          calcJustEvaluated = false;
+          renderCalc();
+          return;
+        }
+        if (!calcExprRaw) {
+          if (val === "−") calcExprRaw = "−";
+          renderCalc();
+          return;
+        }
+        if (CALC_OPS.includes(last)) {
+          if (calcExprRaw.length === 1 && last === "−") {
+            if (val !== "−") calcExprRaw = val;
+          } else {
+            calcExprRaw = calcExprRaw.slice(0, -1) + val;
+          }
+          renderCalc();
+          return;
+        }
+        if (last === "(") {
+          if (val === "−") calcExprRaw += val;
+          renderCalc();
+          return;
+        }
+        calcExprRaw += val;
+        renderCalc();
+        return;
+      }
+      if (kind === "num") {
+        if (calcJustEvaluated) {
+          calcExprRaw = "";
+          calcAns = null;
+          calcJustEvaluated = false;
+        }
+        if (last === "%") { calcExprRaw += "×" + val; renderCalc(); return; }
+        const seg = currentSegment(calcExprRaw);
+        if (seg === "0") calcExprRaw = calcExprRaw.slice(0, -1) + val;
+        else calcExprRaw += val;
+        renderCalc();
+        return;
+      }
+      if (kind === "dot") {
+        if (calcJustEvaluated) {
+          calcExprRaw = "";
+          calcAns = null;
+          calcJustEvaluated = false;
+        }
+        const seg = currentSegment(calcExprRaw);
+        if (seg.includes(".")) { renderCalc(); return; }
+        if (seg.endsWith("%")) calcExprRaw += "×0.";
+        else if (!seg) calcExprRaw += "0.";
+        else calcExprRaw += ".";
+        renderCalc();
+        return;
+      }
+      if (kind === "pct") {
+        if (calcJustEvaluated) {
+          calcExprRaw = "";
+          calcAns = null;
+          calcJustEvaluated = false;
+        }
+        const seg = currentSegment(calcExprRaw);
+        if (!seg || seg.includes("%") || seg === ".") { renderCalc(); return; }
+        calcExprRaw += "%";
+        renderCalc();
+        return;
+      }
+      if (kind === "paren") {
+        if (calcJustEvaluated) {
+          calcExprRaw = "";
+          calcAns = null;
+          calcJustEvaluated = false;
+        }
+        const opens = (calcExprRaw.match(/\(/g) || []).length;
+        const closes = (calcExprRaw.match(/\)/g) || []).length;
+        if (!calcExprRaw) calcExprRaw = "(";
+        else if (CALC_OPS.includes(last) || last === "(") calcExprRaw += "(";
+        else if (opens - closes > 0) calcExprRaw += ")";
+        else calcExprRaw += "×(";
+        renderCalc();
+        return;
+      }
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    calcKeysEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-k]");
+      if (!btn) return;
+      calcKey(btn.dataset.k, btn.dataset.v);
+    });
+    calcApplyCur.addEventListener("change", () => {
+      try { localStorage.setItem("fx_calc_cur", calcApplyCur.value); } catch (e) {}
+    });
+    document.getElementById("applyFromBtn").addEventListener("click", () => applyCalcToFx("from"));
+    document.getElementById("applyToBtn").addEventListener("click", () => applyCalcToFx("to"));
+    clearHistoryBtn.addEventListener("click", () => {
+      calcHistory = [];
+      try { localStorage.removeItem("fx_calc_history"); } catch (e) {}
+      renderCalcHistory();
+      showToast("계산 이력을 지웠어요");
+    });
+    calcHistoryEl.addEventListener("click", (e) => {
+      const item = e.target.closest("[data-hist]");
+      if (!item) return;
+      const h = calcHistory[Number(item.dataset.hist)];
+      if (!h) return;
+      calcExprRaw = "";
+      calcAns = h.result;
+      calcJustEvaluated = true;
+      renderCalc();
+      showToast("계산 결과를 불러왔어요");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (currentTab !== "calc") return;
+      const el = e.target;
+      const tag = (el && el.tagName) || "";
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || (el && el.isContentEditable)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = e.key;
+      if (/^[0-9]$/.test(k)) { e.preventDefault(); calcKey("num", k); }
+      else if (k === "." || k === ",") { e.preventDefault(); calcKey("dot"); }
+      else if (k === "+") { e.preventDefault(); calcKey("op", "+"); }
+      else if (k === "-") { e.preventDefault(); calcKey("op", "−"); }
+      else if (k === "*" || k === "x" || k === "X") { e.preventDefault(); calcKey("op", "×"); }
+      else if (k === "/") { e.preventDefault(); calcKey("op", "÷"); }
+      else if (k === "%") { e.preventDefault(); calcKey("pct"); }
+      else if (k === "(" || k === ")") {
+        e.preventDefault();
+        if (calcJustEvaluated) { calcExprRaw = ""; calcAns = null; calcJustEvaluated = false; }
+        calcExprRaw += k;
+        renderCalc();
+      }
+      else if (k === "Enter" || k === "=") { e.preventDefault(); calcKey("eq"); }
+      else if (k === "Backspace" || k === "Delete") { e.preventDefault(); calcKey("back"); }
+      else if (k === "Escape") { e.preventDefault(); calcKey("ac"); }
+    });
+
+    renderCalc();
+    renderCalcHistory();
+    switchTab(currentTab);
 
     // Init
     fromInput.value = fromAmountStr;
