@@ -2466,7 +2466,6 @@
     /* 키보드 ← → 로 등급 넘기기 (매장에서 보여줄 때) */
     document.addEventListener("keydown", (e) => {
       if (currentTab !== "lens") return;
-      if (viewerModal && !viewerModal.hidden) return;
       const el = e.target;
       const tag = (el && el.tagName) || "";
       if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || (el && el.isContentEditable)) return;
