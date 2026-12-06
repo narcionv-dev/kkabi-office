@@ -2579,14 +2579,20 @@
       ].join(" ");
     }
 
-    /* path + 가우시안 페더를 가진 SVG 마스크를 data URI로 만든다 */
+    /* path + 가우시안 페더를 가진 SVG 마스크를 data URI로 만든다.
+       흐림 레이어는 "모래시계 바깥"에서만 보여야 하므로, 흰 바탕에서 모래시계 모양을 도려낸다. */
     function hourglassMask(p) {
       /* 목이 좁을수록 경계를 더 부드럽게 — 사진처럼 번진 가장자리 */
       const featherPct = 1.2 + (100 - p.waist) * 0.014;
       const sd = ((featherPct / 100) * HG_W).toFixed(1);
+      const path = hourglassPath(p);
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${HG_W}" height="${HG_H}" viewBox="0 0 ${HG_W} ${HG_H}" preserveAspectRatio="none">`
-        + `<defs><filter id="f" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="${sd}"/></filter></defs>`
-        + `<path d="${hourglassPath(p)}" fill="#fff" filter="url(#f)"/></svg>`;
+        + `<defs><filter id="b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${sd}"/></filter>`
+        + `<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="${HG_W}" height="${HG_H}">`
+        + `<rect x="0" y="0" width="${HG_W}" height="${HG_H}" fill="#fff"/>`
+        + `<path d="${path}" fill="#000" filter="url(#b)"/>`
+        + `</mask></defs>`
+        + `<rect x="0" y="0" width="${HG_W}" height="${HG_H}" fill="#fff" mask="url(#cut)"/></svg>`;
       return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
     }
 
