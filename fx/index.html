@@ -384,6 +384,141 @@
       font-size: 11.5px; color: var(--text-sub); line-height: 1.5;
     }
     .catalog-option b { color: var(--text); }
+
+    /* ── 단계별 시야 뷰어 ── */
+    .viewer-grade-badge {
+      font-size: 12px; font-weight: 800; color: var(--accent-text);
+      background: var(--accent-soft); border-radius: 999px; padding: 4px 10px;
+      white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .range-viewer { position: relative; margin-top: 12px; }
+    .range-lens {
+      position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden;
+      border-radius: 30% 30% 38% 38% / 30% 30% 36% 36%;
+      border: 3px solid #1f2937; background: #dbe7f2;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55), var(--shadow);
+      isolation: isolate;
+    }
+    @media (prefers-color-scheme: dark) { .range-lens { border-color: #0b1220; } }
+    .range-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .range-hg {
+      position: absolute; top: 11%; height: 78%; pointer-events: none;
+      transition: width 0.55s cubic-bezier(0.4, 0, 0.2, 1), left 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .range-blur {
+      position: absolute; top: -2px; bottom: -2px; width: 33%; pointer-events: none;
+      background-color: rgba(17, 24, 39, 0.42);
+      transition: width 0.55s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.55s ease,
+        -webkit-backdrop-filter 0.55s ease, backdrop-filter 0.55s ease;
+    }
+    .range-blur.left {
+      left: -2px;
+      -webkit-mask-image: linear-gradient(to right, #000 42%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 42%, transparent 100%);
+    }
+    .range-blur.right {
+      right: -2px;
+      -webkit-mask-image: linear-gradient(to left, #000 42%, transparent 100%);
+      mask-image: linear-gradient(to left, #000 42%, transparent 100%);
+    }
+    .range-edge {
+      position: absolute; top: 9%; bottom: 9%; width: 0; pointer-events: none;
+      border-left: 1.5px dashed rgba(255, 255, 255, 0.92);
+      filter: drop-shadow(0 0 3px rgba(15, 23, 42, 0.55));
+      transition: left 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .range-arrow {
+      position: absolute; top: 63%; height: 0; pointer-events: none;
+      border-top: 2.5px solid #dc2626;
+      filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.45));
+      transition: width 0.55s cubic-bezier(0.4, 0, 0.2, 1), left 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .range-arrow::before, .range-arrow::after {
+      content: ""; position: absolute; top: -6.5px; width: 0; height: 0;
+      border-top: 5.5px solid transparent; border-bottom: 5.5px solid transparent;
+    }
+    .range-arrow::before { left: 0; border-right: 9px solid #dc2626; }
+    .range-arrow::after { right: 0; border-left: 9px solid #dc2626; }
+    .range-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .range-stat { background: var(--card-sub); border: 1px solid var(--border); border-radius: 12px; padding: 8px 11px; }
+    .rs-k { display: block; font-size: 10px; font-weight: 800; color: var(--text-sub); letter-spacing: 0.04em; }
+    .rs-v { display: block; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.25; }
+    .rs-sub { display: block; font-size: 10px; font-weight: 600; color: var(--text-sub); font-variant-numeric: tabular-nums; }
+    .range-meter { display: flex; gap: 3px; margin-top: 8px; }
+    .range-meter i { flex: 1; height: 4px; border-radius: 2px; background: var(--chip-bg); transition: background-color 0.3s ease; }
+    .range-meter i.on { background: var(--accent); }
+    .range-meter i:last-child.on { background: var(--good); }
+    .range-note { font-size: 11.5px; color: var(--text-sub); line-height: 1.5; margin-top: 6px; word-break: keep-all; }
+    .grade-nav { display: flex; gap: 8px; margin-top: 12px; }
+    .gnav-btn {
+      flex: 1; border: 1.5px solid var(--border); background: var(--card-sub); color: var(--text);
+      font-family: inherit; font-size: 12.5px; font-weight: 800;
+      padding: 10px 8px; border-radius: 12px; cursor: pointer; touch-action: manipulation;
+      transition: background 0.12s ease, border-color 0.12s ease, transform 0.06s ease;
+    }
+    .gnav-btn:active { transform: scale(0.98); }
+    .gnav-btn:disabled { opacity: 0.4; cursor: default; }
+    .grade-steps { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 8px; }
+    .gstep {
+      border: 1.5px solid var(--border); background: var(--card-sub); color: var(--text-sub);
+      font-family: inherit; font-size: 12.5px; font-weight: 800; padding: 9px 0;
+      border-radius: 10px; cursor: pointer; touch-action: manipulation;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .gstep.ref { border-style: dashed; }
+    .gstep:active { transform: scale(0.96); }
+    .gstep.on {
+      background: var(--accent); border-color: var(--accent); border-style: solid; color: #fff;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.3); transform: translateY(-1px);
+    }
+    .apply-grade-btn {
+      width: 100%; margin-top: 10px; border: none; border-radius: 12px; padding: 12px;
+      font-family: inherit; font-size: 13.5px; font-weight: 800;
+      background: var(--accent); color: #fff; cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      transition: transform 0.06s ease, background 0.2s ease;
+    }
+    .apply-grade-btn:active { transform: scale(0.985); }
+    .apply-grade-btn:disabled { background: var(--chip-bg); color: var(--text-sub); box-shadow: none; cursor: default; }
+    .range-tip { font-size: 10.5px; color: var(--text-sub); margin-top: 6px; text-align: center; word-break: keep-all; }
+    .viewer-detail { margin-top: 14px; }
+    .grade-card.current { border-color: var(--accent); background: var(--accent-soft); }
+    .grade-card.current .grade-tag { background: var(--accent); color: #fff; }
+    .grade-price { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .grade-price span {
+      font-size: 11px; font-weight: 600; color: var(--text-sub);
+      background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 3px 7px;
+    }
+    .grade-price span b { color: var(--text); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .grade-price.ref { display: block; font-size: 11px; color: var(--text-sub); font-weight: 600; }
+    .compare-wrap { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 10px; }
+    .compare-wrap summary {
+      cursor: pointer; list-style: none; font-size: 12.5px; font-weight: 800;
+      color: var(--accent-text); display: flex; align-items: center; gap: 6px;
+    }
+    .compare-wrap summary::-webkit-details-marker { display: none; }
+    .compare-wrap summary::before { content: "▸"; font-size: 10px; transition: transform 0.2s ease; }
+    .compare-wrap[open] summary::before { transform: rotate(90deg); }
+    .compare-list { display: flex; flex-direction: column; margin-top: 8px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .cmp-row {
+      display: grid; grid-template-columns: 30px 92px 1fr; align-items: center; gap: 8px;
+      width: 100%; text-align: left; border: none; border-bottom: 1px solid var(--border);
+      background: var(--card-sub); color: var(--text); font-family: inherit;
+      padding: 8px 10px; cursor: pointer;
+    }
+    .cmp-row:last-child { border-bottom: none; }
+    .cmp-row.cmp-head { background: var(--chip-bg); cursor: default; font-size: 9.5px; font-weight: 800; color: var(--text-sub); }
+    .cmp-g { font-size: 12px; font-weight: 800; color: var(--text-sub); }
+    .cmp-row.on { background: var(--accent-soft); }
+    .cmp-row.on .cmp-g { color: var(--accent-text); }
+    .cmp-scores { display: flex; gap: 3px; }
+    .cmp-scores i {
+      font-style: normal; font-size: 10px; font-weight: 800; color: var(--text-sub);
+      background: var(--card); border: 1px solid var(--border); border-radius: 5px;
+      width: 19px; text-align: center; padding: 1px 0; font-variant-numeric: tabular-nums;
+    }
+    .cmp-row.on .cmp-scores i { color: var(--accent-text); }
+    .cmp-adv { font-size: 10.5px; line-height: 1.35; color: var(--text-sub); overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
@@ -592,12 +727,136 @@
           </div>
         </div>
 
-        <div class="card">
+        <div class="card" id="lensViewerCard">
           <div class="panel-head">
             <h2 class="panel-title">📖 Progressive Catalog</h2>
+            <span class="viewer-grade-badge" id="viewerGradeBadge">Grade 4</span>
           </div>
-          <div class="catalog-note">Grade 4~7 카드를 누르면 위 가격표가 바로 선택돼요 · Grade 1~3은 참고용</div>
-          <div class="catalog" id="lensCatalog"></div>
+          <div class="catalog-note">등급을 바꾸면 <b>선명한 시야 폭</b>과 <b>주변부 흐림</b>이 바로 바뀌어요.</div>
+
+          <div class="range-viewer">
+            <div class="range-lens" id="rangeLens">
+              <svg class="range-scene" viewBox="0 0 420 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="rSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#9ecdf2"/><stop offset="1" stop-color="#e8f4fc"/>
+                  </linearGradient>
+                  <linearGradient id="rWall" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#f0f3f7"/><stop offset="1" stop-color="#d3dde7"/>
+                  </linearGradient>
+                  <linearGradient id="rDesk" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#c9a37a"/><stop offset="1" stop-color="#a37c56"/>
+                  </linearGradient>
+                  <clipPath id="rWin"><rect x="24" y="30" width="138" height="98" rx="5"/></clipPath>
+                </defs>
+                <rect width="420" height="260" fill="url(#rWall)"/>
+                <!-- 원거리: 창밖 풍경 -->
+                <g clip-path="url(#rWin)">
+                  <rect x="24" y="30" width="138" height="98" fill="url(#rSky)"/>
+                  <circle cx="134" cy="56" r="9" fill="#ffd166"/>
+                  <path d="M24 110 L52 88 L76 102 L102 80 L130 102 L162 90 L162 128 L24 128 Z" fill="#8fb6d3"/>
+                  <rect x="42" y="96" width="14" height="30" fill="#7fa8c6"/>
+                  <rect x="64" y="104" width="10" height="22" fill="#8fb6d3"/>
+                  <rect x="88" y="100" width="12" height="26" fill="#7fa8c6"/>
+                </g>
+                <rect x="24" y="30" width="138" height="98" rx="5" fill="none" stroke="#93a9bf" stroke-width="5"/>
+                <line x1="93" y1="32" x2="93" y2="125" stroke="#93a9bf" stroke-width="4"/>
+                <line x1="26" y1="79" x2="160" y2="79" stroke="#93a9bf" stroke-width="4"/>
+                <!-- 중간거리: 모니터 -->
+                <rect x="170" y="100" width="122" height="76" rx="7" fill="#22303f"/>
+                <rect x="177" y="107" width="108" height="62" rx="3" fill="#eef5fc"/>
+                <g fill="#a9c0d8">
+                  <rect x="184" y="115" width="72" height="5" rx="2.5"/>
+                  <rect x="184" y="126" width="54" height="5" rx="2.5"/>
+                  <rect x="184" y="137" width="64" height="5" rx="2.5"/>
+                  <rect x="184" y="148" width="42" height="5" rx="2.5"/>
+                </g>
+                <rect x="219" y="176" width="24" height="10" fill="#1a2431"/>
+                <rect x="199" y="184" width="64" height="6" rx="3" fill="#1a2431"/>
+                <!-- 책상 -->
+                <rect x="0" y="190" width="420" height="70" fill="url(#rDesk)"/>
+                <rect x="0" y="190" width="420" height="4" fill="#b98f66"/>
+                <!-- 근거리: 책 -->
+                <rect x="38" y="200" width="102" height="50" rx="4" fill="#f7f2e7" stroke="#d9cfb9" stroke-width="2"/>
+                <line x1="54" y1="216" x2="124" y2="216" stroke="#cbbfa6" stroke-width="3"/>
+                <line x1="54" y1="226" x2="110" y2="226" stroke="#d8cebb" stroke-width="3"/>
+                <line x1="54" y1="236" x2="118" y2="236" stroke="#d8cebb" stroke-width="3"/>
+                <!-- 근거리: 스마트폰 -->
+                <rect x="300" y="192" width="54" height="66" rx="9" fill="#101826"/>
+                <rect x="305" y="197" width="44" height="56" rx="5" fill="#dbeafe"/>
+                <rect x="311" y="204" width="32" height="4" rx="2" fill="#93c5fd"/>
+                <rect x="311" y="213" width="24" height="4" rx="2" fill="#bfdbfe"/>
+                <rect x="311" y="222" width="28" height="4" rx="2" fill="#bfdbfe"/>
+                <rect x="311" y="231" width="20" height="4" rx="2" fill="#dbeafe"/>
+                <!-- 구역 라벨 -->
+                <g font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="11" font-weight="700">
+                  <rect x="32" y="36" width="46" height="18" rx="9" fill="#0f172a" opacity=".6"/>
+                  <text x="55" y="49" fill="#fff" text-anchor="middle">원거리</text>
+                  <rect x="200" y="70" width="62" height="18" rx="9" fill="#0f172a" opacity=".6"/>
+                  <text x="231" y="83" fill="#fff" text-anchor="middle">중간거리</text>
+                  <rect x="178" y="202" width="46" height="18" rx="9" fill="#0f172a" opacity=".6"/>
+                  <text x="201" y="215" fill="#fff" text-anchor="middle">근거리</text>
+                </g>
+              </svg>
+              <svg class="range-hg" id="rangeHg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="hgG" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#ffffff" stop-opacity=".5"/>
+                    <stop offset=".5" stop-color="#ffffff" stop-opacity=".14"/>
+                    <stop offset="1" stop-color="#ffffff" stop-opacity=".46"/>
+                  </linearGradient>
+                </defs>
+                <path d="M6 4 H94 C94 34 60 42 60 50 C60 58 94 66 94 96 H6 C6 66 40 58 40 50 C40 42 6 34 6 4 Z"
+                      fill="url(#hgG)" stroke="rgba(255,255,255,.85)" stroke-width="1.4" stroke-dasharray="4 4"/>
+              </svg>
+              <div class="range-blur left" id="rangeBlurL"></div>
+              <div class="range-blur right" id="rangeBlurR"></div>
+              <div class="range-edge" id="rangeEdgeL"></div>
+              <div class="range-edge" id="rangeEdgeR"></div>
+              <div class="range-arrow" id="rangeArrow"></div>
+            </div>
+
+            <div class="range-stats" aria-live="polite">
+              <div class="range-stat">
+                <span class="rs-k">유효 시야 폭</span>
+                <span class="rs-v" id="rangeWidthVal">66%</span>
+                <span class="rs-sub" id="rangeWidthSub">G1 34% → G7 93%</span>
+              </div>
+              <div class="range-stat">
+                <span class="rs-k">주변부 왜곡</span>
+                <span class="rs-v" id="rangeDistortVal">보통</span>
+                <span class="rs-sub">G1 높음 → G7 최소</span>
+              </div>
+            </div>
+            <div class="range-meter" id="rangeMeter" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="range-note" id="rangeNote"></div>
+          </div>
+
+          <div class="grade-nav">
+            <button class="gnav-btn" id="gradePrev" type="button">◀ 한 단계 내리기</button>
+            <button class="gnav-btn" id="gradeNext" type="button">다음 등급 (올리기) ▶</button>
+          </div>
+          <div class="grade-steps" id="gradeSteps" role="tablist" aria-label="누진 렌즈 등급">
+            <button class="gstep ref" data-g="1" type="button" role="tab" aria-selected="false">G1</button>
+            <button class="gstep ref" data-g="2" type="button" role="tab" aria-selected="false">G2</button>
+            <button class="gstep ref" data-g="3" type="button" role="tab" aria-selected="false">G3</button>
+            <button class="gstep" data-g="4" type="button" role="tab" aria-selected="false">G4</button>
+            <button class="gstep" data-g="5" type="button" role="tab" aria-selected="false">G5</button>
+            <button class="gstep" data-g="6" type="button" role="tab" aria-selected="false">G6</button>
+            <button class="gstep" data-g="7" type="button" role="tab" aria-selected="false">G7</button>
+          </div>
+          <button class="apply-grade-btn" id="gradeApplyBtn" type="button">이 등급(Grade 4) 가격표에 적용</button>
+          <div class="range-tip" id="gradeApplyTip">누르면 위 가격표에서 이 등급이 바로 선택돼요.</div>
+
+          <div class="viewer-detail" id="gradeDetail"></div>
+
+          <details class="compare-wrap">
+            <summary>전체 7단계 한눈에 비교</summary>
+            <div class="compare-list" id="gradeCompare"></div>
+          </details>
+
           <div class="catalog-option"><b>Option</b> · Anti Blue-ray, Transitions, Polarized, Sunglasses lens</div>
         </div>
       </div>
@@ -1444,6 +1703,17 @@
       }
     ];
 
+    /* 등급별 시야 시뮬레이션 값 — width: 선명 구간 폭(%), blur: 주변부 흐림(px), tint: 주변부 어둡기 */
+    const LENS_VIEW = {
+      1: { width: 34, blur: 9.0, tint: 0.64, distortion: "높음", note: "선명한 구간이 좁아 먼 곳·가까운 곳을 볼 때 고개를 크게 움직여야 해요." },
+      2: { width: 45, blur: 7.3, tint: 0.55, distortion: "높음", note: "먼 곳은 편해지지만 가운데 선명 구간은 아직 좁은 편이에요." },
+      3: { width: 56, blur: 5.8, tint: 0.46, distortion: "보통", note: "일상 사용은 충분하지만 중간거리 확장 기술은 없어요." },
+      4: { width: 66, blur: 4.4, tint: 0.36, distortion: "보통", note: "매장 응대·모니터 보기 같은 중간거리가 넓어져요." },
+      5: { width: 75, blur: 3.1, tint: 0.27, distortion: "낮음", note: "왜곡이 크게 줄어 첫 누진·민감한 눈도 편해요." },
+      6: { width: 84, blur: 1.9, tint: 0.17, distortion: "매우 낮음", note: "고도수에서도 양옆이 덜 흐리고 중간거리가 가장 넓어요." },
+      7: { width: 93, blur: 0.8, tint: 0.08, distortion: "최소", note: "어느 거리든 고개를 거의 움직이지 않아도 또렷해요." }
+    };
+
     const lensPriceTable = document.getElementById("lensPriceTable");
     const lensPriceBody = document.getElementById("lensPriceBody");
     const lensOptionsEl = document.getElementById("lensOptions");
@@ -1457,15 +1727,38 @@
     const lensFxNoteEl = document.getElementById("lensFxNote");
     const lensApplyBtn = document.getElementById("lensApplyBtn");
     const lensResetBtn = document.getElementById("lensResetBtn");
-    const lensCatalogEl = document.getElementById("lensCatalog");
 
-    let lensSel = { index: "1.6", grade: null, transitions: false, color: false, extra: 0 };
+    const rangeLensEl = document.getElementById("rangeLens");
+    const rangeBlurLEl = document.getElementById("rangeBlurL");
+    const rangeBlurREl = document.getElementById("rangeBlurR");
+    const rangeEdgeLEl = document.getElementById("rangeEdgeL");
+    const rangeEdgeREl = document.getElementById("rangeEdgeR");
+    const rangeHgEl = document.getElementById("rangeHg");
+    const rangeArrowEl = document.getElementById("rangeArrow");
+    const rangeWidthValEl = document.getElementById("rangeWidthVal");
+    const rangeWidthSubEl = document.getElementById("rangeWidthSub");
+    const rangeDistortValEl = document.getElementById("rangeDistortVal");
+    const rangeMeterEl = document.getElementById("rangeMeter");
+    const rangeNoteEl = document.getElementById("rangeNote");
+    const viewerGradeBadgeEl = document.getElementById("viewerGradeBadge");
+    const gradeStepsEl = document.getElementById("gradeSteps");
+    const gradePrevBtn = document.getElementById("gradePrev");
+    const gradeNextBtn = document.getElementById("gradeNext");
+    const gradeApplyBtn = document.getElementById("gradeApplyBtn");
+    const gradeApplyTip = document.getElementById("gradeApplyTip");
+    const gradeDetailEl = document.getElementById("gradeDetail");
+    const gradeCompareEl = document.getElementById("gradeCompare");
+
+    let lensSel = { index: "1.6", grade: null, view: 4, transitions: false, color: false, extra: 0 };
     (function restoreLensSel() {
       try {
         const saved = JSON.parse(localStorage.getItem("lens_sel") || "null");
         if (!saved || typeof saved !== "object") return;
         if (LENS_INDEXES.includes(saved.index)) lensSel.index = saved.index;
         if (LENS_GRADES.includes(saved.grade)) lensSel.grade = saved.grade;
+        const savedView = Number(saved.view);
+        if (Number.isFinite(savedView) && savedView >= 1 && savedView <= 7) lensSel.view = Math.round(savedView);
+        if (lensSel.grade) lensSel.view = Number(lensSel.grade.replace("GRADE", ""));
         lensSel.transitions = saved.transitions === true;
         lensSel.color = saved.color === true;
         const extra = Number(saved.extra);
@@ -1507,35 +1800,99 @@
       </div>`;
     }
 
-    function renderLensCatalog() {
-      lensCatalogEl.innerHTML = LENS_CATALOG.map(item => {
-        const code = "GRADE" + item.grade;
-        const selectable = LENS_GRADES.includes(code);
-        const on = selectable && lensSel.grade === code;
-        const tag = !selectable ? "참고용" : (on ? "✓ 선택됨" : "눌러서 선택");
-        return `<div class="grade-card ${selectable ? "selectable" : "ref"} ${on ? "selected" : ""}"${selectable ? ` data-grade="${code}"` : ""}>
-          <div class="grade-head">
-            <span class="grade-name">Grade ${item.grade}</span>
-            <span class="grade-tag">${tag}</span>
-          </div>
-          <div class="scores">
-            ${lensScoreRow("Distance", item.scores[0])}
-            ${lensScoreRow("Intermediate", item.scores[1])}
-            ${lensScoreRow("Near", item.scores[2])}
-            ${lensScoreRow("Distortion Control", item.scores[3])}
-          </div>
-          <div class="grade-line"><span class="k">Advantage</span>${escapeHtml(item.advantage)}</div>
-          <div class="grade-line"><span class="k">Recommended Patient</span>${escapeHtml(item.recommended)}</div>
-          <div class="pros-block">
-            <div class="pros-title pro">장점</div>
-            <ul class="pros pro">${item.pros.map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
-          </div>
-          <div class="pros-block">
-            <div class="pros-title con">아쉬운 점</div>
-            <ul class="pros con">${item.cons.map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
-          </div>
-        </div>`;
-      }).join("");
+    function currentViewGrade() {
+      const g = Number(lensSel.view);
+      return Number.isFinite(g) ? Math.min(7, Math.max(1, Math.round(g))) : 4;
+    }
+
+    function renderLensViewer() {
+      const g = currentViewGrade();
+      const v = LENS_VIEW[g];
+      const side = (100 - v.width) / 2;
+
+      [rangeBlurLEl, rangeBlurREl].forEach(el => {
+        el.style.width = side + "%";
+        el.style.backgroundColor = `rgba(17, 24, 39, ${v.tint})`;
+        el.style.backdropFilter = `blur(${v.blur}px)`;
+        el.style.webkitBackdropFilter = `blur(${v.blur}px)`;
+      });
+      rangeHgEl.style.width = (v.width * 0.94) + "%";
+      rangeHgEl.style.left = (50 - v.width * 0.47) + "%";
+      rangeEdgeLEl.style.left = (50 - v.width / 2) + "%";
+      rangeEdgeREl.style.left = (50 + v.width / 2) + "%";
+      rangeArrowEl.style.width = (v.width * 0.68) + "%";
+      rangeArrowEl.style.left = (50 - v.width * 0.34) + "%";
+
+      rangeWidthValEl.textContent = `${v.width}%`;
+      rangeWidthSubEl.textContent = `G1 ${LENS_VIEW[1].width}% → G7 ${LENS_VIEW[7].width}%`;
+      rangeDistortValEl.textContent = v.distortion;
+      rangeNoteEl.textContent = v.note;
+      viewerGradeBadgeEl.textContent = `Grade ${g}`;
+
+      Array.from(rangeMeterEl.children).forEach((bar, i) => {
+        bar.classList.toggle("on", i < g);
+      });
+      gradeStepsEl.querySelectorAll(".gstep").forEach(btn => {
+        const on = Number(btn.dataset.g) === g;
+        btn.classList.toggle("on", on);
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      gradePrevBtn.disabled = g <= 1;
+      gradeNextBtn.disabled = g >= 7;
+
+      const canApply = LENS_GRADES.includes("GRADE" + g);
+      gradeApplyBtn.disabled = !canApply;
+      gradeApplyBtn.textContent = canApply
+        ? `이 등급(Grade ${g}) 가격표에 적용`
+        : "Grade 1~3은 참고용 · 가격표 없음";
+      gradeApplyTip.textContent = canApply
+        ? "누르면 위 가격표에서 이 등급이 바로 선택돼요."
+        : "Grade 1~3은 가격표에 없는 참고 등급이에요.";
+
+      gradeCompareEl.querySelectorAll(".cmp-row[data-grade]").forEach(row => {
+        row.classList.toggle("on", Number(row.dataset.grade) === g);
+      });
+    }
+
+    function renderGradeDetail() {
+      const g = currentViewGrade();
+      const item = LENS_CATALOG.find(x => x.grade === g) || LENS_CATALOG[3];
+      const code = "GRADE" + item.grade;
+      const priceRow = LENS_GRADES.includes(code)
+        ? `<div class="grade-price">${LENS_INDEXES.map(idx => `<span>${idx} <b>${LENS_PRICES[idx][code].toLocaleString("ko-KR")}원</b></span>`).join("")}</div>`
+        : `<div class="grade-price ref">가격표에는 Grade 4~7만 있어요 (참고용 등급)</div>`;
+      gradeDetailEl.innerHTML = `<div class="grade-card current">
+        <div class="grade-head">
+          <span class="grade-name">Grade ${item.grade}</span>
+          <span class="grade-tag">현재 등급</span>
+        </div>
+        <div class="scores">
+          ${lensScoreRow("Distance", item.scores[0])}
+          ${lensScoreRow("Intermediate", item.scores[1])}
+          ${lensScoreRow("Near", item.scores[2])}
+          ${lensScoreRow("Distortion Control", item.scores[3])}
+        </div>
+        <div class="grade-line"><span class="k">Advantage</span>${escapeHtml(item.advantage)}</div>
+        <div class="grade-line"><span class="k">Recommended Patient</span>${escapeHtml(item.recommended)}</div>
+        ${priceRow}
+        <div class="pros-block">
+          <div class="pros-title pro">장점</div>
+          <ul class="pros pro">${item.pros.map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
+        </div>
+        <div class="pros-block">
+          <div class="pros-title con">아쉬운 점</div>
+          <ul class="pros con">${item.cons.map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
+        </div>
+      </div>`;
+    }
+
+    function buildLensCompare() {
+      gradeCompareEl.innerHTML = `<div class="cmp-row cmp-head"><span>G</span><span>D·I·N·왜곡</span><span>Advantage</span></div>` +
+        LENS_CATALOG.map(item => `<button class="cmp-row" type="button" data-grade="${item.grade}">
+          <span class="cmp-g">G${item.grade}</span>
+          <span class="cmp-scores">${item.scores.map(s => `<i>${Number.isInteger(s) ? s : s.toFixed(1)}</i>`).join("")}</span>
+          <span class="cmp-adv">${escapeHtml(item.advantage)}</span>
+        </button>`).join("");
     }
 
     function renderLensFx(total) {
@@ -1567,7 +1924,8 @@
       if (document.activeElement !== lensExtraInput && lensExtraInput.value !== extraText) {
         lensExtraInput.value = extraText;
       }
-      renderLensCatalog();
+      renderLensViewer();
+      renderGradeDetail();
 
       const base = lensBasePrice();
       const total = lensTotalPrice();
@@ -1595,6 +1953,7 @@
       if (!cell) return;
       lensSel.index = cell.dataset.index;
       lensSel.grade = cell.dataset.grade;
+      lensSel.view = Number(cell.dataset.grade.replace("GRADE", ""));
       persistLensSel();
       renderLens();
     });
@@ -1606,15 +1965,36 @@
       persistLensSel();
       renderLens();
     });
-    lensCatalogEl.addEventListener("click", (e) => {
-      const card = e.target.closest("[data-grade]");
-      if (!card) return;
-      const code = card.dataset.grade;
+    function setViewGrade(next, announce) {
+      const g = Math.min(7, Math.max(1, Math.round(next)));
+      if (g === currentViewGrade()) return;
+      lensSel.view = g;
+      persistLensSel();
+      renderLens();
+      if (announce) showToast(`Grade ${g} · 유효 시야 ${LENS_VIEW[g].width}%`);
+    }
+    gradeStepsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".gstep");
+      if (!btn) return;
+      setViewGrade(Number(btn.dataset.g), true);
+    });
+    gradePrevBtn.addEventListener("click", () => setViewGrade(currentViewGrade() - 1, true));
+    gradeNextBtn.addEventListener("click", () => setViewGrade(currentViewGrade() + 1, true));
+    gradeApplyBtn.addEventListener("click", () => {
+      const g = currentViewGrade();
+      const code = "GRADE" + g;
       if (!LENS_GRADES.includes(code)) return;
       lensSel.grade = code;
       persistLensSel();
       renderLens();
-      showToast(`${lensSel.index} · ${lensGradeLabel()} 선택했어요`);
+      const box = document.querySelector("#panelLens .quote-box");
+      if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+      showToast(`${lensSel.index} · Grade ${g} 가격표에 적용했어요`);
+    });
+    gradeCompareEl.addEventListener("click", (e) => {
+      const row = e.target.closest(".cmp-row[data-grade]");
+      if (!row) return;
+      setViewGrade(Number(row.dataset.grade), true);
     });
     lensExtraInput.addEventListener("input", () => {
       const digits = lensExtraInput.value.replace(/[^\d]/g, "").slice(0, 9);
@@ -1632,7 +2012,7 @@
       lensExtraInput.focus();
     });
     lensResetBtn.addEventListener("click", () => {
-      lensSel = { index: "1.6", grade: null, transitions: false, color: false, extra: 0 };
+      lensSel = { index: "1.6", grade: null, view: 4, transitions: false, color: false, extra: 0 };
       lensExtraInput.value = "";
       try { localStorage.removeItem("lens_sel"); } catch (e) {}
       renderLens();
@@ -1654,6 +2034,7 @@
     });
 
     buildLensTable();
+    buildLensCompare();
     renderLens();
 
     renderCalc();
