@@ -672,173 +672,85 @@
     .lang-btn.on { background: var(--card); color: var(--accent-text); box-shadow: var(--shadow); }
     .lens-section-title .lst-main { font-size: inherit; font-weight: inherit; color: inherit; letter-spacing: normal; }
 
-    /* ── 🔬 근시·원시·난시 & 압축 가이드 ── */
-    .optics-card {
-      margin-top: 16px; padding: 18px 18px 16px;
-      background:
-        radial-gradient(120% 120% at 6% -10%, rgba(59, 130, 246, 0.22), transparent 58%),
-        linear-gradient(158deg, #0b1628 0%, #12233d 55%, #0a1220 100%);
-      border: 1px solid #1f3559; color: #e8f0fc;
-      box-shadow: 0 12px 34px rgba(6, 12, 24, 0.4);
+    /* ── 📏 렌즈 두께 계산기 ── */
+    .ltc-card { margin-top: 16px; }
+    .ltc-head { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
+    .ltc-sub { margin: 0; font-size: 12px; line-height: 1.55; color: var(--text-sub); word-break: keep-all; }
+    .ltc-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .ltc-panel { background: var(--card-sub); border: 1px solid var(--border); border-radius: 16px; padding: 14px; min-width: 0; }
+    .ltc-group + .ltc-group { margin-top: 14px; }
+    .ltc-group-title { font-size: 11.5px; font-weight: 800; color: var(--text-sub); margin-bottom: 7px; letter-spacing: 0.01em; }
+    .ltc-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .ltc-field { position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .ltc-field-k { font-size: 10px; font-weight: 700; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ltc-input {
+      width: 100%; min-width: 0; border: 1.5px solid transparent; background: var(--chip-bg); color: var(--text);
+      font-family: inherit; font-size: 16.5px; font-weight: 700; font-variant-numeric: tabular-nums;
+      padding: 9px 27px 9px 10px; border-radius: 11px; outline: none; -webkit-appearance: none; appearance: none;
     }
-    .optics-head { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
-    .optics-title { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.01em; color: #f4f8ff; line-height: 1.3; }
-    .optics-sub { margin: 0; font-size: 12px; line-height: 1.55; color: #9fb4d0; word-break: keep-all; }
-    .optics-typebar {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px;
-      padding: 4px; background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(120, 170, 255, 0.14); border-radius: 14px;
+    .ltc-input:focus { border-color: var(--accent); background: var(--card); }
+    .ltc-unit { position: absolute; right: 9px; bottom: 11px; font-size: 11px; font-weight: 700; color: var(--text-sub); pointer-events: none; }
+    .ltc-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .ltc-chip {
+      border: 1px solid var(--border); background: var(--card); color: var(--text-sub);
+      font-family: inherit; font-size: 11.5px; font-weight: 800; padding: 5px 9px; border-radius: 999px;
+      cursor: pointer; touch-action: manipulation; font-variant-numeric: tabular-nums;
     }
-    .otype {
-      display: flex; flex-direction: column; align-items: center; gap: 1px;
-      border: 1.5px solid transparent; background: transparent; color: #a9bcd6;
-      font-family: inherit; padding: 9px 6px; border-radius: 11px; cursor: pointer;
-      touch-action: manipulation; transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    .ltc-chip.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
+    .ltc-idx { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+    .ltc-idx .ltc-chip { padding: 8px 0; border-radius: 10px; font-size: 12.5px; text-align: center; }
+    .ltc-go {
+      width: 100%; margin-top: 14px; border: none; border-radius: 12px;
+      background: var(--accent); color: #fff; font-family: inherit; font-size: 15px; font-weight: 800;
+      padding: 12px; cursor: pointer; touch-action: manipulation; letter-spacing: -0.01em;
     }
-    .otype b { font-size: 13.5px; font-weight: 800; color: inherit; }
-    .otype span { font-size: 10.5px; font-weight: 600; color: #7f96b5; }
-    .otype.on { background: rgba(96, 165, 250, 0.18); border-color: #3b82f6; color: #eaf3ff; }
-    .otype.on span { color: #a8c9f5; }
-    .optics-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    @media (min-width: 720px) { .optics-grid { grid-template-columns: 1fr 1fr; gap: 14px; } }
-    .optics-panel {
-      background: rgba(9, 18, 32, 0.62); border: 1px solid rgba(110, 160, 230, 0.16);
-      border-radius: 16px; padding: 12px;
+    .ltc-go:active { transform: scale(0.99); }
+    .ltc-result { display: flex; flex-direction: column; gap: 12px; }
+    .ltc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .ltc-kicker { font-size: 11.5px; font-weight: 800; color: var(--text-sub); }
+    .ltc-big { display: flex; align-items: baseline; gap: 6px; color: var(--accent-text); }
+    .ltc-big b { font-size: 42px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .ltc-big span { font-size: 15px; font-weight: 800; color: var(--text-sub); }
+    .ltc-main-sub { margin-top: 5px; font-size: 11.5px; font-weight: 600; color: var(--text-sub); }
+    .ltc-ct { background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; }
+    .ltc-ct b { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .ltc-svg-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 4px 2px 0; }
+    .ltc-svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .ltc-svg text { font-family: inherit; }
+    .ltc-svg .ltc-t-strong { fill: var(--text); font-weight: 800; }
+    .ltc-svg .ltc-t-mid { fill: var(--text-sub); font-weight: 700; }
+    .ltc-svg .ltc-t-faint { fill: var(--text-sub); font-weight: 600; }
+    .ltc-svg .ltc-t-onlens { fill: #1e3a8a; font-weight: 800; }
+    .ltc-compare { border-top: 1px dashed var(--border); padding-top: 11px; }
+    .ltc-compare-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; row-gap: 2px; }
+    .ltc-compare-title { font-size: 12.5px; font-weight: 800; }
+    .ltc-compare-hint { font-size: 10.5px; color: var(--text-sub); }
+    .ltc-bars { display: flex; flex-direction: column; gap: 4px; margin-top: 9px; }
+    .ltc-bar-row {
+      display: grid; grid-template-columns: 46px minmax(0, 1fr) 56px; align-items: center; gap: 8px;
+      border: 1px solid transparent; background: transparent; border-radius: 9px; padding: 5px 6px;
+      font-family: inherit; color: var(--text); cursor: pointer; text-align: left; touch-action: manipulation;
     }
-    .optics-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; flex-wrap: wrap; row-gap: 4px; }
-    .optics-panel-title { font-size: 12px; font-weight: 800; color: #cfe0f7; letter-spacing: 0.01em; }
-    .optics-legend { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; color: #8ea6c4; white-space: nowrap; }
-    .optics-legend i { display: inline-block; width: 15px; height: 0; border-top: 2px solid #fbbf24; }
-    .optics-legend i.dash { border-top-style: dashed; border-color: rgba(203, 213, 225, 0.7); }
-    .optics-svg { display: block; width: 100%; height: auto; overflow: visible; }
-    .optics-facts { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
-    .ofact { display: grid; grid-template-columns: 76px 1fr; gap: 8px; align-items: baseline; font-size: 11.5px; line-height: 1.45; }
-    .ofact-k { font-size: 9.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #7d95b6; }
-    .ofact-v { color: #dbe8fa; font-weight: 600; }
-    .optics-scene {
-      position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 14px;
-      border: 1px solid rgba(110, 160, 230, 0.22); background: #0a1526;
-      touch-action: pan-y; user-select: none; -webkit-user-select: none;
+    .ltc-bar-row.on { background: var(--accent-soft); border-color: var(--accent); }
+    .ltc-bar-row--ref { cursor: default; opacity: 0.72; }
+    .ltc-bar-idx { font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .ltc-bar-track { display: block; height: 9px; border-radius: 999px; background: var(--chip-bg); overflow: hidden; }
+    .ltc-bar-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #93c5fd, #2563eb); transition: width 0.25s ease; }
+    .ltc-note { margin: 9px 0 0; font-size: 11.5px; font-weight: 700; line-height: 1.5; color: var(--accent-text); word-break: keep-all; }
+    .ltc-pulse { animation: ltcPulse 0.5s ease; }
+    @keyframes ltcPulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.35); }
+      100% { box-shadow: 0 0 0 14px rgba(37, 99, 235, 0); }
     }
-    .optics-world { position: absolute; inset: 0; }
-    .optics-wall {
-      position: absolute; inset: 0;
-      background:
-        repeating-linear-gradient(90deg, rgba(150, 190, 250, 0.08) 0 1px, transparent 1px 32px),
-        repeating-linear-gradient(0deg, rgba(150, 190, 250, 0.08) 0 1px, transparent 1px 32px),
-        radial-gradient(130% 100% at 52% 28%, #1d3357 0%, #101f38 58%, #070e1c 100%);
+    @media (min-width: 860px) { .ltc-grid { grid-template-columns: 0.94fr 1.06fr; gap: 16px; } }
+    @media (max-width: 400px) {
+      .ltc-input { font-size: 15px; padding-right: 24px; }
+      .ltc-big b { font-size: 36px; }
     }
-    .optics-floor {
-      position: absolute; left: -12%; right: -12%; bottom: 0; height: 24%;
-      background: linear-gradient(180deg, rgba(120, 165, 230, 0.18), rgba(8, 15, 28, 0.95));
-      border-top: 1px solid rgba(160, 200, 255, 0.28);
-    }
-    .optics-pillar {
-      position: absolute; top: 4%; bottom: 24%; width: 4.5%; border-radius: 3px;
-      background: linear-gradient(180deg, rgba(150, 190, 250, 0.22), rgba(150, 190, 250, 0.06));
-      border: 1px solid rgba(160, 200, 255, 0.2);
-    }
-    .optics-door {
-      position: absolute; left: 42%; bottom: 28%; width: 24%; height: 44%;
-      border-radius: 5px 5px 2px 2px;
-      background: linear-gradient(180deg, rgba(214, 234, 255, 0.44), rgba(140, 180, 235, 0.22));
-      border: 1.5px solid rgba(226, 240, 255, 0.75);
-      box-shadow: 0 0 26px rgba(140, 185, 255, 0.35), 0 8px 18px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(230, 242, 255, 0.22);
-    }
-    .optics-door::after {
-      content: ""; position: absolute; inset: 8% 12% 6%; border-radius: 3px;
-      border: 1px dashed rgba(220, 238, 255, 0.4);
-      background: linear-gradient(180deg, rgba(226, 240, 255, 0.16), rgba(160, 200, 255, 0.05));
-    }
-    .optics-handle {
-      position: absolute; right: 11%; top: 52%; width: 5px; height: 5px; border-radius: 50%;
-      background: #dbeafe; box-shadow: 0 0 6px rgba(219, 234, 254, 0.9);
-    }
-    .optics-sign {
-      position: absolute; left: 50%; top: 6px; transform: translateX(-50%);
-      font-size: 8px; font-weight: 800; letter-spacing: 0.12em; color: #86efac;
-      background: rgba(6, 20, 16, 0.8); border: 1px solid rgba(134, 239, 172, 0.55);
-      padding: 1px 6px; border-radius: 3px; white-space: nowrap;
-    }
-    .optics-lens-wrap {
-      position: absolute; left: 50%; top: 50%; width: 40%; height: 60%;
-      transform: translate(calc(-50% + var(--lx, 0px)), -50%); will-change: transform;
-    }
-    .optics-glass {
-      position: absolute; inset: 0; overflow: hidden; border-radius: 46% / 40%;
-      background: rgba(120, 170, 255, 0.10);
-    }
-    .optics-glass-world {
-      position: absolute; left: -75%; top: -33.33%; width: 250%; height: 166.67%;
-      transform-origin: 50% 50%; will-change: transform;
-    }
-    .optics-rim {
-      position: absolute; inset: 0; border-radius: 46% / 40%; pointer-events: none;
-      border: var(--edge, 8px) solid rgba(232, 244, 255, 0.72);
-      box-shadow: 0 0 0 3px rgba(8, 17, 32, 0.55), 0 12px 26px rgba(0, 0, 0, 0.5),
-        inset 0 0 22px rgba(160, 200, 255, 0.35);
-      transition: border-width 0.25s ease;
-    }
-    .optics-glare {
-      position: absolute; inset: 6% 8%; border-radius: 44% / 38%; pointer-events: none;
-      background: linear-gradient(128deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 34%, transparent 55%);
-    }
-    .optics-rulechip {
-      position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%);
-      font-size: 9.5px; font-weight: 800; white-space: nowrap; color: #e8f2ff;
-      background: rgba(8, 17, 32, 0.78); border: 1px solid rgba(130, 175, 245, 0.45);
-      padding: 3px 9px; border-radius: 999px; pointer-events: none;
-    }
-    .optics-slider-row { display: flex; align-items: center; gap: 9px; margin-top: 12px; }
-    .optics-arrow { font-size: 14px; font-weight: 800; color: #8fb6ea; }
-    .optics-slider { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 22px; background: transparent; cursor: pointer; }
-    .optics-slider::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #1e3a63, #3b82f6 50%, #1e3a63); }
-    .optics-slider::-webkit-slider-thumb {
-      -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%;
-      background: #dbeafe; border: 2px solid #3b82f6; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-    }
-    .optics-slider::-moz-range-track { height: 6px; border-radius: 3px; background: #1e3a63; }
-    .optics-slider::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #dbeafe; border: 2px solid #3b82f6; }
-    .optics-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-    .optics-shake {
-      border: 1.5px solid #3b82f6; background: rgba(59, 130, 246, 0.16); color: #dbeafe;
-      font-family: inherit; font-size: 12px; font-weight: 800; padding: 8px 12px; border-radius: 11px;
-      cursor: pointer; touch-action: manipulation; white-space: nowrap;
-    }
-    .optics-shake.on { background: #3b82f6; color: #fff; }
-    .optics-strength { display: inline-flex; gap: 3px; padding: 3px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(120, 170, 255, 0.18); border-radius: 10px; }
-    .optics-strength button {
-      border: none; background: transparent; color: #9db4d2; font-family: inherit;
-      font-size: 11.5px; font-weight: 800; padding: 6px 11px; border-radius: 8px; cursor: pointer; touch-action: manipulation;
-    }
-    .optics-strength button.on { background: rgba(96, 165, 250, 0.3); color: #f0f7ff; }
-    .optics-hint { margin: 8px 0 0; font-size: 10.5px; line-height: 1.5; color: #8ea6c4; word-break: keep-all; }
-    .optics-rules { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-    .orule {
-      font-size: 11px; font-weight: 700; color: #cfe0f7; background: rgba(96, 165, 250, 0.12);
-      border: 1px solid rgba(120, 170, 255, 0.26); border-radius: 999px; padding: 5px 11px;
-    }
-    .orule.hot { background: rgba(251, 191, 36, 0.16); border-color: rgba(251, 191, 36, 0.5); color: #fde68a; }
-    .optics-index { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(120, 170, 255, 0.16); }
-    .idx-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 9px; }
-    .idx-card {
-      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
-      border: 1.5px solid rgba(120, 170, 255, 0.22); background: rgba(9, 18, 32, 0.6); color: #dbe8fa;
-      font-family: inherit; padding: 9px 10px; border-radius: 12px; cursor: pointer; text-align: left;
-      touch-action: manipulation; transition: background 0.15s ease, border-color 0.15s ease;
-    }
-    .idx-card b { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
-    .idx-card span { font-size: 10px; font-weight: 600; color: #8ea6c4; line-height: 1.35; }
-    .idx-card.on { border-color: #60a5fa; background: rgba(59, 130, 246, 0.22); }
-    .idx-card.on b { color: #fff; }
     @media (max-width: 480px) {
       .lang-btn { font-size: 10.5px; padding: 5px 6px; }
       .header { gap: 8px; }
       .title-wrap h1 { font-size: 18px; }
-    }
-    @media (max-width: 420px) {
-      .optics-card { padding: 14px 12px; }
-      .ofact { grid-template-columns: 64px 1fr; font-size: 11px; }
     }
 
     /* ── 큰 화면에서 더 시원하게 ── */
@@ -1278,81 +1190,97 @@
         </div>
       </div>
 
-      <!-- 🔬 근시·원시·난시 & 압축 가이드 -->
-      <div class="card optics-card" id="opticsCard">
-        <div class="optics-head">
-          <h2 class="optics-title" data-i18n="opticsTitle">🔬 근시·원시·난시 &amp; 압축 가이드</h2>
-          <p class="optics-sub" data-i18n="opticsIntro">안경을 벗고 렌즈를 통해 뒤쪽 문을 보며 렌즈를 좌우로 움직여 보세요. 도수에 따라 배경이 다르게 움직입니다.</p>
+      <!-- 📏 렌즈 두께 계산기 -->
+      <div class="card ltc-card" id="ltcCard">
+        <div class="ltc-head">
+          <h2 class="panel-title" data-i18n="ltcTitle">📏 렌즈 두께 계산기</h2>
+          <p class="ltc-sub" data-i18n="ltcSub">처방과 테 치수로 렌즈 두께를 계산하고, 굴절률별로 비교해 보세요.</p>
         </div>
-
-        <div class="optics-typebar" role="tablist" aria-label="렌즈 타입" data-i18n-aria="opticsTypeAria">
-          <button class="otype on" data-otype="myopia" type="button" role="tab" aria-selected="true" data-i18n-html="typeMyopiaHtml"><b>근시</b><span>− 오목렌즈</span></button>
-          <button class="otype" data-otype="hyperopia" type="button" role="tab" aria-selected="false" data-i18n-html="typeHyperopiaHtml"><b>원시</b><span>+ 볼록렌즈</span></button>
-          <button class="otype" data-otype="astigmatism" type="button" role="tab" aria-selected="false" data-i18n-html="typeAstigmatismHtml"><b>난시</b><span>축 · 실린더</span></button>
-        </div>
-
-        <div class="optics-grid">
-          <div class="optics-panel">
-            <div class="optics-panel-head">
-              <span class="optics-panel-title" data-i18n="diagramTitle">빛의 경로 · 렌즈 단면</span>
-              <span class="optics-legend"><i></i><span data-i18n="legendSolid">교정 후</span><i class="dash"></i><span data-i18n="legendDashed">교정 전</span></span>
-            </div>
-            <svg class="optics-svg" id="opticsDiagram" viewBox="0 0 360 190" role="img" aria-label="렌즈 단면과 빛의 경로" data-i18n-aria="diagramAria"></svg>
-            <div class="optics-facts">
-              <div class="ofact"><span class="ofact-k" data-i18n="factShape">렌즈 단면</span><span class="ofact-v" id="ofactShape">가운데가 얇고 가장자리가 두꺼움</span></div>
-              <div class="ofact"><span class="ofact-k" data-i18n="factLight">빛</span><span class="ofact-v" id="ofactLight">빛을 퍼뜨림</span></div>
-              <div class="ofact"><span class="ofact-k" data-i18n="factFocus">초점</span><span class="ofact-v" id="ofactFocus">망막 앞에서 맺힘</span></div>
-            </div>
-          </div>
-
-          <div class="optics-panel">
-            <div class="optics-panel-head">
-              <span class="optics-panel-title" data-i18n="testTitle">렌즈를 좌우로 움직여 보기</span>
-              <span class="optics-rulechip" id="opticsRuleChip" style="position:static; transform:none;">같은 방향 = 근시</span>
-            </div>
-            <div class="optics-scene" id="opticsScene" data-type="myopia" data-strength="2">
-              <div class="optics-world" id="opticsWorld"></div>
-              <div class="optics-lens-wrap" id="opticsLensWrap">
-                <div class="optics-glass" id="opticsGlass"><div class="optics-glass-world" id="opticsGlassWorld"></div></div>
-                <span class="optics-rim" id="opticsRim"></span>
-                <span class="optics-glare"></span>
+        <div class="ltc-grid">
+          <div class="ltc-panel">
+            <div class="ltc-group">
+              <div class="ltc-group-title" data-i18n="ltcRx">처방 (Prescription)</div>
+              <div class="ltc-fields">
+                <div class="ltc-field">
+                  <span class="ltc-field-k" data-i18n="ltcSph">구면 도수 (SPH)</span>
+                  <input class="ltc-input" id="ltcSph" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="-4.00" data-i18n-aria="ltcSph" />
+                  <span class="ltc-unit">D</span>
+                </div>
+                <div class="ltc-field">
+                  <span class="ltc-field-k" data-i18n="ltcCyl">난시 도수 (CYL)</span>
+                  <input class="ltc-input" id="ltcCyl" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.00" data-i18n-aria="ltcCyl" />
+                  <span class="ltc-unit">D</span>
+                </div>
+                <div class="ltc-field">
+                  <span class="ltc-field-k" data-i18n="ltcAxis">난시 축 (AXIS)</span>
+                  <input class="ltc-input" id="ltcAxis" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="180" data-i18n-aria="ltcAxis" />
+                  <span class="ltc-unit">°</span>
+                </div>
+              </div>
+              <div class="ltc-chips" id="ltcChips" role="group" data-i18n-aria="ltcQuickAria">
+                <button class="ltc-chip" type="button" data-sph="-2">-2.00</button>
+                <button class="ltc-chip" type="button" data-sph="-4">-4.00</button>
+                <button class="ltc-chip" type="button" data-sph="-6">-6.00</button>
+                <button class="ltc-chip" type="button" data-sph="-8">-8.00</button>
+                <button class="ltc-chip" type="button" data-sph="2">+2.00</button>
               </div>
             </div>
-            <div class="optics-slider-row">
-              <span class="optics-arrow">↔</span>
-              <input type="range" class="optics-slider" id="opticsSlider" min="-100" max="100" step="1" value="0" aria-label="렌즈 좌우로 움직이기" data-i18n-aria="sliderAria" />
-            </div>
-            <div class="optics-controls">
-              <button class="optics-shake" id="opticsShakeBtn" type="button" data-i18n="shakeBtn">↔ 좌우 흔들기 테스트</button>
-              <div class="optics-strength" role="group" aria-label="도수 강도" data-i18n-aria="strengthAria">
-                <button data-s="1" type="button" data-i18n="strengthWeak">약</button>
-                <button data-s="2" class="on" type="button" data-i18n="strengthMid">중</button>
-                <button data-s="3" type="button" data-i18n="strengthStrong">강</button>
+            <div class="ltc-group">
+              <div class="ltc-group-title" data-i18n="ltcFrame">테와 눈 (Frame &amp; Eye)</div>
+              <div class="ltc-fields">
+                <div class="ltc-field">
+                  <span class="ltc-field-k" data-i18n="ltcPd">동공간 거리 (PD)</span>
+                  <input class="ltc-input" id="ltcPd" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="64.0" data-i18n-aria="ltcPd" />
+                  <span class="ltc-unit">mm</span>
+                </div>
+                <div class="ltc-field">
+                  <span class="ltc-field-k" data-i18n="ltcWidth">렌즈 폭</span>
+                  <input class="ltc-input" id="ltcA" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="52.0" data-i18n-aria="ltcWidth" />
+                  <span class="ltc-unit">mm</span>
+                </div>
+                <div class="ltc-field">
+                  <span class="ltc-field-k" data-i18n="ltcBridge">브릿지</span>
+                  <input class="ltc-input" id="ltcDbl" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="18.0" data-i18n-aria="ltcBridge" />
+                  <span class="ltc-unit">mm</span>
+                </div>
               </div>
             </div>
-            <p class="optics-hint" data-i18n="strengthNote">도수가 높을수록 배경이 더 크고 빠르게 움직이고, 렌즈 가장자리도 두꺼워져요.</p>
+            <div class="ltc-group">
+              <div class="ltc-group-title" data-i18n="ltcIdxGroup">기준 굴절률</div>
+              <div class="ltc-idx" id="ltcIdxChips" role="group" data-i18n-aria="ltcIndexAria">
+                <button class="ltc-chip" type="button" data-idx="1.50">1.50</button>
+                <button class="ltc-chip" type="button" data-idx="1.56">1.56</button>
+                <button class="ltc-chip" type="button" data-idx="1.60">1.60</button>
+                <button class="ltc-chip" type="button" data-idx="1.67">1.67</button>
+                <button class="ltc-chip" type="button" data-idx="1.74">1.74</button>
+              </div>
+            </div>
+            <button class="ltc-go" id="ltcCalcBtn" type="button" data-i18n="ltcCalc">계산하기</button>
           </div>
-        </div>
-
-        <div class="optics-rules">
-          <span class="orule hot" data-i18n="ruleMyopia">같은 방향 = 근시</span>
-          <span class="orule" data-i18n="ruleHyperopia">반대 방향 = 원시</span>
-          <span class="orule" data-i18n="ruleAstigmatism">휘거나 뒤틀림 = 난시</span>
-          <span class="orule" data-i18n="ruleStrong">빠를수록 도수가 높음</span>
-        </div>
-
-        <div class="optics-index">
-          <div class="optics-panel-head" style="margin-bottom:6px;">
-            <span class="optics-panel-title" data-i18n="indexTitle">굴절률(압축) 1.56 → 1.6 → 1.67</span>
-            <span class="optics-legend" data-i18n="indexApplyHint">누르면 가격표에 적용</span>
+          <div class="ltc-panel ltc-result" id="ltcResultPanel">
+            <div class="ltc-top">
+              <div>
+                <div class="ltc-kicker" id="ltcMainLabel">가장자리 두께</div>
+                <div class="ltc-big"><b id="ltcMainVal">5.3</b><span>mm</span></div>
+                <div class="ltc-main-sub" id="ltcMainSub"></div>
+              </div>
+              <div class="ltc-ct">
+                <span class="ltc-kicker" id="ltcCtLabel">중심 두께</span>
+                <b id="ltcCtVal">1.8 mm</b>
+              </div>
+            </div>
+            <div class="ltc-svg-wrap">
+              <svg class="ltc-svg" id="ltcSvg" viewBox="0 0 620 250" role="img" aria-label="렌즈 수평 단면도와 두께 치수" data-i18n-aria="ltcDiagramAria"></svg>
+            </div>
+            <div class="ltc-compare">
+              <div class="ltc-compare-head">
+                <span class="ltc-compare-title" data-i18n="ltcCompare">굴절률을 바꾸면</span>
+                <span class="ltc-compare-hint" data-i18n="ltcCompareHint">누르면 가격표에 적용</span>
+              </div>
+              <div class="ltc-bars" id="ltcBars"></div>
+              <p class="ltc-note" id="ltcNote"></p>
+            </div>
           </div>
-          <p class="optics-sub" data-i18n="indexIntro">같은 도수라도 굴절률이 높을수록 렌즈는 얇고 가벼워지고, 가장자리 두께와 주변부 왜곡이 줄어듭니다. 도수가 높고 테가 두꺼우면 1.6 / 1.67이 유리해요.</p>
-          <div class="idx-grid">
-            <button class="idx-card" data-idx="1.56" type="button"><b>1.56</b><span data-i18n="idx156">표준 · 가장 저렴</span></button>
-            <button class="idx-card" data-idx="1.6" type="button"><b>1.6</b><span data-i18n="idx160">얇고 가벼움 · 균형</span></button>
-            <button class="idx-card" data-idx="1.67" type="button"><b>1.67</b><span data-i18n="idx167">고도수 · 최소 두께</span></button>
-          </div>
-          <p class="optics-hint" data-i18n="indexTip">고도수 + 강한 움직임일수록 1.6 / 1.67 굴절률과 높은 Grade 조합이 유리해요.</p>
         </div>
       </div>
     </section>
@@ -1453,42 +1381,35 @@
         rateUpdated: "기준: {date}", ratesSaved: "저장된 환율",
         quickKRW: ["+1만", "+5만", "+10만", "+100만"],
         quickUnit: ["+10", "+50", "+100", "+500"],
-        opticsTitle: "🔬 근시·원시·난시 & 압축 가이드",
-        opticsIntro: "안경을 벗고 렌즈를 통해 뒤쪽 문을 보며 렌즈를 좌우로 움직여 보세요. 도수에 따라 배경이 다르게 움직입니다.",
-        opticsTypeAria: "렌즈 타입",
-        typeMyopiaHtml: "<b>근시</b><span>− 오목렌즈</span>",
-        typeHyperopiaHtml: "<b>원시</b><span>+ 볼록렌즈</span>",
-        typeAstigmatismHtml: "<b>난시</b><span>축 · 실린더</span>",
-        diagramTitle: "빛의 경로 · 렌즈 단면",
-        legendSolid: "교정 후", legendDashed: "교정 전",
-        diagramAria: "렌즈 단면과 빛의 경로",
-        factShape: "렌즈 단면", factLight: "빛", factFocus: "초점",
-        testTitle: "렌즈를 좌우로 움직여 보기",
-        sliderAria: "렌즈 좌우로 움직이기", strengthAria: "도수 강도",
-        strengthWeak: "약", strengthMid: "중", strengthStrong: "강",
-        strengthNote: "도수가 높을수록 배경이 더 크고 빠르게 움직이고, 렌즈 가장자리도 두꺼워져요.",
-        ruleMyopia: "같은 방향 = 근시", ruleHyperopia: "반대 방향 = 원시",
-        ruleAstigmatism: "휘거나 뒤틀림 = 난시", ruleStrong: "빠를수록 도수가 높음",
-        indexTitle: "굴절률(압축) 1.56 → 1.6 → 1.67",
-        indexApplyHint: "누르면 가격표에 적용",
-        indexIntro: "같은 도수라도 굴절률이 높을수록 렌즈는 얇고 가벼워지고, 가장자리 두께와 주변부 왜곡이 줄어듭니다. 도수가 높고 테가 두꺼우면 1.6 / 1.67이 유리해요.",
-        idx156: "표준 · 가장 저렴", idx160: "얇고 가벼움 · 균형", idx167: "고도수 · 최소 두께",
-        indexTip: "고도수 + 강한 움직임일수록 1.6 / 1.67 굴절률과 높은 Grade 조합이 유리해요.",
-        myopiaShape: "가운데가 얇고 가장자리가 두꺼움",
-        myopiaLight: "빛을 퍼뜨림 (발산)",
-        myopiaFocus: "초점이 망막 앞 → − 렌즈가 뒤로 밀어 망막에 맞춤",
-        hyperopiaShape: "가운데가 두껍고 가장자리가 얇음",
-        hyperopiaLight: "빛을 모음 (수렴)",
-        hyperopiaFocus: "초점이 망막 뒤 → + 렌즈가 앞으로 당겨 망막에 맞춤",
-        astigShape: "방향마다 곡률이 달라 두 초점",
-        astigLight: "방향에 따라 초점이 다름",
-        astigFocus: "한 방향만 선명 → 실린더 렌즈로 보정",
-        typeShortMyopia: "근시", typeShortHyperopia: "원시", typeShortAstig: "난시",
-        sShort1: "약", sShort2: "중", sShort3: "강",
-        diagLens: "렌즈", diagRetina: "망막",
-        diagFront: "초점 · 망막 앞", diagBehind: "초점 · 망막 뒤",
-        diagF1: "초점선 1", diagF2: "초점선 2", diagScale: "도해 · 축척 아님",
-        shakeBtn: "↔ 좌우 흔들기 테스트", shakeStop: "■ 멈추기"
+        ltcTitle: "📏 렌즈 두께 계산기",
+        ltcSub: "처방과 테 치수로 렌즈 두께를 계산하고, 굴절률별로 비교해 보세요.",
+        ltcRx: "처방 (Prescription)",
+        ltcSph: "구면 도수 (SPH)",
+        ltcCyl: "난시 도수 (CYL)",
+        ltcAxis: "난시 축 (AXIS)",
+        ltcFrame: "테와 눈 (Frame & Eye)",
+        ltcPd: "동공간 거리 (PD)",
+        ltcWidth: "렌즈 폭",
+        ltcBridge: "브릿지",
+        ltcIdxGroup: "기준 굴절률",
+        ltcQuickAria: "빠른 도수 예시",
+        ltcIndexAria: "기준 굴절률 선택",
+        ltcDiagramAria: "렌즈 수평 단면도와 두께 치수",
+        ltcCalc: "계산하기",
+        ltcEdge: "가장자리 두께",
+        ltcCenter: "중심 두께",
+        ltcMinEdge: "가장자리 최소 두께",
+        ltcTemporal: "귀쪽 끝",
+        ltcNasal: "코쪽",
+        ltcCompare: "굴절률을 바꾸면",
+        ltcCompareHint: "누르면 가격표에 적용",
+        ltcThinner: "{idx}로 바꾸면 1.56보다 {mm} mm 얇아져요",
+        ltcNoPower: "도수가 0이면 굴절률에 따른 두께 차이가 거의 없어요",
+        ltcNoIdx: "{index}는 {brand} 가격표에만 있어요",
+        ltcSvgSection: "수평 단면 · 두께 과장",
+        ltcSvgNasal: "코쪽 (Nasal)",
+        ltcSvgTemporal: "귀쪽 (Temporal)"
+
       },
       en: {
         refresh: "Refresh", beta: "↗ Beta version (/fx/)", tabAria: "Choose a menu",
@@ -1572,42 +1493,35 @@
         rateUpdated: "Updated: {date}", ratesSaved: "Saved rates",
         quickKRW: ["+10K", "+50K", "+100K", "+1M"],
         quickUnit: ["+10", "+50", "+100", "+500"],
-        opticsTitle: "🔬 Nearsighted · Farsighted · Astigmatism & Thinning",
-        opticsIntro: "Take your glasses off, look at a doorway behind the lens, and slide the lens left and right. The background moves differently for each prescription.",
-        opticsTypeAria: "Lens type",
-        typeMyopiaHtml: "<b>Nearsighted</b><span>− concave</span>",
-        typeHyperopiaHtml: "<b>Farsighted</b><span>+ convex</span>",
-        typeAstigmatismHtml: "<b>Astigmatism</b><span>cyl · cylinder</span>",
-        diagramTitle: "Light path · lens cross-section",
-        legendSolid: "Corrected", legendDashed: "Uncorrected",
-        diagramAria: "Lens cross-section and light path",
-        factShape: "Section", factLight: "Light", factFocus: "Focus",
-        testTitle: "Slide the lens left and right",
-        sliderAria: "Move the lens left and right", strengthAria: "Prescription strength",
-        strengthWeak: "Weak", strengthMid: "Medium", strengthStrong: "Strong",
-        strengthNote: "A stronger prescription swings the background further and faster, and the lens edge gets thicker.",
-        ruleMyopia: "Moves same way = Nearsighted", ruleHyperopia: "Moves opposite = Farsighted",
-        ruleAstigmatism: "Twists = Astigmatism", ruleStrong: "Faster = Stronger prescription",
-        indexTitle: "Refractive index (thinning) 1.56 → 1.6 → 1.67",
-        indexApplyHint: "Tap to apply to the price list",
-        indexIntro: "At the same prescription, a higher index makes the lens thinner and lighter, with less edge thickness and less peripheral distortion. High prescriptions and thicker frames benefit most from 1.6 / 1.67.",
-        idx156: "Standard · most economical", idx160: "Thinner & lighter · balanced", idx167: "High power · thinnest",
-        indexTip: "The stronger the prescription and the faster the movement, the more a 1.6 / 1.67 index with a higher grade helps.",
-        myopiaShape: "Thin centre / thick edge",
-        myopiaLight: "Diverges light",
-        myopiaFocus: "Focus falls in front of the retina → the minus lens pushes it back onto the retina",
-        hyperopiaShape: "Thick centre / thin edge",
-        hyperopiaLight: "Converges light",
-        hyperopiaFocus: "Focus falls behind the retina → the plus lens pulls it forward onto the retina",
-        astigShape: "Curvature differs by meridian → two focal lines",
-        astigLight: "Focus differs by direction",
-        astigFocus: "Only one meridian is sharp → a cylinder lens corrects it",
-        typeShortMyopia: "Nearsighted", typeShortHyperopia: "Farsighted", typeShortAstig: "Astigmatism",
-        sShort1: "Weak", sShort2: "Medium", sShort3: "Strong",
-        diagLens: "Lens", diagRetina: "Retina",
-        diagFront: "Focus · in front of retina", diagBehind: "Focus · behind retina",
-        diagF1: "Focal line 1", diagF2: "Focal line 2", diagScale: "Diagram · not to scale",
-        shakeBtn: "↔ Shake test", shakeStop: "■ Stop"
+        ltcTitle: "📏 Lens Thickness Calculator",
+        ltcSub: "Work out lens thickness from the prescription and frame, and compare refractive indexes.",
+        ltcRx: "Prescription",
+        ltcSph: "Sphere (SPH)",
+        ltcCyl: "Cylinder (CYL)",
+        ltcAxis: "Axis (AXIS)",
+        ltcFrame: "Frame & Eye",
+        ltcPd: "Pupillary distance (PD)",
+        ltcWidth: "Lens width",
+        ltcBridge: "Bridge",
+        ltcIdxGroup: "Base refractive index",
+        ltcQuickAria: "Quick prescription presets",
+        ltcIndexAria: "Choose the base refractive index",
+        ltcDiagramAria: "Horizontal lens cross-section with thickness dimensions",
+        ltcCalc: "Calculate",
+        ltcEdge: "Edge Thickness",
+        ltcCenter: "Center Thickness",
+        ltcMinEdge: "Minimum Edge Thickness",
+        ltcTemporal: "Temporal edge",
+        ltcNasal: "Nasal edge",
+        ltcCompare: "Change the refractive index",
+        ltcCompareHint: "Click a row to apply it to the quote",
+        ltcThinner: "Switching to {idx} saves {mm} mm vs 1.56",
+        ltcNoPower: "With no power there is almost no thickness difference between indexes",
+        ltcNoIdx: "{index} is only in the {brand} price list",
+        ltcSvgSection: "Horizontal section · thickness exaggerated",
+        ltcSvgNasal: "Nasal",
+        ltcSvgTemporal: "Temporal"
+
       }
     };
 
@@ -2023,7 +1937,7 @@
       lensSubtitleEl.hidden = !isLens;
       refreshBtn.hidden = !isFx;
       if (betaLinkEl) betaLinkEl.hidden = !isLens;
-      if (isFx) recalculate(); else if (isCalc) renderCalc(); else { renderLens(); layoutOpticsGlass(); }
+      if (isFx) recalculate(); else if (isCalc) renderCalc(); else { renderLens(); renderLtc(); }
       if (window.history && history.replaceState) {
         history.replaceState(null, "", location.pathname + location.search + (isLens ? "" : "#" + currentTab));
       }
@@ -3057,265 +2971,239 @@
       setViewGrade(Number(row.dataset.grade), true);
     });
 
-    /* ───────── 🔬 근시·원시·난시 & 압축 가이드 ───────── */
-    let opticsType = "myopia";
-    let opticsStrength = 2;
-    let opticsOffset = 0;
-    let opticsShakeRAF = null;
+    /* ───────── 📏 렌즈 두께 계산기 ───────── */
+    const LTC_IDX_ORDER = ["1.50", "1.56", "1.60", "1.67", "1.74"];
+    const LTC_QUOTE_MAP = { "1.56": "1.56", "1.60": "1.6", "1.67": "1.67", "1.74": "1.74" };
+    const LTC_N = { "1.50": 1.5, "1.56": 1.56, "1.60": 1.6, "1.67": 1.67, "1.74": 1.74 };
+    const LTC_CT = { "1.50": 2.0, "1.56": 2.0, "1.60": 1.8, "1.67": 1.6, "1.74": 1.5 };
+    const LTC_MIN_EDGE = 1.0;   /* 원시 렌즈 가장자리 최소 두께 (mm) */
+    const LTC_K = 1.1;          /* 메니스커스·베이스커브 보정 계수 */
+    const LTC_LIMITS = { sph: [-30, 30], cyl: [-12, 12], axis: [0, 180], pd: [40, 90], a: [30, 70], dbl: [10, 30] };
+    const ltcState = { sph: -4, cyl: 0, axis: 180, pd: 64, a: 52, dbl: 18, idx: "1.60" };
 
-    (function restoreOptics() {
-      try {
-        const s = JSON.parse(localStorage.getItem("lens_optics") || "null");
-        if (!s || typeof s !== "object") return;
-        if (["myopia", "hyperopia", "astigmatism"].includes(s.type)) opticsType = s.type;
-        const n = Number(s.strength);
-        if (n >= 1 && n <= 3) opticsStrength = Math.round(n);
-      } catch (e) {}
-    })();
+    const ltcEl = {
+      sph: document.getElementById("ltcSph"),
+      cyl: document.getElementById("ltcCyl"),
+      axis: document.getElementById("ltcAxis"),
+      pd: document.getElementById("ltcPd"),
+      a: document.getElementById("ltcA"),
+      dbl: document.getElementById("ltcDbl"),
+      chips: document.getElementById("ltcChips"),
+      idxChips: document.getElementById("ltcIdxChips"),
+      go: document.getElementById("ltcCalcBtn"),
+      mainLabel: document.getElementById("ltcMainLabel"),
+      mainVal: document.getElementById("ltcMainVal"),
+      mainSub: document.getElementById("ltcMainSub"),
+      ctLabel: document.getElementById("ltcCtLabel"),
+      ctVal: document.getElementById("ltcCtVal"),
+      svg: document.getElementById("ltcSvg"),
+      bars: document.getElementById("ltcBars"),
+      note: document.getElementById("ltcNote"),
+      panel: document.getElementById("ltcResultPanel")
+    };
 
-    function saveOptics() {
-      try { localStorage.setItem("lens_optics", JSON.stringify({ type: opticsType, strength: opticsStrength })); } catch (e) {}
+    function ltcFmt(key, v) {
+      if (key === "axis") return String(Math.round(v));
+      if (key === "sph" || key === "cyl") {
+        if (Math.abs(v) < 0.005) return "0.00";
+        return (v > 0 ? "+" : "-") + Math.abs(v).toFixed(2);
+      }
+      return v.toFixed(1);
     }
 
-    const OPTICS_PREFIX = { myopia: "myopia", hyperopia: "hyperopia", astigmatism: "astig" };
-    const OPTICS_RULE = { myopia: "ruleMyopia", hyperopia: "ruleHyperopia", astigmatism: "ruleAstigmatism" };
+    /* 수평 경선 굴절력 P = S + C·sin²(axis), 새그(두께 증가) = K·|P|·y²/(2(n−1)) */
+    function ltcSag(absP, y, n) {
+      const m = y / 1000;
+      return (LTC_K * absP * m * m) / (2 * (n - 1)) * 1000;
+    }
 
-    function lensSectionPath(cx, cy, halfH, ct, et, flatLeft) {
-      const N = 28, right = [], left = [];
+    function ltcCompute(st) {
+      const P = st.sph + st.cyl * Math.pow(Math.sin((st.axis || 0) * Math.PI / 180), 2);
+      const dec = (st.a + st.dbl - st.pd) / 2;
+      const rt = st.a / 2 + dec;
+      const rn = st.a / 2 - dec;
+      const n = LTC_N[st.idx] || 1.6;
+      const ct0 = LTC_CT[st.idx] || 1.8;
+      const plus = P > 0.05;
+      const ct = plus ? LTC_MIN_EDGE + ltcSag(P, Math.max(rt, rn), n) : ct0;
+      const at = (y) => plus
+        ? Math.max(LTC_MIN_EDGE, ct - ltcSag(P, Math.abs(y), n))
+        : ct0 + ltcSag(P, Math.abs(y), n);
+      return {
+        P, dec, rt, rn, n, ct, plus,
+        ocFromNasal: st.a / 2 - dec,
+        edgeT: at(rt), edgeN: at(rn), at
+      };
+    }
+
+    function renderLtcSvg(c, st) {
+      const svg = ltcEl.svg;
+      if (!svg) return;
+      const W = 620, H = 250, padL = 66, padR = 66, top = 34, bottom = 64;
+      const band = H - top - bottom;
+      const cy = top + band / 2;
+      const sx = (W - padL - padR) / st.a;
+      const px = (x) => padL + x * sx;
+      const N = 44;
+      const heights = [];
+      let maxT = 0.6;
       for (let i = 0; i <= N; i++) {
-        const u = -1 + (2 * i) / N;
-        const th = ct + (et - ct) * u * u;
-        right.push([cx + th / 2, cy + u * halfH]);
-        left.push([flatLeft ? cx - ct / 2 : cx - th / 2, cy + u * halfH]);
+        const h = c.at(Math.abs((st.a * i) / N - c.ocFromNasal));
+        heights.push(h);
+        if (h > maxT) maxT = h;
       }
-      const pts = right.concat(left.reverse());
-      return "M" + pts.map(p => p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" L") + " Z";
-    }
-
-    function buildOpticsDiagram() {
-      const svgEl = document.getElementById("opticsDiagram");
-      if (!svgEl) return;
-      const cx = 108, cy = 92, halfH = 50;
-      const s = opticsStrength;
-      const conf = {
-        myopia: { ct: 4.5, et: 12 + s * 4, flat: false },
-        hyperopia: { ct: 11 + s * 3.6, et: 3.2, flat: false },
-        astigmatism: { ct: 7 + s * 1.4, et: 5 + s * 1.1, flat: true }
-      }[opticsType];
-      const lensD = lensSectionPath(cx, cy, halfH, conf.ct, conf.et, conf.flat);
-      const corneaX = 254, retinaX = 322;
-      const ys = [cy - 38, cy - 14, cy + 14, cy + 38];
-      const corrected = [], uncorrected = [];
-
-      ys.forEach(y => {
-        if (opticsType === "myopia") {
-          const y2 = cy + (y - cy) * 1.26;
-          corrected.push(`M14 ${y} L${cx} ${y} L${corneaX} ${y2.toFixed(1)} L${retinaX} ${cy}`);
-          uncorrected.push(`M14 ${y} L${cx} ${y} L286 ${cy}`);
-        } else if (opticsType === "hyperopia") {
-          const y2 = cy + (y - cy) * 0.60;
-          corrected.push(`M14 ${y} L${cx} ${y} L${corneaX} ${y2.toFixed(1)} L${retinaX} ${cy}`);
-          uncorrected.push(`M14 ${y} L${cx} ${y} L${corneaX} ${y} L356 ${cy}`);
-        } else {
-          corrected.push(`M14 ${y} L${cx} ${y} L300 ${cy}`);
-          uncorrected.push(`M14 ${y} L${cx} ${y} L272 ${cy}`);
-        }
-      });
-
-      const rayPath = (list) => list.map(d => `<path d="${d}" fill="none" stroke-width="1.5"/>`).join("");
-      let focusMarks = "";
-      let focusText = "";
-      if (opticsType === "myopia") {
-        focusMarks = `<circle cx="286" cy="${cy}" r="3" fill="#f472b6"/>`;
-        focusText = `<text x="276" y="${cy - 10}" text-anchor="middle" font-size="8" font-weight="800" fill="#f9a8d4">F</text>
-          <text x="286" y="170" text-anchor="middle" font-size="7.5" font-weight="700" fill="#8ea6c4">${t("diagFront")}</text>`;
-      } else if (opticsType === "hyperopia") {
-        focusMarks = `<circle cx="356" cy="${cy}" r="3" fill="#f472b6"/>`;
-        focusText = `<text x="348" y="${cy - 10}" text-anchor="middle" font-size="8" font-weight="800" fill="#f9a8d4">F</text>
-          <text x="322" y="170" text-anchor="middle" font-size="7.5" font-weight="700" fill="#8ea6c4">${t("diagBehind")}</text>`;
-      } else {
-        focusMarks = `<line x1="272" y1="${cy - 20}" x2="272" y2="${cy + 20}" stroke="rgba(203,213,225,.75)" stroke-width="2.5"/>
-          <line x1="300" y1="${cy - 14}" x2="300" y2="${cy + 14}" stroke="#fbbf24" stroke-width="3"/>
-          <circle cx="300" cy="${cy}" r="2.5" fill="#fbbf24"/>`;
-        focusText = `<text x="258" y="${cy + 34}" text-anchor="end" font-size="7.5" font-weight="700" fill="#cbd5e1">${t("diagF1")}</text>
-          <text x="312" y="${cy + 34}" text-anchor="start" font-size="7.5" font-weight="700" fill="#fcd34d">${t("diagF2")}</text>`;
+      const tk = (band * 0.78) / maxT;
+      const topPts = [], botPts = [];
+      for (let i = 0; i <= N; i++) {
+        const x = px((st.a * i) / N);
+        const y = heights[i] * tk;
+        topPts.push(`${x.toFixed(1)},${(cy - y / 2).toFixed(1)}`);
+        botPts.unshift(`${x.toFixed(1)},${(cy + y / 2).toFixed(1)}`);
       }
+      const ocX = px(c.ocFromNasal);
+      const rightThicker = c.edgeT >= c.edgeN;
+      const edgeX = rightThicker ? px(st.a) : px(0);
+      const edgeV = rightThicker ? c.edgeT : c.edgeN;
+      const dimX = edgeX + (rightThicker ? 24 : -24);
+      const halfMax = maxT * tk / 2;
+      const widthY = cy + halfMax + 26;
+      const tick = (x1, y1, x2, y2) =>
+        `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#94a3b8" stroke-width="1"/>`;
 
-      svgEl.innerHTML = `
+      svg.innerHTML = `
         <defs>
-          <linearGradient id="lensGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#bfe3ff" stop-opacity=".45"/>
-            <stop offset=".5" stop-color="#eaf7ff" stop-opacity=".78"/>
-            <stop offset="1" stop-color="#bfe3ff" stop-opacity=".45"/>
+          <linearGradient id="ltcGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#bfdbfe" stop-opacity=".9"/>
+            <stop offset=".55" stop-color="#93c5fd" stop-opacity=".6"/>
+            <stop offset="1" stop-color="#bfdbfe" stop-opacity=".9"/>
           </linearGradient>
         </defs>
-        <ellipse cx="292" cy="92" rx="42" ry="54" fill="rgba(160,200,255,.05)" stroke="rgba(170,205,255,.22)" stroke-width="1"/>
-        <path d="M316 46 Q338 92 316 138" fill="none" stroke="rgba(244,114,182,.8)" stroke-width="1.6" stroke-dasharray="3 3"/>
-        <line x1="14" y1="${cy}" x2="352" y2="${cy}" stroke="rgba(148,163,184,.22)" stroke-width="1" stroke-dasharray="2 4"/>
-        <g stroke="rgba(203,213,225,.55)" stroke-dasharray="4 4" opacity=".85">${rayPath(uncorrected)}</g>
-        <g stroke="#fbbf24" opacity=".95">${rayPath(corrected)}</g>
-        ${focusMarks}
-        <path d="${lensD}" fill="url(#lensGrad)" stroke="#7dd3fc" stroke-width="1.4" stroke-linejoin="round"/>
-        <text x="${cx}" y="26" text-anchor="middle" font-size="8" font-weight="800" fill="#8ea6c4">${t("diagLens")}</text>
-        <text x="356" y="26" text-anchor="end" font-size="8" font-weight="800" fill="#f9a8d4">${t("diagRetina")}</text>
-        <text x="356" y="186" text-anchor="end" font-size="7" fill="#64748b">${t("diagScale")}</text>
-        ${focusText}
+        <line x1="${padL - 12}" y1="${cy}" x2="${W - padR + 12}" y2="${cy}" stroke="#94a3b8" stroke-opacity=".35" stroke-dasharray="3 5" stroke-width="1"/>
+        <polygon points="${topPts.join(" ")} ${botPts.join(" ")}" fill="url(#ltcGrad)" stroke="#2563eb" stroke-width="1.3" stroke-linejoin="round"/>
+        <line x1="${ocX}" y1="${cy - halfMax - 12}" x2="${ocX}" y2="${cy + halfMax + 12}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 4"/>
+        <circle cx="${ocX}" cy="${cy}" r="2.6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+        ${tick(dimX, cy - (edgeV * tk) / 2, dimX, cy + (edgeV * tk) / 2)}
+        ${tick(dimX - 4, cy - (edgeV * tk) / 2, dimX + 4, cy - (edgeV * tk) / 2)}
+        ${tick(dimX - 4, cy + (edgeV * tk) / 2, dimX + 4, cy + (edgeV * tk) / 2)}
+        <text x="${dimX + (rightThicker ? 7 : -7)}" y="${cy + 4}" text-anchor="${rightThicker ? "start" : "end"}" font-size="11.5" class="ltc-t-strong">${edgeV.toFixed(1)} mm</text>
+        <text x="${ocX.toFixed(1)}" y="${(cy - halfMax - 14).toFixed(1)}" text-anchor="middle" font-size="11" class="ltc-t-mid">${t("ltcCenter")} ${c.ct.toFixed(1)} mm</text>
+        <line x1="${px(0)}" y1="${widthY}" x2="${px(st.a)}" y2="${widthY}" stroke="#94a3b8" stroke-width="1"/>
+        ${tick(px(0), widthY - 4, px(0), widthY + 4)}
+        ${tick(px(st.a), widthY - 4, px(st.a), widthY + 4)}
+        <text x="${((px(0) + px(st.a)) / 2).toFixed(1)}" y="${widthY - 6}" text-anchor="middle" font-size="10.5" class="ltc-t-mid">${st.a.toFixed(1)} mm</text>
+        <text x="${padL}" y="16" font-size="11" class="ltc-t-strong">${t("ltcSvgNasal")}</text>
+        <text x="${W - padR}" y="16" text-anchor="end" font-size="11" class="ltc-t-strong">${t("ltcSvgTemporal")}</text>
+        <text x="${W - 6}" y="${H - 8}" text-anchor="end" font-size="9.5" class="ltc-t-faint">${t("ltcSvgSection")}</text>
       `;
     }
 
-    function applyOpticsOffset() {
-      const world = document.getElementById("opticsGlassWorld");
-      const wrap = document.getElementById("opticsLensWrap");
-      if (!world || !wrap) return;
-      const amp = [0, 30, 46, 64][opticsStrength];
-      const off = opticsOffset;
-      wrap.style.setProperty("--lx", (off * amp * 0.7).toFixed(1) + "px");
-      const dir = opticsType === "hyperopia" ? -1 : 1;
-      const mag = opticsType === "hyperopia" ? 1.045 + opticsStrength * 0.012 : 1 - (0.028 + opticsStrength * 0.01);
-      let tr = `translateX(${(off * amp * 1.25 * dir).toFixed(1)}px) scale(${mag.toFixed(3)})`;
-      if (opticsType === "astigmatism") tr += ` rotate(${(off * 3.2).toFixed(2)}deg) skewX(${(off * 6.5).toFixed(2)}deg)`;
-      world.style.transform = tr;
-      const blur = opticsType === "astigmatism" ? (0.25 + opticsStrength * 0.32) : 0;
-      world.style.filter = blur ? `blur(${blur.toFixed(2)}px)` : "";
-    }
+    function renderLtc() {
+      if (!ltcEl.svg) return;
+      const st = ltcState;
+      const c = ltcCompute(st);
 
-    function layoutOpticsGlass() { applyOpticsOffset(); }
+      ltcEl.mainLabel.textContent = c.plus ? t("ltcCenter") : t("ltcEdge");
+      ltcEl.mainVal.textContent = (c.plus ? c.ct : Math.max(c.edgeT, c.edgeN)).toFixed(1);
+      ltcEl.mainSub.textContent =
+        `${t("ltcTemporal")} ${c.edgeT.toFixed(1)} mm · ${t("ltcNasal")} ${c.edgeN.toFixed(1)} mm`;
+      ltcEl.ctLabel.textContent = c.plus ? t("ltcMinEdge") : t("ltcCenter");
+      ltcEl.ctVal.textContent = (c.plus ? Math.min(c.edgeT, c.edgeN) : c.ct).toFixed(1) + " mm";
 
-    function setOpticsOffset(v) {
-      opticsOffset = Math.max(-1, Math.min(1, v));
-      applyOpticsOffset();
-    }
-
-    function haltOpticsShake(reset) {
-      if (opticsShakeRAF) cancelAnimationFrame(opticsShakeRAF);
-      opticsShakeRAF = null;
-      const btn = document.getElementById("opticsShakeBtn");
-      if (btn) {
-        btn.classList.remove("on");
-        btn.textContent = t("shakeBtn");
-      }
-      if (reset) {
-        const slider = document.getElementById("opticsSlider");
-        if (slider) slider.value = "0";
-        setOpticsOffset(0);
-      }
-    }
-
-    function toggleOpticsShake() {
-      if (opticsShakeRAF) { haltOpticsShake(true); return; }
-      const btn = document.getElementById("opticsShakeBtn");
-      if (btn) { btn.classList.add("on"); btn.textContent = t("shakeStop"); }
-      const hz = 1.5 + opticsStrength * 0.5;
-      const t0 = performance.now();
-      const step = (now) => {
-        const sec = (now - t0) / 1000;
-        const v = Math.sin(sec * hz * Math.PI * 2);
-        opticsOffset = v;
-        const slider = document.getElementById("opticsSlider");
-        if (slider) slider.value = String(Math.round(v * 100));
-        applyOpticsOffset();
-        opticsShakeRAF = requestAnimationFrame(step);
-      };
-      opticsShakeRAF = requestAnimationFrame(step);
-    }
-
-    const OPTICS_WORLD_HTML = `
-      <div class="optics-wall"></div>
-      <div class="optics-pillar" style="left:8%"></div>
-      <div class="optics-pillar" style="left:87%"></div>
-      <div class="optics-floor"></div>
-      <div class="optics-door"><span class="optics-sign">EXIT</span><span class="optics-handle"></span></div>
-    `;
-
-    function renderOptics() {
-      const scene = document.getElementById("opticsScene");
-      if (!scene) return;
-      const world = document.getElementById("opticsWorld");
-      const glassWorld = document.getElementById("opticsGlassWorld");
-      if (world && !world.childElementCount) world.innerHTML = OPTICS_WORLD_HTML;
-      if (glassWorld && !glassWorld.childElementCount) glassWorld.innerHTML = OPTICS_WORLD_HTML;
-
-      scene.dataset.type = opticsType;
-      scene.dataset.strength = String(opticsStrength);
-      document.querySelectorAll(".otype").forEach(btn => {
-        const on = btn.dataset.otype === opticsType;
-        btn.classList.toggle("on", on);
-        btn.setAttribute("aria-selected", on ? "true" : "false");
+      Object.keys(LTC_LIMITS).forEach(key => {
+        const el = ltcEl[key];
+        if (el && document.activeElement !== el) el.value = ltcFmt(key, st[key]);
       });
-      document.querySelectorAll(".optics-strength button").forEach(btn => {
-        btn.classList.toggle("on", Number(btn.dataset.s) === opticsStrength);
+      ltcEl.chips.querySelectorAll("[data-sph]").forEach(btn => {
+        btn.classList.toggle("on", Math.abs(Number(btn.dataset.sph) - st.sph) < 0.005);
       });
-      const edge = opticsType === "myopia" ? 4 + opticsStrength * 3.6
-        : opticsType === "hyperopia" ? 3.2
-        : 3.4 + opticsStrength * 1.5;
-      scene.style.setProperty("--edge", edge.toFixed(1) + "px");
-
-      const pre = OPTICS_PREFIX[opticsType];
-      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-      setText("ofactShape", t(pre + "Shape"));
-      setText("ofactLight", t(pre + "Light"));
-      setText("ofactFocus", t(pre + "Focus"));
-      setText("opticsRuleChip", t(OPTICS_RULE[opticsType]));
-
-      const rules = document.querySelectorAll(".optics-rules .orule");
-      const activeIdx = ["myopia", "hyperopia", "astigmatism"].indexOf(opticsType);
-      rules.forEach((el, i) => el.classList.toggle("hot", i === activeIdx));
-
-      document.querySelectorAll(".idx-card").forEach(btn => {
-        btn.classList.toggle("on", btn.dataset.idx === lensSel.index);
+      ltcEl.idxChips.querySelectorAll("[data-idx]").forEach(btn => {
+        btn.classList.toggle("on", btn.dataset.idx === st.idx);
       });
 
-      const shakeBtn = document.getElementById("opticsShakeBtn");
-      if (shakeBtn && !opticsShakeRAF) shakeBtn.textContent = t("shakeBtn");
+      const vals = LTC_IDX_ORDER.map(idx => {
+        const cc = ltcCompute(Object.assign({}, st, { idx }));
+        return { idx, mm: cc.plus ? cc.ct : Math.max(cc.edgeT, cc.edgeN) };
+      });
+      const maxMm = Math.max.apply(null, vals.map(v => v.mm)) || 1;
+      ltcEl.bars.innerHTML = vals.map(v => {
+        const on = v.idx === st.idx;
+        const ref = v.idx === "1.50";
+        const attrs = ref
+          ? `class="ltc-bar-row ltc-bar-row--ref${on ? " on" : ""}"`
+          : `class="ltc-bar-row${on ? " on" : ""}" type="button" data-idx="${v.idx}" aria-pressed="${on ? "true" : "false"}"`;
+        const tag = ref ? "div" : "button";
+        return `<${tag} ${attrs}>
+            <span class="ltc-bar-idx">${v.idx}</span>
+            <span class="ltc-bar-track"><span class="ltc-bar-fill" style="width:${((v.mm / maxMm) * 100).toFixed(1)}%"></span></span>
+            <span class="ltc-bar-val">${v.mm.toFixed(1)} mm</span>
+          </${tag}>`;
+      }).join("");
 
-      buildOpticsDiagram();
-      applyOpticsOffset();
+      const v156 = vals.find(v => v.idx === "1.56").mm;
+      const v174 = vals.find(v => v.idx === "1.74").mm;
+      const diff = v156 - v174;
+      ltcEl.note.textContent = (Math.abs(c.P) < 0.05 || diff < 0.05)
+        ? t("ltcNoPower")
+        : t("ltcThinner", { idx: "1.74", mm: diff.toFixed(1) });
+
+      renderLtcSvg(c, st);
     }
 
-    document.querySelectorAll(".otype").forEach(btn => {
-      btn.addEventListener("click", () => {
-        if (btn.dataset.otype === opticsType) return;
-        haltOpticsShake(true);
-        opticsType = btn.dataset.otype;
-        saveOptics();
-        renderOptics();
+    function ltcReadInput(key, el) {
+      const v = parseFloat(String(el.value).replace(",", "."));
+      if (!Number.isFinite(v)) return;
+      const lim = LTC_LIMITS[key];
+      ltcState[key] = Math.min(lim[1], Math.max(lim[0], v));
+      renderLtc();
+    }
+
+    Object.keys(LTC_LIMITS).forEach(key => {
+      const el = ltcEl[key];
+      if (!el) return;
+      el.addEventListener("input", () => ltcReadInput(key, el));
+      el.addEventListener("blur", () => { el.value = ltcFmt(key, ltcState[key]); });
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); el.blur(); }
       });
     });
-    document.querySelectorAll(".optics-strength button").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const n = Number(btn.dataset.s);
-        if (!n || n === opticsStrength) return;
-        haltOpticsShake(true);
-        opticsStrength = n;
-        saveOptics();
-        renderOptics();
-      });
+    ltcEl.chips.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-sph]");
+      if (!btn) return;
+      ltcState.sph = Number(btn.dataset.sph);
+      renderLtc();
     });
-    (function bindOpticsSlider() {
-      const slider = document.getElementById("opticsSlider");
-      if (!slider) return;
-      slider.addEventListener("input", () => {
-        haltOpticsShake(false);
-        setOpticsOffset(Number(slider.value) / 100);
-      });
-      slider.addEventListener("change", () => setOpticsOffset(Number(slider.value) / 100));
-    })();
-    (function bindOpticsShake() {
-      const btn = document.getElementById("opticsShakeBtn");
-      if (btn) btn.addEventListener("click", toggleOpticsShake);
-    })();
-    document.querySelectorAll(".idx-card").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const idx = btn.dataset.idx;
-        if (!LENS_INDEXES.includes(idx)) return;
-        lensSel.index = idx;
+    ltcEl.idxChips.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-idx]");
+      if (!btn) return;
+      ltcState.idx = btn.dataset.idx;
+      renderLtc();
+    });
+    ltcEl.bars.addEventListener("click", (e) => {
+      const row = e.target.closest(".ltc-bar-row[data-idx]");
+      if (!row) return;
+      const idx = row.dataset.idx;
+      ltcState.idx = idx;
+      const quoteIdx = LTC_QUOTE_MAP[idx];
+      if (quoteIdx && lensIndexesOf(lensSel).includes(quoteIdx)) {
+        lensSel.index = quoteIdx;
         persistLensSel();
         renderLens();
-        renderOptics();
         showToast(t("toastPickIdx", { index: idx }));
-      });
+      } else {
+        showToast(t("ltcNoIdx", { index: idx, brand: t("brandHanmi") }));
+      }
+      renderLtc();
     });
-    window.addEventListener("resize", () => { layoutOpticsGlass(); });
+    ltcEl.go.addEventListener("click", () => {
+      renderLtc();
+      if (!ltcEl.panel) return;
+      ltcEl.panel.classList.remove("ltc-pulse");
+      void ltcEl.panel.offsetWidth;
+      ltcEl.panel.classList.add("ltc-pulse");
+      ltcEl.panel.addEventListener("animationend", () => ltcEl.panel.classList.remove("ltc-pulse"), { once: true });
+    });
+
+    renderLtc();
 
     /* ───────── 🌐 언어 적용 ───────── */
     function applyLangStatic() {
@@ -3346,12 +3234,11 @@
       renderLens();
       renderCalc();
       renderCalcHistory();
-      renderOptics();
+      renderLtc();
       switchTab(currentTab);
     }
 
     function setLang(next) {
-      haltOpticsShake(true);
       lang = next === "en" ? "en" : "ko";
       try { localStorage.setItem("lens_lang", lang); } catch (e) {}
       try {
