@@ -465,19 +465,19 @@
     .gs-glasses { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
     /* 양옆 다리 연결부(힌지)만 살짝 — 안경알 한 개가 단독으로 놓인다 */
     .gs-hinge {
-      position: absolute; top: calc(50% - 8.9cqw); width: 2.7%; height: 4.8cqw; border-radius: 999px;
+      position: absolute; top: calc(50% - 10.9cqw); width: 2.7%; height: 5.6cqw; border-radius: 999px;
       background: linear-gradient(180deg, #545b68 0%, #23262e 38%, #0b0d11 76%, #262a32 100%);
       box-shadow: 0 2px 7px rgba(4, 8, 16, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.26);
     }
-    .gs-hinge--l { left: 15.4%; transform: rotate(-5deg); transform-origin: 100% 50%; }
-    .gs-hinge--r { right: 15.4%; transform: rotate(5deg); transform-origin: 0% 50%; }
+    .gs-hinge--l { left: 5.8%; transform: rotate(-5deg); transform-origin: 100% 50%; }
+    .gs-hinge--r { right: 5.8%; transform: rotate(5deg); transform-origin: 0% 50%; }
     .gs-lens { position: absolute; }
     /* 한 개짜리 안경알 — 스테이지 가로·세로 정중앙. 크기는 cqw 기준이라 화면·모달 어디서든 같고,
        배경(--bg-size)은 안경알 높이에 딱 맞춰 16:9 비율 그대로 그려진다(좌우만 잘림). */
     .gs-lens--main {
-      left: 50%; top: 50%; width: 62cqw; height: 43.75cqw;
+      left: 50%; top: 50%; width: 82cqw; height: 55.5cqw;
       transform: translate(-50%, -50%);
-      --bg-size: 77.78cqw 43.75cqw;
+      --bg-size: 98.6cqw 55.5cqw;
     }
     .gs-rim {
       position: absolute; inset: calc(-1 * var(--rim));
@@ -533,7 +533,7 @@
         inset 0 -4px 10px rgba(6, 12, 22, 0.22);
     }
     .gs-caption {
-      position: absolute; left: 50%; bottom: 4.5%; transform: translateX(-50%);
+      position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%);
       z-index: 5; pointer-events: none;
       display: inline-flex; align-items: baseline; gap: 5px; white-space: nowrap;
       background: rgba(10, 16, 28, 0.34); border: 1px solid rgba(255, 255, 255, 0.16);
@@ -824,7 +824,7 @@
 
     /* ── 큰 화면에서 더 시원하게 ── */
     @media (min-width: 820px) {
-      .range-lens { aspect-ratio: 16 / 9.4; }
+      .range-lens { aspect-ratio: 16 / 9.8; }
     }
     @media (min-width: 1180px) {
       body { padding-left: 28px; padding-right: 28px; }
@@ -2552,8 +2552,8 @@
       7: { top: 100, waist: 84, bottom: 92 }
     };
 
-    /* 마스크 좌표계 — 안경알 비율(62 : 43.75)에 맞춰 가우시안 번짐이 가로·세로 고르게 퍼지게 함 */
-    const HG_W = 1417, HG_H = 1000, HG_CX = HG_W / 2;
+    /* 마스크 좌표계 — 안경알 비율(82 : 55.5)에 맞춰 가우시안 번짐이 가로·세로 고르게 퍼지게 함 */
+    const HG_W = 1478, HG_H = 1000, HG_CX = HG_W / 2;
     const fogEl = document.querySelector("#lensViewerCard .gs-fog") || document.querySelector(".gs-fog");
 
     /* 모래시계 윤곽 path: 위는 활짝, y 40~62%에서 가장 좌아지고(목), 아래로 다시 벌어지는 곡선 */
