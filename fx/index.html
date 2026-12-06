@@ -50,7 +50,7 @@
       line-height: 1.45;
       padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
     }
-    .container { max-width: 1040px; margin: 0 auto; }
+    .container { max-width: 1360px; margin: 0 auto; }
     .header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
     .title-wrap h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
     .updated-at { font-size: 12px; color: var(--text-sub); margin-top: 2px; }
@@ -519,6 +519,92 @@
     }
     .cmp-row.on .cmp-scores i { color: var(--accent-text); }
     .cmp-adv { font-size: 10.5px; line-height: 1.35; color: var(--text-sub); overflow-wrap: anywhere; }
+
+    /* ── 큰 화면에서 더 시원하게 ── */
+    @media (min-width: 820px) {
+      .range-lens { aspect-ratio: 16 / 9.4; }
+    }
+    @media (min-width: 1180px) {
+      body { padding-left: 28px; padding-right: 28px; }
+      .header { margin-bottom: 16px; }
+      .title-wrap h1 { font-size: 22px; }
+      .updated-at { font-size: 12.5px; }
+      .card { padding: 20px 22px; }
+      .layout { gap: 24px; }
+      #panelLens .layout { grid-template-columns: 0.86fr 1.14fr; }
+      .lens-hint { font-size: 13px; }
+      .lens-table { border-spacing: 6px; }
+      .lens-table th { font-size: 12px; }
+      .lens-table th.row-head { font-size: 15px; }
+      .price-cell { font-size: 15px; padding: 16px 0; border-radius: 13px; }
+      .lens-section-title { font-size: 14.5px; }
+      .opt-btn { padding: 12px 14px; }
+      .opt-name { font-size: 15px; }
+      .opt-sub { font-size: 12.5px; }
+      .quote-summary { font-size: 14px; }
+      .quote-total { font-size: 40px; }
+      .bd-row { font-size: 12.5px; }
+      .fx-chip { padding: 7px 11px; }
+      .fx-chip b { font-size: 13.5px; }
+      .panel-title { font-size: 17px; }
+      .catalog-note { font-size: 13px; }
+      .range-stat { padding: 10px 14px; }
+      .rs-k { font-size: 11px; }
+      .rs-v { font-size: 21px; }
+      .rs-sub { font-size: 11px; }
+      .range-note { font-size: 13px; }
+      .gnav-btn { font-size: 14px; padding: 12px 8px; }
+      .gstep { font-size: 14px; padding: 11px 0; }
+      .grade-name { font-size: 16px; }
+      .grade-tag { font-size: 11px; }
+      .cmp-row { grid-template-columns: 34px 100px 1fr; padding: 10px 12px; }
+      .cmp-g { font-size: 13px; }
+      .multi-item { padding: 11px 14px; }
+      .multi-val { font-size: 15.5px; }
+      .cur-code { font-size: 14.5px; }
+      .cur-name { font-size: 12px; }
+      .key { min-height: 68px; }
+    }
+
+    /* ── ⛶ 크게 보기 모달 ── */
+    .head-actions { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    .expand-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      border: 1.5px solid var(--accent); background: var(--accent-soft); color: var(--accent-text);
+      font-family: inherit; font-size: 12.5px; font-weight: 800;
+      padding: 7px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+      touch-action: manipulation;
+    }
+    .expand-btn:active { transform: scale(0.97); }
+    body.modal-open { overflow: hidden; }
+    .viewer-modal {
+      position: fixed; inset: 0; z-index: 120;
+      display: flex; flex-direction: column; gap: 10px;
+      padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
+      background: var(--bg);
+    }
+    .viewer-modal-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .viewer-modal-title { font-size: 14px; font-weight: 800; }
+    .viewer-modal-title b { color: var(--accent-text); }
+    .modal-close-btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      font-family: inherit; font-size: 13px; font-weight: 800;
+      padding: 9px 15px; border-radius: 12px; cursor: pointer;
+      touch-action: manipulation; box-shadow: var(--shadow); white-space: nowrap;
+    }
+    .viewer-modal-body {
+      flex: 1; min-height: 0; width: 100%; max-width: 1480px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .viewer-modal-body .range-viewer { flex: 1; min-height: 0; margin-top: 0; display: flex; flex-direction: column; gap: 10px; }
+    .viewer-modal-body .range-lens { flex: 1; min-height: 0; height: auto; aspect-ratio: auto; border-radius: 24px; }
+    .viewer-modal-body .range-stats { flex: none; margin-top: 0; }
+    .viewer-modal-body .range-meter { flex: none; margin-top: 0; }
+    .viewer-modal-body .range-note { flex: none; margin-top: 0; font-size: 12.5px; }
+    .viewer-modal-body .grade-nav { flex: none; margin-top: 0; }
+    .viewer-modal-body .grade-steps { flex: none; margin-top: 0; }
+    .viewer-modal-body .gnav-btn { padding: 12px 8px; font-size: 14px; }
+    .viewer-modal-body .gstep { padding: 12px 0; font-size: 14px; }
   </style>
 </head>
 <body>
@@ -701,7 +787,7 @@
               </button>
               <button class="opt-btn" data-opt="color" type="button" aria-pressed="false">
                 <span class="opt-top"><span class="opt-name">Color</span><span class="opt-tick">✓</span></span>
-                <span class="opt-sub">컬러 · <b>+40,000원</b></span>
+                <span class="opt-sub">컬러 · <b>+30,000원</b></span>
               </button>
             </div>
           </div>
@@ -730,7 +816,10 @@
         <div class="card" id="lensViewerCard">
           <div class="panel-head">
             <h2 class="panel-title">📖 Progressive Catalog</h2>
-            <span class="viewer-grade-badge" id="viewerGradeBadge">Grade 4</span>
+            <div class="head-actions">
+              <span class="viewer-grade-badge" id="viewerGradeBadge">Grade 4</span>
+              <button class="expand-btn" id="viewerExpandBtn" type="button" aria-haspopup="dialog">⛶ 크게 보기</button>
+            </div>
           </div>
           <div class="catalog-note">등급을 바꾸면 <b>선명한 시야 폭</b>과 <b>주변부 흐림</b>이 바로 바뀌어요.</div>
 
@@ -834,7 +923,7 @@
             <div class="range-note" id="rangeNote"></div>
           </div>
 
-          <div class="grade-nav">
+          <div class="grade-nav" id="gradeNav">
             <button class="gnav-btn" id="gradePrev" type="button">◀ 한 단계 내리기</button>
             <button class="gnav-btn" id="gradeNext" type="button">다음 등급 (올리기) ▶</button>
           </div>
@@ -861,6 +950,14 @@
         </div>
       </div>
     </section>
+  </div>
+
+  <div class="viewer-modal" id="viewerModal" hidden role="dialog" aria-modal="true" aria-label="시야 변화 뷰어 크게 보기">
+    <div class="viewer-modal-bar">
+      <div class="viewer-modal-title">📖 시야 변화 뷰어 · <b id="modalGradeLabel">Grade 4</b></div>
+      <button class="modal-close-btn" id="viewerModalClose" type="button">✕ 닫기</button>
+    </div>
+    <div class="viewer-modal-body" id="viewerModalBody"></div>
   </div>
 
   <div class="toast" id="toast">최신 환율을 불러왔어요</div>
@@ -1043,7 +1140,7 @@
       const favSet = new Set(favs);
       const allCodes = getSortedCodes().filter(c => c !== fromCur);
       const filtered = allCodes.filter(c => {
-        if (!q) return favSet.has(c) || PRIORITY_ORDER.slice(0, 12).includes(c);
+        if (!q) return favSet.has(c) || PRIORITY_ORDER.slice(0, 13).includes(c);
         const m = getMeta(c);
         return c.toLowerCase().includes(q) || m.name.toLowerCase().includes(q);
       });
@@ -1647,9 +1744,9 @@
     };
     const LENS_OPTIONS = {
       transitions: { name: "Transitions", ko: "변색", price: 200000 },
-      color: { name: "Color", ko: "컬러", price: 40000 }
+      color: { name: "Color", ko: "컬러", price: 30000 }
     };
-    const LENS_FX_CODES = ["USD", "JPY", "CNY", "EUR", "TWD", "HKD"];
+    const LENS_FX_CODES = ["USD", "SGD", "JPY", "CNY", "EUR", "TWD", "HKD"];
 
     const LENS_CATALOG = [
       {
@@ -1748,6 +1845,13 @@
     const gradeApplyTip = document.getElementById("gradeApplyTip");
     const gradeDetailEl = document.getElementById("gradeDetail");
     const gradeCompareEl = document.getElementById("gradeCompare");
+    const viewerExpandBtn = document.getElementById("viewerExpandBtn");
+    const viewerModal = document.getElementById("viewerModal");
+    const viewerModalBody = document.getElementById("viewerModalBody");
+    const viewerModalClose = document.getElementById("viewerModalClose");
+    const modalGradeLabel = document.getElementById("modalGradeLabel");
+    const gradeNavEl = document.getElementById("gradeNav");
+    const viewerBlockEl = document.querySelector("#lensViewerCard .range-viewer");
 
     let lensSel = { index: "1.6", grade: null, view: 4, transitions: false, color: false, extra: 0 };
     (function restoreLensSel() {
@@ -1809,12 +1913,13 @@
       const g = currentViewGrade();
       const v = LENS_VIEW[g];
       const side = (100 - v.width) / 2;
+      const blurScale = viewerModal && !viewerModal.hidden ? 1.8 : 1;
 
       [rangeBlurLEl, rangeBlurREl].forEach(el => {
         el.style.width = side + "%";
         el.style.backgroundColor = `rgba(17, 24, 39, ${v.tint})`;
-        el.style.backdropFilter = `blur(${v.blur}px)`;
-        el.style.webkitBackdropFilter = `blur(${v.blur}px)`;
+        el.style.backdropFilter = `blur(${(v.blur * blurScale).toFixed(1)}px)`;
+        el.style.webkitBackdropFilter = `blur(${(v.blur * blurScale).toFixed(1)}px)`;
       });
       rangeHgEl.style.width = (v.width * 0.94) + "%";
       rangeHgEl.style.left = (50 - v.width * 0.47) + "%";
@@ -1828,6 +1933,7 @@
       rangeDistortValEl.textContent = v.distortion;
       rangeNoteEl.textContent = v.note;
       viewerGradeBadgeEl.textContent = `Grade ${g}`;
+      modalGradeLabel.textContent = `Grade ${g}`;
 
       Array.from(rangeMeterEl.children).forEach((bar, i) => {
         bar.classList.toggle("on", i < g);
@@ -1995,6 +2101,42 @@
       const row = e.target.closest(".cmp-row[data-grade]");
       if (!row) return;
       setViewGrade(Number(row.dataset.grade), true);
+    });
+
+    /* ── ⛶ 크게 보기 모달 ── */
+    let viewerModalAnchors = [];
+    function openViewerModal() {
+      if (!viewerModal || !viewerModal.hidden) return;
+      const nodes = [viewerBlockEl, gradeNavEl, gradeStepsEl].filter(Boolean);
+      viewerModalAnchors = nodes.map(el => {
+        const mark = document.createComment("viewer-anchor");
+        el.parentNode.insertBefore(mark, el);
+        return { el, mark };
+      });
+      nodes.forEach(el => viewerModalBody.appendChild(el));
+      viewerModal.hidden = false;
+      document.body.classList.add("modal-open");
+      renderLensViewer();
+      viewerModalClose.focus({ preventScroll: true });
+    }
+    function closeViewerModal() {
+      if (!viewerModal || viewerModal.hidden) return;
+      viewerModalAnchors.forEach(({ el, mark }) => {
+        if (mark.parentNode) mark.parentNode.replaceChild(el, mark);
+      });
+      viewerModalAnchors = [];
+      viewerModal.hidden = true;
+      document.body.classList.remove("modal-open");
+      renderLensViewer();
+      if (viewerExpandBtn) viewerExpandBtn.focus({ preventScroll: true });
+    }
+    viewerExpandBtn.addEventListener("click", openViewerModal);
+    viewerModalClose.addEventListener("click", closeViewerModal);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && viewerModal && !viewerModal.hidden) {
+        e.preventDefault();
+        closeViewerModal();
+      }
     });
     lensExtraInput.addEventListener("input", () => {
       const digits = lensExtraInput.value.replace(/[^\d]/g, "").slice(0, 9);
