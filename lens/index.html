@@ -429,6 +429,9 @@
       --rim: clamp(5px, 1.95cqw, 14px);
       --fog-blur: 3cqw;
       --fog-bright: 0.94;
+      --fog-rx: 28%;
+      --fog-ry: 65.5%;
+      --fog-core: 84%;
     }
     .range-lens[data-scene="daily"] { --scene-img: url("assets/scene-daily.webp"); }
     .range-lens[data-scene="drive"] { --scene-img: url("assets/scene-drive.webp"); }
@@ -503,19 +506,35 @@
       background-size: var(--bg-size); background-position: 50% 50%; background-repeat: no-repeat;
       filter: saturate(1.06) contrast(1.04) brightness(1.02);
     }
-    /* 열쇠구멍(모래시계)형 흐림 마스크 — 위(원경)는 넓고, 누진대(중간거리)는 좁은 허리,
-       아래(근경)로 다시 벌어지는 실루엣. 마스크는 JS가 등급 값으로 만든 SVG(data URI)이고,
-       경계는 feGaussianBlur로 부드럽게 퍼져 사진처럼 자연스럽다. */
-    .gs-fog {
+    /* 열쇠구멍(모래시계)형 주변부 흐림 — 위(원경)는 넓고, 누진대(중간거리)는 좁은 허리,
+       아래(근경)로 다시 벌어지는 실루엣.
+       SVG(data:image/svg+xml) + feGaussianBlur 마스크는 모바일 브라우저·웹뷰에서 통째로
+       무시되는 경우가 있어, 표준 CSS radial-gradient 마스크 두 장(좌·우)만으로 같은 모양을 만든다.
+       · 왼쪽 레이어는 0% 58%(누진대 높이)를 중심으로 안쪽으로 파고드는 타원,
+       · 오른쪽 레이어는 100% 58%를 중심으로 파고드는 타원이고,
+       · 두 마스크를 겹쳐 합성하지 않으므로 mask-composite 호환성 문제가 없다.
+       마스크 색은 불투명 흰색 → 투명이라 alpha·luminance 어느 해석에서도 결과가 같다. */
+    .gs-fog { position: absolute; inset: 0; opacity: 0; }
+    /* 마스크를 못 쓰는 브라우저에서는 흐림 레이어를 끈다 — 안경알 전체가 뿌옇게 덮이는 것 방지 */
+    @supports ((-webkit-mask-image: radial-gradient(#fff, transparent)) or (mask-image: radial-gradient(#fff, transparent))) {
+      .gs-fog { opacity: 1; }
+    }
+    .gs-fog-l, .gs-fog-r {
       position: absolute; inset: 0;
-      -webkit-mask-image: var(--fog-mask);
-      mask-image: var(--fog-mask);
-      -webkit-mask-mode: alpha; mask-mode: alpha;
       -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
       -webkit-mask-position: 0 0; mask-position: 0 0;
       -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
     }
-    .gs-fog::before {
+    .gs-fog-l {
+      -webkit-mask-image: radial-gradient(ellipse var(--fog-rx, 28%) var(--fog-ry, 65.5%) at 0% 58%, #fff 0%, #fff var(--fog-core, 84%), rgba(255, 255, 255, 0) 100%);
+      mask-image: radial-gradient(ellipse var(--fog-rx, 28%) var(--fog-ry, 65.5%) at 0% 58%, #fff 0%, #fff var(--fog-core, 84%), rgba(255, 255, 255, 0) 100%);
+    }
+    .gs-fog-r {
+      -webkit-mask-image: radial-gradient(ellipse var(--fog-rx, 28%) var(--fog-ry, 65.5%) at 100% 58%, #fff 0%, #fff var(--fog-core, 84%), rgba(255, 255, 255, 0) 100%);
+      mask-image: radial-gradient(ellipse var(--fog-rx, 28%) var(--fog-ry, 65.5%) at 100% 58%, #fff 0%, #fff var(--fog-core, 84%), rgba(255, 255, 255, 0) 100%);
+    }
+    /* 흐림 사본 — 마스크에 잘리지 않도록 바깥으로 넉넉히 넘겨 그리고 그 부분까지 번지게 한다 */
+    .gs-fog-l::before, .gs-fog-r::before {
       content: ""; position: absolute;
       inset: calc(-2.6 * var(--fog-blur));
       background-image: var(--scene-img, none);
@@ -1200,7 +1219,7 @@
                   <span class="gs-rim"></span>
                   <span class="gs-glass">
                     <span class="gs-sharp"></span>
-                    <span class="gs-fog"></span>
+                    <span class="gs-fog"><span class="gs-fog-l"></span><span class="gs-fog-r"></span></span>
                     <span class="gs-gloss"></span>
                   </span>
                 </div>
@@ -2552,48 +2571,21 @@
       7: { top: 100, waist: 84, bottom: 92 }
     };
 
-    /* 마스크 좌표계 — 안경알 비율(82 : 55.5)에 맞춰 가우시안 번짐이 가로·세로 고르게 퍼지게 함 */
-    const HG_W = 1478, HG_H = 1000, HG_CX = HG_W / 2;
-    const fogEl = document.querySelector("#lensViewerCard .gs-fog") || document.querySelector(".gs-fog");
+    /* CSS 마스크 기하 — 모두 "안경알 가로 100% 기준, 안쪽으로 파고드는 깊이"로 계산한다.
+       목(중간거리)에서의 깊이 rx 와 상단(원경)에서의 깊이 dt 만 알면,
+       좌우 타원 마스크의 반지름(rx, ry)과 경계가 번지는 비율이 그대로 정해진다. */
+    const FOG_CY = 58;       /* 타원 중심 y(%) — 누진대(허리)가 가장 좁아지는 높이 */
+    const FOG_FEATHER = 4.5; /* 경계가 번지는 폭 — 안경알 가로 대비 % */
 
-    /* 모래시계 윤곽 path: 위는 활짝, y 40~62%에서 가장 좌아지고(목), 아래로 다시 벌어지는 곡선 */
-    function hourglassPath(p) {
-      const half = pct => (pct / 100) * HG_W / 2;
-      const hT = half(p.top), hW = half(p.waist), hB = half(p.bottom);
-      const yN1 = HG_H * 0.40, yN2 = HG_H * 0.52, yN3 = HG_H * 0.62;
-      const hN1 = hW + (hT - hW) * 0.08;
-      const hN2 = hW + (hB - hW) * 0.06;
-      const x = v => (HG_CX + v).toFixed(1);
-      return [
-        `M ${x(hT)} 0`,
-        `C ${x(hT)} ${(HG_H * 0.13).toFixed(1)} ${x(hW + (hT - hW) * 0.62)} ${(HG_H * 0.27).toFixed(1)} ${x(hN1)} ${yN1.toFixed(1)}`,
-        `C ${x(hN1 * 0.985)} ${(HG_H * 0.445).toFixed(1)} ${x(hW)} ${(HG_H * 0.475).toFixed(1)} ${x(hW)} ${yN2.toFixed(1)}`,
-        `C ${x(hW)} ${(HG_H * 0.565).toFixed(1)} ${x(hN2 * 0.99)} ${(HG_H * 0.592).toFixed(1)} ${x(hN2)} ${yN3.toFixed(1)}`,
-        `C ${x(hW + (hB - hW) * 0.38)} ${(HG_H * 0.76).toFixed(1)} ${x(hB * 0.9)} ${(HG_H * 0.89).toFixed(1)} ${x(hB)} ${HG_H}`,
-        `L ${(-hB + HG_CX).toFixed(1)} ${HG_H}`,
-        `C ${x(-hB * 0.9)} ${(HG_H * 0.89).toFixed(1)} ${x(-(hW + (hB - hW) * 0.38))} ${(HG_H * 0.76).toFixed(1)} ${x(-hN2)} ${yN3.toFixed(1)}`,
-        `C ${x(-hN2 * 0.99)} ${(HG_H * 0.592).toFixed(1)} ${x(-hW)} ${(HG_H * 0.565).toFixed(1)} ${x(-hW)} ${yN2.toFixed(1)}`,
-        `C ${x(-hW)} ${(HG_H * 0.475).toFixed(1)} ${x(-hN1 * 0.985)} ${(HG_H * 0.445).toFixed(1)} ${x(-hN1)} ${yN1.toFixed(1)}`,
-        `C ${x(-(hW + (hT - hW) * 0.62))} ${(HG_H * 0.27).toFixed(1)} ${x(-hT)} ${(HG_H * 0.13).toFixed(1)} ${x(-hT)} 0`,
-        "Z"
-      ].join(" ");
-    }
-
-    /* path + 가우시안 페더를 가진 SVG 마스크를 data URI로 만든다.
-       흐림 레이어는 "모래시계 바깥"에서만 보여야 하므로, 흰 바탕에서 모래시계 모양을 도려낸다. */
-    function hourglassMask(p) {
-      /* 목이 좁을수록 경계를 더 부드럽게 — 사진처럼 번진 가장자리 */
-      const featherPct = 1.2 + (100 - p.waist) * 0.014;
-      const sd = ((featherPct / 100) * HG_W).toFixed(1);
-      const path = hourglassPath(p);
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${HG_W}" height="${HG_H}" viewBox="0 0 ${HG_W} ${HG_H}" preserveAspectRatio="none">`
-        + `<defs><filter id="b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${sd}"/></filter>`
-        + `<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="${HG_W}" height="${HG_H}">`
-        + `<rect x="0" y="0" width="${HG_W}" height="${HG_H}" fill="#fff"/>`
-        + `<path d="${path}" fill="#000" filter="url(#b)"/>`
-        + `</mask></defs>`
-        + `<rect x="0" y="0" width="${HG_W}" height="${HG_H}" fill="#fff" mask="url(#cut)"/></svg>`;
-      return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+    function fogGeometry(state) {
+      const rx = Math.max(4, (100 - state.waist) / 2);            /* 목에서 파고드는 깊이 */
+      const dt = Math.max(0, (100 - state.top) / 2);              /* 상단에서 파고드는 깊이 */
+      const ratio = Math.min(0.94, dt / rx);
+      /* 상단 y=0 에서 깊이가 dt 가 되도록 세로 반지름을 잡는다 → 위는 넓고 선명, 아래로 갈수록 스며든다 */
+      const ry = FOG_CY / Math.sqrt(1 - ratio * ratio);
+      /* 번짐은 등급과 무관하게 화면상 일정 폭이 되도록 rx 대비 비율로 환산 */
+      const core = Math.min(90, Math.max(34, 100 - (FOG_FEATHER / rx) * 100));
+      return { rx, ry, core };
     }
 
     let hourglassNow = null;
@@ -2607,8 +2599,11 @@
     }
 
     function paintHourglass(state) {
-      if (fogEl) fogEl.style.setProperty("--fog-mask", hourglassMask(state));
+      const geo = fogGeometry(state);
       const st = rangeLensEl.style;
+      st.setProperty("--fog-rx", geo.rx.toFixed(2) + "%");
+      st.setProperty("--fog-ry", geo.ry.toFixed(2) + "%");
+      st.setProperty("--fog-core", geo.core.toFixed(2) + "%");
       st.setProperty("--fog-blur", state.blur.toFixed(2) + "cqw");
       st.setProperty("--fog-bright", state.bright.toFixed(3));
     }
@@ -3466,6 +3461,23 @@
 
     applyLang();
     fetchRates(false);
+
+    /* 구버전 서비스워커가 예전 화면을 캐시에 들고 있어도 새 배포본을 바로 받아오게 한다.
+       이미 제어 중이던 SW가 교체되면(캐시된 옛 화면을 보고 있는 경우) 한 번만 새로고침한다. */
+    if ("serviceWorker" in navigator) {
+      const hadController = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.getRegistration()
+        .then(reg => { if (reg) reg.update(); })
+        .catch(() => {});
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (!hadController) return;
+        try {
+          if (sessionStorage.getItem("lens_sw_reloaded")) return;
+          sessionStorage.setItem("lens_sw_reloaded", "1");
+        } catch (e) { return; }
+        location.reload();
+      });
+    }
   </script>
 </body>
 </html>
