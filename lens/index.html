@@ -462,23 +462,22 @@
 
     /* ── 안경테 · 안경알 ── */
     .gs-glasses { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-    .gs-bridge {
-      position: absolute; left: 60.5%; width: 13.5%; top: 14.5%; height: 7.5%;
-      border-radius: 44% 44% 52% 52% / 46% 46% 62% 62%;
-      background: linear-gradient(178deg, #5c6370 0%, #2b2f38 26%, #12151a 66%, #2a2e37 92%, #4a505c 100%);
-      box-shadow: 0 calc(var(--rim) * 0.5) calc(var(--rim) * 1.1) rgba(4, 8, 16, 0.45),
-        inset 0 1px 1px rgba(255, 255, 255, 0.22);
-    }
-    .gs-temple {
-      position: absolute; left: -2%; top: 9%; width: 11%; height: 5.2%;
-      border-radius: 999px;
+    /* 양옆 다리 연결부(힌지)만 살짝 — 안경알 한 개가 단독으로 놓인다 */
+    .gs-hinge {
+      position: absolute; top: calc(50% - 8.9cqw); width: 2.7%; height: 4.8cqw; border-radius: 999px;
       background: linear-gradient(180deg, #545b68 0%, #23262e 38%, #0b0d11 76%, #262a32 100%);
-      transform: rotate(-14deg); transform-origin: 100% 50%;
-      box-shadow: 0 2px 6px rgba(4, 8, 16, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      box-shadow: 0 2px 7px rgba(4, 8, 16, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.26);
     }
+    .gs-hinge--l { left: 15.4%; transform: rotate(-5deg); transform-origin: 100% 50%; }
+    .gs-hinge--r { right: 15.4%; transform: rotate(5deg); transform-origin: 0% 50%; }
     .gs-lens { position: absolute; }
-    .gs-lens--main { left: 4.5%; top: 7.5%; width: 58.5%; height: 69%; --bg-size: 76.67cqw 43.13cqw; }
-    .gs-lens--side { left: 71.5%; top: 12%; width: 33%; height: 61%; --bg-size: 67.78cqw 38.13cqw; }
+    /* 한 개짜리 안경알 — 스테이지 가로·세로 정중앙. 크기는 cqw 기준이라 화면·모달 어디서든 같고,
+       배경(--bg-size)은 안경알 높이에 딱 맞춰 16:9 비율 그대로 그려진다(좌우만 잘림). */
+    .gs-lens--main {
+      left: 50%; top: 50%; width: 62cqw; height: 43.75cqw;
+      transform: translate(-50%, -50%);
+      --bg-size: 77.78cqw 43.75cqw;
+    }
     .gs-rim {
       position: absolute; inset: calc(-1 * var(--rim));
       border-radius: calc(24% + var(--rim)) calc(24% + var(--rim)) calc(28% + var(--rim)) calc(28% + var(--rim))
@@ -1195,16 +1194,8 @@
               </div>
               <div class="gs-veil"></div>
               <div class="gs-glasses" aria-hidden="true">
-                <span class="gs-temple"></span>
-                <span class="gs-bridge"></span>
-                <div class="gs-lens gs-lens--side">
-                  <span class="gs-rim"></span>
-                  <span class="gs-glass">
-                    <span class="gs-sharp"></span>
-                    <span class="gs-fog"></span>
-                    <span class="gs-gloss"></span>
-                  </span>
-                </div>
+                <span class="gs-hinge gs-hinge--l"></span>
+                <span class="gs-hinge gs-hinge--r"></span>
                 <div class="gs-lens gs-lens--main">
                   <span class="gs-rim"></span>
                   <span class="gs-glass">
