@@ -932,11 +932,11 @@
               <div class="range-blur right" id="rangeBlurR"></div>
               <div class="range-edge" id="rangeEdgeL"></div>
               <div class="range-edge" id="rangeEdgeR"></div>
-              <div class="zone" data-zone="far" id="zoneFar" style="top:18%">
+              <div class="zone" data-zone="far" id="zoneFar" style="top:15%">
                 <span class="zone-line"></span>
                 <span class="zone-tag">원거리 <i>5m+</i></span>
               </div>
-              <div class="zone" data-zone="mid" id="zoneMid" style="top:48%">
+              <div class="zone" data-zone="mid" id="zoneMid" style="top:44%">
                 <span class="zone-line"></span>
                 <span class="zone-tag">중간거리 <i>60cm</i></span>
               </div>
@@ -1955,8 +1955,8 @@
 
     /* 실사 장면별 거리 값과 구역별 시야 폭 비율 (누진대는 중간거리가 가장 좁음) */
     const SCENES = {
-      daily: { zones: ["5m+", "60cm", "40cm"] },
-      drive: { zones: ["50m+", "70cm", "50cm"] }
+      daily: { zones: ["5m+", "60cm", "40cm"], tops: [15, 44, 78] },
+      drive: { zones: ["50m+", "70cm", "50cm"], tops: [14, 64, 85] }
     };
     const ZONE_DEFS = [
       { id: "zoneFar", factor: 1.0 },
@@ -1980,10 +1980,13 @@
         btn.setAttribute("aria-pressed", on ? "true" : "false");
       });
       const dist = SCENES[scene].zones;
+      const tops = SCENES[scene].tops;
       ZONE_DEFS.forEach((z, i) => {
         const row = document.getElementById(z.id);
-        const tag = row && row.querySelector(".zone-tag i");
+        if (!row) return;
+        const tag = row.querySelector(".zone-tag i");
         if (tag) tag.textContent = dist[i];
+        if (tops && tops[i] !== undefined) row.style.top = tops[i] + "%";
       });
       rangeLensEl.setAttribute("data-scene", scene);
     }
