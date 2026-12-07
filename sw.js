@@ -1,5 +1,5 @@
 /* 까비 비서실 - 오프라인 캐시 */
-const CACHE = 'kkabi-office-v21';
+const CACHE = 'kkabi-office-v22';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './favicon.svg', './icons/icon-192.png', './icons/icon-512.png', './fx/', './fx/index.html', './fx/assets/scene-daily.webp', './fx/assets/scene-daily.jpg', './fx/assets/scene-drive.webp', './fx/assets/scene-drive.jpg', './lens/', './lens/index.html', './lens/assets/scene-daily.webp', './lens/assets/scene-daily.jpg', './lens/assets/scene-drive.webp', './lens/assets/scene-drive.jpg'];
 
 /* 설치 시에는 브라우저 HTTP 캐시를 건너뛰고 받아, 방금 배포된 화면이 담기게 한다. */
