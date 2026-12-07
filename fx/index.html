@@ -785,7 +785,8 @@
       color: var(--text); line-height: 1.45; word-break: keep-all; touch-action: manipulation;
     }
     .faq-item > summary::-webkit-details-marker { display: none; }
-    .faq-item > summary::before { content: "Q."; flex: none; color: var(--accent-text); font-weight: 900; }
+    .faq-item > summary::before { content: ""; flex: none; min-width: 13px; color: var(--accent-text); font-weight: 900; }
+    .faq-item[open] > summary::before { content: "Q."; }
     .faq-item > summary .faq-chev { margin-left: auto; font-size: 10px; font-style: normal; color: var(--text-sub); transition: transform 0.2s ease; }
     .faq-item[open] > summary { color: var(--accent-text); }
     .faq-item[open] > summary .faq-chev { transform: rotate(180deg); }
