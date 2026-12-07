@@ -1100,6 +1100,217 @@
     .gd-det ol { margin: 0 0 12px; padding-left: 17px; display: flex; flex-direction: column; gap: 8px; }
     .gd-det li { font-size: 11.5px; line-height: 1.55; color: var(--text-sub); word-break: keep-all; }
     .gd-det li b { display: block; color: var(--text); font-weight: 800; font-size: 12.5px; margin-bottom: 1px; }
+    /* ───────── 🧪 렌즈 체험 (가입도 시야 · 변색 · 편광) ───────── */
+    /* 탭이 다섯 칸이 되어, 짧은 탭(상담·체험)은 폭을 덜 쓰게 해 긴 탭이 한 줄에 남게 한다 */
+    .tab[data-tab="guide"], .tab[data-tab="try"] { flex: 0.68; }
+    @media (max-width: 380px) {
+      .tabbar { gap: 2px; padding: 3px; }
+      .tab { font-size: 10px; padding: 9px 1px; letter-spacing: -0.02em; }
+    }
+    .try-layout { grid-template-columns: 1fr; }
+    @media (min-width: 820px) { .try-layout { grid-template-columns: 1fr 1fr; } }
+    .try-card--wide { grid-column: 1 / -1; }
+
+    /* 🔎 가입도 시야 스테이지 — 같은 사진 두 장(흐린 주변부 + 선명한 중심)을 겹쳐 그린다 */
+    .try-stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 10; margin-top: 10px;
+      border-radius: 16px; overflow: hidden; background: #0b1220;
+      container-type: inline-size; isolation: isolate;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.26), inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+      touch-action: none; cursor: grab;
+      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+      --try-scene: url("assets/scene-daily.webp");
+      --try-blur: 1.2cqw;
+      --core-w: 58%; --core-h: 73%;
+      --gx: 0px; --gy: 0px;
+    }
+    .try-stage.dragging { cursor: grabbing; }
+    .try-layer {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: var(--try-scene); background-size: cover; background-position: 50% 50%;
+    }
+    .try-layer--fog { filter: blur(var(--try-blur)) saturate(0.86) brightness(0.92); }
+    .try-layer--sharp {
+      -webkit-mask-image: radial-gradient(closest-side, #000 60%, rgba(0, 0, 0, 0.6) 79%, rgba(0, 0, 0, 0) 100%);
+      mask-image: radial-gradient(closest-side, #000 60%, rgba(0, 0, 0, 0.6) 79%, rgba(0, 0, 0, 0) 100%);
+      -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+      -webkit-mask-size: var(--core-w) var(--core-h); mask-size: var(--core-w) var(--core-h);
+      -webkit-mask-position: calc(50% + var(--gx)) calc(50% + var(--gy));
+      mask-position: calc(50% + var(--gx)) calc(50% + var(--gy));
+    }
+    /* 시선 흔들기 — 주변부가 천천히 일렁이도록 흐린 레이어만 아주 살짝 확대·이동 */
+    .try-stage.shaking .try-layer--fog { animation: trySwim 4.2s ease-in-out infinite; }
+    @keyframes trySwim {
+      0%, 100% { transform: scale(1.02) translate3d(0, 0, 0); }
+      50% { transform: scale(1.055) translate3d(-1.1%, 0.7%, 0); }
+    }
+    .try-ring {
+      position: absolute; left: 50%; top: 50%;
+      width: var(--core-w); height: var(--core-h);
+      transform: translate(-50%, -50%) translate(var(--gx), var(--gy));
+      border-radius: 50%; border: 1.5px dashed rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 0 9999px rgba(7, 12, 22, 0.44), 0 0 24px rgba(255, 255, 255, 0.16);
+      opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
+    }
+    .try-stage.zones .try-ring { opacity: 1; }
+    .try-ring-tag {
+      position: absolute; left: 50%; top: -24px; transform: translateX(-50%);
+      font-size: 10px; font-weight: 800; color: #fff; white-space: nowrap;
+      background: rgba(10, 16, 28, 0.74); border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 2px 8px; border-radius: 999px;
+    }
+    .try-drag {
+      position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
+      margin: 0; font-size: 10.5px; font-weight: 700; color: rgba(255, 255, 255, 0.92);
+      background: rgba(10, 16, 28, 0.44); border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap; pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .try-stage.moved .try-drag { opacity: 0; }
+
+    .try-ctl { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .try-add-row {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--card-sub); border: 1px solid var(--border);
+      border-radius: 12px; padding: 8px 12px;
+    }
+    .try-add-k { font-size: 12px; font-weight: 800; color: var(--text-sub); letter-spacing: 0.02em; }
+    .try-add-row input[type="range"] {
+      flex: 1; min-width: 0; height: 24px; margin: 0;
+      accent-color: var(--accent); cursor: pointer;
+    }
+    .try-add-row b {
+      min-width: 56px; text-align: right; font-size: 13px; font-weight: 800;
+      color: var(--accent-text); font-variant-numeric: tabular-nums;
+    }
+    .try-btns { display: flex; gap: 8px; }
+    .try-toggle {
+      flex: 1; border: 1.5px solid var(--border); background: var(--card-sub); color: var(--text);
+      font-family: inherit; font-size: 12.5px; font-weight: 800; padding: 10px 8px;
+      border-radius: 12px; cursor: pointer; touch-action: manipulation;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.06s ease;
+    }
+    .try-toggle:active { transform: scale(0.985); }
+    .try-toggle.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
+    .try-note {
+      margin: 10px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .try-badge {
+      flex: none; font-size: 11.5px; font-weight: 800; white-space: nowrap;
+      color: var(--text-sub); background: var(--chip-bg); border-radius: 999px; padding: 4px 10px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .try-badge.on { background: rgba(5, 150, 105, 0.16); color: var(--good); }
+
+    /* 🌤️ 변색 — 브라운 / 그레이 두 알을 나란히 */
+    .try-env { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .try-env-btn {
+      border: 1.5px solid var(--border); background: var(--card-sub); color: var(--text-sub);
+      font-family: inherit; font-size: 11.5px; font-weight: 800; padding: 8px 10px;
+      border-radius: 999px; cursor: pointer; touch-action: manipulation; white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .try-env-btn.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
+    .tp-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .tp-lens { display: flex; flex-direction: column; gap: 6px; --tp-a: 0; --tp-bri: 1; --tp-sat: 1; }
+    .tp-glass {
+      position: relative; width: 100%; aspect-ratio: 1 / 1.06; overflow: hidden;
+      border-radius: 44% 44% 40% 40% / 36% 36% 40% 40%; background: #0b1220;
+      box-shadow:
+        0 0 0 2px #2b3240, 0 0 0 3.5px rgba(255, 255, 255, 0.16),
+        inset 0 0 18px rgba(4, 8, 16, 0.45), 0 8px 18px rgba(15, 23, 42, 0.2);
+    }
+    .tp-scene {
+      position: absolute; inset: 0;
+      background-image: url("assets/scene-street.webp"); background-size: cover; background-position: 50% 44%;
+      filter: saturate(var(--tp-sat)) brightness(var(--tp-bri));
+      transition: filter 0.6s ease;
+    }
+    .tp-dye {
+      position: absolute; inset: 0; mix-blend-mode: multiply;
+      opacity: var(--tp-a); transition: opacity 0.6s ease;
+    }
+    .tp-lens[data-tint="brown"] .tp-dye { background: linear-gradient(158deg, #ab6a30 0%, #8a5124 48%, #5d3618 100%); }
+    .tp-lens[data-tint="gray"] .tp-dye { background: linear-gradient(158deg, #5b6069 0%, #43484f 48%, #31353c 100%); }
+    .tp-gloss {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        linear-gradient(118deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.07) 24%, rgba(255, 255, 255, 0) 42%),
+        radial-gradient(60% 34% at 24% 6%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 70%);
+    }
+    .tp-cap { display: flex; align-items: baseline; justify-content: center; gap: 6px; }
+    .tp-cap b { font-size: 12.5px; font-weight: 800; }
+    .tp-cap span { font-size: 11px; font-weight: 700; color: var(--text-sub); font-variant-numeric: tabular-nums; }
+
+    /* 🕶️ 편광 — 장면 위에 수평 반사광(글레어) 레이어를 얹고 ON이면 걷어 낸다 */
+    .tpl-stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 10; margin-top: 10px;
+      border-radius: 16px; overflow: hidden; background: #0b1220;
+      container-type: inline-size; isolation: isolate;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.26), inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+    }
+    .tpl-pane { position: absolute; inset: 0; opacity: 0; transition: opacity 0.45s ease; }
+    .tpl-pane.on { opacity: 1; }
+    .tpl-photo { position: absolute; inset: 0; background-size: cover; background-position: 50% 50%; }
+    .tpl-pane[data-s="water"] .tpl-photo { background-image: url("assets/scene-water.webp"); }
+    .tpl-pane[data-s="road"] .tpl-photo { background-image: url("assets/scene-road.webp"); }
+    .tpl-pane[data-s="car"] .tpl-photo { background-image: url("assets/scene-car.webp"); }
+    .tpl-glare {
+      position: absolute; inset: 0; pointer-events: none;
+      mix-blend-mode: screen; opacity: 1;
+      transition: opacity 0.5s ease;
+      animation: tplShimmer 5.6s ease-in-out infinite alternate;
+    }
+    .tpl-stage.polarized .tpl-glare { opacity: 0; }
+    @keyframes tplShimmer {
+      from { filter: brightness(1); }
+      to { filter: brightness(1.16); }
+    }
+    /* 수면 — 물 위로 길게 번지는 태양 반사 */
+    .tpl-pane[data-s="water"] .tpl-glare {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0.2) 66%, rgba(255, 255, 255, 0) 82%),
+        radial-gradient(46% 18% at 58% 49%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 72%),
+        radial-gradient(62% 24% at 62% 62%, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0) 78%);
+    }
+    /* 도로 — 젖은 아스팔트가 하단에서 하얗게 들러붙는 반사 */
+    .tpl-pane[data-s="road"] .tpl-glare {
+      background:
+        radial-gradient(52% 34% at 50% 98%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.28) 52%, rgba(255, 255, 255, 0) 78%),
+        linear-gradient(184deg, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, 0.42) 58%, rgba(255, 255, 255, 0.16) 82%, rgba(255, 255, 255, 0) 100%);
+    }
+    /* 자동차 유리 — 유리면에 비스듬히 걸리는 넓은 반사 (대시보드에는 얹지 않는다) */
+    .tpl-pane[data-s="car"] .tpl-glare {
+      background:
+        linear-gradient(112deg, rgba(255, 255, 255, 0) 5%, rgba(255, 255, 255, 0.68) 27%, rgba(255, 255, 255, 0.2) 45%, rgba(255, 255, 255, 0) 56%),
+        radial-gradient(40% 26% at 76% 26%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 76%);
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 60%, rgba(0, 0, 0, 0.3) 76%, rgba(0, 0, 0, 0) 90%);
+      mask-image: linear-gradient(180deg, #000 0%, #000 60%, rgba(0, 0, 0, 0.3) 76%, rgba(0, 0, 0, 0) 90%);
+    }
+    .tpl-tag {
+      position: absolute; left: 10px; top: 10px; z-index: 3;
+      font-size: 10.5px; font-weight: 800; color: #fff;
+      background: rgba(190, 24, 46, 0.78); border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 4px 10px; border-radius: 999px;
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      transition: background 0.25s ease;
+    }
+    .tpl-stage.polarized .tpl-tag { background: rgba(5, 150, 105, 0.82); }
+    .tpl-switch { margin-top: 10px; }
+    .try-polar-btn {
+      width: 100%; margin-top: 10px; border: 1.5px solid var(--border); background: var(--card-sub); color: var(--text);
+      font-family: inherit; font-size: 13px; font-weight: 800; padding: 12px;
+      border-radius: 13px; cursor: pointer; touch-action: manipulation;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.06s ease;
+    }
+    .try-polar-btn:active { transform: scale(0.988); }
+    .try-polar-btn.on { border-color: transparent; background: var(--good); color: #fff; }
+    .tpl-warn {
+      display: flex; gap: 8px; margin: 10px 0 0; padding: 10px 12px;
+      font-size: 11.5px; line-height: 1.6; color: var(--text-sub); word-break: keep-all;
+      background: var(--card-sub); border: 1px dashed var(--border); border-radius: 12px;
+    }
   </style>
 </head>
 <body>
@@ -1110,6 +1321,7 @@
         <div class="updated-at" id="updatedAt" data-i18n="loadingRates">실시간 환율 불러오는 중...</div>
         <div class="updated-at" id="calcSubtitle" hidden data-i18n="subCalc">사칙연산 · 괄호 · % · 환율 연동</div>
         <div class="updated-at" id="lensSubtitle" hidden data-i18n="subLens">누진다초점 · 옵션 · 안경테 견적</div>
+        <div class="updated-at" id="trySubtitle" hidden data-i18n="subTry">가입도 시야 · 변색 농도 · 편광 반사</div>
       </div>
       <div class="header-tools">
         <div class="lang-switch" role="group" aria-label="Language">
@@ -1128,6 +1340,7 @@
       <button class="tab" data-tab="calc" type="button" role="tab" aria-selected="false" data-i18n="tabCalc">🧮 일반 계산기</button>
       <button class="tab" data-tab="lens" type="button" role="tab" aria-selected="false" data-i18n="tabLens">👓 렌즈 견적</button>
       <button class="tab" data-tab="guide" type="button" role="tab" aria-selected="false">🧑‍💼 상담</button>
+      <button class="tab" data-tab="try" type="button" role="tab" aria-selected="false" data-i18n="tabTry">🧪 체험</button>
     </div>
 
     <section class="panel" id="panelFx">
@@ -1603,6 +1816,126 @@
           </details>
           <p class="gd-note" id="gdCareNote"></p>
         </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panelTry" hidden>
+      <div class="layout try-layout">
+
+        <!-- 🔎 가입도 시야 -->
+        <div class="card">
+          <div class="panel-head">
+            <h2 class="panel-title" data-i18n="tryAddTitle">🔎 가입도별 시야 체험</h2>
+            <span class="viewer-grade-badge" id="tryAddBadge">Add +1.50</span>
+          </div>
+          <p class="lens-hint" data-i18n="tryAddSub">Add를 올리면 선명한 중심 시야가 좁아지고 주변부 흐림이 짙어져요. 사진을 드래그하거나 시선 흔들기를 켜 보세요.</p>
+
+          <div class="try-stage" id="tryStage" role="group" data-i18n-aria="tryAddAria">
+            <div class="try-layer try-layer--fog" aria-hidden="true"></div>
+            <div class="try-layer try-layer--sharp" aria-hidden="true"></div>
+            <div class="try-ring" id="tryRing" aria-hidden="true">
+              <span class="try-ring-tag" data-i18n="tryZoneTag">시야 영역</span>
+            </div>
+            <p class="try-drag" data-i18n="tryDragHint">드래그해 시선을 옮겨 보세요</p>
+          </div>
+
+          <div class="try-ctl">
+            <div class="try-add-row">
+              <span class="try-add-k">Add</span>
+              <input type="range" id="tryAdd" min="0.75" max="3" step="0.25" value="1.5" aria-label="Add" />
+              <b id="tryAddVal">+1.50</b>
+            </div>
+            <div class="try-btns">
+              <button class="try-toggle" id="tryShakeBtn" type="button" aria-pressed="false" data-i18n="tryShake">시선 흔들기</button>
+              <button class="try-toggle" id="tryZoneBtn" type="button" aria-pressed="false" data-i18n="tryZone">시야 영역</button>
+            </div>
+          </div>
+
+          <div class="range-stats">
+            <div class="range-stat">
+              <span class="rs-k" data-i18n="clearField">유효 시야 폭</span>
+              <span class="rs-v" id="tryClearVal">59%</span>
+              <span class="rs-sub">Add +0.75 → +3.00</span>
+            </div>
+            <div class="range-stat">
+              <span class="rs-k" data-i18n="peripheral">주변부 왜곡</span>
+              <span class="rs-v" id="tryDistortVal">보통</span>
+              <span class="rs-sub" data-i18n="tryDistortSub">Add ↑ 높아짐</span>
+            </div>
+          </div>
+          <p class="try-note" data-i18n="tryAddNote">가입도(Add)는 가까운 곳을 보는 힘이에요. 높일수록 가까운 글씨는 편해지지만, 선명한 영역이 좁아지고 가장자리 울렁임이 커집니다.</p>
+        </div>
+
+        <!-- 🌤️ 변색 -->
+        <div class="card">
+          <div class="panel-head">
+            <h2 class="panel-title" data-i18n="tryPhotoTitle">🌤️ 변색 렌즈 체험</h2>
+          </div>
+          <p class="lens-hint" data-i18n="tryPhotoSub">같은 장면을 브라운·그레이로 나란히 비교해요. 환경을 고르면 착색 농도가 부드럽게 바뀝니다.</p>
+
+          <div class="try-env" id="tryEnv" role="group" data-i18n-aria="tryEnvAria">
+            <button class="try-env-btn on" type="button" data-env="0" aria-pressed="true" data-i18n="tryEnvIndoor">🏠 실내 0%</button>
+            <button class="try-env-btn" type="button" data-env="100" aria-pressed="false" data-i18n="tryEnvSun">☀️ 야외 맑음 100%</button>
+            <button class="try-env-btn" type="button" data-env="55" aria-pressed="false" data-i18n="tryEnvCloud">☁️ 흐린 날 55%</button>
+            <button class="try-env-btn" type="button" data-env="18" aria-pressed="false" data-i18n="tryEnvCar">🚘 차량 내부 18%</button>
+            <button class="try-env-btn" type="button" data-env="65" aria-pressed="false" data-i18n="tryEnvHot">🌡️ 여름 고온 65%</button>
+          </div>
+
+          <div class="tp-pair">
+            <div class="tp-lens" data-tint="brown">
+              <div class="tp-glass" aria-hidden="true">
+                <div class="tp-scene"></div>
+                <div class="tp-dye"></div>
+                <div class="tp-gloss"></div>
+              </div>
+              <div class="tp-cap"><b data-i18n="tryBrown">브라운</b><span class="tp-pct" id="tryBrownPct">0%</span></div>
+            </div>
+            <div class="tp-lens" data-tint="gray">
+              <div class="tp-glass" aria-hidden="true">
+                <div class="tp-scene"></div>
+                <div class="tp-dye"></div>
+                <div class="tp-gloss"></div>
+              </div>
+              <div class="tp-cap"><b data-i18n="tryGray">그레이</b><span class="tp-pct" id="tryGrayPct">0%</span></div>
+            </div>
+          </div>
+          <p class="try-note" data-i18n="tryPhotoNote">자외선을 받으면 진해지고 자외선이 줄면 다시 투명해져요. 차 안은 유리가 자외선을 막아 20% 안팎만 착색되고, 여름처럼 뜨거울 때는 열 때문에 조금 옅어집니다.</p>
+        </div>
+
+        <!-- 🕶️ 편광 -->
+        <div class="card try-card--wide">
+          <div class="panel-head">
+            <h2 class="panel-title" data-i18n="tryPolarTitle">🕶️ 편광 렌즈 체험</h2>
+            <span class="try-badge on" id="tryPolarBadge">편광 ON</span>
+          </div>
+          <p class="lens-hint" data-i18n="tryPolarSub">수면·도로·자동차 유리의 수평 반사광이 편광으로 어떻게 사라지는지 비교해요.</p>
+
+          <div class="tpl-stage polarized" id="tryPolarStage">
+            <div class="tpl-pane on" data-s="water">
+              <div class="tpl-photo"></div>
+              <div class="tpl-glare"></div>
+            </div>
+            <div class="tpl-pane" data-s="road">
+              <div class="tpl-photo"></div>
+              <div class="tpl-glare"></div>
+            </div>
+            <div class="tpl-pane" data-s="car">
+              <div class="tpl-photo"></div>
+              <div class="tpl-glare"></div>
+            </div>
+            <span class="tpl-tag" id="tryPolarTag">편광 ON</span>
+          </div>
+
+          <div class="scene-switch tpl-switch" id="tryPolarScenes" role="group" data-i18n-aria="tryPolarSceneAria">
+            <button class="scene-btn on" type="button" data-p="water" aria-pressed="true" data-i18n="trySceneWater">🌊 수면 반사</button>
+            <button class="scene-btn" type="button" data-p="road" aria-pressed="false" data-i18n="trySceneRoad">🛣️ 도로 반사</button>
+            <button class="scene-btn" type="button" data-p="car" aria-pressed="false" data-i18n="trySceneCar">🚘 자동차 유리</button>
+          </div>
+
+          <button class="try-polar-btn on" id="tryPolarToggle" type="button" aria-pressed="true" data-i18n="tryPolarOn">편광 ON · 반사 차단</button>
+          <p class="tpl-warn" data-i18n="tryLcdNote">⚠️ 액정 화면은 편광 렌즈와 각도가 어긋나면 검게 보일 수 있어요. 내비게이션·스마트폰을 자주 본다면 화면 각도를 확인하세요.</p>
+        </div>
+
       </div>
     </section>
 
@@ -2303,9 +2636,9 @@
 
     let currentTab = (() => {
       const h = String(location.hash || "").replace("#", "");
-      if (h === "calc" || h === "lens" || h === "fx" || h === "guide") return h;
+      if (h === "calc" || h === "lens" || h === "fx" || h === "guide" || h === "try") return h;
       const saved = localStorage.getItem("fx_tab");
-      return (saved === "calc" || saved === "lens" || saved === "guide") ? saved : "fx";
+      return (saved === "calc" || saved === "lens" || saved === "guide" || saved === "try") ? saved : "fx";
     })();
     let calcExprRaw = "";
     let calcAns = null;
@@ -2336,16 +2669,18 @@
     const TAB_META = {
       fx: { title: "titleFx", doc: "docFx" },
       calc: { title: "titleCalc", doc: "docCalc" },
-      lens: { title: "titleLens", doc: "docLens" }
+      lens: { title: "titleLens", doc: "docLens" },
+      try: { title: "titleTry", doc: "docTry" }
     };
 
     function switchTab(tab) {
-      currentTab = (tab === "calc" || tab === "lens" || tab === "guide") ? tab : "fx";
+      currentTab = (tab === "calc" || tab === "lens" || tab === "guide" || tab === "try") ? tab : "fx";
       try { localStorage.setItem("fx_tab", currentTab); } catch (e) {}
       const isFx = currentTab === "fx";
       const isCalc = currentTab === "calc";
       const isLens = currentTab === "lens";
       const isGuide = currentTab === "guide";
+      const isTry = currentTab === "try";
       tabButtons.forEach(btn => {
         const on = btn.dataset.tab === currentTab;
         btn.classList.toggle("active", on);
@@ -2355,6 +2690,7 @@
       panelCalc.hidden = !isCalc;
       panelLens.hidden = !isLens;
       if (panelGuide) panelGuide.hidden = !isGuide;
+      if (panelTry) panelTry.hidden = !isTry;
       if (isGuide) {
         pageTitleEl.textContent = gt("title");
         document.title = gt("docTitle");
@@ -2365,8 +2701,9 @@
       updatedAtEl.hidden = !isFx;
       calcSubtitleEl.hidden = !isCalc;
       lensSubtitleEl.hidden = !isLens;
+      if (trySubtitleEl) trySubtitleEl.hidden = !isTry;
       refreshBtn.hidden = !isFx;
-      if (isFx) recalculate(); else if (isCalc) renderCalc(); else if (isLens) renderLens(); else gdRender();
+      if (isFx) recalculate(); else if (isCalc) renderCalc(); else if (isLens) renderLens(); else if (isTry) tryRender(); else gdRender();
       if (window.history && history.replaceState) {
         history.replaceState(null, "", location.pathname + location.search + (isFx ? "" : "#" + currentTab));
       }
@@ -3552,6 +3889,7 @@
       renderCalcHistory();
       coatApplyScene();
       gdRender();
+      applyTryLang();
       switchTab(currentTab);
     }
 
@@ -4463,6 +4801,371 @@
     buildLensTable();
     buildLensCompare();
     renderLens();
+
+    /* ───────── 🧪 렌즈 체험 (가입도 시야 · 변색 · 편광) ───────── */
+    /* 기존 I18N 블록은 건드리지 않고, 세 언어 팩에 체험 탭 키만 덧붙인다 */
+    Object.assign(I18N.ko, {
+      tabTry: "🧪 체험",
+      titleTry: "🧪 렌즈 체험",
+      docTry: "변색 · 편광 · 가입도 체험 — 까비 계산기",
+      subTry: "가입도 시야 · 변색 농도 · 편광 반사",
+      tryAddTitle: "🔎 가입도별 시야 체험",
+      tryAddSub: "Add를 올리면 선명한 중심 시야가 좁아지고 주변부 흐림이 짙어져요. 사진을 드래그하거나 시선 흔들기를 켜 보세요.",
+      tryAddAria: "가입도 시야 체험 — 사진을 드래그하면 시선이 움직입니다",
+      tryShake: "시선 흔들기",
+      tryZone: "시야 영역",
+      tryZoneTag: "시야 영역",
+      tryDragHint: "드래그해 시선을 옮겨 보세요",
+      tryDistortSub: "Add ↑ 높아짐",
+      tryDistVeryHigh: "매우 높음",
+      tryAddNote: "가입도(Add)는 가까운 곳을 보는 힘입니다. 높일수록 가까운 글씨는 편해지지만, 선명한 영역이 좁아지고 가장자리 울렁임이 커집니다.",
+      tryPhotoTitle: "🌤️ 변색 렌즈 체험",
+      tryPhotoSub: "같은 장면을 브라운·그레이로 나란히 비교해요. 환경을 고르면 착색 농도가 부드럽게 바뀝니다.",
+      tryEnvAria: "변색 환경 선택",
+      tryEnvIndoor: "🏠 실내 0%",
+      tryEnvSun: "☀️ 야외 맑음 100%",
+      tryEnvCloud: "☁️ 흐린 날 55%",
+      tryEnvCar: "🚘 차량 내부 18%",
+      tryEnvHot: "🌡️ 여름 고온 65%",
+      tryBrown: "브라운",
+      tryGray: "그레이",
+      tryTintPct: "{p}% 착색",
+      tryPhotoNote: "자외선을 받으면 진해지고 자외선이 줄면 다시 투명해져요. 차 안은 유리가 자외선을 막아 20% 안팎만 착색되고, 여름처럼 뜨거울 때는 열 때문에 조금 옅어집니다.",
+      tryPolarTitle: "🕶️ 편광 렌즈 체험",
+      tryPolarSub: "수면·도로·자동차 유리의 수평 반사광이 편광으로 어떻게 사라지는지 비교해요.",
+      tryPolarSceneAria: "편광 장면 선택",
+      trySceneWater: "🌊 수면 반사",
+      trySceneRoad: "🛣️ 도로 반사",
+      trySceneCar: "🚘 자동차 유리",
+      tryPolarOn: "편광 ON · 반사 차단",
+      tryPolarOff: "편광 OFF · 일반 렌즈",
+      tryBadgeOn: "편광 ON",
+      tryBadgeOff: "편광 OFF",
+      tryLcdNote: "⚠️ 액정 화면은 편광 렌즈와 각도가 어긋나면 검게 보일 수 있어요. 내비게이션·스마트폰을 자주 본다면 화면 각도를 확인하세요."
+    });
+    Object.assign(I18N.en, {
+      tabTry: "🧪 Try",
+      titleTry: "🧪 Lens lab",
+      docTry: "Photochromic · polarized · Add — Kkabi Calculator",
+      subTry: "Add vision · tint density · polarized glare",
+      tryAddTitle: "🔎 Vision by Add power",
+      tryAddSub: "Raise Add and the clear centre narrows while the edges blur more. Drag the photo or turn on gaze shake.",
+      tryAddAria: "Add-power vision demo — drag the photo to move your gaze",
+      tryShake: "Gaze shake",
+      tryZone: "Clear zone",
+      tryZoneTag: "Clear zone",
+      tryDragHint: "Drag to move your gaze",
+      tryDistortSub: "higher Add, stronger",
+      tryDistVeryHigh: "Very high",
+      tryAddNote: "Add is the plus power used for near work. The higher it is, the easier close print gets — but the clear zone narrows and the edges swim more.",
+      tryPhotoTitle: "🌤️ Photochromic lenses",
+      tryPhotoSub: "Compare brown and gray on the same scene. Pick a scene and the tint fades in smoothly.",
+      tryEnvAria: "Choose the lighting",
+      tryEnvIndoor: "🏠 Indoor 0%",
+      tryEnvSun: "☀️ Sunny outdoor 100%",
+      tryEnvCloud: "☁️ Overcast 55%",
+      tryEnvCar: "🚘 In the car 18%",
+      tryEnvHot: "🌡️ Hot summer 65%",
+      tryBrown: "Brown",
+      tryGray: "Gray",
+      tryTintPct: "{p}% tint",
+      tryPhotoNote: "The lenses darken in UV and clear again without it. Car glass blocks most UV, so they tint only about 20% inside a car, and summer heat makes them a little lighter.",
+      tryPolarTitle: "🕶️ Polarized lenses",
+      tryPolarSub: "See how horizontal glare from water, road and car glass disappears through a polarizing filter.",
+      tryPolarSceneAria: "Choose a glare scene",
+      trySceneWater: "🌊 Water glare",
+      trySceneRoad: "🛣️ Road glare",
+      trySceneCar: "🚘 Car glass",
+      tryPolarOn: "Polarized ON · glare cut",
+      tryPolarOff: "Polarized OFF · plain lens",
+      tryBadgeOn: "POLARIZED",
+      tryBadgeOff: "NO FILTER",
+      tryLcdNote: "⚠️ LCD screens can look black through polarized lenses at certain angles. If you check a navigation screen or phone often, try the angle first."
+    });
+    Object.assign(I18N.zh, {
+      tabTry: "🧪 体验",
+      titleTry: "🧪 镜片体验",
+      docTry: "变色 · 偏光 · 加入度体验 — Kkabi 计算器",
+      subTry: "加入度视野 · 变色浓度 · 偏光反射",
+      tryAddTitle: "🔎 按加入度的视野",
+      tryAddSub: "加入度越高，清晰中心越窄、周边越模糊。可拖动照片或开启视线晃动。",
+      tryAddAria: "加入度视野体验 — 拖动照片可移动视线",
+      tryShake: "视线晃动",
+      tryZone: "视野区域",
+      tryZoneTag: "视野区域",
+      tryDragHint: "拖动以移动视线",
+      tryDistortSub: "加入度越高越强",
+      tryDistVeryHigh: "很高",
+      tryAddNote: "加入度是看近处时的加光。数值越高，近处小字越轻松，但清晰区域变窄、边缘晃动更明显。",
+      tryPhotoTitle: "🌤️ 变色镜片体验",
+      tryPhotoSub: "同一场景对比棕色与灰色。选择环境，染色浓度会平滑变化。",
+      tryEnvAria: "选择照明环境",
+      tryEnvIndoor: "🏠 室内 0%",
+      tryEnvSun: "☀️ 晴天户外 100%",
+      tryEnvCloud: "☁️ 阴天 55%",
+      tryEnvCar: "🚘 车内 18%",
+      tryEnvHot: "🌡️ 夏季高温 65%",
+      tryBrown: "棕色",
+      tryGray: "灰色",
+      tryTintPct: "染色 {p}%",
+      tryPhotoNote: "遇紫外线变深，紫外线减少后恢复透明。车窗玻璃阻挡紫外线，车内仅约20%染色；夏季高温会因热量而略浅。",
+      tryPolarTitle: "🕶️ 偏光镜片体验",
+      tryPolarSub: "对比水面、路面、车窗的水平反光如何被偏光消除。",
+      tryPolarSceneAria: "选择反光场景",
+      trySceneWater: "🌊 水面反光",
+      trySceneRoad: "🛣️ 路面反光",
+      trySceneCar: "🚘 车窗反光",
+      tryPolarOn: "偏光 开 · 消除反光",
+      tryPolarOff: "偏光 关 · 普通镜片",
+      tryBadgeOn: "偏光 开",
+      tryBadgeOff: "偏光 关",
+      tryLcdNote: "⚠️ 液晶屏与偏光镜片角度不合时会变黑。若常看导航或手机，请先确认屏幕角度。"
+    });
+
+    const panelTry = document.getElementById("panelTry");
+    const trySubtitleEl = document.getElementById("trySubtitle");
+    const tryStageEl = document.getElementById("tryStage");
+    const tryAddInput = document.getElementById("tryAdd");
+    const tryAddValEl = document.getElementById("tryAddVal");
+    const tryAddBadgeEl = document.getElementById("tryAddBadge");
+    const tryShakeBtn = document.getElementById("tryShakeBtn");
+    const tryZoneBtn = document.getElementById("tryZoneBtn");
+    const tryClearValEl = document.getElementById("tryClearVal");
+    const tryDistortValEl = document.getElementById("tryDistortVal");
+    const tryEnvEl = document.getElementById("tryEnv");
+    const tryPolarStageEl = document.getElementById("tryPolarStage");
+    const tryPolarScenesEl = document.getElementById("tryPolarScenes");
+    const tryPolarToggleEl = document.getElementById("tryPolarToggle");
+    const tryPolarBadgeEl = document.getElementById("tryPolarBadge");
+    const tryPolarTagEl = document.getElementById("tryPolarTag");
+
+    /* Add +0.75 ~ +3.00 → 선명 영역 폭 · 주변부 흐림.
+       +0.75에서 약 74%, 기본 +1.50에서 약 59%, +3.00에서 약 20%로 좁아진다. */
+    function tryAddState(add) {
+      const k = Math.max(0, Math.min(1, (add - 0.75) / 2.25));
+      const clear = 74 - 54 * Math.pow(k, 1.15);
+      const blur = 0.45 + 1.95 * Math.pow(k, 1.05);
+      return { clear: clear, coreW: clear, coreH: Math.min(94, clear * 1.26), blur: blur };
+    }
+
+    let tryAddNow = null;
+    let tryAddRaf = 0;
+
+    function tryPaintAdd(v) {
+      if (!tryStageEl) return;
+      tryStageEl.style.setProperty("--core-w", v.coreW.toFixed(1) + "%");
+      tryStageEl.style.setProperty("--core-h", v.coreH.toFixed(1) + "%");
+      tryStageEl.style.setProperty("--try-blur", v.blur.toFixed(2) + "cqw");
+    }
+
+    function tryMetric(add, v) {
+      if (tryClearValEl) tryClearValEl.textContent = Math.round(v.clear) + "%";
+      if (tryDistortValEl) {
+        const key = add < 1.05 ? "distLow" : add < 1.75 ? "distMid" : add < 2.45 ? "distHigh" : "tryDistVeryHigh";
+        tryDistortValEl.textContent = t(key);
+      }
+      const label = "+" + Number(add).toFixed(2);
+      if (tryAddValEl) tryAddValEl.textContent = label;
+      if (tryAddBadgeEl) tryAddBadgeEl.textContent = "Add " + label;
+    }
+
+    /* 슬라이더를 움직이면 마스크 크기와 흐림이 스르륵 이어진다 */
+    function trySetAdd(add, animate) {
+      const target = tryAddState(add);
+      tryMetric(add, target);
+      cancelAnimationFrame(tryAddRaf);
+      if (!tryAddNow || animate === false || reduceMotion.matches) {
+        tryAddNow = target;
+        tryPaintAdd(target);
+        return;
+      }
+      const from = tryAddNow, t0 = performance.now(), dur = 260;
+      const ease = k => 1 - Math.pow(1 - k, 3);
+      const step = now => {
+        const k = Math.min(1, (now - t0) / dur), e = ease(k);
+        tryAddNow = {
+          clear: from.clear + (target.clear - from.clear) * e,
+          coreW: from.coreW + (target.coreW - from.coreW) * e,
+          coreH: from.coreH + (target.coreH - from.coreH) * e,
+          blur: from.blur + (target.blur - from.blur) * e
+        };
+        tryPaintAdd(tryAddNow);
+        if (k < 1) tryAddRaf = requestAnimationFrame(step);
+      };
+      tryAddRaf = requestAnimationFrame(step);
+    }
+
+    /* 시선 — 드래그로 옮기고, 흔들기를 켜면 그 주위를 부드럽게 돈다 */
+    let tryGazeX = 0, tryGazeY = 0, tryShakeX = 0, tryShakeY = 0;
+
+    function tryPaintGaze() {
+      if (!tryStageEl) return;
+      tryStageEl.style.setProperty("--gx", (tryGazeX + tryShakeX).toFixed(1) + "px");
+      tryStageEl.style.setProperty("--gy", (tryGazeY + tryShakeY).toFixed(1) + "px");
+    }
+
+    let tryShakeOn = false, tryShakeRaf = 0, tryShakeT0 = 0;
+
+    function tryShakeStep(now) {
+      if (!tryShakeOn) return;
+      if (tryStageEl && panelTry && !panelTry.hidden) {
+        const tsec = (now - tryShakeT0) / 1000;
+        const r = tryStageEl.getBoundingClientRect();
+        tryShakeX = Math.sin(tsec * 1.55) * r.width * 0.1;
+        tryShakeY = Math.sin(tsec * 2.35 + 0.8) * r.height * 0.085;
+        tryPaintGaze();
+      }
+      tryShakeRaf = requestAnimationFrame(tryShakeStep);
+    }
+
+    function trySetShake(on) {
+      tryShakeOn = !!on;
+      if (tryShakeBtn) {
+        tryShakeBtn.classList.toggle("on", tryShakeOn);
+        tryShakeBtn.setAttribute("aria-pressed", tryShakeOn ? "true" : "false");
+      }
+      if (tryStageEl) tryStageEl.classList.toggle("shaking", tryShakeOn);
+      cancelAnimationFrame(tryShakeRaf);
+      if (tryShakeOn) {
+        tryShakeT0 = performance.now();
+        tryShakeRaf = requestAnimationFrame(tryShakeStep);
+      } else {
+        tryShakeX = 0;
+        tryShakeY = 0;
+        tryPaintGaze();
+      }
+    }
+
+    let tryDragFrom = null;
+
+    if (tryStageEl) {
+      tryStageEl.addEventListener("pointerdown", e => {
+        if (typeof e.button === "number" && e.button !== 0) return;
+        tryDragFrom = { x: e.clientX - tryGazeX, y: e.clientY - tryGazeY };
+        tryStageEl.classList.add("dragging");
+        tryStageEl.classList.add("moved");
+        try { tryStageEl.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      tryStageEl.addEventListener("pointermove", e => {
+        if (!tryDragFrom) return;
+        const r = tryStageEl.getBoundingClientRect();
+        const maxX = r.width * 0.22, maxY = r.height * 0.2;
+        tryGazeX = Math.max(-maxX, Math.min(maxX, e.clientX - tryDragFrom.x));
+        tryGazeY = Math.max(-maxY, Math.min(maxY, e.clientY - tryDragFrom.y));
+        tryPaintGaze();
+        if (e.cancelable) e.preventDefault();
+      });
+      const tryEndDrag = () => { tryDragFrom = null; tryStageEl.classList.remove("dragging"); };
+      tryStageEl.addEventListener("pointerup", tryEndDrag);
+      tryStageEl.addEventListener("pointercancel", tryEndDrag);
+      tryStageEl.addEventListener("lostpointercapture", tryEndDrag);
+    }
+
+    if (tryAddInput) {
+      tryAddInput.addEventListener("input", () => {
+        trySetAdd(Number(tryAddInput.value) || 1.5, true);
+      });
+    }
+    if (tryShakeBtn) {
+      tryShakeBtn.addEventListener("click", () => trySetShake(!tryShakeOn));
+    }
+    if (tryZoneBtn && tryStageEl) {
+      tryZoneBtn.addEventListener("click", () => {
+        const on = !tryStageEl.classList.contains("zones");
+        tryStageEl.classList.toggle("zones", on);
+        tryZoneBtn.classList.toggle("on", on);
+        tryZoneBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+
+    /* 변색 — 환경별 착색 농도(%)를 브라운·그레이에 각각 다른 최대치로 입힌다 */
+    const TRY_TINT_MAX = { brown: 0.66, gray: 0.6 };
+    let tryEnvPct = 0;
+
+    function tryApplyEnv(pct) {
+      tryEnvPct = pct;
+      const a = pct / 100;
+      document.querySelectorAll(".tp-lens").forEach(lens => {
+        const max = TRY_TINT_MAX[lens.dataset.tint] || 0.6;
+        lens.style.setProperty("--tp-a", (a * max).toFixed(3));
+        lens.style.setProperty("--tp-bri", (1 - a * 0.2).toFixed(3));
+        lens.style.setProperty("--tp-sat", (1 - a * 0.26).toFixed(3));
+      });
+      const label = t("tryTintPct", { p: pct });
+      document.querySelectorAll(".tp-pct").forEach(el => { el.textContent = label; });
+      if (tryEnvEl) {
+        tryEnvEl.querySelectorAll("[data-env]").forEach(btn => {
+          const on = Number(btn.dataset.env) === pct;
+          btn.classList.toggle("on", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+    }
+
+    if (tryEnvEl) {
+      tryEnvEl.addEventListener("click", e => {
+        const btn = e.target.closest("[data-env]");
+        if (!btn) return;
+        tryApplyEnv(Number(btn.dataset.env) || 0);
+      });
+    }
+
+    /* 편광 — 장면 위의 글레어 레이어를 ON이면 걷어 낸다 */
+    let tryPolarOn = true;
+    let tryPolarScene = "water";
+
+    function trySetPolar(on) {
+      tryPolarOn = !!on;
+      if (tryPolarStageEl) tryPolarStageEl.classList.toggle("polarized", tryPolarOn);
+      if (tryPolarToggleEl) {
+        tryPolarToggleEl.classList.toggle("on", tryPolarOn);
+        tryPolarToggleEl.setAttribute("aria-pressed", tryPolarOn ? "true" : "false");
+        tryPolarToggleEl.textContent = t(tryPolarOn ? "tryPolarOn" : "tryPolarOff");
+      }
+      if (tryPolarBadgeEl) {
+        tryPolarBadgeEl.classList.toggle("on", tryPolarOn);
+        tryPolarBadgeEl.textContent = t(tryPolarOn ? "tryBadgeOn" : "tryBadgeOff");
+      }
+      if (tryPolarTagEl) tryPolarTagEl.textContent = t(tryPolarOn ? "tryBadgeOn" : "tryBadgeOff");
+    }
+
+    function trySetPolarScene(scene) {
+      tryPolarScene = scene;
+      document.querySelectorAll("#tryPolarStage .tpl-pane").forEach(p => {
+        p.classList.toggle("on", p.dataset.s === scene);
+      });
+      if (tryPolarScenesEl) {
+        tryPolarScenesEl.querySelectorAll("[data-p]").forEach(btn => {
+          const on = btn.dataset.p === scene;
+          btn.classList.toggle("on", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+    }
+
+    if (tryPolarToggleEl) tryPolarToggleEl.addEventListener("click", () => trySetPolar(!tryPolarOn));
+    if (tryPolarScenesEl) {
+      tryPolarScenesEl.addEventListener("click", e => {
+        const btn = e.target.closest("[data-p]");
+        if (!btn) return;
+        trySetPolarScene(btn.dataset.p);
+      });
+    }
+
+    /* 체험 탭을 열 때마다 현재 상태를 다시 그린다 */
+    function tryRender() {
+      trySetAdd(Number(tryAddInput ? tryAddInput.value : 1.5) || 1.5, false);
+      tryPaintGaze();
+      tryApplyEnv(tryEnvPct);
+      trySetPolar(tryPolarOn);
+      trySetPolarScene(tryPolarScene);
+    }
+
+    function applyTryLang() {
+      trySetAdd(Number(tryAddInput ? tryAddInput.value : 1.5) || 1.5, false);
+      tryApplyEnv(tryEnvPct);
+      trySetPolar(tryPolarOn);
+    }
 
     renderCalc();
     renderCalcHistory();
