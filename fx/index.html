@@ -806,11 +806,17 @@
       color: var(--text-sub); word-break: keep-all;
     }
     .ccp-switch { margin: 12px 0 10px; }
-    .ccp-switch .scene-btn { white-space: normal; line-height: 1.22; padding: 8px 4px; font-size: clamp(10.5px, 3vw, 13px); }
+    .ccp-sbtn {
+      flex: 1; border: none; background: transparent; color: var(--text-sub);
+      font-family: inherit; font-size: clamp(10.5px, 3vw, 13px); font-weight: 800;
+      padding: 8px 4px; border-radius: 9px; cursor: pointer; touch-action: manipulation;
+      white-space: normal; line-height: 1.22;
+    }
+    .ccp-sbtn.on { background: var(--card); color: var(--accent-text); box-shadow: var(--shadow); }
 
     .ccp-stage {
       position: relative; border-radius: 18px; overflow: hidden; isolation: isolate;
-      padding: 15px 11px 11px; background: #0a0f18;
+      padding: 16px 11px 15px; background: #0a0f18;
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
     }
     .ccp-bgs { position: absolute; inset: 0; z-index: 0; }
@@ -829,11 +835,13 @@
       position: relative; z-index: 2; container-type: inline-size;
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: clamp(5px, 2vw, 12px);
+      max-width: 940px; margin: 0 auto;
     }
     .ccp-item {
       display: flex; flex-direction: column; align-items: center; gap: 7px;
       padding: 0; border: 0; background: none; font-family: inherit; color: #fff;
       cursor: pointer; touch-action: manipulation; min-width: 0;
+      max-width: 268px; justify-self: center; width: 100%;
     }
     .ccp-lens {
       position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 50%;
@@ -879,7 +887,7 @@
     }
     .ccp-cap {
       display: block; text-align: center; font-weight: 800; letter-spacing: -0.01em;
-      font-size: clamp(9px, 3.5cqw, 13.5px); line-height: 1.2;
+      font-size: clamp(9.5px, 2.9vw, 15px); line-height: 1.2;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.62); word-break: keep-all;
     }
     .ccp-cap small { display: block; margin-top: 1px; font-size: 0.86em; font-weight: 600; opacity: 0.82; }
@@ -916,7 +924,7 @@
     }
     .ccp-modal[hidden] { display: none; }
     .ccp-modal-card {
-      width: min(880px, 100%); max-height: min(94dvh, 100%);
+      width: min(1060px, 100%); max-height: min(94dvh, 100%);
       display: flex; flex-direction: column; gap: 10px;
       padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
       background: var(--bg); color: var(--text);
@@ -926,6 +934,8 @@
     .ccp-modal-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex: none; }
     .ccp-modal-title { font-size: 14.5px; font-weight: 800; }
     .ccp-modal-body { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+    .ccp-modal-body .ccp-row { max-width: 1000px; }
+    .ccp-modal-body .ccp-item { max-width: 310px; }
     @media (max-width: 719px) {
       .ccp-modal { padding: 0; background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
       .ccp-modal-card {
@@ -1279,9 +1289,9 @@
 
         <div class="ccp-body" id="coatBody">
           <div class="scene-switch ccp-switch" id="coatScenes" role="group" aria-label="코팅 비교 장면 선택" data-i18n-aria="ccpSceneAria">
-            <button class="scene-btn on" type="button" data-cscene="night" aria-pressed="true" data-i18n="ccpSceneNight">🌙 야간 시야</button>
-            <button class="scene-btn" type="button" data-cscene="scratch" aria-pressed="false" data-i18n="ccpSceneScratch">✨ 스크래치</button>
-            <button class="scene-btn" type="button" data-cscene="print" aria-pressed="false" data-i18n="ccpScenePrint">👆 지문·오염</button>
+            <button class="ccp-sbtn on" type="button" data-cscene="night" aria-pressed="true" data-i18n="ccpSceneNight">🌙 야간 시야</button>
+            <button class="ccp-sbtn" type="button" data-cscene="scratch" aria-pressed="false" data-i18n="ccpSceneScratch">✨ 스크래치</button>
+            <button class="ccp-sbtn" type="button" data-cscene="print" aria-pressed="false" data-i18n="ccpScenePrint">👆 지문·오염</button>
           </div>
 
           <div class="ccp-stage" id="coatStage" data-cscene="night">
@@ -3403,7 +3413,7 @@
       document.querySelectorAll(".ccp-scene img").forEach(img => {
         if (img.getAttribute("src") !== src) { img.dataset.fb = ""; img.setAttribute("src", src); }
       });
-      document.querySelectorAll(".ccp-switch .scene-btn").forEach(btn => {
+      document.querySelectorAll(".ccp-switch .ccp-sbtn").forEach(btn => {
         const on = btn.dataset.cscene === coatScene;
         btn.classList.toggle("on", on);
         btn.setAttribute("aria-pressed", on ? "true" : "false");
@@ -3441,7 +3451,7 @@
       /* 웹폰트가 늦게 와도 원 크기가 흔들리지 않도록 첫 장면 이미지만 미리 받아 둔다. */
       Object.keys(COAT_IMGS).forEach(k => { const im = new Image(); im.src = COAT_IMGS[k]; });
     }
-    document.querySelectorAll(".ccp-switch .scene-btn").forEach(btn => {
+    document.querySelectorAll(".ccp-switch .ccp-sbtn").forEach(btn => {
       btn.addEventListener("click", () => {
         if (btn.dataset.cscene === coatScene) return;
         coatScene = btn.dataset.cscene;
