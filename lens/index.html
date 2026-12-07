@@ -884,6 +884,144 @@
     }
     .beta-link:active { transform: scale(0.97); }
     @media (max-width: 560px) { .beta-link { display: none; } }
+
+    /* ───────── 🛡️ 렌즈 코팅 비교 (일반 · 초발수 · 고강도) ───────── */
+    .ccp-card { margin-top: 14px; }
+    .ccp-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 10px; }
+    .ccp-head > div:first-child { flex: 1 1 210px; min-width: 0; }
+    .ccp-sub {
+      margin: 5px 0 0; font-size: 11.5px; font-weight: 600; line-height: 1.55;
+      color: var(--text-sub); word-break: keep-all;
+    }
+    .ccp-switch { margin: 12px 0 10px; }
+    .ccp-switch .scene-btn { white-space: normal; line-height: 1.22; padding: 8px 4px; font-size: clamp(10.5px, 3vw, 13px); }
+
+    .ccp-stage {
+      position: relative; border-radius: 18px; overflow: hidden; isolation: isolate;
+      padding: 15px 11px 11px; background: #0a0f18;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    .ccp-bgs { position: absolute; inset: 0; z-index: 0; }
+    .ccp-bgs img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      display: block; opacity: 0; transition: opacity 0.4s ease;
+    }
+    .ccp-bgs img.on { opacity: 1; }
+    .ccp-stage::after {
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background:
+        radial-gradient(118% 96% at 50% 34%, rgba(4, 8, 16, 0) 30%, rgba(4, 8, 16, 0.74) 100%),
+        linear-gradient(180deg, rgba(4, 8, 16, 0.32), rgba(4, 8, 16, 0.56));
+    }
+    .ccp-row {
+      position: relative; z-index: 2; container-type: inline-size;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(5px, 2vw, 12px);
+    }
+    .ccp-item {
+      display: flex; flex-direction: column; align-items: center; gap: 7px;
+      padding: 0; border: 0; background: none; font-family: inherit; color: #fff;
+      cursor: pointer; touch-action: manipulation; min-width: 0;
+    }
+    .ccp-lens {
+      position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 50%;
+      overflow: hidden; isolation: isolate; background: #0b1018;
+      box-shadow:
+        0 0 0 2px rgba(255, 255, 255, 0.26),
+        0 0 0 3.5px rgba(6, 10, 18, 0.6),
+        0 10px 20px rgba(3, 6, 12, 0.44);
+      transition: box-shadow 0.18s ease, transform 0.12s ease;
+    }
+    .ccp-item:active .ccp-lens { transform: scale(0.972); }
+    .ccp-item.pick .ccp-lens {
+      box-shadow:
+        0 0 0 2.5px #cfe2ff,
+        0 0 0 4.5px rgba(6, 10, 18, 0.62),
+        0 12px 24px rgba(3, 6, 12, 0.5);
+    }
+    .ccp-scene { position: absolute; inset: 0; overflow: hidden; }
+    .ccp-scene img {
+      position: absolute; left: -14%; top: -14%; width: 128%; height: 128%;
+      object-fit: cover; display: block;
+      transition: filter 0.3s ease;
+    }
+    .ccp-bloom, .ccp-haze, .ccp-sheen, .ccp-marks { position: absolute; inset: 0; pointer-events: none; }
+    .ccp-marks { width: 100%; height: 100%; opacity: 0; transition: opacity 0.3s ease; filter: blur(0.12cqw); }
+    .ccp-bloom {
+      opacity: 0; transition: opacity 0.3s ease; filter: blur(1.1cqw);
+      background:
+        radial-gradient(24% 22% at 22% 34%, rgba(255, 246, 216, 0.95), rgba(255, 208, 140, 0.42) 38%, rgba(255, 186, 96, 0) 74%),
+        radial-gradient(19% 18% at 74% 30%, rgba(255, 248, 226, 0.92), rgba(255, 202, 130, 0.36) 40%, rgba(255, 186, 96, 0) 76%),
+        radial-gradient(13% 12% at 48% 66%, rgba(255, 252, 240, 0.9), rgba(255, 210, 140, 0.3) 44%, rgba(255, 186, 96, 0) 78%);
+    }
+    .ccp-haze {
+      opacity: 0; transition: opacity 0.3s ease; filter: blur(0.9cqw);
+      background: radial-gradient(38% 31% at 45% 55%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 74%);
+    }
+    .ccp-sheen {
+      border-radius: 50%;
+      background:
+        radial-gradient(56% 40% at 30% 12%, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0) 72%),
+        linear-gradient(126deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 26%, rgba(255, 255, 255, 0) 42%);
+      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.2), inset 0 -8px 16px rgba(4, 8, 16, 0.26);
+    }
+    .ccp-cap {
+      display: block; text-align: center; font-weight: 800; letter-spacing: -0.01em;
+      font-size: clamp(9px, 3.5cqw, 13.5px); line-height: 1.2;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.62); word-break: keep-all;
+    }
+    .ccp-cap small { display: block; margin-top: 1px; font-size: 0.86em; font-weight: 600; opacity: 0.82; }
+
+    /* ── 🌙 야간 시야 : 빛 번짐 ── */
+    .ccp-stage[data-cscene="night"] .ccp-item[data-tier="0"] .ccp-scene img { filter: blur(1.15cqw) brightness(1.26) saturate(0.86) contrast(0.9); }
+    .ccp-stage[data-cscene="night"] .ccp-item[data-tier="0"] .ccp-bloom { opacity: 0.95; }
+    .ccp-stage[data-cscene="night"] .ccp-item[data-tier="1"] .ccp-scene img { filter: blur(0.36cqw) brightness(1.12) saturate(0.97) contrast(1.01); }
+    .ccp-stage[data-cscene="night"] .ccp-item[data-tier="1"] .ccp-bloom { opacity: 0.4; }
+    .ccp-stage[data-cscene="night"] .ccp-item[data-tier="2"] .ccp-scene img { filter: blur(0) brightness(1.02) saturate(1.12) contrast(1.16); }
+    .ccp-stage[data-cscene="night"] .ccp-item[data-tier="2"] .ccp-bloom { opacity: 0.07; }
+
+    /* ── ✨ 스크래치 · 👆 지문 : 표면에 빛을 비춘 상태 ── */
+    .ccp-stage[data-cscene="scratch"] .ccp-scene img,
+    .ccp-stage[data-cscene="print"] .ccp-scene img { filter: brightness(0.93) contrast(1.08) saturate(0.96); }
+    .ccp-stage[data-cscene="scratch"] .ccp-marks[data-mk="scratch"] { opacity: 1; }
+    .ccp-stage[data-cscene="print"] .ccp-marks[data-mk="print"] { opacity: 1; }
+    .ccp-stage[data-cscene="print"] .ccp-item[data-tier="0"] .ccp-haze { opacity: 0.5; }
+    .ccp-stage[data-cscene="print"] .ccp-item[data-tier="1"] .ccp-haze { opacity: 0.19; }
+    .ccp-stage[data-cscene="print"] .ccp-item[data-tier="2"] .ccp-haze { opacity: 0.05; }
+
+    .ccp-note {
+      margin: 9px 0 0; font-size: 11.5px; font-weight: 600; line-height: 1.55;
+      color: var(--text-sub); word-break: keep-all;
+    }
+    .ccp-tip { margin: 4px 0 0; font-size: 10.5px; font-weight: 600; color: var(--text-sub); opacity: 0.82; }
+
+    /* ── 코팅 비교 크게 보기 ── */
+    .ccp-modal {
+      position: fixed; inset: 0; z-index: 130;
+      display: flex; align-items: center; justify-content: center; padding: 12px;
+      background: rgba(8, 13, 24, 0.6);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    }
+    .ccp-modal[hidden] { display: none; }
+    .ccp-modal-card {
+      width: min(880px, 100%); max-height: min(94dvh, 100%);
+      display: flex; flex-direction: column; gap: 10px;
+      padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
+      background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 20px;
+      box-shadow: 0 24px 70px rgba(8, 14, 28, 0.45); overflow: hidden;
+    }
+    .ccp-modal-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex: none; }
+    .ccp-modal-title { font-size: 14.5px; font-weight: 800; }
+    .ccp-modal-body { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+    @media (max-width: 719px) {
+      .ccp-modal { padding: 0; background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .ccp-modal-card {
+        width: 100%; height: 100dvh; max-height: 100dvh;
+        border: 0; border-radius: 0;
+        padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+      }
+    }
   </style>
 </head>
 <body>
@@ -1310,6 +1448,71 @@
           </div>
         </div>
       </div>
+
+      <!-- 🛡️ 렌즈 코팅 비교 -->
+      <div class="card ccp-card" id="coatCard">
+        <div class="ccp-head">
+          <div>
+            <h2 class="panel-title" data-i18n="ccpTitle">🛡️ 렌즈 코팅 비교 — 일반 · 초발수 · 고강도</h2>
+            <p class="ccp-sub" data-i18n="ccpSub">같은 장면을 세 가지 코팅으로 나란히 보세요. 손님께 보여줄 때는 크게 보기가 편해요.</p>
+          </div>
+          <button class="expand-btn" id="coatExpandBtn" type="button" aria-haspopup="dialog" data-i18n="expand">⛶ 크게 보기</button>
+        </div>
+
+        <div class="ccp-body" id="coatBody">
+          <div class="scene-switch ccp-switch" id="coatScenes" role="group" aria-label="코팅 비교 장면 선택" data-i18n-aria="ccpSceneAria">
+            <button class="scene-btn on" type="button" data-cscene="night" aria-pressed="true" data-i18n="ccpSceneNight">🌙 야간 시야</button>
+            <button class="scene-btn" type="button" data-cscene="scratch" aria-pressed="false" data-i18n="ccpSceneScratch">✨ 스크래치</button>
+            <button class="scene-btn" type="button" data-cscene="print" aria-pressed="false" data-i18n="ccpScenePrint">👆 지문·오염</button>
+          </div>
+
+          <div class="ccp-stage" id="coatStage" data-cscene="night">
+            <div class="ccp-bgs" aria-hidden="true">
+              <img data-bg="night" src="assets/coat-night.webp" alt="" decoding="async" />
+              <img data-bg="scratch" src="assets/coat-scratch.webp" alt="" decoding="async" />
+              <img data-bg="print" src="assets/coat-fingerprint.webp" alt="" decoding="async" />
+            </div>
+            <div class="ccp-row" id="coatRow" role="group" aria-label="코팅별 비교" data-i18n-aria="ccpRowAria">
+              <button class="ccp-item" type="button" data-tier="0" aria-pressed="true" aria-label="일반렌즈" data-i18n-aria="coatStd">
+                <span class="ccp-lens">
+                  <span class="ccp-scene"><img src="assets/coat-night.webp" alt="" decoding="async" /></span>
+                  <span class="ccp-bloom"></span>
+                  <span class="ccp-haze"></span>
+                  <svg class="ccp-marks" data-mk="scratch" viewBox="0 0 100 100" aria-hidden="true"></svg>
+                  <svg class="ccp-marks" data-mk="print" viewBox="0 0 100 100" aria-hidden="true"></svg>
+                  <span class="ccp-sheen"></span>
+                </span>
+                <span class="ccp-cap"><span data-i18n="coatStd">일반렌즈</span><small></small></span>
+              </button>
+              <button class="ccp-item" type="button" data-tier="1" aria-pressed="false" aria-label="초발수렌즈" data-i18n-aria="coatHydro">
+                <span class="ccp-lens">
+                  <span class="ccp-scene"><img src="assets/coat-night.webp" alt="" decoding="async" /></span>
+                  <span class="ccp-bloom"></span>
+                  <span class="ccp-haze"></span>
+                  <svg class="ccp-marks" data-mk="scratch" viewBox="0 0 100 100" aria-hidden="true"></svg>
+                  <svg class="ccp-marks" data-mk="print" viewBox="0 0 100 100" aria-hidden="true"></svg>
+                  <span class="ccp-sheen"></span>
+                </span>
+                <span class="ccp-cap"><span data-i18n="coatHydro">초발수렌즈</span><small></small></span>
+              </button>
+              <button class="ccp-item" type="button" data-tier="2" aria-pressed="false" aria-label="고강도렌즈" data-i18n-aria="coatHard">
+                <span class="ccp-lens">
+                  <span class="ccp-scene"><img src="assets/coat-night.webp" alt="" decoding="async" /></span>
+                  <span class="ccp-bloom"></span>
+                  <span class="ccp-haze"></span>
+                  <svg class="ccp-marks" data-mk="scratch" viewBox="0 0 100 100" aria-hidden="true"></svg>
+                  <svg class="ccp-marks" data-mk="print" viewBox="0 0 100 100" aria-hidden="true"></svg>
+                  <span class="ccp-sheen"></span>
+                </span>
+                <span class="ccp-cap"><span data-i18n="coatHard">고강도렌즈</span><small></small></span>
+              </button>
+            </div>
+          </div>
+
+          <p class="ccp-note" id="coatNote"></p>
+          <p class="ccp-tip" data-i18n="coatTapHint">원을 누르면 크게 볼 수 있어요.</p>
+        </div>
+      </div>
     </section>
   </div>
 
@@ -1320,6 +1523,17 @@
         <button class="modal-close-btn" id="viewerModalClose" type="button" data-i18n="close">✕ 닫기</button>
       </div>
       <div class="viewer-modal-body" id="viewerModalBody"></div>
+    </div>
+  </div>
+
+
+  <div class="ccp-modal" id="coatModal" hidden role="dialog" aria-modal="true" aria-label="코팅 비교 크게 보기" data-i18n-aria="coatModalAria">
+    <div class="ccp-modal-card">
+      <div class="ccp-modal-bar">
+        <div class="ccp-modal-title" data-i18n="coatModalTitle">🛡️ 렌즈 코팅 비교</div>
+        <button class="modal-close-btn" id="coatModalClose" type="button" data-i18n="close">✕ 닫기</button>
+      </div>
+      <div class="ccp-modal-body" id="coatModalBody"></div>
     </div>
   </div>
 
@@ -1437,7 +1651,20 @@
         ltcNoIdx: "{index}는 {brand} 가격표에만 있어요",
         ltcSvgSection: "수평 단면 · 두께 과장",
         ltcSvgNasal: "코쪽 (Nasal)",
-        ltcSvgTemporal: "귀쪽 (Temporal)"
+        ltcSvgTemporal: "귀쪽 (Temporal)",
+        ccpTitle: "🛡️ 렌즈 코팅 비교 — 일반 · 초발수 · 고강도",
+        ccpSub: "같은 장면을 세 가지 코팅으로 나란히 보세요. 손님께 보여줄 때는 크게 보기가 편해요.",
+        ccpSceneAria: "코팅 비교 장면 선택", ccpSceneNight: "🌙 야간 시야", ccpSceneScratch: "✨ 스크래치", ccpScenePrint: "👆 지문·오염",
+        ccpRowAria: "코팅별 비교",
+        coatStd: "일반렌즈", coatHydro: "초발수렌즈", coatHard: "고강도렌즈",
+        coatTraitNight0: "빛 번짐 심함", coatTraitNight1: "약간 번짐", coatTraitNight2: "선명",
+        coatTraitScratch0: "진한 긁힘", coatTraitScratch1: "옅은 긁힘", coatTraitScratch2: "거의 없음",
+        coatTraitPrint0: "진한 지문", coatTraitPrint1: "옅은 지문", coatTraitPrint2: "흔적 없음",
+        coatNoteNight: "밤길 불빛이 일반렌즈에서는 크게 번지고, 초발수렌즈는 조금만 번지며, 고강도렌즈는 가장 또렷해요.",
+        coatNoteScratch: "잔긁힘과 깊은 긁힘이 일반렌즈에 진하고 많게 남고, 초발수렌즈는 옅게, 고강도렌즈는 거의 생기지 않아요.",
+        coatNotePrint: "손자국이 일반렌즈에는 또렷하게 묻고, 초발수렌즈는 옅게 남으며, 고강도렌즈는 닦으면 흔적이 거의 없어요.",
+        coatTapHint: "원을 누르면 크게 볼 수 있어요.",
+        coatModalTitle: "🛡️ 렌즈 코팅 비교", coatModalAria: "코팅 비교 크게 보기",
 
       },
       en: {
@@ -1549,7 +1776,20 @@
         ltcNoIdx: "{index} is only in the {brand} price list",
         ltcSvgSection: "Horizontal section · thickness exaggerated",
         ltcSvgNasal: "Nasal",
-        ltcSvgTemporal: "Temporal"
+        ltcSvgTemporal: "Temporal",
+        ccpTitle: "🛡️ Lens Coating Comparison — Standard · Super-hydrophobic · High-hardness",
+        ccpSub: "The same scene through three coatings, side by side. Use Fullscreen when you show a customer.",
+        ccpSceneAria: "Choose a coating scene", ccpSceneNight: "🌙 Night vision", ccpSceneScratch: "✨ Scratches", ccpScenePrint: "👆 Fingerprints",
+        ccpRowAria: "Comparison by coating",
+        coatStd: "Standard lens", coatHydro: "Super-hydrophobic", coatHard: "High-hardness",
+        coatTraitNight0: "Heavy glare", coatTraitNight1: "Mild glare", coatTraitNight2: "Sharp",
+        coatTraitScratch0: "Deep scratches", coatTraitScratch1: "Light scratches", coatTraitScratch2: "Almost none",
+        coatTraitPrint0: "Heavy prints", coatTraitPrint1: "Light prints", coatTraitPrint2: "No trace",
+        coatNoteNight: "On a night road the lights bloom heavily through a standard lens, only slightly through a super-hydrophobic one, and stay crispest on high-hardness.",
+        coatNoteScratch: "Fine and deep scratches stay dense and bright on a standard lens, faint on a super-hydrophobic one, and hardly appear at all on high-hardness.",
+        coatNotePrint: "Fingerprints sit boldly on a standard lens, lightly on a super-hydrophobic one, and leave almost no trace on high-hardness once wiped.",
+        coatTapHint: "Tap a circle to see it larger.",
+        coatModalTitle: "🛡️ Lens coating comparison", coatModalAria: "Enlarged coating comparison",
 
       }
     };
@@ -3274,6 +3514,7 @@
       renderCalc();
       renderCalcHistory();
       renderLtc();
+      coatApplyScene();
       switchTab(currentTab);
     }
 
@@ -3403,6 +3644,180 @@
 
     renderCalc();
     renderCalcHistory();
+
+    /* ───────── 🛡️ 코팅 비교 (일반 · 초발수 · 고강도) ───────── */
+    const coatCardEl = document.getElementById("coatCard");
+    const coatStageEl = document.getElementById("coatStage");
+    const coatBodyEl = document.getElementById("coatBody");
+    const coatNoteEl = document.getElementById("coatNote");
+    const coatModalEl = document.getElementById("coatModal");
+    const coatModalBodyEl = document.getElementById("coatModalBody");
+    const coatModalCloseEl = document.getElementById("coatModalClose");
+    const coatExpandBtnEl = document.getElementById("coatExpandBtn");
+    const COAT_IMGS = {
+      night: "assets/coat-night.webp",
+      scratch: "assets/coat-scratch.webp",
+      print: "assets/coat-fingerprint.webp"
+    };
+    const COAT_TRAITS = {
+      night: ["coatTraitNight0", "coatTraitNight1", "coatTraitNight2"],
+      scratch: ["coatTraitScratch0", "coatTraitScratch1", "coatTraitScratch2"],
+      print: ["coatTraitPrint0", "coatTraitPrint1", "coatTraitPrint2"]
+    };
+    const COAT_NOTES = { night: "coatNoteNight", scratch: "coatNoteScratch", print: "coatNotePrint" };
+    let coatScene = "night";
+    let coatPick = 0;
+
+    function coatRng(seed) {
+      let s = (seed >>> 0) || 1;
+      return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+    }
+    /* 두 점을 잇는 살짝 휘어진 선 — 긁힘 하나를 그린다. */
+    function coatArcPath(x1, y1, x2, y2, bulge) {
+      const dx = x2 - x1, dy = y2 - y1;
+      const len = Math.hypot(dx, dy) || 1;
+      const cx = (x1 + x2) / 2 + (-dy / len) * bulge;
+      const cy = (y1 + y2) / 2 + (dx / len) * bulge;
+      return "M" + x1.toFixed(1) + " " + y1.toFixed(1) + "Q" + cx.toFixed(1) + " " + cy.toFixed(1) + " " + x2.toFixed(1) + " " + y2.toFixed(1);
+    }
+    /* ✨ 스크래치 레이어 — 단계별로 개수·굵기·진하기가 다르다. (0 일반 / 1 초발수 / 2 고강도) */
+    function coatScratchMarks(tier) {
+      const cfg = [
+        { count: 32, w: [0.45, 1.25], op: [0.24, 0.62], len: [14, 48], gouges: 3, scuff: 10, seed: 1301 },
+        { count: 15, w: [0.32, 0.78], op: [0.10, 0.28], len: [10, 32], gouges: 1, scuff: 4, seed: 2711 },
+        { count: 6, w: [0.22, 0.48], op: [0.03, 0.09], len: [8, 22], gouges: 0, scuff: 1, seed: 3701 }
+      ][tier];
+      const rng = coatRng(cfg.seed);
+      const r = (a, b) => a + rng() * (b - a);
+      let fine = "";
+      for (let i = 0; i < cfg.count; i++) {
+        const x0 = r(-6, 106), y0 = r(-6, 106);
+        const ang = rng() * Math.PI * 2, len = r(cfg.len[0], cfg.len[1]);
+        const d = coatArcPath(x0, y0, x0 + Math.cos(ang) * len, y0 + Math.sin(ang) * len, (rng() - 0.5) * len * 0.45);
+        fine += '<path d="' + d + '" stroke="#fff" stroke-opacity="' + r(cfg.op[0], cfg.op[1]).toFixed(3) + '" stroke-width="' + r(cfg.w[0], cfg.w[1]).toFixed(2) + '" />';
+      }
+      let scuff = "";
+      const scx = r(24, 76), scy = r(24, 76);
+      for (let i = 0; i < cfg.scuff; i++) {
+        const a = rng() * Math.PI * 2, d0 = r(0, 7);
+        const x0 = scx + Math.cos(a) * d0, y0 = scy + Math.sin(a) * d0;
+        const ang = a + (rng() - 0.5), len = r(3, 9);
+        scuff += '<path d="' + coatArcPath(x0, y0, x0 + Math.cos(ang) * len, y0 + Math.sin(ang) * len, (rng() - 0.5) * 2) + '" stroke="#fff" stroke-opacity="' + r(cfg.op[0], cfg.op[1] * 0.9).toFixed(3) + '" stroke-width="' + r(cfg.w[0], cfg.w[1] * 0.9).toFixed(2) + '" />';
+      }
+      let deep = "";
+      for (let i = 0; i < cfg.gouges; i++) {
+        const x0 = r(4, 96), y0 = r(6, 94);
+        const ang = rng() * Math.PI * 2, len = r(38, 76);
+        const d = coatArcPath(x0, y0, x0 + Math.cos(ang) * len, y0 + Math.sin(ang) * len, (rng() - 0.5) * 12);
+        deep += '<path d="' + d + '" stroke="#16202c" stroke-opacity="0.38" stroke-width="' + r(2.0, 2.8).toFixed(2) + '" transform="translate(0.7 0.9)" />';
+        deep += '<path d="' + d + '" stroke="#fff" stroke-opacity="' + r(0.5, 0.8).toFixed(3) + '" stroke-width="' + r(1.5, 2.2).toFixed(2) + '" />';
+      }
+      return '<g fill="none" stroke-linecap="round" stroke-linejoin="round">' + fine + scuff + deep + '</g>';
+    }
+    /* 👆 지문 레이어 — 동심 타원 아크(소용돌이) 3단계. */
+    function coatPrintMarks(tier) {
+      const cfg = [
+        { rings: 9, op: 0.36, sw: 0.85, gap: 3.3 },
+        { rings: 8, op: 0.15, sw: 0.65, gap: 3.1 },
+        { rings: 6, op: 0.055, sw: 0.5, gap: 2.9 }
+      ][tier];
+      const rng = coatRng(4409 + tier * 97);
+      const cx = 50 + (tier === 0 ? -5 : 3), cy = 52;
+      let s = "";
+      for (let i = 1; i <= cfg.rings; i++) {
+        const rx = 2.2 + i * cfg.gap, ry = 2.6 + i * (cfg.gap * 1.22);
+        const a0 = 0.42 * i + (rng() - 0.5) * 0.22;
+        const span = Math.PI * 1.62 - i * 0.03;
+        const px = (a) => (cx + rx * Math.cos(a)).toFixed(2) + " " + (cy + ry * Math.sin(a)).toFixed(2);
+        s += '<path d="M' + px(a0) + 'A' + rx.toFixed(2) + ' ' + ry.toFixed(2) + ' 0 ' + (span > Math.PI ? 1 : 0) + ' 1 ' + px(a0 + span) +
+          '" stroke="#fff" stroke-opacity="' + (cfg.op * (1 - i * 0.055)).toFixed(3) + '" stroke-width="' + (cfg.sw * (1 - i * 0.03)).toFixed(2) + '" />';
+      }
+      return '<g fill="none" stroke-linecap="round" transform="rotate(-16 ' + cx + ' ' + cy + ')">' + s + '</g>';
+    }
+    function paintCoatMarks() {
+      document.querySelectorAll(".ccp-item").forEach(item => {
+        const tier = Number(item.dataset.tier) || 0;
+        const sc = item.querySelector('.ccp-marks[data-mk="scratch"]');
+        const pr = item.querySelector('.ccp-marks[data-mk="print"]');
+        if (sc) sc.innerHTML = coatScratchMarks(tier);
+        if (pr) pr.innerHTML = coatPrintMarks(tier);
+      });
+    }
+    function coatApplyScene() {
+      if (!coatStageEl) return;
+      coatStageEl.dataset.cscene = coatScene;
+      document.querySelectorAll(".ccp-bgs img").forEach(img => {
+        img.classList.toggle("on", img.dataset.bg === coatScene);
+      });
+      const src = COAT_IMGS[coatScene];
+      document.querySelectorAll(".ccp-scene img").forEach(img => {
+        if (img.getAttribute("src") !== src) { img.dataset.fb = ""; img.setAttribute("src", src); }
+      });
+      document.querySelectorAll(".ccp-switch .scene-btn").forEach(btn => {
+        const on = btn.dataset.cscene === coatScene;
+        btn.classList.toggle("on", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      const traits = COAT_TRAITS[coatScene] || [];
+      document.querySelectorAll(".ccp-item").forEach(item => {
+        const tier = Number(item.dataset.tier) || 0;
+        const sm = item.querySelector(".ccp-cap small");
+        if (sm) sm.textContent = t(traits[tier]);
+        const on = tier === coatPick;
+        item.classList.toggle("pick", on);
+        item.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if (coatNoteEl) coatNoteEl.textContent = t(COAT_NOTES[coatScene]);
+    }
+    function openCoatModal() {
+      if (!coatModalEl || !coatModalEl.hidden) return;
+      coatModalBodyEl.appendChild(coatBodyEl);
+      coatModalEl.hidden = false;
+      document.body.classList.add("modal-open");
+      coatApplyScene();
+      if (coatModalCloseEl) coatModalCloseEl.focus({ preventScroll: true });
+    }
+    function closeCoatModal() {
+      if (!coatModalEl || coatModalEl.hidden) return;
+      if (coatCardEl) coatCardEl.appendChild(coatBodyEl);
+      coatModalEl.hidden = true;
+      if (!viewerModal || viewerModal.hidden) document.body.classList.remove("modal-open");
+      coatApplyScene();
+      if (coatExpandBtnEl) coatExpandBtnEl.focus({ preventScroll: true });
+    }
+    paintCoatMarks();
+    coatApplyScene();
+    if (coatStageEl) {
+      /* 웹폰트가 늦게 와도 원 크기가 흔들리지 않도록 첫 장면 이미지만 미리 받아 둔다. */
+      Object.keys(COAT_IMGS).forEach(k => { const im = new Image(); im.src = COAT_IMGS[k]; });
+    }
+    document.querySelectorAll(".ccp-switch .scene-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.cscene === coatScene) return;
+        coatScene = btn.dataset.cscene;
+        coatApplyScene();
+      });
+    });
+    document.querySelectorAll(".ccp-item").forEach(item => {
+      item.addEventListener("click", () => {
+        coatPick = Number(item.dataset.tier) || 0;
+        coatApplyScene();
+        openCoatModal();
+      });
+    });
+    document.querySelectorAll(".ccp-scene img").forEach(img => {
+      img.addEventListener("error", () => {
+        if (img.dataset.fb) return;
+        img.dataset.fb = "1";
+        img.src = img.src.replace(/\.webp$/, ".jpg");
+      });
+    });
+    if (coatExpandBtnEl) coatExpandBtnEl.addEventListener("click", openCoatModal);
+    if (coatModalCloseEl) coatModalCloseEl.addEventListener("click", closeCoatModal);
+    if (coatModalEl) coatModalEl.addEventListener("click", (e) => { if (e.target === coatModalEl) closeCoatModal(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && coatModalEl && !coatModalEl.hidden) { e.preventDefault(); closeCoatModal(); }
+    });
 
     // Init
     fromInput.value = fromAmountStr;
