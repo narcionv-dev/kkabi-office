@@ -1109,6 +1109,11 @@
     }
     .try-layout { grid-template-columns: 1fr; }
     @media (min-width: 820px) { .try-layout { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) {
+      /* 다섯 칸에서도 두 줄 라벨이 단정하게 보이도록 */
+      .tab { line-height: 1.16; letter-spacing: -0.02em; }
+      .tab[data-tab="guide"], .tab[data-tab="try"] { flex: 0.72; }
+    }
     .try-card--wide { grid-column: 1 / -1; }
 
     /* 🔎 가입도 시야 스테이지 — 같은 사진 두 장(흐린 주변부 + 선명한 중심)을 겹쳐 그린다 */
@@ -1213,7 +1218,7 @@
     }
     .try-env-btn.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
     .tp-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-    .tp-lens { display: flex; flex-direction: column; gap: 6px; --tp-a: 0; --tp-bri: 1; --tp-sat: 1; }
+    .tp-lens { display: flex; flex-direction: column; gap: 6px; --tp-a: 0; --tp-bri: 1; --tp-sat: 1; --tp-sep: 0; }
     .tp-glass {
       position: relative; width: 100%; aspect-ratio: 1 / 1.06; overflow: hidden;
       border-radius: 44% 44% 40% 40% / 36% 36% 40% 40%; background: #0b1220;
@@ -1224,15 +1229,15 @@
     .tp-scene {
       position: absolute; inset: 0;
       background-image: url("assets/scene-street.webp"); background-size: cover; background-position: 50% 44%;
-      filter: saturate(var(--tp-sat)) brightness(var(--tp-bri));
+      filter: saturate(var(--tp-sat)) brightness(var(--tp-bri)) sepia(var(--tp-sep));
       transition: filter 0.6s ease;
     }
     .tp-dye {
       position: absolute; inset: 0; mix-blend-mode: multiply;
       opacity: var(--tp-a); transition: opacity 0.6s ease;
     }
-    .tp-lens[data-tint="brown"] .tp-dye { background: linear-gradient(158deg, #ab6a30 0%, #8a5124 48%, #5d3618 100%); }
-    .tp-lens[data-tint="gray"] .tp-dye { background: linear-gradient(158deg, #5b6069 0%, #43484f 48%, #31353c 100%); }
+    .tp-lens[data-tint="brown"] .tp-dye { background: linear-gradient(158deg, #b06a1f 0%, #8d4e16 48%, #5d3310 100%); }
+    .tp-lens[data-tint="gray"] .tp-dye { background: linear-gradient(158deg, #545a65 0%, #3d434c 48%, #2b3037 100%); }
     .tp-gloss {
       position: absolute; inset: 0; pointer-events: none;
       background:
@@ -1270,15 +1275,15 @@
     /* 수면 — 물 위로 길게 번지는 태양 반사 */
     .tpl-pane[data-s="water"] .tpl-glare {
       background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0.2) 66%, rgba(255, 255, 255, 0) 82%),
-        radial-gradient(46% 18% at 58% 49%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 72%),
-        radial-gradient(62% 24% at 62% 62%, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0) 78%);
+        linear-gradient(180deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.74) 47%, rgba(255, 255, 255, 0.34) 63%, rgba(255, 255, 255, 0) 79%),
+        radial-gradient(50% 20% at 58% 48%, #fff, rgba(255, 255, 255, 0.4) 48%, rgba(255, 255, 255, 0) 76%),
+        radial-gradient(72% 26% at 62% 61%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 80%);
     }
     /* 도로 — 젖은 아스팔트가 하단에서 하얗게 들러붙는 반사 */
     .tpl-pane[data-s="road"] .tpl-glare {
       background:
-        radial-gradient(52% 34% at 50% 98%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.28) 52%, rgba(255, 255, 255, 0) 78%),
-        linear-gradient(184deg, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, 0.42) 58%, rgba(255, 255, 255, 0.16) 82%, rgba(255, 255, 255, 0) 100%);
+        radial-gradient(58% 40% at 50% 100%, #fff, rgba(255, 255, 255, 0.5) 46%, rgba(255, 255, 255, 0) 78%),
+        linear-gradient(184deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.64) 57%, rgba(255, 255, 255, 0.26) 81%, rgba(255, 255, 255, 0) 100%);
     }
     /* 자동차 유리 — 유리면에 비스듬히 걸리는 넓은 반사 (대시보드에는 얹지 않는다) */
     .tpl-pane[data-s="car"] .tpl-glare {
@@ -5078,18 +5083,22 @@
       });
     }
 
-    /* 변색 — 환경별 착색 농도(%)를 브라운·그레이에 각각 다른 최대치로 입힌다 */
-    const TRY_TINT_MAX = { brown: 0.66, gray: 0.6 };
+    /* 변색 — 브라운은 따뜻하게 살짝 남기고, 그레이는 중성·채도를 크게 덜어 낸다 */
+    const TRY_TINT = {
+      brown: { max: 0.7, bri: 0.16, sat: 0.08, sep: 0.24 },
+      gray: { max: 0.62, bri: 0.24, sat: 0.44, sep: 0 }
+    };
     let tryEnvPct = 0;
 
     function tryApplyEnv(pct) {
       tryEnvPct = pct;
       const a = pct / 100;
       document.querySelectorAll(".tp-lens").forEach(lens => {
-        const max = TRY_TINT_MAX[lens.dataset.tint] || 0.6;
-        lens.style.setProperty("--tp-a", (a * max).toFixed(3));
-        lens.style.setProperty("--tp-bri", (1 - a * 0.2).toFixed(3));
-        lens.style.setProperty("--tp-sat", (1 - a * 0.26).toFixed(3));
+        const cfg = TRY_TINT[lens.dataset.tint] || TRY_TINT.gray;
+        lens.style.setProperty("--tp-a", (a * cfg.max).toFixed(3));
+        lens.style.setProperty("--tp-bri", (1 - a * cfg.bri).toFixed(3));
+        lens.style.setProperty("--tp-sat", (1 - a * cfg.sat).toFixed(3));
+        lens.style.setProperty("--tp-sep", (a * cfg.sep).toFixed(3));
       });
       const label = t("tryTintPct", { p: pct });
       document.querySelectorAll(".tp-pct").forEach(el => { el.textContent = label; });
