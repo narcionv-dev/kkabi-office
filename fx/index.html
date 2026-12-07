@@ -1693,7 +1693,7 @@
       const prev = calcApplyCur.value || localStorage.getItem("fx_calc_cur") || "KRW";
       calcApplyCur.innerHTML = getSortedCodes().map(c => {
         const m = getMeta(c);
-        return `<option value="${c}" ${c === prev ? "selected" : ""}>${m.flag} ${c} · ${m.name}</option>`;
+        return `<option value="${c}" ${c === prev ? "selected" : ""}>${m.flag} ${c} · ${curName(c)}</option>`;
       }).join("");
       if (!calcApplyCur.value) calcApplyCur.value = "KRW";
     }
