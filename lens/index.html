@@ -996,9 +996,9 @@
     .ccp-stage[data-cscene="print"] .ccp-marks[data-mk="print"] { opacity: 1; }
     .ccp-stage[data-cscene="scratch"] .ccp-item[data-tier="0"] .ccp-haze { opacity: 0.17; }
     .ccp-stage[data-cscene="scratch"] .ccp-item[data-tier="1"] .ccp-haze { opacity: 0.07; }
-    .ccp-stage[data-cscene="print"] .ccp-item[data-tier="0"] .ccp-haze { opacity: 0.28; }
-    .ccp-stage[data-cscene="print"] .ccp-item[data-tier="1"] .ccp-haze { opacity: 0.12; }
-    .ccp-stage[data-cscene="print"] .ccp-item[data-tier="2"] .ccp-haze { opacity: 0.04; }
+    .ccp-stage[data-cscene="print"] .ccp-item[data-tier="0"] .ccp-haze { opacity: 0.2; }
+    .ccp-stage[data-cscene="print"] .ccp-item[data-tier="1"] .ccp-haze { opacity: 0.03; }
+    .ccp-stage[data-cscene="print"] .ccp-item[data-tier="2"] .ccp-haze { opacity: 0; }
 
     .ccp-note {
       margin: 9px 0 0; font-size: 11.5px; font-weight: 600; line-height: 1.55;
@@ -3731,7 +3731,7 @@
     /* 👆 지문 레이어 — 동심 타원 아크(소용돌이) 3단계. */
     function coatPrintMarks(tier) {
       const cfg = [
-        { rings: 9, op: 0.36, sw: 0.85, gap: 3.3 },
+        { rings: 9, op: 0.42, sw: 0.9, gap: 3.3 },
         { rings: 8, op: 0.15, sw: 0.65, gap: 3.1 },
         { rings: 6, op: 0.055, sw: 0.5, gap: 2.9 }
       ][tier];
