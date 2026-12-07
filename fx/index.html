@@ -669,7 +669,7 @@
     #rangeLens[data-zones="on"] .gs-zones { opacity: 1; visibility: visible; }
     .gz-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     .gz-line {
-      fill: none; stroke: #fff; stroke-width: 5.4; stroke-linecap: round; stroke-linejoin: round;
+      fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round;
       stroke-dasharray: 19 13; filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.5));
     }
     .gz-label {
@@ -681,9 +681,9 @@
     /* 구역 라벨 = 반통명 검정 pill + 흰 글씨 · 누르거나 포커스하면 설명이 바뀐다 */
     .gz-hot {
       pointer-events: auto; cursor: pointer; font-family: inherit; border: 0;
-      background: rgba(8, 14, 26, 0.46); border-radius: 999px; padding: 2px 8px;
+      background: rgba(8, 14, 26, 0.42); border-radius: 999px; padding: 1px 8px;
       -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
-      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.28); touch-action: manipulation;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.26); touch-action: manipulation;
       transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.06s ease;
     }
     .gz-hot:hover, .gz-hot.on { background: rgba(8, 14, 26, 0.74); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.62), 0 2px 8px rgba(0, 0, 0, 0.32); }
@@ -691,7 +691,7 @@
     .gz-hot:active { filter: brightness(0.92); }
     .gz-label--far { top: 15%; }
     .gz-label--mid { top: var(--z-waist-y, 51%); }
-    .gz-label--near { top: 75%; }
+    .gz-label--near { top: 72%; }
     .gz-side {
       position: absolute; top: calc(var(--z-waist-y, 51%) + 10%); transform: translateY(-50%);
       font-size: calc(clamp(8.5px, 2.9cqw, 11px) * var(--gz-s, 1)); font-weight: 700;
@@ -1868,9 +1868,9 @@
                       <svg class="gz-svg" viewBox="0 0 1000 677" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                         <path class="gz-line" id="gzPath" d=""></path>
                       </svg>
-                      <button class="gz-label gz-hot gz-label--far" type="button" data-gzone="far" data-i18n="zoneLblFar">원거리 (5m+ 먼 곳)</button>
-                      <button class="gz-label gz-hot gz-label--mid" type="button" data-gzone="mid" data-i18n="zoneLblMid">누진대 (60cm 중간)</button>
-                      <button class="gz-label gz-hot gz-label--near" type="button" data-gzone="near" data-i18n="zoneLblNear">근거리 (40cm 가까이)</button>
+                      <button class="gz-label gz-hot gz-label--far" type="button" data-gzone="far" data-lbl-long="zoneLblFar" data-lbl-short="zoneLblFarShort" data-i18n="zoneLblFar">원거리 (5m+ 먼 곳)</button>
+                      <button class="gz-label gz-hot gz-label--mid" type="button" data-gzone="mid" data-lbl-long="zoneLblMid" data-lbl-short="zoneLblMidShort" data-i18n="zoneLblMid">누진대 (60cm 중간)</button>
+                      <button class="gz-label gz-hot gz-label--near" type="button" data-gzone="near" data-lbl-long="zoneLblNear" data-lbl-short="zoneLblNearShort" data-i18n="zoneLblNear">근거리 (40cm 가까이)</button>
                       <button class="gz-side gz-hot gz-side--l" type="button" data-gzone="peri" data-i18n="zoneLblPeri">주변부 흐림</button>
                       <button class="gz-side gz-hot gz-side--r" type="button" data-gzone="peri" data-i18n="zoneLblPeri">주변부 흐림</button>
                     </span>
@@ -3810,6 +3810,18 @@
       });
     });
 
+    /* 좁은 스테이지(휴대폰 카드)에서는 짧은 라벨로 바꿔 픽셀이 점선을 넘지 않게 한다 */
+    const gzLabelEls = Array.prototype.slice.call(document.querySelectorAll(".gz-label[data-lbl-long]"));
+    function syncZoneLabelText() {
+      if (!rangeLensEl || !gzLabelEls.length) return;
+      const short = rangeLensEl.clientWidth > 0 && rangeLensEl.clientWidth < 520;
+      gzLabelEls.forEach(el => {
+        const key = el.dataset[short ? "lblShort" : "lblLong"];
+        const txt = key ? t(key) : "";
+        if (txt && el.textContent !== txt) el.textContent = txt;
+      });
+    }
+
     /* ── 시야 영역 오버레이 — 실제 선명 구역 경계를 그린다 ─────────────────
        상대 측 엔진이 #rangeLens 에 내놓는 --z-outline(모래시계 polygon)을 그대로 따라간다.
        없을 때(초기 렌더 등)에는 같은 값을 viewerZoneHook().outline 으로 받고, 그마저 없으면
@@ -4171,6 +4183,7 @@
       if (rangeAddEl && document.activeElement !== rangeAddEl) rangeAddEl.value = String(st.add);
       viewerGradeBadgeEl.textContent = `Grade ${g}`;
       if (viewerFoldMetaEl) viewerFoldMetaEl.textContent = `Grade ${g} · Add ${viewAddLabel(st.add)}`;
+      syncZoneLabelText();
       modalGradeLabel.textContent = `Grade ${g}`;
     }
 
@@ -4512,9 +4525,14 @@
       lens.style.width = width + "px";
     }
     window.addEventListener("resize", fitViewerStage);
+    window.addEventListener("resize", syncZoneLabelText);
     /* 접힌 카드를 펼칠 때 모달 크기를 다시 잰다(공통 뼈대가 보내는 foldopen) */
     document.addEventListener("foldopen", (e) => {
-      if (e.detail && e.detail.id === "viewer") fitViewerStage();
+      if (e.detail && e.detail.id === "viewer") {
+        syncZoneLabelText();
+        requestAnimationFrame(syncZoneLabelText);
+        fitViewerStage();
+      }
     });
     if (window.ResizeObserver) {
       new ResizeObserver(() => fitViewerStage()).observe(viewerModalBody);
@@ -4808,6 +4826,9 @@
       zoneLblMid: "누진대 (60cm 중간)",
       zoneLblNear: "근거리 (40cm 가까이)",
       zoneLblPeri: "주변부 흐림",
+zoneLblFarShort: "원거리 5m+",
+      zoneLblMidShort: "누진대 60cm",
+      zoneLblNearShort: "근거리 40cm",
       zoneLegendClear: "선명 구역",
       zoneLegendBlur: "흐림 구역",
       zoneLegendDash: "점선 = 선명·흐림 경계",
@@ -4836,6 +4857,9 @@
       zoneLblMid: "Corridor (60cm, mid)",
       zoneLblNear: "Near (40cm close)",
       zoneLblPeri: "Peripheral blur",
+zoneLblFarShort: "Distance 5m+",
+      zoneLblMidShort: "Corridor 60cm",
+      zoneLblNearShort: "Near 40cm",
       zoneLegendClear: "Clear zone",
       zoneLegendBlur: "Blurred zone",
       zoneLegendDash: "Dashed line = clear / blur boundary",
@@ -4864,6 +4888,9 @@
       zoneLblMid: "渐进带（60cm 中距）",
       zoneLblNear: "近距（40cm 近处）",
       zoneLblPeri: "周边模糊",
+zoneLblFarShort: "远距 5m+",
+      zoneLblMidShort: "渐进带 60cm",
+      zoneLblNearShort: "近距 40cm",
       zoneLegendClear: "清晰区",
       zoneLegendBlur: "模糊区",
       zoneLegendDash: "虚线 = 清晰与模糊的边界",
