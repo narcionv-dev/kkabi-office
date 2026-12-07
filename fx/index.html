@@ -1963,7 +1963,7 @@
             <div class="compare-list" id="gradeCompare"></div>
           </details>
 
-          <!-- 다초점 FAQ — 문구는 progressive-faq-i18n.json, renderFaq()가 언어별로 채운다 -->
+          <!-- 다초점 FAQ — renderFaq()가 언어별 문구를 채운다 -->
           <details class="faq-wrap" id="progFaq">
             <summary class="faq-summary">
               <span data-i18n="faqTitle">다초점 FAQ</span>
@@ -3783,6 +3783,10 @@
          보간 중인 상태(st)는 outline 배열이 목표값에 머무르므로 매번 숫자에서 다시 그린다. */
       css.setProperty("--z-outline", polygonFromPoints(hourglassOutline(st)));
       paintZoneOverlay(st);
+      /* 라벨 긴/짧은 표기는 방금 갱신한 --z-clear 폭을 기준으로 정한다.
+         보간 중에도 매 프레임 다시 맞춰서, 애니메이션이 끝난 뒤 마지막 프레임 값과
+         라벨 표기가 항상 일치하게 한다(직전 폭 기준으로 굳는 현상 방지). */
+      syncZoneLabelText();
     }
 
     /* ── 구역 라벨 = 매장 설명용 핫스펏 ────────────────────────────
@@ -4660,7 +4664,7 @@
     }
 
     /* ── 다초점 FAQ — 5문항 아코디언 (기본 닫힘, 한 번에 하나만 열기) ──
-       문구는 progressive-faq-i18n.json 그대로. 질문 줄 min-height 48px로 터치 영역을 맞춘다. */
+       문구는 I18N 의 faqQ1~5 · faqA1~5 키. 질문 줄 min-height 48px로 터치 영역을 맞춘다. */
     function renderFaq() {
       if (!progFaqListEl) return;
       let html = "";
@@ -4823,7 +4827,7 @@
       tryLcdNote: "⚠️ 液晶屏与偏光镜片角度不合时会变黑。若常看导航或手机，请先确认屏幕角度。"
     });
 
-    /* ── 시야 영역 모드 · 다초점 FAQ 문구 (work/kkabi-office/progressive-faq-i18n.json) ── */
+    /* ── 시야 영역 모드 · 다초점 FAQ 문구 ── */
     Object.assign(I18N.ko, {
       zoneMode: "시야 영역",
       zoneModeAria: "사진 위에 시야 구역 표시",
@@ -4831,7 +4835,7 @@
       zoneLblMid: "누진대 (60cm 중간)",
       zoneLblNear: "근거리 (40cm 가까이)",
       zoneLblPeri: "주변부 흐림",
-zoneLblFarShort: "원거리 5m+",
+      zoneLblFarShort: "원거리 5m+",
       zoneLblMidShort: "누진대 60cm",
       zoneLblNearShort: "근거리 40cm",
       zoneLegendClear: "선명 구역",
@@ -4862,7 +4866,7 @@ zoneLblFarShort: "원거리 5m+",
       zoneLblMid: "Corridor (60cm, mid)",
       zoneLblNear: "Near (40cm close)",
       zoneLblPeri: "Peripheral blur",
-zoneLblFarShort: "Distance 5m+",
+      zoneLblFarShort: "Distance 5m+",
       zoneLblMidShort: "Corridor 60cm",
       zoneLblNearShort: "Near 40cm",
       zoneLegendClear: "Clear zone",
@@ -4893,7 +4897,7 @@ zoneLblFarShort: "Distance 5m+",
       zoneLblMid: "渐进带（60cm 中距）",
       zoneLblNear: "近距（40cm 近处）",
       zoneLblPeri: "周边模糊",
-zoneLblFarShort: "远距 5m+",
+      zoneLblFarShort: "远距 5m+",
       zoneLblMidShort: "渐进带 60cm",
       zoneLblNearShort: "近距 40cm",
       zoneLegendClear: "清晰区",
