@@ -3819,7 +3819,7 @@
       /* 안경알은 스테이지의 82cqw — 허리(선명 구역) 폭이 글자보다 좁으면 짧은 표기로 바꾼다 */
       const clearPct = parseFloat(rangeLensEl.style.getPropertyValue("--z-clear")) || 50;
       const clearPx = w * 0.82 * (clearPct / 100);
-      const short = w > 0 && (w < 520 || clearPx < 190);
+      const short = w > 0 && (w < 520 || clearPx < 140);
       gzLabelEls.forEach(el => {
         const key = el.dataset[short ? "lblShort" : "lblLong"];
         const txt = key ? t(key) : "";
