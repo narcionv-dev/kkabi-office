@@ -742,7 +742,7 @@
       flex: 1 1 auto; min-height: 0; width: 100%; max-width: 1480px; margin: 0 auto;
       display: flex; flex-direction: column; justify-content: center; gap: 10px;
       justify-content: safe center;
-      overflow-x: hidden; overflow-y: auto;
+      overflow: hidden;
     }
     .viewer-modal-body .range-viewer {
       flex: none; min-height: 0; width: 100%; max-width: 1220px; margin: 0 auto;
@@ -2516,7 +2516,7 @@
       };
       const GAP = 10;
       const reserve = h(".scene-switch") + h(".range-note") + h(".grade-nav") + h(".grade-steps") + GAP * 4;
-      const availH = Math.max(160, viewerModalBody.clientHeight - reserve);
+      const availH = Math.max(80, viewerModalBody.clientHeight - reserve);
       const width = Math.round(Math.min(viewerModalBody.clientWidth, availH * 1.6));
       if (width === viewerStageWidth) return;
       viewerStageWidth = width;
