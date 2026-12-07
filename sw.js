@@ -1,5 +1,5 @@
 /* 까비 비서실 - 오프라인 캐시 */
-const CACHE = 'kkabi-office-v37';
+const CACHE = 'kkabi-office-v38';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './favicon.svg', './icons/icon-192.png', './icons/icon-512.png', './fx/', './fx/index.html', './fx/assets/scene-daily.webp', './fx/assets/scene-daily.jpg', './fx/assets/scene-drive.webp', './fx/assets/scene-drive.jpg', './lens/', './lens/index.html', './lens/assets/scene-daily.webp', './lens/assets/scene-daily.jpg', './lens/assets/scene-drive.webp', './lens/assets/scene-drive.jpg','./fx/assets/coat-night.webp','./fx/assets/coat-night.jpg','./fx/assets/coat-scratch.webp','./fx/assets/coat-scratch.jpg','./fx/assets/coat-fingerprint.webp','./fx/assets/coat-fingerprint.jpg','./lens/assets/coat-night.webp','./lens/assets/coat-night.jpg','./lens/assets/coat-scratch.webp','./lens/assets/coat-scratch.jpg','./lens/assets/coat-fingerprint.webp','./lens/assets/coat-fingerprint.jpg','./fx/assets/scene-water.webp','./fx/assets/scene-water.jpg','./fx/assets/scene-road.webp','./fx/assets/scene-road.jpg','./fx/assets/scene-car.webp','./fx/assets/scene-car.jpg','./fx/assets/scene-street.webp','./fx/assets/scene-street.jpg'];
 
 /* 설치 시에는 브라우저 HTTP 캐시를 건너뛰고 받아, 방금 배포된 화면이 담기게 한다. */

@@ -130,6 +130,9 @@
       .fold-card > summary.fold-head { padding: 17px 22px; }
       .fold-body { padding: 0 22px 20px; }
     }
+    /* 「실사 시야 비교」 접기 카드 — 본문 첫 줄은 등급 배지 + 크게 보기 */
+    #lensViewerCard > .fold-body { padding-top: 12px; }
+    .viewer-tools { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-bottom: 10px; }
     .currency-box {
       background: var(--card-sub); border: 1px solid var(--border);
       border-radius: 14px; padding: 12px 14px; transition: border-color 0.15s;
@@ -654,6 +657,51 @@
     .gs-caption .gc-sep { opacity: 0.6; font-style: normal; }
     .gs-caption .gc-add { color: #c7f0d8; }
 
+    /* ── 시야 영역 모드 — 실제 구역 경계(흰 점선) · 사진 위 라벨 ──────────
+       #rangeLens[data-zones="on"] 일 때만 나타난다. 점선 좌표는 JS(paintZoneOverlay)가
+       노출된 --z-far-end / --z-near-start / --z-waist-y / --z-side-l / --z-side-r / --z-ry
+       값을 읽어 매 프레임 다시 그린다(등급·Add·시선과 같은 속도로 벌어지고 좁아진다). */
+    .gs-zones {
+      position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.26s ease, visibility 0.26s ease;
+    }
+    #rangeLens[data-zones="on"] .gs-zones { opacity: 1; visibility: visible; }
+    .gz-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .gz-line {
+      fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 19 13; filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.5));
+    }
+    .gz-label {
+      position: absolute; left: 50%; transform: translate(-50%, -50%);
+      color: #fff; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+      font-size: calc(clamp(10px, 3.9cqw, 14px) * var(--gz-s, 1));
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.72), 0 0 12px rgba(0, 0, 0, 0.38);
+    }
+    /* 구역 라벨 = 반통명 검정 pill + 흰 글씨 · 누르거나 포커스하면 설명이 바뀐다 */
+    .gz-hot {
+      pointer-events: auto; cursor: pointer; font-family: inherit; border: 0;
+      background: rgba(8, 14, 26, 0.42); border-radius: 999px; padding: 1px 8px;
+      -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.26); touch-action: manipulation;
+      transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.06s ease;
+    }
+    .gz-hot:hover, .gz-hot.on { background: rgba(8, 14, 26, 0.74); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.62), 0 2px 8px rgba(0, 0, 0, 0.32); }
+    .gz-hot:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+    .gz-hot:active { filter: brightness(0.92); }
+    .gz-label--far { top: 15%; }
+    .gz-label--mid { top: var(--z-waist-y, 51%); }
+    .gz-label--near { top: 72%; }
+    .gz-side {
+      position: absolute; top: calc(var(--z-waist-y, 51%) + 10%); transform: translateY(-50%);
+      font-size: calc(clamp(8.5px, 2.9cqw, 11px) * var(--gz-s, 1)); font-weight: 700;
+      color: rgba(255, 255, 255, 0.9); white-space: nowrap;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.66);
+    }
+    .gz-side.gz-hot { padding: 1px 6px; }
+    .gz-side--l { left: 2.2%; }
+    .gz-side--r { right: 2.2%; }
+
     /* ── 거리 구간 칩 ── */
     .zone-chips { display: flex; gap: 6px; margin-top: 8px; }
     .zone-chip {
@@ -685,6 +733,64 @@
       flex: none; min-width: 52px; text-align: right; font-size: 13px; font-weight: 800;
       color: var(--accent-text); font-variant-numeric: tabular-nums;
     }
+
+    /* ── 시야 영역 토글 + 색 범례 ─────────────────────────────────
+       토글은 Add 줄 아래 자기 줄에 두고, 범례는 그 오른쪽에서 줄바꿈으로 흐른다.
+       사진·Add 슬라이더·거리 칩·등급 이동 버튼·캡션 칩 위에 겹치지 않는 자리다. */
+    .zone-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 8px; }
+    .zone-toggle {
+      flex: none; min-height: 40px; border: 1.5px solid var(--border); background: var(--card-sub);
+      color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 800;
+      padding: 9px 14px; border-radius: 11px; cursor: pointer; touch-action: manipulation;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.06s ease;
+    }
+    .zone-toggle:active { transform: scale(0.98); }
+    .zone-toggle.on {
+      background: #2f9bff; border-color: #2f9bff; color: #fff;
+      box-shadow: 0 3px 10px rgba(47, 155, 255, 0.32);
+    }
+    .zone-legend {
+      display: none; flex: 1 1 186px; min-width: 0; flex-wrap: wrap; align-items: center; gap: 3px 10px;
+      font-size: 10.5px; font-weight: 700; color: var(--text-sub); line-height: 1.35;
+    }
+    .zone-bar.on .zone-legend { display: flex; }
+    .zl-item { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .zl-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .zl-dot--clear { background: #38bdf8; box-shadow: 0 0 0 1.5px rgba(56, 189, 248, 0.22); }
+    .zl-dot--blur { background: #94a3b8; }
+    .zl-dash i { width: 14px; border-top: 2px dashed #64748b; flex: none; }
+    /* 구역 설명 한 줄 — 시야 영역이 켜졌을 때만, 토글·범례 아래 자기 줄에 */
+    .zone-tip {
+      display: none; flex: 1 1 100%; margin: 0; padding: 7px 10px;
+      border-radius: 10px; background: var(--accent-soft); color: var(--accent-text);
+      font-size: 11px; font-weight: 700; line-height: 1.5; word-break: keep-all;
+    }
+    .zone-bar.on .zone-tip { display: block; }
+
+    /* ── 다초점 FAQ 아코디언 ──────────────────────────────────── */
+    .faq-wrap { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 2px; }
+    .faq-summary {
+      min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      list-style: none; cursor: pointer; font-size: 13px; font-weight: 800; color: var(--text);
+      touch-action: manipulation;
+    }
+    .faq-summary::-webkit-details-marker { display: none; }
+    .faq-caret { font-size: 10px; font-style: normal; color: var(--text-sub); transition: transform 0.2s ease; }
+    .faq-wrap[open] .faq-summary .faq-caret { transform: rotate(180deg); }
+    .faq-panel { display: flex; flex-direction: column; gap: 8px; padding: 2px 0 4px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 12px; background: var(--card-sub); overflow: hidden; }
+    .faq-item > summary {
+      min-height: 48px; display: flex; align-items: center; gap: 7px; padding: 11px 12px;
+      list-style: none; cursor: pointer; font-family: inherit; font-size: 12.5px; font-weight: 800;
+      color: var(--text); line-height: 1.45; word-break: keep-all; touch-action: manipulation;
+    }
+    .faq-item > summary::-webkit-details-marker { display: none; }
+    .faq-item > summary::before { content: ""; flex: none; min-width: 13px; color: var(--accent-text); font-weight: 900; }
+    .faq-item[open] > summary::before { content: "Q."; }
+    .faq-item > summary .faq-chev { margin-left: auto; font-size: 10px; font-style: normal; color: var(--text-sub); transition: transform 0.2s ease; }
+    .faq-item[open] > summary { color: var(--accent-text); }
+    .faq-item[open] > summary .faq-chev { transform: rotate(180deg); }
+    .faq-a { padding: 0 12px 12px; font-size: 12px; line-height: 1.62; color: var(--text-sub); word-break: keep-all; }
 
     /* ── 거리별 시야 평점 4줄 (막대) ── */
     .range-scores { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; }
@@ -891,6 +997,7 @@
     }
     .viewer-modal-body .range-stats, .viewer-modal-body .range-meter { display: none; }
     .viewer-modal-body .range-add { width: 100%; max-width: 620px; margin: 0 auto; }
+    .viewer-modal-body .zone-bar { width: 100%; max-width: 620px; margin: 8px auto 0; }
     .viewer-modal-body .range-scores { width: 100%; max-width: 620px; margin: 0 auto; }
     .viewer-modal-body .zone-chips { width: 100%; max-width: 620px; margin: 8px auto 0; }
     .viewer-modal-body .range-note { flex: none; margin-top: 0; font-size: 12.5px; text-align: center; }
@@ -1715,13 +1822,16 @@
           </div>
         </div>
 
-        <div class="card" id="lensViewerCard">
-          <div class="panel-head">
-            <h2 class="panel-title" data-i18n="viewerTitle">👓 실사 시야 비교</h2>
-            <div class="head-actions">
-              <span class="viewer-grade-badge" id="viewerGradeBadge">Grade 4</span>
-              <button class="expand-btn" id="viewerExpandBtn" type="button" aria-haspopup="dialog" data-i18n="expand">⛶ 크게 보기</button>
-            </div>
+        <details class="card fold-card" id="lensViewerCard" data-fold="viewer">
+          <summary class="fold-head">
+            <h2 class="panel-title fold-title" data-i18n="viewerTitle">👓 실사 시야 비교</h2>
+            <span class="fold-meta" id="viewerFoldMeta">Grade 4 · Add +1.50</span>
+            <span class="fold-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="fold-body">
+          <div class="viewer-tools">
+            <span class="viewer-grade-badge" id="viewerGradeBadge">Grade 4</span>
+            <button class="expand-btn" id="viewerExpandBtn" type="button" aria-haspopup="dialog" data-i18n="expand">⛶ 크게 보기</button>
           </div>
           <div class="catalog-note" data-i18n-html="viewerNote">등급과 <b>Add</b>를 바꾸면 <b>모래시계 모양</b>의 선명 구간(위 원경 · 가운데 좁은 누진대 · 아래 근경)과 구역별 흐림이 함께 바뀌어요. 사진을 좌우로 밀면 시선과 구역 경계가 같이 움직여요.</div>
 
@@ -1742,7 +1852,7 @@
                 </picture>
               </div>
               <div class="gs-veil"></div>
-              <div class="gs-glasses" aria-hidden="true">
+              <div class="gs-glasses">
                 <span class="gs-hinge gs-hinge--l"></span>
                 <span class="gs-hinge gs-hinge--r"></span>
                 <div class="gs-lens gs-lens--main">
@@ -1754,6 +1864,17 @@
                     <span class="gs-zone gs-zone--near"></span>
                     <span class="gs-clear"></span>
                     <span class="gs-gloss"></span>
+                    <!-- 시야 영역 모드 — 흰 점선 경계(실제 선명·흐림 경계) + 사진 위 라벨 -->
+                    <span class="gs-zones" id="gsZones" role="group" data-i18n-aria="zoneModeAria">
+                      <svg class="gz-svg" viewBox="0 0 1000 677" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <path class="gz-line" id="gzPath" d=""></path>
+                      </svg>
+                      <button class="gz-label gz-hot gz-label--far" type="button" data-gzone="far" data-lbl-long="zoneLblFar" data-lbl-short="zoneLblFarShort" data-i18n="zoneLblFar">원거리 (5m+ 먼 곳)</button>
+                      <button class="gz-label gz-hot gz-label--mid" type="button" data-gzone="mid" data-lbl-long="zoneLblMid" data-lbl-short="zoneLblMidShort" data-i18n="zoneLblMid">누진대 (60cm 중간)</button>
+                      <button class="gz-label gz-hot gz-label--near" type="button" data-gzone="near" data-lbl-long="zoneLblNear" data-lbl-short="zoneLblNearShort" data-i18n="zoneLblNear">근거리 (40cm 가까이)</button>
+                      <button class="gz-side gz-hot gz-side--l" type="button" data-gzone="peri" data-i18n="zoneLblPeri">주변부 흐림</button>
+                      <button class="gz-side gz-hot gz-side--r" type="button" data-gzone="peri" data-i18n="zoneLblPeri">주변부 흐림</button>
+                    </span>
                   </span>
                 </div>
               </div>
@@ -1764,6 +1885,16 @@
               <span class="ra-k">Add</span>
               <input type="range" id="rangeAdd" min="0.75" max="3" step="0.25" value="1.5" aria-label="Add" data-i18n-aria="rangeAddAria" />
               <b id="rangeAddVal">+1.50</b>
+            </div>
+
+            <div class="zone-bar" id="zoneBar">
+              <button class="zone-toggle" id="viewerZoneBtn" type="button" aria-pressed="false" data-i18n="zoneMode">시야 영역</button>
+              <div class="zone-legend" id="zoneLegend">
+                <span class="zl-item"><i class="zl-dot zl-dot--clear"></i><span data-i18n="zoneLegendClear">선명 구역</span></span>
+                <span class="zl-item"><i class="zl-dot zl-dot--blur"></i><span data-i18n="zoneLegendBlur">흐림 구역</span></span>
+                <span class="zl-item zl-dash"><i></i><span data-i18n="zoneLegendDash">점선 = 선명·흐림 경계</span></span>
+              </div>
+              <p class="zone-tip" id="zoneTip" aria-live="polite" data-i18n="zoneOnHint">점선 안쪽이 선명 구역, 바깥이 흐림 구역이에요.</p>
             </div>
 
             <div class="zone-chips" id="zoneChips" role="group" aria-label="원거리·중간거리·근거리 구간" data-i18n-aria="zoneChipsAria">
@@ -1832,8 +1963,18 @@
             <div class="compare-list" id="gradeCompare"></div>
           </details>
 
+          <!-- 다초점 FAQ — 문구는 progressive-faq-i18n.json, renderFaq()가 언어별로 채운다 -->
+          <details class="faq-wrap" id="progFaq">
+            <summary class="faq-summary">
+              <span data-i18n="faqTitle">다초점 FAQ</span>
+              <i class="faq-caret">▾</i>
+            </summary>
+            <div class="faq-panel" id="progFaqList" role="group" data-i18n-aria="faqPanelTitle"></div>
+          </details>
+
           <div class="catalog-option"><b>Option</b> · Anti Blue-ray, Transitions, Polarized, Sunglasses lens</div>
-        </div>
+          </div>
+        </details>
       </div>
 
       <!-- 🔍 렌즈 설계 비교 (구면 · 단면 비구면 · 양면 비구면) -->
@@ -3641,6 +3782,122 @@
       /* 모래시계 윤곽 — .gs-clear 의 clip-path 가 그대로 읽는다. 까바 오버레이(점선)도 이 값을 쓴다.
          보간 중인 상태(st)는 outline 배열이 목표값에 머무르므로 매번 숫자에서 다시 그린다. */
       css.setProperty("--z-outline", polygonFromPoints(hourglassOutline(st)));
+      paintZoneOverlay(st);
+    }
+
+    /* ── 구역 라벨 = 매장 설명용 핫스펏 ────────────────────────────
+       라벨을 누르거나(클릭·터치) 키보드 포커스하면, 그 구역이 무엇이고 언제 흐려 보이는지
+       사실 한 줄을 토글·범례 아래(zoneTip)에 바로 보여준다. */
+    const zoneTipEl = document.getElementById("zoneTip");
+    const gzHotEls = Array.prototype.slice.call(document.querySelectorAll(".gz-hot"));
+    let zoneTipSel = null;
+    const ZONE_TIP_KEY = { far: "zoneTipFar", mid: "zoneTipMid", near: "zoneTipNear", peri: "zoneTipPeri" };
+    function renderZoneTip() {
+      if (!zoneTipEl) return;
+      zoneTipEl.textContent = zoneTipSel ? t(ZONE_TIP_KEY[zoneTipSel] || "zoneOnHint") : t("zoneOnHint");
+      gzHotEls.forEach(btn => btn.classList.toggle("on", btn.dataset.gzone === zoneTipSel));
+    }
+    gzHotEls.forEach(btn => {
+      /* 라벨을 누를 때 사진 끌기(시선 이동)가 같이 시작되지 않게 한다 */
+      btn.addEventListener("pointerdown", (e) => e.stopPropagation());
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        zoneTipSel = btn.dataset.gzone;
+        renderZoneTip();
+      });
+      btn.addEventListener("focus", () => {
+        zoneTipSel = btn.dataset.gzone;
+        renderZoneTip();
+      });
+    });
+
+    /* 좁은 스테이지(휴대폰 카드)에서는 짧은 라벨로 바꿔 픽셀이 점선을 넘지 않게 한다 */
+    const gzLabelEls = Array.prototype.slice.call(document.querySelectorAll(".gz-label[data-lbl-long]"));
+    function syncZoneLabelText() {
+      if (!rangeLensEl || !gzLabelEls.length) return;
+      const w = rangeLensEl.clientWidth;
+      /* 안경알은 스테이지의 82cqw — 허리(선명 구역) 폭이 글자보다 좁으면 짧은 표기로 바꾼다 */
+      const clearPct = parseFloat(rangeLensEl.style.getPropertyValue("--z-clear")) || 50;
+      const clearPx = w * 0.82 * (clearPct / 100);
+      const short = w > 0 && (w < 520 || clearPx < 140);
+      gzLabelEls.forEach(el => {
+        const key = el.dataset[short ? "lblShort" : "lblLong"];
+        const txt = key ? t(key) : "";
+        if (txt && el.textContent !== txt) el.textContent = txt;
+      });
+    }
+
+    /* ── 시야 영역 오버레이 — 실제 선명 구역 경계를 그린다 ─────────────────
+       상대 측 엔진이 #rangeLens 에 내놓는 --z-outline(모래시계 polygon)을 그대로 따라간다.
+       없을 때(초기 렌더 등)에는 같은 값을 viewerZoneHook().outline 으로 받고, 그마저 없으면
+       --z-side-l/-r · --z-ry · --z-waist-y 가 정의하는 타원의 호로 근사한다.
+       viewBox 1000×677 은 .gs-glass(82cqw × 55.5cqw) 비율과 같아서 x%는 ×10, y%는 ×6.77 로
+       선형 변환된다 — stroke-dasharray 가 가로세로 같은 비율로 그려진다. */
+    function paintZoneOverlay(st) {
+      if (!rangeLensEl) return;
+      /* 선명 구역이 좁을수록 사진 위 라벨을 조금씩 줄여 점선을 덜 넘게 한다 */
+      rangeLensEl.style.setProperty("--gz-s", (0.84 + 0.16 * Math.min(1, st.waist / 70)).toFixed(3));
+      if (!gzPathEl) return;
+      const W = 1000, H = 677, N = 32;
+      const fx = x => (x * (W / 100)).toFixed(1);
+      const fy = y => (y * (H / 100)).toFixed(1);
+      const outline = zoneOutlinePoints();
+      if (outline) {
+        const onEdgeY = y => Math.min(Math.abs(y), Math.abs(100 - y)) < 1.5;
+        let d = "", prev = null;
+        outline.forEach(([x, y]) => {
+          /* 위·아래 모서리를 따라가는 구간은 건너뛰고 그 자리에서 새 선을 시작한다(모서리에 붙는 점선 방지) */
+          const jump = prev && Math.abs(prev[1] - y) < 0.01 && onEdgeY(y);
+          d += (prev && !jump ? "L" : "M") + fx(x) + " " + fy(y);
+          prev = [x, y];
+        });
+        gzPathEl.setAttribute("d", d);
+        return;
+      }
+      const wy = st.waistY, ry = Math.max(1, st.ry);
+      const reach = y => Math.sqrt(Math.max(0, 1 - Math.pow((y - wy) / ry, 2)));
+      let left = "", right = "";
+      for (let i = 0; i <= N; i++) {
+        const y = (100 * i) / N, r = reach(y);
+        left += (i ? "L" : "M") + fx(st.sideL * r) + " " + fy(y);
+        right += (i ? "L" : "M") + fx(100 - st.sideR * r) + " " + fy(y);
+      }
+      /* 두 호가 위·아래 모서리에서 이어지지 않게 각각 M 으로 시작한다(가로지르는 선 방지) */
+      gzPathEl.setAttribute("d", left + right);
+    }
+
+    /* 폴리곤 좌표 정리 — CSS `polygon(...)` 문자열과 [[x,y],…] 배열 둘 다 받는다(모두 % 좌표) */
+    function parseZonePolygon(raw) {
+      const m = /^polygon\(([\s\S]*)\)$/i.exec(String(raw || "").trim());
+      if (!m) return null;
+      const pts = [];
+      m[1].split(",").forEach(part => {
+        const mm = part.trim().match(/^(-?[\d.]+)%?\s+(-?[\d.]+)%?$/);
+        if (!mm) return;
+        const x = parseFloat(mm[1]), y = parseFloat(mm[2]);
+        if (Number.isFinite(x) && Number.isFinite(y)) pts.push([x, y]);
+      });
+      return pts.length >= 3 ? pts : null;
+    }
+    function zoneOutlinePoints() {
+      if (!rangeLensEl) return null;
+      const fromCss = parseZonePolygon(rangeLensEl.style.getPropertyValue("--z-outline"));
+      if (fromCss) return fromCss;
+      if (typeof window.viewerZoneHook === "function") {
+        try {
+          const h = window.viewerZoneHook();
+          if (h && Array.isArray(h.outline)) {
+            const pts = [];
+            h.outline.forEach(p => {
+              const x = Number(Array.isArray(p) ? p[0] : p && p.x);
+              const y = Number(Array.isArray(p) ? p[1] : p && p.y);
+              if (Number.isFinite(x) && Number.isFinite(y)) pts.push([x, y]);
+            });
+            if (pts.length >= 3) return pts;
+          }
+        } catch (e) {}
+      }
+      return null;
     }
 
     let zoneNow = null;
@@ -3709,11 +3966,31 @@
         scene: currentScene(), zones: rangeLensEl ? rangeLensEl.getAttribute("data-zones") === "on" : false
       };
     }
+    /* 시야 영역 토글은 기본 꺼짐 — 켜둔 상태는 fx_zone_overlay 에 남겨 재방문·접기/펼치기에도 유지한다 */
+    const ZONE_OVERLAY_KEY = "fx_zone_overlay";
+    function zoneOverlayPref() {
+      try { return localStorage.getItem(ZONE_OVERLAY_KEY) === "1"; } catch (e) { return false; }
+    }
+    function setZoneOverlayPref(on) {
+      try { localStorage.setItem(ZONE_OVERLAY_KEY, on ? "1" : "0"); } catch (e) {}
+    }
     function setViewerZoneOverlay(on) {
       if (!rangeLensEl) return false;
       const next = !!on;
       rangeLensEl.setAttribute("data-zones", next ? "on" : "off");
+      setZoneOverlayPref(next);
+      if (!next) { zoneTipSel = null; renderZoneTip(); }
+      syncViewerZoneButton(next);
       return next;
+    }
+    /* 토글 버튼·범례 줄을 data-zones 와 늘 같은 상태로 맞춘다(외부에서 훅을 부러도 동기화) */
+    function syncViewerZoneButton(on) {
+      if (viewerZoneBtn) {
+        viewerZoneBtn.classList.toggle("on", on);
+        viewerZoneBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      }
+      if (zoneBarEl) zoneBarEl.classList.toggle("on", on);
+      if (typeof fitViewerStage === "function") fitViewerStage();
     }
     window.viewerZoneHook = viewerZoneHook;
     window.setViewerZoneOverlay = setViewerZoneOverlay;
@@ -3743,6 +4020,10 @@
     const lensTypesEl = document.getElementById("lensTypes");
 
     const rangeLensEl = document.getElementById("rangeLens");
+    const gzPathEl = document.getElementById("gzPath");
+    const zoneBarEl = document.getElementById("zoneBar");
+    const viewerZoneBtn = document.getElementById("viewerZoneBtn");
+    const progFaqListEl = document.getElementById("progFaqList");
     const lensBadgeEl = document.getElementById("lensBadge");
     const zoneChipsEl = document.getElementById("zoneChips");
     const rangeWidthValEl = document.getElementById("rangeWidthVal");
@@ -3751,6 +4032,7 @@
     const rangeMeterEl = document.getElementById("rangeMeter");
     const rangeNoteEl = document.getElementById("rangeNote");
     const viewerGradeBadgeEl = document.getElementById("viewerGradeBadge");
+    const viewerFoldMetaEl = document.getElementById("viewerFoldMeta");
     const gradeStepsEl = document.getElementById("gradeSteps");
     const gradePrevBtn = document.getElementById("gradePrev");
     const gradeNextBtn = document.getElementById("gradeNext");
@@ -3905,6 +4187,8 @@
       if (rangeAddValEl) rangeAddValEl.textContent = viewAddLabel(st.add);
       if (rangeAddEl && document.activeElement !== rangeAddEl) rangeAddEl.value = String(st.add);
       viewerGradeBadgeEl.textContent = `Grade ${g}`;
+      if (viewerFoldMetaEl) viewerFoldMetaEl.textContent = `Grade ${g} · Add ${viewAddLabel(st.add)}`;
+      syncZoneLabelText();
       modalGradeLabel.textContent = `Grade ${g}`;
     }
 
@@ -4203,6 +4487,16 @@
       rangeAddEl.addEventListener("input", () => setViewerAdd(Number(rangeAddEl.value), true));
     }
 
+    /* 시야 영역 토글 — 점선·라벨·범례를 한 번에 켜고 끈다 */
+    if (viewerZoneBtn) {
+      viewerZoneBtn.addEventListener("click", () => {
+        const on = !(rangeLensEl && rangeLensEl.getAttribute("data-zones") === "on");
+        setViewerZoneOverlay(on);
+      });
+    }
+    /* 지난 방문에서 켜 둔 상태 복원(기본 꺼짐) — 카드를 접었다 펴도 그대로 남는다 */
+    if (rangeLensEl && zoneOverlayPref()) setViewerZoneOverlay(true);
+
     /* 키보드 ← → 로 등급 넘기기 (매장에서 보여줄 때) */
     document.addEventListener("keydown", (e) => {
       if (currentTab !== "lens") return;
@@ -4227,8 +4521,8 @@
         return el && el.getClientRects().length ? el.getBoundingClientRect().height : 0;
       };
       const GAP = 10;
-      const reserve = h(".scene-switch") + h(".range-add") + h(".zone-chips") + h(".range-scores")
-        + h(".range-note") + h(".grade-nav") + h(".grade-steps") + GAP * 8;
+      const reserve = h(".scene-switch") + h(".range-add") + h(".zone-bar") + h(".zone-chips") + h(".range-scores")
+        + h(".range-note") + h(".grade-nav") + h(".grade-steps") + GAP * 9;
       const availH = Math.max(80, viewerModalBody.clientHeight - reserve);
       const width = Math.round(Math.min(viewerModalBody.clientWidth, availH * 1.6));
       if (width === viewerStageWidth) return;
@@ -4236,6 +4530,15 @@
       lens.style.width = width + "px";
     }
     window.addEventListener("resize", fitViewerStage);
+    window.addEventListener("resize", syncZoneLabelText);
+    /* 접힌 카드를 펼칠 때 모달 크기를 다시 잰다(공통 뼈대가 보내는 foldopen) */
+    document.addEventListener("foldopen", (e) => {
+      if (e.detail && e.detail.id === "viewer") {
+        syncZoneLabelText();
+        requestAnimationFrame(syncZoneLabelText);
+        fitViewerStage();
+      }
+    });
     if (window.ResizeObserver) {
       new ResizeObserver(() => fitViewerStage()).observe(viewerModalBody);
     }
@@ -4298,6 +4601,7 @@
       lensSel = { brand: "essilor", hoyaType: "clear", index: "1.6", grade: null, view: 4, scene: "daily", add: 1.5, transitions: false, color: false, upgrade: false, extra: 0 };
       lensExtraInput.value = "";
       try { localStorage.removeItem("lens_sel"); } catch (e) {}
+      setViewerZoneOverlay(false);   /* 초기화는 시야 영역 오버레이도 기본(꺼짐)으로 되돌린다 */
       buildLensTable(true);
       renderLens();
       showToast(t("toastReset"));
@@ -4350,7 +4654,31 @@
       coatApplyScene();
       aspApplyLang();
       applyTryLang();
+      renderFaq();
+      renderZoneTip();
       switchTab(currentTab);
+    }
+
+    /* ── 다초점 FAQ — 5문항 아코디언 (기본 닫힘, 한 번에 하나만 열기) ──
+       문구는 progressive-faq-i18n.json 그대로. 질문 줄 min-height 48px로 터치 영역을 맞춘다. */
+    function renderFaq() {
+      if (!progFaqListEl) return;
+      let html = "";
+      for (let n = 1; n <= 5; n++) {
+        html += '<details class="faq-item">'
+          + '<summary><span>' + escapeHtml(t("faqQ" + n)) + '</span><i class="faq-chev">▾</i></summary>'
+          + '<div class="faq-a">' + escapeHtml(t("faqA" + n)) + '</div>'
+          + '</details>';
+      }
+      progFaqListEl.innerHTML = html;
+      progFaqListEl.querySelectorAll("details.faq-item").forEach(item => {
+        item.addEventListener("toggle", () => {
+          if (!item.open) return;
+          progFaqListEl.querySelectorAll("details.faq-item[open]").forEach(other => {
+            if (other !== item) other.open = false;
+          });
+        });
+      });
     }
 
     function setLang(next) {
@@ -4495,6 +4823,100 @@
       tryLcdNote: "⚠️ 液晶屏与偏光镜片角度不合时会变黑。若常看导航或手机，请先确认屏幕角度。"
     });
 
+    /* ── 시야 영역 모드 · 다초점 FAQ 문구 (work/kkabi-office/progressive-faq-i18n.json) ── */
+    Object.assign(I18N.ko, {
+      zoneMode: "시야 영역",
+      zoneModeAria: "사진 위에 시야 구역 표시",
+      zoneLblFar: "원거리 (5m+ 먼 곳)",
+      zoneLblMid: "누진대 (60cm 중간)",
+      zoneLblNear: "근거리 (40cm 가까이)",
+      zoneLblPeri: "주변부 흐림",
+zoneLblFarShort: "원거리 5m+",
+      zoneLblMidShort: "누진대 60cm",
+      zoneLblNearShort: "근거리 40cm",
+      zoneLegendClear: "선명 구역",
+      zoneLegendBlur: "흐림 구역",
+      zoneLegendDash: "점선 = 선명·흐림 경계",
+      zoneOnHint: "점선 안쪽이 선명 구역, 바깥이 흐림 구역이에요.",
+      zoneTipFar: "5m 넘는 먼 곳을 볼 때 쓰는 위쪽 구역이에요. 이 구역이 좁으면 간판·신호등을 볼 때 고개를 들어야 합니다.",
+      zoneTipMid: "60cm 모니터·계산대 응대처럼 가장 많이 쓰는 구간이에요. 여기가 좁으면 고개를 더 움직여야 합니다.",
+      zoneTipNear: "40cm 안팎의 책·스마트폰을 볼 때 쓰는 아래쪽 구역이에요. Add가 높을수록 이 구역이 좁아집니다.",
+      zoneTipPeri: "점선 바깥 좌우 가장자리예요. 도수 차이로 흐리고 울렁여 보이는 구간입니다.",
+      faqTitle: "다초점 FAQ",
+      faqPanelTitle: "누진다초점 자주 묻는 질문",
+      faqQ1: "원거리와 근거리 시야가 나뉘는 이유는 무엇인가요?",
+      faqA1: "누진다초점렌즈는 한 장 안에서 도수가 위에서 아래로 서서히 바뀝니다. 위쪽은 5m 이상 먼 곳, 가운데는 60cm 안팎의 화면·주방, 아래쪽은 40cm 안팎의 책·스마트폰에 맞춰져 있어 보는 거리에 따라 쓰는 구역이 달라집니다.",
+      faqQ2: "주변부가 왜곡되어(울렁여) 보이는 이유는 무엇인가요?",
+      faqA2: "한 장의 렌즈 안에서 도수가 계속 변하기 때문에, 중심에서 벗어난 좌우 가장자리에는 도수 차이에서 생기는 수차가 남습니다. 이 구간을 통해 보면 흐리거나 울렁여 보이고, 누진대가 좁을수록, Add가 높을수록 더 두드러집니다.",
+      faqQ3: "적응 기간은 얼마나 걸리나요?",
+      faqA3: "보통 1~2주입니다. 눈이 거리마다 맞는 렌즈 위치를 찾아가고, 뇌가 주변부 흐림을 걸러내는 데 시간이 걸리기 때문입니다. 처음 쓰는 경우, Add가 높거나 난시가 있으면 더 오래 걸릴 수 있습니다.",
+      faqQ4: "올바른 시선 이동 방법은 무엇인가요?",
+      faqA4: "옆을 볼 때 눈동자만 크게 돌리면 가장자리 흐림이 그대로 보입니다. 고개와 얼굴을 함께 돌려 코가 그 방향을 향하게 하고 가운데 구역으로 봅니다. 가까운 것을 볼 때는 정면을 본 채 눈동자만 아래로 내려 렌즈 아래쪽을 씁니다.",
+      faqQ5: "처음 착용할 때 주의할 점은 무엇인가요?",
+      faqA5: "계단을 내려갈 때는 발밑이 아래쪽 구역에 걸려 흐리게 보입니다. 고개를 숙이고 렌즈 위쪽 시야로 한 칸씩 확인하세요. 운전은 정면을 위쪽 구역으로 보고, 거울·계기판은 고개를 돌려 확인합니다. 처음 며칠은 울렁임이 남을 수 있어 계단과 운전을 천천히 하는 편이 안전합니다."
+    });
+    Object.assign(I18N.en, {
+      zoneMode: "Vision zones",
+      zoneModeAria: "Show the vision zones over the photo",
+      zoneLblFar: "Distance (5m+ away)",
+      zoneLblMid: "Corridor (60cm, mid)",
+      zoneLblNear: "Near (40cm close)",
+      zoneLblPeri: "Peripheral blur",
+zoneLblFarShort: "Distance 5m+",
+      zoneLblMidShort: "Corridor 60cm",
+      zoneLblNearShort: "Near 40cm",
+      zoneLegendClear: "Clear zone",
+      zoneLegendBlur: "Blurred zone",
+      zoneLegendDash: "Dashed line = clear / blur boundary",
+      zoneOnHint: "Inside the dashed line is the clear zone; outside it is blurred.",
+      zoneTipFar: "The upper zone used for things more than 5m away. When it is narrow, you raise your chin for signs and traffic lights.",
+      zoneTipMid: "The most-used zone — monitors and counter work at about 60cm. When it is narrow, you turn your head more.",
+      zoneTipNear: "The lower zone for books and phones at about 40cm. A higher Add narrows it.",
+      zoneTipPeri: "The left and right edges outside the dashed line, where the power change makes the view blurred and wavy.",
+      faqTitle: "Progressive FAQ",
+      faqPanelTitle: "Progressive lens questions",
+      faqQ1: "Why are distance and near vision in separate zones?",
+      faqA1: "A progressive lens changes power gradually from top to bottom. The upper part is set for things 5m and further, the middle for screens and counters around 60cm, and the lower part for books and phones around 40cm, so the zone the eye uses depends on how far you look.",
+      faqQ2: "Why does the edge of the lens look distorted or wavy?",
+      faqA2: "Because the power keeps changing across one lens, the left and right edges carry the aberrations that change leaves behind. Looking through them makes things look blurred or wavy, and it is stronger with a narrow corridor or a higher Add.",
+      faqQ3: "How long does it take to adapt?",
+      faqA3: "Usually one to two weeks. The eyes need time to find the right part of the lens for each distance, and the brain to filter out the peripheral blur. A first pair, a high Add or astigmatism can take longer.",
+      faqQ4: "How should I move my eyes when wearing them?",
+      faqA4: "Turning only your eyes to the side shows the blurred edge. Turn your head with your nose toward that side and look through the centre. For close work, keep facing forward and drop your eyes to the lower part of the lens.",
+      faqQ5: "What should I watch out for at first?",
+      faqA5: "On stairs the steps fall into the lower zone and can look blurred, so lower your head and check each step through the upper field. When driving, look straight ahead through the top zone and turn your head to check the mirrors and dashboard. The first few days can still feel wavy, so take stairs and driving slowly."
+    });
+    Object.assign(I18N.zh, {
+      zoneMode: "视野区域",
+      zoneModeAria: "在照片上显示视野区域",
+      zoneLblFar: "远距（5m+ 远处）",
+      zoneLblMid: "渐进带（60cm 中距）",
+      zoneLblNear: "近距（40cm 近处）",
+      zoneLblPeri: "周边模糊",
+zoneLblFarShort: "远距 5m+",
+      zoneLblMidShort: "渐进带 60cm",
+      zoneLblNearShort: "近距 40cm",
+      zoneLegendClear: "清晰区",
+      zoneLegendBlur: "模糊区",
+      zoneLegendDash: "虚线 = 清晰与模糊的边界",
+      zoneOnHint: "虚线以内是清晰区，以外是模糊区。",
+      zoneTipFar: "看5米以外远处时使用的上方区域。这个区域窄时，看招牌、信号灯需要抬下巴。",
+      zoneTipMid: "看约60cm的显示器、柜台接待时最常用的区间。这里越窄，需要更多地转头。",
+      zoneTipNear: "看约40cm书本、手机时使用的下方区域。加入度越高，这个区域越窄。",
+      zoneTipPeri: "虚线以外的左右边缘，因度数变化而发虚、发晃的范围。",
+      faqTitle: "渐进多焦点 FAQ",
+      faqPanelTitle: "渐进多焦点常见问题",
+      faqQ1: "为什么远距和近距视野分在不同区域？",
+      faqA1: "渐进多焦点镜片在同一片镜片上让度数从上到下逐渐变化。上方对应5m以外的远处，中间对应约60cm的屏幕、厨房台面，下方对应约40cm的书本和手机，因此看不同距离时使用的区域也不同。",
+      faqQ2: "为什么镜片周边看起来会变形、发晃？",
+      faqA2: "因为一片镜片上的度数不断变化，偏离中心的左右边缘会留下由度数差产生的像差。透过这些区域看东西会发虚、发晃，渐进带越窄、Add越高越明显。",
+      faqQ3: "适应期需要多久？",
+      faqA3: "一般需要1~2周。眼睛要找到每个距离对应的镜片位置，大脑也要习惯过滤周边的模糊。第一次配戴、Add较高或有散光时，可能需要更久。",
+      faqQ4: "正确的视线移动方法是什么？",
+      faqA4: "向侧面看时只转动眼球，会直接看到边缘的模糊。把头和脸一起转向那一侧，用镜片中央去看。看近处时保持面朝前方，只把视线下移到镜片下方。",
+      faqQ5: "第一次配戴要注意什么？",
+      faqA5: "下楼梯时脚下会落在下方区域而显得模糊，可低头用镜片上方视野逐级确认。开车时正前方用上方区域，看后视镜和仪表盘时转头确认。最初几天可能仍有晃动感，上下楼梯和开车放慢一些更稳妥。"
+    });
     /* ───────── 🔍 변색·편광 크게 보기 문구 (KO/EN/中文) ───────── */
     Object.assign(I18N.ko, {
       tryZoomAria: "렌즈 체험 크게 보기",
