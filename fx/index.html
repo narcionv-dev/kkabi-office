@@ -2545,6 +2545,9 @@
     }
     function closeViewerModal() {
       if (!viewerModal || viewerModal.hidden) return;
+      /* 카드로 돌아가기 전에 모달에서 잡아 둔 px 폭을 지운다(모달을 닫은 뒤 카드에서는 100% 폭). */
+      const lens = viewerModalBody.querySelector(".range-lens");
+      if (lens) lens.style.width = "";
       viewerModalAnchors.forEach(({ el, mark }) => {
         if (mark.parentNode) mark.parentNode.replaceChild(el, mark);
       });
@@ -2552,8 +2555,6 @@
       viewerModal.hidden = true;
       document.body.classList.remove("modal-open");
       viewerStageWidth = 0;
-      const lens = viewerModalBody.querySelector(".range-lens");
-      if (lens) lens.style.width = "";
       renderLensViewer();
       if (viewerExpandBtn) viewerExpandBtn.focus({ preventScroll: true });
     }
