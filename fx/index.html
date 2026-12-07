@@ -1275,20 +1275,20 @@
       to { filter: brightness(1.16); }
     }
     /* 수면 — 물 위로 길게 번지는 태양 반사 */
-    .tpl-pane[data-s="water"] .tpl-glare {
+    [data-s="water"] .tpl-glare {
       background:
         linear-gradient(180deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.74) 47%, rgba(255, 255, 255, 0.34) 63%, rgba(255, 255, 255, 0) 79%),
         radial-gradient(50% 20% at 58% 48%, #fff, rgba(255, 255, 255, 0.4) 48%, rgba(255, 255, 255, 0) 76%),
         radial-gradient(72% 26% at 62% 61%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 80%);
     }
     /* 도로 — 젖은 아스팔트가 하단에서 하얗게 들러붙는 반사 */
-    .tpl-pane[data-s="road"] .tpl-glare {
+    [data-s="road"] .tpl-glare {
       background:
         radial-gradient(58% 40% at 50% 100%, #fff, rgba(255, 255, 255, 0.5) 46%, rgba(255, 255, 255, 0) 78%),
         linear-gradient(184deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.64) 57%, rgba(255, 255, 255, 0.26) 81%, rgba(255, 255, 255, 0) 100%);
     }
     /* 자동차 유리 — 유리면에 비스듬히 걸리는 넓은 반사 (대시보드에는 얹지 않는다) */
-    .tpl-pane[data-s="car"] .tpl-glare {
+    [data-s="car"] .tpl-glare {
       background:
         linear-gradient(112deg, rgba(255, 255, 255, 0) 5%, rgba(255, 255, 255, 0.68) 27%, rgba(255, 255, 255, 0.2) 45%, rgba(255, 255, 255, 0) 56%),
         radial-gradient(40% 26% at 76% 26%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 76%);
@@ -1321,6 +1321,141 @@
       display: flex; gap: 8px; margin: 10px 0 0; padding: 10px 12px;
       font-size: 11.5px; line-height: 1.6; color: var(--text-sub); word-break: keep-all;
       background: var(--card-sub); border: 1px dashed var(--border); border-radius: 12px;
+    }
+
+    /* ───────── 🔍 체험 크게 보기 (변색 · 편광) ───────── */
+    /* 카드의 사진을 누르면 열리는 전체 화면 뷰어. 어두운 바탕 위에 장면만 크게 얹는다. */
+    .tp-glass {
+      display: block; padding: 0; border: 0; font: inherit; color: inherit;
+      -webkit-appearance: none; appearance: none; cursor: zoom-in;
+    }
+    .tp-photo, .tzoom-photo {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .tp-photo { object-position: 50% 44%; }
+    .tp-zoom {
+      position: absolute; right: 7%; bottom: 7%; z-index: 3;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 50%;
+      font-size: 11px; line-height: 1; color: #fff;
+      background: rgba(10, 16, 28, 0.58); border: 1px solid rgba(255, 255, 255, 0.28);
+      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); pointer-events: none;
+    }
+    .tpl-stage { cursor: zoom-in; }
+    .tpl-zoom {
+      position: absolute; right: 10px; bottom: 10px; z-index: 3;
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10.5px; font-weight: 800; color: #fff;
+      background: rgba(10, 16, 28, 0.56); border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 3px 9px; border-radius: 999px; pointer-events: none;
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    }
+    .tp-glass:focus-visible, .tpl-stage:focus-visible { outline: 2px solid #93c5fd; outline-offset: 3px; }
+    /* 렌즈 탭의 장면 렌더(_renderScene)가 같은 .scene-btn의 .on을 지우므로,
+       체험 탭의 편광 장면 선택은 별도 표시로 남긴다 */
+    #tryPolarScenes .scene-btn.picked { background: var(--card); color: var(--accent-text); box-shadow: var(--shadow); }
+
+    .tzoom {
+      position: fixed; inset: 0; z-index: 140;
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+      background: rgba(4, 8, 15, 0.88);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    }
+    .tzoom[hidden] { display: none; }
+    .tzoom-card {
+      width: min(1080px, 100%); height: auto; max-height: min(92dvh, 940px);
+      display: flex; flex-direction: column; gap: 8px;
+      padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+      background: #080d16; color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 22px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); overflow: hidden;
+    }
+    .tzoom-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex: none; }
+    .tzoom-head { min-width: 0; }
+    .tzoom-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+    .tzoom-sub { margin-top: 2px; font-size: 11.5px; font-weight: 700; color: #9fb0c8; font-variant-numeric: tabular-nums; }
+    .tzoom-card .modal-close-btn {
+      border-color: rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.1);
+      color: #fff; box-shadow: none;
+    }
+    .tzoom-body {
+      position: relative; flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .tzoom-view { width: 100%; min-height: 100%; display: flex; align-items: center; justify-content: center; }
+    .tzoom-tint, .tzoom-polar {
+      width: 100%; min-height: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px;
+    }
+    .tzoom-tint[hidden], .tzoom-polar[hidden] { display: none; }
+    .tzoom-pair {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%;
+      max-width: 920px; align-items: center; justify-items: center;
+    }
+    .tzoom-pair .tp-lens { width: 100%; align-items: center; }
+    .tzoom-pair .tp-glass { width: min(100%, 52vh, 420px); cursor: default; }
+    .tzoom-pair .tp-cap b { font-size: clamp(12px, 3.4vw, 15px); }
+    .tzoom-pair .tp-cap span { font-size: clamp(11px, 3vw, 13px); }
+    .tzoom-tintpick { display: none; gap: 4px; padding: 3px; background: rgba(255, 255, 255, 0.08); border-radius: 12px; }
+    .tzoom-pick {
+      border: 0; background: transparent; color: #cbd5e1; font-family: inherit;
+      font-size: 12.5px; font-weight: 800; padding: 8px 20px; border-radius: 9px;
+      cursor: pointer; touch-action: manipulation;
+    }
+    .tzoom-pick.on { background: #fff; color: #0b1220; }
+    .tzoom-shots { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 1020px; }
+    .tzoom-shot {
+      position: relative; margin: 0; width: 100%; aspect-ratio: 16 / 10;
+      border-radius: 14px; overflow: hidden; background: #0b1220;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+    .tzoom-shot.polarized .tpl-glare { opacity: 0; }
+    .tzoom-shot-tag {
+      position: absolute; left: 10px; top: 10px; z-index: 3;
+      font-size: 10.5px; font-weight: 800; color: #fff;
+      background: rgba(190, 24, 46, 0.82); border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 4px 10px; border-radius: 999px;
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    }
+    .tzoom-shot.polarized .tzoom-shot-tag { background: rgba(5, 150, 105, 0.85); }
+    .tzoom-foot { flex: none; display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .tzoom-nav {
+      width: 40px; height: 40px; flex: none; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.08); color: #fff;
+      font-family: inherit; font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; touch-action: manipulation;
+    }
+    .tzoom-nav:active { transform: scale(0.96); }
+    .tzoom-dots { display: flex; align-items: center; justify-content: center; gap: 2px; min-height: 34px; }
+    .tzoom-dot {
+      width: 34px; height: 34px; padding: 0; border: 0; background: transparent;
+      display: grid; place-items: center; cursor: pointer; touch-action: manipulation;
+    }
+    .tzoom-dot i {
+      display: block; width: 8px; height: 8px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.32); transition: width 0.18s ease, background 0.18s ease;
+    }
+    .tzoom-dot[aria-pressed="true"] i { width: 22px; background: #fff; }
+
+    @media (min-width: 720px) {
+      .tzoom-shots { flex-direction: row; align-items: center; }
+      .tzoom-shot { width: 50%; }
+    }
+    @media (max-height: 620px) and (min-width: 720px) {
+      .tzoom-pair .tp-glass { width: min(100%, 60vh, 320px); }
+    }
+    @media (max-width: 719px) {
+      .tzoom { padding: 0; background: #080d16; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .tzoom-card {
+        width: 100%; height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0;
+        padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+      }
+      .tzoom-pair { grid-template-columns: 1fr; gap: 8px; max-width: 100%; }
+      .tzoom-pair[data-show="brown"] > [data-tint="gray"] { display: none; }
+      .tzoom-pair[data-show="gray"] > [data-tint="brown"] { display: none; }
+      .tzoom-pair .tp-glass { width: min(100%, 42vh, 360px); }
+      .tzoom-tintpick { display: flex; }
+      .tzoom-shots { gap: 8px; }
     }
   </style>
 </head>
@@ -1871,19 +2006,21 @@
 
           <div class="tp-pair">
             <div class="tp-lens" data-tint="brown">
-              <div class="tp-glass" aria-hidden="true">
-                <div class="tp-scene"></div>
-                <div class="tp-dye"></div>
-                <div class="tp-gloss"></div>
-              </div>
+              <button class="tp-glass" type="button" aria-haspopup="dialog" aria-label="브라운 렌즈 크게 보기" data-i18n-aria="tryZoomBrownAria">
+                <img class="tp-scene tp-photo" src="assets/scene-street.webp" alt="브라운 변색 렌즈로 본 거리 풍경" data-i18n-alt="tryAltBrown" decoding="async" />
+                <span class="tp-dye"></span>
+                <span class="tp-gloss"></span>
+                <span class="tp-zoom" aria-hidden="true">⛶</span>
+              </button>
               <div class="tp-cap"><b data-i18n="tryBrown">브라운</b><span class="tp-pct" id="tryBrownPct">0%</span></div>
             </div>
             <div class="tp-lens" data-tint="gray">
-              <div class="tp-glass" aria-hidden="true">
-                <div class="tp-scene"></div>
-                <div class="tp-dye"></div>
-                <div class="tp-gloss"></div>
-              </div>
+              <button class="tp-glass" type="button" aria-haspopup="dialog" aria-label="그레이 렌즈 크게 보기" data-i18n-aria="tryZoomGrayAria">
+                <img class="tp-scene tp-photo" src="assets/scene-street.webp" alt="그레이 변색 렌즈로 본 거리 풍경" data-i18n-alt="tryAltGray" decoding="async" />
+                <span class="tp-dye"></span>
+                <span class="tp-gloss"></span>
+                <span class="tp-zoom" aria-hidden="true">⛶</span>
+              </button>
               <div class="tp-cap"><b data-i18n="tryGray">그레이</b><span class="tp-pct" id="tryGrayPct">0%</span></div>
             </div>
           </div>
@@ -1898,7 +2035,7 @@
           </div>
           <p class="lens-hint" data-i18n="tryPolarSub">수면·도로·자동차 유리의 수평 반사광이 편광으로 어떻게 사라지는지 비교해요.</p>
 
-          <div class="tpl-stage polarized" id="tryPolarStage">
+          <div class="tpl-stage polarized" id="tryPolarStage" role="button" tabindex="0" aria-haspopup="dialog" aria-label="편광 장면 크게 보기" data-i18n-aria="tryPolarZoomAria">
             <div class="tpl-pane on" data-s="water">
               <div class="tpl-photo"></div>
               <div class="tpl-glare"></div>
@@ -1912,6 +2049,7 @@
               <div class="tpl-glare"></div>
             </div>
             <span class="tpl-tag" id="tryPolarTag">편광 ON</span>
+            <span class="tpl-zoom" aria-hidden="true">⛶ <span data-i18n="tryZoomBadge">크게</span></span>
           </div>
 
           <div class="scene-switch tpl-switch" id="tryPolarScenes" role="group" data-i18n-aria="tryPolarSceneAria">
@@ -1947,6 +2085,70 @@
         <button class="modal-close-btn" id="coatModalClose" type="button" data-i18n="close">✕ 닫기</button>
       </div>
       <div class="ccp-modal-body" id="coatModalBody"></div>
+    </div>
+  </div>
+
+  <div class="tzoom" id="tryZoom" hidden role="dialog" aria-modal="true" aria-label="렌즈 체험 크게 보기" data-i18n-aria="tryZoomAria">
+    <div class="tzoom-card">
+      <div class="tzoom-bar">
+        <div class="tzoom-head">
+          <div class="tzoom-title" id="tryZoomTitle">🌤️ 변색 렌즈</div>
+          <div class="tzoom-sub" id="tryZoomSub">실내 · 0% 착색</div>
+        </div>
+        <button class="modal-close-btn" id="tryZoomClose" type="button" data-i18n="close">✕ 닫기</button>
+      </div>
+
+      <div class="tzoom-body" id="tryZoomBody">
+        <div class="tzoom-view">
+
+          <div class="tzoom-tint" id="tryZoomTint">
+            <div class="tzoom-tintpick" id="tryZoomTintPick" role="group" aria-label="렌즈 색 선택" data-i18n-aria="tryZoomPickAria">
+              <button class="tzoom-pick on" type="button" data-pick="brown" aria-pressed="true" data-i18n="tryBrown">브라운</button>
+              <button class="tzoom-pick" type="button" data-pick="gray" aria-pressed="false" data-i18n="tryGray">그레이</button>
+            </div>
+            <div class="tzoom-pair" id="tryZoomPair" data-show="brown">
+              <div class="tp-lens" data-tint="brown">
+                <div class="tp-glass">
+                  <img class="tp-scene tp-photo" src="assets/scene-street.webp" alt="브라운 변색 렌즈로 본 거리 풍경" data-i18n-alt="tryAltBrown" decoding="async" />
+                  <span class="tp-dye"></span>
+                  <span class="tp-gloss"></span>
+                </div>
+                <div class="tp-cap"><b data-i18n="tryBrown">브라운</b><span class="tp-pct">0%</span></div>
+              </div>
+              <div class="tp-lens" data-tint="gray">
+                <div class="tp-glass">
+                  <img class="tp-scene tp-photo" src="assets/scene-street.webp" alt="그레이 변색 렌즈로 본 거리 풍경" data-i18n-alt="tryAltGray" decoding="async" />
+                  <span class="tp-dye"></span>
+                  <span class="tp-gloss"></span>
+                </div>
+                <div class="tp-cap"><b data-i18n="tryGray">그레이</b><span class="tp-pct">0%</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tzoom-polar" id="tryZoomPolar" hidden>
+            <div class="tzoom-shots">
+              <figure class="tzoom-shot" id="tryZoomShotOff" data-s="water">
+                <img class="tzoom-photo" id="tryZoomImgOff" src="assets/scene-water.webp" alt="햇빛이 반사되는 수면" decoding="async" />
+                <span class="tpl-glare"></span>
+                <figcaption class="tzoom-shot-tag" data-i18n="tryZoomGlareOn">편광 없음</figcaption>
+              </figure>
+              <figure class="tzoom-shot polarized" id="tryZoomShotOn" data-s="water">
+                <img class="tzoom-photo" id="tryZoomImgOn" src="assets/scene-water.webp" alt="햇빛이 반사되는 수면" decoding="async" />
+                <span class="tpl-glare"></span>
+                <figcaption class="tzoom-shot-tag" data-i18n="tryZoomGlareOff">편광 있음</figcaption>
+              </figure>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="tzoom-foot">
+        <button class="tzoom-nav" id="tryZoomPrev" type="button" aria-label="이전" data-i18n-aria="tryZoomPrev">‹</button>
+        <div class="tzoom-dots" id="tryZoomDots" role="group" aria-label="환경 바로 가기" data-i18n-aria="tryZoomDotsAria"></div>
+        <button class="tzoom-nav" id="tryZoomNext" type="button" aria-label="다음" data-i18n-aria="tryZoomNext">›</button>
+      </div>
     </div>
   </div>
 
@@ -4231,6 +4433,92 @@
       tryLcdNote: "⚠️ 液晶屏与偏光镜片角度不合时会变黑。若常看导航或手机，请先确认屏幕角度。"
     });
 
+    /* ───────── 🔍 변색·편광 크게 보기 문구 (KO/EN/中文) ───────── */
+    Object.assign(I18N.ko, {
+      tryZoomAria: "렌즈 체험 크게 보기",
+      tryZoomTitleTint: "🌤️ 변색 렌즈",
+      tryZoomTitlePolar: "🕶️ 편광 렌즈",
+      tryZoomSubTint: "{name} · {p}% 착색",
+      tryZoomSubPolar: "{name} · 편광 없음 ↔ 있음",
+      tryZoomPrev: "이전",
+      tryZoomNext: "다음",
+      tryZoomDotsAria: "환경 바로 가기",
+      tryZoomDotsSceneAria: "장면 바로 가기",
+      tryZoomPickAria: "렌즈 색 선택",
+      tryZoomGlareOn: "편광 없음",
+      tryZoomGlareOff: "편광 있음",
+      tryZoomBadge: "크게",
+      tryZoomBrownAria: "브라운 렌즈 크게 보기",
+      tryZoomGrayAria: "그레이 렌즈 크게 보기",
+      tryPolarZoomAria: "편광 장면 크게 보기",
+      tryZoomEnvIndoor: "실내",
+      tryZoomEnvSun: "야외 맑음",
+      tryZoomEnvCloud: "흐린 날",
+      tryZoomEnvCar: "차량 내부",
+      tryZoomEnvHot: "여름 고온",
+      tryAltBrown: "브라운 변색 렌즈로 본 거리 풍경",
+      tryAltGray: "그레이 변색 렌즈로 본 거리 풍경",
+      tryAltWater: "햇빛이 반사되는 수면",
+      tryAltRoad: "젖은 아스팔트 도로의 반사",
+      tryAltCar: "자동차 유리에 비친 반사"
+    });
+    Object.assign(I18N.en, {
+      tryZoomAria: "Lens demo in full screen",
+      tryZoomTitleTint: "🌤️ Photochromic lens",
+      tryZoomTitlePolar: "🕶️ Polarized lens",
+      tryZoomSubTint: "{name} · {p}% tint",
+      tryZoomSubPolar: "{name} · plain ↔ polarized",
+      tryZoomPrev: "Previous",
+      tryZoomNext: "Next",
+      tryZoomDotsAria: "Jump to a lighting condition",
+      tryZoomDotsSceneAria: "Jump to a scene",
+      tryZoomPickAria: "Choose lens colour",
+      tryZoomGlareOn: "No filter",
+      tryZoomGlareOff: "Polarized",
+      tryZoomBadge: "Zoom",
+      tryZoomBrownAria: "Show the brown lens larger",
+      tryZoomGrayAria: "Show the gray lens larger",
+      tryPolarZoomAria: "Show the glare scene larger",
+      tryZoomEnvIndoor: "Indoor",
+      tryZoomEnvSun: "Sunny outdoor",
+      tryZoomEnvCloud: "Overcast",
+      tryZoomEnvCar: "In the car",
+      tryZoomEnvHot: "Hot summer",
+      tryAltBrown: "Street view through a brown photochromic lens",
+      tryAltGray: "Street view through a gray photochromic lens",
+      tryAltWater: "Sunlight glaring off water",
+      tryAltRoad: "Glare on a wet asphalt road",
+      tryAltCar: "Reflection on car glass"
+    });
+    Object.assign(I18N.zh, {
+      tryZoomAria: "全屏查看镜片体验",
+      tryZoomTitleTint: "🌤️ 变色镜片",
+      tryZoomTitlePolar: "🕶️ 偏光镜片",
+      tryZoomSubTint: "{name} · 染色 {p}%",
+      tryZoomSubPolar: "{name} · 无偏光 ↔ 偏光",
+      tryZoomPrev: "上一个",
+      tryZoomNext: "下一个",
+      tryZoomDotsAria: "跳转到环境",
+      tryZoomDotsSceneAria: "跳转到场景",
+      tryZoomPickAria: "选择镜片颜色",
+      tryZoomGlareOn: "无偏光",
+      tryZoomGlareOff: "偏光",
+      tryZoomBadge: "放大",
+      tryZoomBrownAria: "放大查看棕色镜片",
+      tryZoomGrayAria: "放大查看灰色镜片",
+      tryPolarZoomAria: "放大查看反光场景",
+      tryZoomEnvIndoor: "室内",
+      tryZoomEnvSun: "晴天户外",
+      tryZoomEnvCloud: "阴天",
+      tryZoomEnvCar: "车内",
+      tryZoomEnvHot: "夏季高温",
+      tryAltBrown: "透过棕色变色镜片看到的街景",
+      tryAltGray: "透过灰色变色镜片看到的街景",
+      tryAltWater: "阳光反射的水面",
+      tryAltRoad: "湿滑沥青路面的反光",
+      tryAltCar: "车窗上的反光"
+    });
+
     /* ───────── 🔍 렌즈 설계 비교 카드 문구 (KO/EN/中文) ─────────
        상담 탭을 없애면서 함께 빠졌던 카드의 원래 문구를 그대로 되살린다. */
     Object.assign(I18N.ko, {
@@ -4598,6 +4886,7 @@
           btn.setAttribute("aria-pressed", on ? "true" : "false");
         });
       }
+      tryZoomSync();
     }
 
     if (tryEnvEl) {
@@ -4636,9 +4925,12 @@
         tryPolarScenesEl.querySelectorAll("[data-p]").forEach(btn => {
           const on = btn.dataset.p === scene;
           btn.classList.toggle("on", on);
+          btn.classList.toggle("picked", on);
           btn.setAttribute("aria-pressed", on ? "true" : "false");
         });
       }
+      tryZoomPaintPolarImgs();
+      tryZoomSync();
     }
 
     if (tryPolarToggleEl) tryPolarToggleEl.addEventListener("click", () => trySetPolar(!tryPolarOn));
@@ -4663,6 +4955,8 @@
       trySetAdd(Number(tryAddInput ? tryAddInput.value : 1.5) || 1.5, false);
       tryApplyEnv(tryEnvPct);
       trySetPolar(tryPolarOn);
+      tryZoomPaintPolarImgs();
+      tryZoomSync();
     }
 
     renderCalc();
@@ -4844,6 +5138,228 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && coatModalEl && !coatModalEl.hidden) { e.preventDefault(); closeCoatModal(); }
     });
+
+    /* ───────── 🔍 변색·편광 크게 보기 ─────────
+       카드의 사진을 누르면 전체 화면 모달이 열린다. 모달에서 환경·장면을 넘기면
+       카드 쪽 선택 상태도 같이 바뀌고, 닫으면 그 상태가 카드에 남는다. */
+    var tryZoomEl = document.getElementById("tryZoom");
+    var tryZoomTitleEl = document.getElementById("tryZoomTitle");
+    var tryZoomSubEl = document.getElementById("tryZoomSub");
+    var tryZoomCloseEl = document.getElementById("tryZoomClose");
+    var tryZoomBodyEl = document.getElementById("tryZoomBody");
+    var tryZoomTintEl = document.getElementById("tryZoomTint");
+    var tryZoomPolarEl = document.getElementById("tryZoomPolar");
+    var tryZoomPairEl = document.getElementById("tryZoomPair");
+    var tryZoomPickEl = document.getElementById("tryZoomTintPick");
+    var tryZoomDotsEl = document.getElementById("tryZoomDots");
+    var tryZoomPrevEl = document.getElementById("tryZoomPrev");
+    var tryZoomNextEl = document.getElementById("tryZoomNext");
+    var tryZoomShotOffEl = document.getElementById("tryZoomShotOff");
+    var tryZoomShotOnEl = document.getElementById("tryZoomShotOn");
+    var tryZoomImgOffEl = document.getElementById("tryZoomImgOff");
+    var tryZoomImgOnEl = document.getElementById("tryZoomImgOn");
+
+    /* 카드의 환경 칩·장면 버튼과 같은 순서로 넘긴다 */
+    var TRY_ZOOM_ENVS = [0, 100, 55, 18, 65];
+    var TRY_ENV_NAME = {
+      0: "tryZoomEnvIndoor", 100: "tryZoomEnvSun", 55: "tryZoomEnvCloud",
+      18: "tryZoomEnvCar", 65: "tryZoomEnvHot"
+    };
+    var TRY_POLAR_ORDER = ["water", "road", "car"];
+    var TRY_SCENE_NAME = { water: "trySceneWater", road: "trySceneRoad", car: "trySceneCar" };
+    var TRY_SCENE_ALT = { water: "tryAltWater", road: "tryAltRoad", car: "tryAltCar" };
+    var TRY_SCENE_IMG = {
+      water: "assets/scene-water.webp", road: "assets/scene-road.webp", car: "assets/scene-car.webp"
+    };
+    var tryZoomMode = "tint";
+    var tryZoomTintShow = "brown";
+    var tryZoomDotsKey = "";
+    var tryZoomAnchor = null;
+
+    function tryZoomBuildDots(tintMode) {
+      if (!tryZoomDotsEl) return;
+      var key = (tintMode ? "tint" : "polar") + "|" + lang;
+      if (key !== tryZoomDotsKey) {
+        tryZoomDotsKey = key;
+        tryZoomDotsEl.setAttribute("aria-label", t(tintMode ? "tryZoomDotsAria" : "tryZoomDotsSceneAria"));
+        var items = tintMode
+          ? TRY_ZOOM_ENVS.map(function (v) { return { v: String(v), label: t(TRY_ENV_NAME[v]) }; })
+          : TRY_POLAR_ORDER.map(function (s) { return { v: s, label: t(TRY_SCENE_NAME[s]) }; });
+        tryZoomDotsEl.innerHTML = items.map(function (it) {
+          return '<button class="tzoom-dot" type="button" data-v="' + it.v + '" aria-pressed="false"' +
+            ' aria-label="' + it.label.replace(/"/g, "&quot;") + '"><i></i></button>';
+        }).join("");
+      }
+      tryZoomDotsEl.querySelectorAll("[data-v]").forEach(function (btn) {
+        var on = tintMode ? Number(btn.dataset.v) === tryEnvPct : btn.dataset.v === tryPolarScene;
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+
+    /* 모달의 제목·부제·사진·인디케이터를 현재 카드 상태에 맞춘다 */
+    function tryZoomSync() {
+      if (!tryZoomEl || tryZoomEl.hidden) return;
+      var tintMode = tryZoomMode === "tint";
+      if (tryZoomTintEl) tryZoomTintEl.hidden = !tintMode;
+      if (tryZoomPolarEl) tryZoomPolarEl.hidden = tintMode;
+      if (tryZoomTitleEl) tryZoomTitleEl.textContent = t(tintMode ? "tryZoomTitleTint" : "tryZoomTitlePolar");
+      if (tintMode) {
+        if (tryZoomSubEl) {
+          tryZoomSubEl.textContent = t("tryZoomSubTint", {
+            name: t(TRY_ENV_NAME[tryEnvPct] || TRY_ENV_NAME[0]), p: tryEnvPct
+          });
+        }
+        if (tryZoomPairEl) tryZoomPairEl.dataset.show = tryZoomTintShow;
+        if (tryZoomPickEl) {
+          tryZoomPickEl.querySelectorAll("[data-pick]").forEach(function (btn) {
+            var on = btn.dataset.pick === tryZoomTintShow;
+            btn.classList.toggle("on", on);
+            btn.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+        }
+      } else {
+        var scene = TRY_SCENE_IMG[tryPolarScene] ? tryPolarScene : "water";
+        if (tryZoomSubEl) {
+          tryZoomSubEl.textContent = t("tryZoomSubPolar", { name: t(TRY_SCENE_NAME[scene]) });
+        }
+        tryZoomPaintPolarImgs();
+      }
+      tryZoomBuildDots(tintMode);
+    }
+
+    /* 편광 장면 사진 두 장(편광 없음 / 있음)의 그림·대체 텍스트를 현재 장면에 맞춘다.
+       모달이 닫혀 있어도 언어가 바뀌면 불러 주어야 숨은 사진의 alt가 한국어로 남지 않는다. */
+    function tryZoomPaintPolarImgs() {
+      if (!tryZoomImgOffEl || !tryZoomImgOnEl) return;
+      var scene = TRY_SCENE_IMG[tryPolarScene] ? tryPolarScene : "water";
+      var src = TRY_SCENE_IMG[scene], alt = t(TRY_SCENE_ALT[scene]);
+      [tryZoomShotOffEl, tryZoomShotOnEl].forEach(function (fig) {
+        if (fig) fig.setAttribute("data-s", scene);
+      });
+      [tryZoomImgOffEl, tryZoomImgOnEl].forEach(function (img) {
+        if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+        img.alt = alt;
+      });
+    }
+
+    function openTryZoom(mode, anchor) {
+      if (!tryZoomEl || !tryZoomEl.hidden) return;
+      tryZoomMode = mode === "polar" ? "polar" : "tint";
+      tryZoomAnchor = anchor || document.activeElement;
+      if (tryZoomMode === "tint" && tryZoomAnchor && tryZoomAnchor.closest) {
+        var lens = tryZoomAnchor.closest(".tp-lens");
+        if (lens && lens.dataset.tint) tryZoomTintShow = lens.dataset.tint;
+      }
+      tryZoomDotsKey = "";
+      tryZoomEl.hidden = false;
+      document.body.classList.add("modal-open");
+      tryZoomSync();
+      if (tryZoomBodyEl) tryZoomBodyEl.scrollTop = 0;
+      if (tryZoomCloseEl) tryZoomCloseEl.focus({ preventScroll: true });
+    }
+
+    function closeTryZoom() {
+      if (!tryZoomEl || tryZoomEl.hidden) return;
+      tryZoomEl.hidden = true;
+      var anotherOpen = (viewerModal && !viewerModal.hidden) || (coatModalEl && !coatModalEl.hidden);
+      if (!anotherOpen) document.body.classList.remove("modal-open");
+      var back = tryZoomAnchor;
+      tryZoomAnchor = null;
+      if (back && back.focus) back.focus({ preventScroll: true });
+    }
+
+    /* 모달에서 환경·장면을 한 칸 넘긴다 — 카드 상태까지 같이 바뀐다 */
+    function tryZoomStep(dir) {
+      if (!tryZoomEl || tryZoomEl.hidden) return;
+      if (tryZoomMode === "tint") {
+        var i = Math.max(0, TRY_ZOOM_ENVS.indexOf(tryEnvPct));
+        var n = TRY_ZOOM_ENVS.length;
+        tryApplyEnv(TRY_ZOOM_ENVS[(i + dir + n) % n]);
+      } else {
+        var j = Math.max(0, TRY_POLAR_ORDER.indexOf(tryPolarScene));
+        var m = TRY_POLAR_ORDER.length;
+        trySetPolarScene(TRY_POLAR_ORDER[(j + dir + m) % m]);
+      }
+      tryZoomSync();
+    }
+
+    document.querySelectorAll(".tp-pair .tp-glass").forEach(function (btn) {
+      btn.addEventListener("click", function () { openTryZoom("tint", btn); });
+    });
+
+    if (tryPolarStageEl) {
+      tryPolarStageEl.addEventListener("click", function () { openTryZoom("polar", tryPolarStageEl); });
+      tryPolarStageEl.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+          e.preventDefault();
+          openTryZoom("polar", tryPolarStageEl);
+        }
+      });
+    }
+
+    if (tryZoomPrevEl) tryZoomPrevEl.addEventListener("click", function () { tryZoomStep(-1); });
+    if (tryZoomNextEl) tryZoomNextEl.addEventListener("click", function () { tryZoomStep(1); });
+    if (tryZoomCloseEl) tryZoomCloseEl.addEventListener("click", closeTryZoom);
+    if (tryZoomEl) {
+      tryZoomEl.addEventListener("click", function (e) { if (e.target === tryZoomEl) closeTryZoom(); });
+    }
+    if (tryZoomDotsEl) {
+      tryZoomDotsEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-v]");
+        if (!btn) return;
+        if (tryZoomMode === "tint") tryApplyEnv(Number(btn.dataset.v) || 0);
+        else trySetPolarScene(btn.dataset.v);
+      });
+    }
+    if (tryZoomPickEl) {
+      tryZoomPickEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-pick]");
+        if (!btn) return;
+        tryZoomTintShow = btn.dataset.pick;
+        tryZoomSync();
+      });
+    }
+
+    /* 좌우 스와이프로 환경·장면을 넘긴다 */
+    var tryZoomTouch = null;
+    if (tryZoomBodyEl) {
+      tryZoomBodyEl.addEventListener("touchstart", function (e) {
+        if (e.touches.length !== 1) { tryZoomTouch = null; return; }
+        tryZoomTouch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }, { passive: true });
+      tryZoomBodyEl.addEventListener("touchend", function (e) {
+        if (!tryZoomTouch) return;
+        var from = tryZoomTouch, t1 = e.changedTouches && e.changedTouches[0];
+        tryZoomTouch = null;
+        if (!t1) return;
+        var dx = t1.clientX - from.x, dy = t1.clientY - from.y;
+        if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+        tryZoomStep(dx < 0 ? 1 : -1);
+      }, { passive: true });
+    }
+
+    /* 모달이 열려 있는 동안 키보드는 화살표·Esc·Tab을 모달이 가져간다 (다른 탭 단축키로 새지 않게 capture) */
+    document.addEventListener("keydown", function (e) {
+      if (!tryZoomEl || tryZoomEl.hidden) return;
+      if (e.key === "Escape") {
+        e.preventDefault(); e.stopPropagation(); closeTryZoom(); return;
+      }
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault(); e.stopPropagation();
+        tryZoomStep(e.key === "ArrowRight" ? 1 : -1);
+        return;
+      }
+      if (e.key === "Tab") {
+        var f = tryZoomEl.querySelectorAll("button:not([disabled])");
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1], now = document.activeElement;
+        if (e.shiftKey && (now === first || !tryZoomEl.contains(now))) {
+          e.preventDefault(); last.focus({ preventScroll: true });
+        } else if (!e.shiftKey && (now === last || !tryZoomEl.contains(now))) {
+          e.preventDefault(); first.focus({ preventScroll: true });
+        }
+      }
+    }, true);
 
     // Init
     fromInput.value = fromAmountStr;
