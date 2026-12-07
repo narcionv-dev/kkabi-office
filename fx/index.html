@@ -1020,8 +1020,13 @@
       mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 28%, rgba(0,0,0,0.5) 58%, rgba(0,0,0,1) 88%);
     }
     .asp-soft img { filter: blur(var(--asp-blur, 1.6px)) saturate(0.94); }
-    .asp-grid { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.5; transition: opacity 0.2s ease; }
+    .asp-grid { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.6; transition: opacity 0.2s ease; }
     .asp-wrap.nogrid .asp-grid { opacity: 0; }
+    .asp-hint {
+      margin: 10px 0 0; padding: 8px 10px; border-radius: 10px;
+      background: var(--accent-soft); color: var(--accent-text);
+      font-size: 11.5px; font-weight: 700; line-height: 1.5; word-break: keep-all;
+    }
     .asp-cap { text-align: center; min-width: 0; }
     .asp-cap b { display: block; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
     .asp-cap small { display: block; font-size: 10px; color: var(--text-sub); line-height: 1.35; margin-top: 1px; word-break: keep-all; }
@@ -1525,6 +1530,7 @@
                 <div class="asp-cap"><b id="aspName2"></b><small id="aspSub2"></small></div>
               </div>
             </div>
+            <p class="asp-hint" id="gdAspHint"></p>
             <p class="asp-note" id="gdAspNote"></p>
           </div>
         </div>
@@ -3571,6 +3577,9 @@
         aspGrid: "격자",
         aspGridAria: "격자 보기",
         aspNote: "격자를 켜면 가장자리에서 선이 휘는 정도가 보여요. 실제 착용감은 도수·테 크기·피팅에 따라 달라집니다.",
+        aspHintHigh: "−6.00 이상 고도수에서는 구면의 가장자리 늘어남과 흐림이 확실히 커져요. 비구면을 권하기 좋은 지점이에요.",
+        aspHintMid: "중간 도수에서는 가장자리 왜곡 차이가 서서히 보이기 시작해요.",
+        aspHintLow: "저도수에서는 세 설계의 차이가 크지 않아요. 두께·무게 이점 위주로 설명하면 좋아요.",
         need_hiPower: "고도수",
         need_thin: "얇은 렌즈",
         need_light: "가벼운 안경",
@@ -3630,6 +3639,9 @@
         aspGrid: "Grid",
         aspGridAria: "Show grid",
         aspNote: "Turn the grid on to see how far the lines bend at the edges. How it feels depends on the prescription, frame size and fitting.",
+        aspHintHigh: "Above −6.00 the spherical lens clearly stretches and blurs at the edges — a good moment to suggest an aspheric.",
+        aspHintMid: "At middle powers the difference in edge distortion starts to show.",
+        aspHintLow: "At low powers the three designs differ little; lead with thickness and weight instead.",
         need_hiPower: "High power",
         need_thin: "Thin lens",
         need_light: "Light glasses",
@@ -3689,6 +3701,9 @@
         aspGrid: "网格",
         aspGridAria: "显示网格",
         aspNote: "打开网格可以看到边缘线条弯曲的程度。实际佩戴感受取决于度数、镜框大小与配适。",
+        aspHintHigh: "−6.00 以上高度数时，球面镜片边缘的拉伸和模糊明显加大，是推荐非球面的好时机。",
+        aspHintMid: "中等度数时，边缘变形差异开始显现。",
+        aspHintLow: "低度数时三种设计差别不大，可从厚度和重量讲起。",
         need_hiPower: "高度数",
         need_thin: "薄镜片",
         need_light: "轻便眼镜",
@@ -4161,7 +4176,7 @@
     }
 
     /* 🔍 설계 비교 — 같은 장면을 구면 / 단면 / 양면 비구면으로 */
-    const ASP_CFG = [{ k: 0.36, blur: 2.8 }, { k: 0.17, blur: 1.55 }, { k: 0.05, blur: 0.7 }];
+    const ASP_CFG = [{ k: 0.36, blur: 3.4, clear: 20 }, { k: 0.17, blur: 1.8, clear: 28 }, { k: 0.05, blur: 0.75, clear: 38 }];
 
     function aspWarpPoint(x, y, k) {
       const dx = x - 50, dy = y - 50;
@@ -4180,6 +4195,14 @@
         const cfg = ASP_CFG[i] || ASP_CFG[0];
         const softImg = item.querySelector(".asp-soft img");
         if (softImg) softImg.style.setProperty("--asp-blur", Math.max(0.2, cfg.blur * factor).toFixed(2) + "px");
+        /* 설계별로 선명한 구간도 다르다 — 구면은 중심만 맑고 비구면은 더 넓게 맑다 */
+        const soft = item.querySelector(".asp-soft");
+        if (soft) {
+          const a = cfg.clear;
+          const mask = "radial-gradient(circle at 50% 50%, rgba(0,0,0,0) " + a + "%, rgba(0,0,0,0.5) " + (a + 18) + "%, rgba(0,0,0,1) " + Math.min(92, a + 40) + "%)";
+          soft.style.webkitMaskImage = mask;
+          soft.style.maskImage = mask;
+        }
         const svg = item.querySelector(".asp-grid");
         if (!svg) return;
         const k = cfg.k * (power / 6);
@@ -4204,6 +4227,8 @@
       });
       const valEl = document.getElementById("gdAspPowerVal");
       if (valEl) valEl.textContent = "−" + power.toFixed(2);
+      const hintEl = document.getElementById("gdAspHint");
+      if (hintEl) hintEl.textContent = gt(power >= 6 ? "aspHintHigh" : (power >= 3.5 ? "aspHintMid" : "aspHintLow"));
     }
     function aspRequestPaint() {
       if (aspRaf) return;
