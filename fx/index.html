@@ -1037,6 +1037,24 @@
     .asp-cap small { display: block; font-size: 10px; color: var(--text-sub); line-height: 1.35; margin-top: 1px; word-break: keep-all; }
     .asp-note { font-size: 11px; color: var(--text-sub); margin: 10px 0 0; line-height: 1.55; word-break: keep-all; }
 
+    /* 📏 두께 비교 */
+    .thk-dias { display: flex; gap: 6px; margin: 0 0 10px; }
+    .thk-dia {
+      border: 1.5px solid var(--border); background: var(--card-sub); color: var(--text-sub);
+      font-family: inherit; font-size: 11.5px; font-weight: 800; padding: 6px 10px;
+      border-radius: 999px; cursor: pointer; touch-action: manipulation;
+    }
+    .thk-dia.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+    .thk-rows { display: flex; flex-direction: column; gap: 7px; }
+    .thk-row { display: flex; align-items: center; gap: 7px; }
+    .thk-k { flex: none; width: 34px; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .thk-bar { flex: 1; min-width: 0; height: 15px; border-radius: 6px; background: var(--card-sub); border: 1px solid var(--border); overflow: hidden; }
+    .thk-bar i { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, #93c5fd, #3b82f6); }
+    .thk-row.on .thk-k { color: var(--accent-text); }
+    .thk-row.on .thk-bar i { background: linear-gradient(90deg, #34d399, #059669); }
+    .thk-v { flex: none; width: 54px; text-align: right; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .thk-p { flex: none; width: 78px; text-align: right; font-size: 10.5px; color: var(--text-sub); font-variant-numeric: tabular-nums; }
+
     /* 📋 상담 요약 */
     .gd-sum-rows {
       display: flex; flex-direction: column; gap: 1px;
@@ -1538,6 +1556,24 @@
             <p class="asp-hint" id="gdAspHint"></p>
             <p class="asp-note" id="gdAspNote"></p>
           </div>
+        </div>
+
+        <div class="card">
+          <div class="panel-head">
+            <h2 class="panel-title" id="gdThkTitle">📏 렌즈 두께 비교</h2>
+          </div>
+          <p class="lens-hint" id="gdThkSub">도수와 렌즈 지름을 맞추면 굴절률별 가장자리 두께가 나옵니다.</p>
+          <div class="asp-tools">
+            <label class="asp-power" for="gdThkPower">
+              <span id="gdThkPowerLabel">도수</span>
+              <input type="range" id="gdThkPower" min="20" max="100" step="25" value="60" />
+              <b id="gdThkPowerVal">−6.00</b>
+            </label>
+          </div>
+          <div class="thk-dias" id="gdThkDias" role="group"></div>
+          <div class="thk-rows" id="gdThkRows"></div>
+          <p class="asp-hint" id="gdThkHint"></p>
+          <p class="asp-note" id="gdThkNote"></p>
         </div>
 
         <div class="card">
@@ -3261,8 +3297,8 @@
       lensBreakdownWrap.hidden = !rows.length;
       lensApplyBtn.disabled = !total;
       renderLensFx(total);
-      /* 상담 탭의 요약 카드도 같은 견적을 따라간다 */
-      try { gdRenderSummary(); } catch (e) {}
+      /* 상담 탭의 요약·두께 카드도 같은 견적을 따라간다 */
+      try { gdRenderSummary(); gdRenderThick(); } catch (e) {}
     }
 
     lensPriceTable.addEventListener("click", (e) => {
@@ -3585,6 +3621,13 @@
         aspHintHigh: "−6.00 이상 고도수에서는 구면의 가장자리 늘어남과 흐림이 확실히 커져요. 비구면을 권하기 좋은 지점이에요.",
         aspHintMid: "중간 도수에서는 가장자리 왜곡 차이가 서서히 보이기 시작해요.",
         aspHintLow: "저도수에서는 세 설계의 차이가 크지 않아요. 두께·무게 이점 위주로 설명하면 좋아요.",
+        thkTitle: "📏 렌즈 두께 비교",
+        thkSub: "도수와 렌즈 지름을 맞추면 굴절률별 가장자리 두께가 나옵니다.",
+        thkPower: "도수",
+        thkDiaAria: "렌즈 지름 선택",
+        thkHint: "{lo}는 {hi}보다 약 {d}mm 얇아요 ({p}%).",
+        thkNote: "렌즈 지름 {dia}mm · 중심두께 1.2mm 기준 추정치예요. 테 모양과 가공에 따라 실제와 달라집니다.",
+        thkHintLow: "이 도수에서는 굴절률 간 두께 차이가 거의 없어요. 고도수에서 차이가 커집니다.",
         need_hiPower: "고도수",
         need_thin: "얇은 렌즈",
         need_light: "가벼운 안경",
@@ -3595,11 +3638,11 @@
         need_kids: "성장기 자녀",
         need_budget: "예산 중시",
         aspName0: "구면",
-        aspSub0: "가장자리 늘어남·흐림 큼",
+        aspSub0: "가장자리 흐림 큼",
         aspName1: "단면 비구면",
-        aspSub1: "가장자리 왜곡 줄어듦",
+        aspSub1: "왜곡 줄어듦",
         aspName2: "양면 비구면",
-        aspSub2: "가장 평평하고 깨끗"
+        aspSub2: "가장 깨끗"
       },
       en: {
         tab: "🧑‍💼 Consult",
@@ -3647,6 +3690,13 @@
         aspHintHigh: "Above −6.00 the spherical lens clearly stretches and blurs at the edges — a good moment to suggest an aspheric.",
         aspHintMid: "At middle powers the difference in edge distortion starts to show.",
         aspHintLow: "At low powers the three designs differ little; lead with thickness and weight instead.",
+        thkTitle: "📏 Lens thickness",
+        thkSub: "Set the power and blank size to see the edge thickness for each index.",
+        thkPower: "Power",
+        thkDiaAria: "Lens blank size",
+        thkHint: "{lo} is about {d}mm thinner than {hi} ({p}%).",
+        thkNote: "Estimate for a {dia}mm blank with a 1.2mm centre. Real edges vary with frame shape and finishing.",
+        thkHintLow: "At this power the indexes hardly differ in thickness; the gap opens up at higher powers.",
         need_hiPower: "High power",
         need_thin: "Thin lens",
         need_light: "Light glasses",
@@ -3709,6 +3759,13 @@
         aspHintHigh: "−6.00 以上高度数时，球面镜片边缘的拉伸和模糊明显加大，是推荐非球面的好时机。",
         aspHintMid: "中等度数时，边缘变形差异开始显现。",
         aspHintLow: "低度数时三种设计差别不大，可从厚度和重量讲起。",
+        thkTitle: "📏 镜片厚度",
+        thkSub: "设定度数与镜片直径，即可看到各折射率的边缘厚度。",
+        thkPower: "度数",
+        thkDiaAria: "选择镜片直径",
+        thkHint: "{lo} 比 {hi} 约薄 {d}mm（{p}%）。",
+        thkNote: "以镜片直径 {dia}mm、中心厚度 1.2mm 估算，实际厚度随镜框形状与加工方式不同。",
+        thkHintLow: "这个度数下各折射率厚度几乎一样，度数越高差别越明显。",
         need_hiPower: "高度数",
         need_thin: "薄镜片",
         need_light: "轻便眼镜",
@@ -4016,6 +4073,9 @@
       set("gdAspSub", gt("aspSub"));
       set("gdAspPowerLabel", gt("aspPower"));
       set("gdAspNote", gt("aspNote"));
+      set("gdThkTitle", gt("thkTitle"));
+      set("gdThkSub", gt("thkSub"));
+      set("gdThkPowerLabel", gt("thkPower"));
       set("gdSumTitle", gt("sumTitle"));
       set("gdSumSub", gt("sumSub"));
       set("gdCopyBtn", gt("copy"));
@@ -4240,6 +4300,55 @@
       aspRaf = requestAnimationFrame(() => { aspRaf = 0; aspPaint(); });
     }
 
+    /* 📏 두께 비교 — 가장자리 두께는 sag 공식으로 추정한다 */
+    const GD_DIAS = [46, 50, 54];
+    let thkPower = 60;
+    let thkDia = 50;
+
+    function thkEdge(n, diopter, diaMm, center) {
+      const r = ((n - 1) / Math.max(0.5, diopter)) * 1000;
+      const half = diaMm / 2;
+      const rr = Math.max(half + 0.001, r);
+      return center + (rr - Math.sqrt(rr * rr - half * half));
+    }
+
+    function gdRenderThick() {
+      const rowsEl = document.getElementById("gdThkRows");
+      const diasEl = document.getElementById("gdThkDias");
+      if (!rowsEl || !diasEl) return;
+      const d = thkPower / 10;
+      diasEl.setAttribute("aria-label", gt("thkDiaAria"));
+      diasEl.innerHTML = GD_DIAS.map(x =>
+        `<button class="thk-dia${x === thkDia ? " on" : ""}" type="button" data-thk-dia="${x}" aria-pressed="${x === thkDia ? "true" : "false"}">${x}mm</button>`
+      ).join("");
+      const idxs = lensIndexesOf(lensSel);
+      const table = lensPriceTableOf(lensSel);
+      const vals = idxs.map(i => ({
+        i: i,
+        t: thkEdge(Number(i), d, thkDia, 1.2),
+        p: lensSel.grade ? (((table[i] || {})[lensSel.grade]) || 0) : 0
+      }));
+      const maxT = Math.max.apply(null, vals.map(v => v.t));
+      rowsEl.innerHTML = vals.map(v => `<div class="thk-row${lensSel.index === v.i ? " on" : ""}">
+          <span class="thk-k">${v.i}</span>
+          <span class="thk-bar"><i style="width:${(v.t / maxT * 100).toFixed(1)}%"></i></span>
+          <span class="thk-v">${v.t.toFixed(1)}mm</span>
+          <span class="thk-p">${v.p ? fmtN(v.p) + unitSpace() + t("won") : ""}</span>
+        </div>`).join("");
+      const hi = vals[0], lo = vals[vals.length - 1];
+      const diff = Math.max(0, hi.t - lo.t);
+      const hintEl = document.getElementById("gdThkHint");
+      if (hintEl) {
+        hintEl.textContent = diff >= 0.05
+          ? gt("thkHint", { lo: lo.i, hi: hi.i, d: diff.toFixed(1), p: Math.round(diff / hi.t * 100) })
+          : gt("thkHintLow");
+      }
+      const noteEl = document.getElementById("gdThkNote");
+      if (noteEl) noteEl.textContent = gt("thkNote", { dia: thkDia });
+      const valEl = document.getElementById("gdThkPowerVal");
+      if (valEl) valEl.textContent = "−" + d.toFixed(2);
+    }
+
     function gdRender() {
       gdRenderStatic();
       gdRenderNeeds();
@@ -4247,6 +4356,7 @@
       gdRenderSummary();
       gdRenderCare();
       aspPaint();
+      gdRenderThick();
     }
 
     (function initGuide() {
@@ -4324,12 +4434,30 @@
           if (wrap) wrap.classList.toggle("nogrid", !aspGridOn);
         });
       }
+      const thkSlider = document.getElementById("gdThkPower");
+      if (thkSlider) {
+        thkPower = Number(thkSlider.value) || 60;
+        thkSlider.addEventListener("input", () => {
+          thkPower = Number(thkSlider.value) || 60;
+          gdRenderThick();
+        });
+      }
+      const thkDiasEl = document.getElementById("gdThkDias");
+      if (thkDiasEl) {
+        thkDiasEl.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-thk-dia]");
+          if (!btn) return;
+          thkDia = Number(btn.dataset.thkDia) || 50;
+          gdRenderThick();
+        });
+      }
       gdRenderStatic();
       gdRenderNeeds();
       gdRenderList();
       gdRenderSummary();
       gdRenderCare();
       aspPaint();
+      gdRenderThick();
     })();
 
     buildLensTable();
