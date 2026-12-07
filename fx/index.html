@@ -3528,6 +3528,8 @@
     /* ── 구역 라벨 = 매장 설명용 핫스펏 ────────────────────────────
        라벨을 누르거나(클릭·터치) 키보드 포커스하면, 그 구역이 무엇이고 언제 흐려 보이는지
        사실 한 줄을 토글·범례 아래(zoneTip)에 바로 보여준다. */
+    const zoneTipEl = document.getElementById("zoneTip");
+    const gzHotEls = Array.prototype.slice.call(document.querySelectorAll(".gz-hot"));
     let zoneTipSel = null;
     const ZONE_TIP_KEY = { far: "zoneTipFar", mid: "zoneTipMid", near: "zoneTipNear", peri: "zoneTipPeri" };
     function renderZoneTip() {
@@ -3683,8 +3685,6 @@
     const gzPathEl = document.getElementById("gzPath");
     const zoneBarEl = document.getElementById("zoneBar");
     const viewerZoneBtn = document.getElementById("viewerZoneBtn");
-    const zoneTipEl = document.getElementById("zoneTip");
-    const gzHotEls = Array.prototype.slice.call(document.querySelectorAll(".gz-hot"));
     const progFaqListEl = document.getElementById("progFaqList");
     const lensBadgeEl = document.getElementById("lensBadge");
     const zoneChipsEl = document.getElementById("zoneChips");
