@@ -1,0 +1,87 @@
+
+    <section class="panel" id="panelGuide" hidden>
+      <div class="layout">
+        <div class="card">
+          <div class="panel-head">
+            <h2 class="panel-title" id="gdRecTitle">🎯 고객 맞춤 추천</h2>
+            <button class="clear-history" id="gdResetBtn" type="button">초기화</button>
+          </div>
+          <p class="lens-hint" id="gdRecSub">고객 상황을 고르면 어울리는 조합 3가지를 골라 드려요.</p>
+          <div class="gd-needs" id="gdNeeds" role="group"></div>
+          <div class="gd-list" id="gdList"></div>
+          <p class="gd-note" id="gdRecNote"></p>
+        </div>
+
+        <div class="card">
+          <div class="panel-head">
+            <h2 class="panel-title" id="gdAspTitle">🔍 렌즈 설계 비교</h2>
+          </div>
+          <p class="lens-hint" id="gdAspSub">같은 장면을 세 가지 설계로 나란히 비교해요.</p>
+          <div class="asp-wrap" id="aspWrap">
+            <div class="asp-tools">
+              <label class="asp-power" for="gdAspPower">
+                <span id="gdAspPowerLabel">도수</span>
+                <input type="range" id="gdAspPower" min="10" max="90" step="5" value="60" />
+                <b id="gdAspPowerVal">−6.00</b>
+              </label>
+              <button class="asp-grid-btn on" id="gdAspGrid" type="button" aria-pressed="true">격자</button>
+            </div>
+            <div class="asp-row" id="aspRow">
+              <div class="asp-item" data-asp="0">
+                <div class="asp-lens">
+                  <img src="assets/scene-daily.webp" alt="" decoding="async" />
+                  <span class="asp-soft"><img src="assets/scene-daily.webp" alt="" decoding="async" /></span>
+                  <svg class="asp-grid" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+                </div>
+                <div class="asp-cap"><b id="aspName0"></b><small id="aspSub0"></small></div>
+              </div>
+              <div class="asp-item" data-asp="1">
+                <div class="asp-lens">
+                  <img src="assets/scene-daily.webp" alt="" decoding="async" />
+                  <span class="asp-soft"><img src="assets/scene-daily.webp" alt="" decoding="async" /></span>
+                  <svg class="asp-grid" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+                </div>
+                <div class="asp-cap"><b id="aspName1"></b><small id="aspSub1"></small></div>
+              </div>
+              <div class="asp-item" data-asp="2">
+                <div class="asp-lens">
+                  <img src="assets/scene-daily.webp" alt="" decoding="async" />
+                  <span class="asp-soft"><img src="assets/scene-daily.webp" alt="" decoding="async" /></span>
+                  <svg class="asp-grid" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+                </div>
+                <div class="asp-cap"><b id="aspName2"></b><small id="aspSub2"></small></div>
+              </div>
+            </div>
+            <p class="asp-note" id="gdAspNote"></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="panel-head">
+            <h2 class="panel-title" id="gdSumTitle">📋 상담 요약</h2>
+          </div>
+          <p class="lens-hint" id="gdSumSub">오늘 상담한 내용을 한 장으로 정리해 고객에게 보여 주세요.</p>
+          <div class="gd-sum-rows" id="gdSumRows"></div>
+          <textarea class="gd-memo" id="gdMemo" rows="3" maxlength="400"></textarea>
+          <div class="gd-sum-btns">
+            <button class="gd-copy" id="gdCopyBtn" type="button">📋 요약 복사</button>
+            <button class="gd-clear" id="gdClearBtn" type="button">비우기</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="panel-head">
+            <h2 class="panel-title" id="gdCareTitle">📖 착용 가이드 · 렌즈 관리</h2>
+          </div>
+          <details class="gd-det" open>
+            <summary id="gdCareWear">누진 적응 5원칙</summary>
+            <ol id="gdCareWearList"></ol>
+          </details>
+          <details class="gd-det">
+            <summary id="gdCareClean">렌즈 관리 5수칙</summary>
+            <ol id="gdCareCleanList"></ol>
+          </details>
+          <p class="gd-note" id="gdCareNote"></p>
+        </div>
+      </div>
+    </section>
