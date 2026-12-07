@@ -1351,9 +1351,15 @@
       -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
     }
     .tp-glass:focus-visible, .tpl-stage:focus-visible { outline: 2px solid #93c5fd; outline-offset: 3px; }
-    /* 렌즈 탭의 장면 렌더(_renderScene)가 같은 .scene-btn의 .on을 지우므로,
-       체험 탭의 편광 장면 선택은 별도 표시로 남긴다 */
-    #tryPolarScenes .scene-btn.picked { background: var(--card); color: var(--accent-text); box-shadow: var(--shadow); }
+    /* 편광 장면 버튼 — 렌즈 탭 장면 버튼(.scene-btn)과 클래스를 나눈다.
+       렌즈 탭 렌더가 같은 클래스의 선택 표시·aria를 지우기 때문. */
+    #tryPolarScenes .tpl-btn {
+      flex: 1; border: none; background: transparent; color: var(--text-sub);
+      font-family: inherit; font-size: clamp(11.5px, 3.2vw, 13.5px); font-weight: 800;
+      padding: 9px 6px; border-radius: 9px; cursor: pointer; touch-action: manipulation;
+      white-space: nowrap;
+    }
+    #tryPolarScenes .tpl-btn.on { background: var(--card); color: var(--accent-text); box-shadow: var(--shadow); }
 
     .tzoom {
       position: fixed; inset: 0; z-index: 140;
@@ -2053,9 +2059,9 @@
           </div>
 
           <div class="scene-switch tpl-switch" id="tryPolarScenes" role="group" data-i18n-aria="tryPolarSceneAria">
-            <button class="scene-btn on" type="button" data-p="water" aria-pressed="true" data-i18n="trySceneWater">🌊 수면 반사</button>
-            <button class="scene-btn" type="button" data-p="road" aria-pressed="false" data-i18n="trySceneRoad">🛣️ 도로 반사</button>
-            <button class="scene-btn" type="button" data-p="car" aria-pressed="false" data-i18n="trySceneCar">🚘 자동차 유리</button>
+            <button class="tpl-btn on" type="button" data-p="water" aria-pressed="true" data-i18n="trySceneWater">🌊 수면 반사</button>
+            <button class="tpl-btn" type="button" data-p="road" aria-pressed="false" data-i18n="trySceneRoad">🛣️ 도로 반사</button>
+            <button class="tpl-btn" type="button" data-p="car" aria-pressed="false" data-i18n="trySceneCar">🚘 자동차 유리</button>
           </div>
 
           <button class="try-polar-btn on" id="tryPolarToggle" type="button" aria-pressed="true" data-i18n="tryPolarOn">편광 ON · 반사 차단</button>
@@ -4925,7 +4931,6 @@
         tryPolarScenesEl.querySelectorAll("[data-p]").forEach(btn => {
           const on = btn.dataset.p === scene;
           btn.classList.toggle("on", on);
-          btn.classList.toggle("picked", on);
           btn.setAttribute("aria-pressed", on ? "true" : "false");
         });
       }
