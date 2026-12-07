@@ -3562,10 +3562,20 @@
       rangeLensEl.style.setProperty("--gz-s", (0.84 + 0.16 * Math.min(1, st.waist / 70)).toFixed(3));
       if (!gzPathEl) return;
       const W = 1000, H = 677, N = 32;
-      const wy = st.waistY, ry = Math.max(1, st.ry);
-      const reach = y => Math.sqrt(Math.max(0, 1 - Math.pow((y - wy) / ry, 2)));
       const fx = x => (x * (W / 100)).toFixed(1);
       const fy = y => (y * (H / 100)).toFixed(1);
+      /* 상대 측 엔진이 --z-outline 또는 viewerZoneHook().outline 으로 실제 경계 폴리곤을 주면 그것을 그대로 쓴다 */
+      const outline = zoneOutlinePoints();
+      if (outline) {
+        const onEdge = p => Math.min(Math.abs(p[1]), Math.abs(100 - p[1])) < 1.5;
+        let d = outline.map(([x, y], i) => (i ? "L" : "M") + fx(x) + " " + fy(y)).join("");
+        /* 위·아래 모서리에서 시작/끝나는 폴리곤은 닫지 않아 모서리를 가로지르는 선이 생기지 않게 한다 */
+        if (!onEdge(outline[0]) && !onEdge(outline[outline.length - 1])) d += "Z";
+        gzPathEl.setAttribute("d", d);
+        return;
+      }
+      const wy = st.waistY, ry = Math.max(1, st.ry);
+      const reach = y => Math.sqrt(Math.max(0, 1 - Math.pow((y - wy) / ry, 2)));
       let left = "", right = "";
       for (let i = 0; i <= N; i++) {
         const y = (100 * i) / N, r = reach(y);
@@ -3574,6 +3584,40 @@
       }
       /* 두 호가 위·아래 모서리에서 이어지지 않게 각각 M 으로 시작한다(가로지르는 선 방지) */
       gzPathEl.setAttribute("d", left + right);
+    }
+
+    /* 폴리곤 좌표 정리 — CSS `polygon(...)` 문자열과 [[x,y],…] 배열 둘 다 받는다(모두 % 좌표) */
+    function parseZonePolygon(raw) {
+      const m = /^polygon\(([\s\S]*)\)$/i.exec(String(raw || "").trim());
+      if (!m) return null;
+      const pts = [];
+      m[1].split(",").forEach(part => {
+        const mm = part.trim().match(/^(-?[\d.]+)%?\s+(-?[\d.]+)%?$/);
+        if (!mm) return;
+        const x = parseFloat(mm[1]), y = parseFloat(mm[2]);
+        if (Number.isFinite(x) && Number.isFinite(y)) pts.push([x, y]);
+      });
+      return pts.length >= 3 ? pts : null;
+    }
+    function zoneOutlinePoints() {
+      if (!rangeLensEl) return null;
+      const fromCss = parseZonePolygon(rangeLensEl.style.getPropertyValue("--z-outline"));
+      if (fromCss) return fromCss;
+      if (typeof window.viewerZoneHook === "function") {
+        try {
+          const h = window.viewerZoneHook();
+          if (h && Array.isArray(h.outline)) {
+            const pts = [];
+            h.outline.forEach(p => {
+              const x = Number(Array.isArray(p) ? p[0] : p && p.x);
+              const y = Number(Array.isArray(p) ? p[1] : p && p.y);
+              if (Number.isFinite(x) && Number.isFinite(y)) pts.push([x, y]);
+            });
+            if (pts.length >= 3) return pts;
+          }
+        } catch (e) {}
+      }
+      return null;
     }
 
     let zoneNow = null;
