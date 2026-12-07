@@ -1303,6 +1303,10 @@
     }
     .tpl-stage.polarized .tpl-tag { background: rgba(5, 150, 105, 0.82); }
     .tpl-switch { margin-top: 10px; }
+    /* 큰 화면에서는 편광 스테이지가 화면을 다 차지하지 않게 폭을 묶고 가운데 둔다 */
+    @media (min-width: 820px) {
+      .tpl-stage, .tpl-switch, .try-polar-btn, .tpl-warn { max-width: 820px; margin-left: auto; margin-right: auto; }
+    }
     .try-polar-btn {
       width: 100%; margin-top: 10px; border: 1.5px solid var(--border); background: var(--card-sub); color: var(--text);
       font-family: inherit; font-size: 13px; font-weight: 800; padding: 12px;
