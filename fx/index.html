@@ -64,6 +64,25 @@
     .refresh-btn.loading .spin { display: inline-block; animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
+    /* ── 🌐 언어 전환 (KO / EN) ── */
+    .header-tools { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .lang-switch { display: inline-flex; gap: 2px; padding: 3px; background: var(--chip-bg); border-radius: 11px; }
+    .lang-btn {
+      border: none; background: transparent; color: var(--text-sub); font-family: inherit;
+      font-size: 12px; font-weight: 800; letter-spacing: -0.01em; padding: 6px 9px;
+      border-radius: 8px; cursor: pointer; white-space: nowrap; touch-action: manipulation;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .lang-btn.on { background: var(--card); color: var(--accent-text); box-shadow: var(--shadow); }
+    @media (max-width: 520px) {
+      .header { gap: 8px; }
+      .header-tools { gap: 6px; }
+      .lang-switch { padding: 2px; border-radius: 9px; }
+      .lang-btn { font-size: 10.5px; padding: 5px 6px; }
+      .refresh-btn { font-size: 12px; padding: 7px 9px; }
+    }
+    .lens-section-title .lst-main { font-size: inherit; font-weight: inherit; color: inherit; letter-spacing: normal; }
+
     .layout { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
     @media (min-width: 820px) { .layout { grid-template-columns: 1.05fr 0.95fr; gap: 20px; } }
     .card {
@@ -781,20 +800,26 @@
   <div class="container">
     <div class="header">
       <div class="title-wrap">
-        <h1 id="pageTitle">💱 실시간 환율 계산기</h1>
-        <div class="updated-at" id="updatedAt">실시간 환율 불러오는 중...</div>
-        <div class="updated-at" id="calcSubtitle" hidden>사칙연산 · 괄호 · % · 환율 연동</div>
-        <div class="updated-at" id="lensSubtitle" hidden>누진다초점 · 옵션 · 안경테 견적</div>
+        <h1 id="pageTitle" data-i18n="titleFx">💱 실시간 환율 계산기</h1>
+        <div class="updated-at" id="updatedAt" data-i18n="loadingRates">실시간 환율 불러오는 중...</div>
+        <div class="updated-at" id="calcSubtitle" hidden data-i18n="subCalc">사칙연산 · 괄호 · % · 환율 연동</div>
+        <div class="updated-at" id="lensSubtitle" hidden data-i18n="subLens">누진다초점 · 옵션 · 안경테 견적</div>
       </div>
-      <button class="refresh-btn" id="refreshBtn" type="button">
-        <span class="spin">↻</span> 새로고침
-      </button>
+      <div class="header-tools">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn on" data-lang="ko" type="button" aria-pressed="true">🇰🇷 KO</button>
+          <button class="lang-btn" data-lang="en" type="button" aria-pressed="false">🇺🇸 EN</button>
+        </div>
+        <button class="refresh-btn" id="refreshBtn" type="button">
+          <span class="spin">↻</span> <span data-i18n="refresh">새로고침</span>
+        </button>
+      </div>
     </div>
 
-    <div class="tabbar" role="tablist" aria-label="계산기 선택">
-      <button class="tab active" data-tab="fx" type="button" role="tab" aria-selected="true">💱 환율 계산기</button>
-      <button class="tab" data-tab="calc" type="button" role="tab" aria-selected="false">🧮 일반 계산기</button>
-      <button class="tab" data-tab="lens" type="button" role="tab" aria-selected="false">👓 렌즈 견적</button>
+    <div class="tabbar" role="tablist" aria-label="계산기 선택" data-i18n-aria="tabAria">
+      <button class="tab active" data-tab="fx" type="button" role="tab" aria-selected="true" data-i18n="tabFx">💱 환율 계산기</button>
+      <button class="tab" data-tab="calc" type="button" role="tab" aria-selected="false" data-i18n="tabCalc">🧮 일반 계산기</button>
+      <button class="tab" data-tab="lens" type="button" role="tab" aria-selected="false" data-i18n="tabLens">👓 렌즈 견적</button>
     </div>
 
     <section class="panel" id="panelFx">
@@ -802,7 +827,7 @@
       <div class="card">
         <div class="currency-box">
           <div class="box-top">
-            <span class="box-label">보내는 금액</span>
+            <span class="box-label" data-i18n="fromAmount">보내는 금액</span>
             <div class="select-wrap">
               <select class="currency-select" id="fromSelect"></select>
               <span class="select-arrow">▼</span>
@@ -810,7 +835,7 @@
           </div>
           <div class="amount-row">
             <input type="text" inputmode="decimal" class="amount-input" id="fromInput" value="100" autocomplete="off" />
-            <button class="clear-btn" id="clearBtn" type="button" title="지우기">×</button>
+            <button class="clear-btn" id="clearBtn" type="button" title="지우기" data-i18n-title="clear">×</button>
           </div>
           <div class="sub-unit"><span id="fromKorean"></span></div>
           <div class="quick-chips" id="quickChips"></div>
@@ -818,12 +843,12 @@
 
         <div class="swap-row">
           <div class="rate-pill" id="ratePill">1 USD = ... KRW</div>
-          <button class="swap-btn" id="swapBtn" type="button" title="통화 바꾸기">⇅</button>
+          <button class="swap-btn" id="swapBtn" type="button" title="통화 바꾸기" data-i18n-title="swap">⇅</button>
         </div>
 
         <div class="currency-box">
           <div class="box-top">
-            <span class="box-label">받는 금액</span>
+            <span class="box-label" data-i18n="toAmount">받는 금액</span>
             <div class="select-wrap">
               <select class="currency-select" id="toSelect"></select>
               <span class="select-arrow">▼</span>
@@ -842,26 +867,26 @@
 
         <div class="fee-section">
           <button class="fee-toggle" id="feeToggle" type="button">
-            <span>⚙️ 환전 수수료 · 카드 수수료 반영</span>
+            <span data-i18n="feeToggle">⚙️ 환전 수수료 · 카드 수수료 반영</span>
             <span id="feeArrow">▼</span>
           </button>
           <div class="fee-panel" id="feePanel">
             <div class="fee-presets" id="feePresets">
-              <button class="fee-chip" data-pct="0" type="button">기준율 (0%)</button>
-              <button class="fee-chip" data-pct="0.18" type="button">우대 90% (+0.18%)</button>
-              <button class="fee-chip" data-pct="0.35" type="button">우대 80% (+0.35%)</button>
-              <button class="fee-chip" data-pct="1.2" type="button">해외결제 (+1.2%)</button>
-              <button class="fee-chip" data-pct="1.75" type="button">일반환전 (+1.75%)</button>
+              <button class="fee-chip" data-pct="0" type="button" data-i18n="feeBase">기준율 (0%)</button>
+              <button class="fee-chip" data-pct="0.18" type="button" data-i18n="fee90">우대 90% (+0.18%)</button>
+              <button class="fee-chip" data-pct="0.35" type="button" data-i18n="fee80">우대 80% (+0.35%)</button>
+              <button class="fee-chip" data-pct="1.2" type="button" data-i18n="feeCard">해외결제 (+1.2%)</button>
+              <button class="fee-chip" data-pct="1.75" type="button" data-i18n="feeNormal">일반환전 (+1.75%)</button>
             </div>
-            <div class="fee-note" id="feeNote">현재 매매기준율 그대로 계산 중입니다.</div>
+            <div class="fee-note" id="feeNote" data-i18n="feeNote0">현재 매매기준율 그대로 계산 중입니다.</div>
           </div>
         </div>
       </div>
 
       <div class="card">
         <div class="panel-head">
-          <h2 class="panel-title">🌍 주요 통화 한눈에 보기</h2>
-          <input type="text" class="search-input" id="searchInput" placeholder="통화 검색 (예: 엔, IDR)" autocomplete="off" />
+          <h2 class="panel-title" data-i18n="majorCurrencies">🌍 주요 통화 한눈에 보기</h2>
+          <input type="text" class="search-input" id="searchInput" placeholder="통화 검색 (예: 엔, IDR)" data-i18n-ph="searchPh" autocomplete="off" />
         </div>
         <div class="multi-list" id="multiList"></div>
       </div>
@@ -876,48 +901,48 @@
             <div class="calc-live" id="calcLive"></div>
           </div>
           <div class="calc-keys" id="calcKeys">
-            <button class="key key-fn" data-k="ac" type="button" aria-label="전체 지우기">AC</button>
-            <button class="key key-fn" data-k="back" type="button" aria-label="한 글자 지우기">⌫</button>
-            <button class="key key-fn" data-k="pct" type="button" aria-label="퍼센트">%</button>
-            <button class="key key-op" data-k="op" data-v="÷" type="button" aria-label="나누기">÷</button>
+            <button class="key key-fn" data-k="ac" type="button" aria-label="전체 지우기" data-i18n-aria="ariaAc">AC</button>
+            <button class="key key-fn" data-k="back" type="button" aria-label="한 글자 지우기" data-i18n-aria="ariaBack">⌫</button>
+            <button class="key key-fn" data-k="pct" type="button" aria-label="퍼센트" data-i18n-aria="ariaPct">%</button>
+            <button class="key key-op" data-k="op" data-v="÷" type="button" aria-label="나누기" data-i18n-aria="ariaDiv">÷</button>
             <button class="key" data-k="num" data-v="7" type="button">7</button>
             <button class="key" data-k="num" data-v="8" type="button">8</button>
             <button class="key" data-k="num" data-v="9" type="button">9</button>
-            <button class="key key-op" data-k="op" data-v="×" type="button" aria-label="곱하기">×</button>
+            <button class="key key-op" data-k="op" data-v="×" type="button" aria-label="곱하기" data-i18n-aria="ariaMul">×</button>
             <button class="key" data-k="num" data-v="4" type="button">4</button>
             <button class="key" data-k="num" data-v="5" type="button">5</button>
             <button class="key" data-k="num" data-v="6" type="button">6</button>
-            <button class="key key-op" data-k="op" data-v="−" type="button" aria-label="빼기">−</button>
+            <button class="key key-op" data-k="op" data-v="−" type="button" aria-label="빼기" data-i18n-aria="ariaSub">−</button>
             <button class="key" data-k="num" data-v="1" type="button">1</button>
             <button class="key" data-k="num" data-v="2" type="button">2</button>
             <button class="key" data-k="num" data-v="3" type="button">3</button>
-            <button class="key key-op" data-k="op" data-v="+" type="button" aria-label="더하기">+</button>
-            <button class="key key-fn" data-k="paren" type="button" aria-label="괄호">( )</button>
+            <button class="key key-op" data-k="op" data-v="+" type="button" aria-label="더하기" data-i18n-aria="ariaAdd">+</button>
+            <button class="key key-fn" data-k="paren" type="button" aria-label="괄호" data-i18n-aria="ariaParen">( )</button>
             <button class="key" data-k="num" data-v="0" type="button">0</button>
-            <button class="key" data-k="dot" type="button" aria-label="소수점">.</button>
-            <button class="key key-eq" data-k="eq" type="button" aria-label="계산하기">=</button>
+            <button class="key" data-k="dot" type="button" aria-label="소수점" data-i18n-aria="ariaDot">.</button>
+            <button class="key key-eq" data-k="eq" type="button" aria-label="계산하기" data-i18n-aria="ariaEq">=</button>
           </div>
 
           <div class="calc-transfer">
             <div class="transfer-top">
-              <span class="transfer-label">이 결과를 환율 계산기에 적용</span>
+              <span class="transfer-label" data-i18n="calcApplyLabel">이 결과를 환율 계산기에 적용</span>
               <div class="select-wrap">
-                <select class="currency-select currency-select-sm" id="calcApplyCur" aria-label="적용 통화"></select>
+                <select class="currency-select currency-select-sm" id="calcApplyCur" aria-label="적용 통화" data-i18n-aria="applyCurrencyAria"></select>
                 <span class="select-arrow">▼</span>
               </div>
             </div>
-            <button class="apply-btn" id="applyFromBtn" type="button">➡️ 보내는 금액으로 적용</button>
-            <button class="apply-link" id="applyToBtn" type="button">받는 금액으로 적용</button>
+            <button class="apply-btn" id="applyFromBtn" type="button" data-i18n="applyFrom">➡️ 보내는 금액으로 적용</button>
+            <button class="apply-link" id="applyToBtn" type="button" data-i18n="applyTo">받는 금액으로 적용</button>
           </div>
         </div>
 
         <div class="card">
           <div class="panel-head">
-            <h2 class="panel-title">🕘 최근 계산</h2>
-            <button class="clear-history" id="clearHistoryBtn" type="button">전체 지우기</button>
+            <h2 class="panel-title" data-i18n="recentCalc">🕘 최근 계산</h2>
+            <button class="clear-history" id="clearHistoryBtn" type="button" data-i18n="clearAll">전체 지우기</button>
           </div>
           <div class="calc-history" id="calcHistory"></div>
-          <div class="calc-tip">
+          <div class="calc-tip" data-i18n-html="calcTip">
             계산 결과를 위 버튼으로 환율 계산기에 그대로 넘길 수 있어요.<br />
             키보드: 숫자 · + − × ÷ · Enter(=) · Backspace · Esc
           </div>
@@ -929,35 +954,35 @@
       <div class="layout">
         <div class="card">
           <div class="panel-head">
-            <h2 class="panel-title">💲 누진 렌즈 가격표</h2>
-            <button class="clear-history" id="lensResetBtn" type="button">초기화</button>
+            <h2 class="panel-title" data-i18n="priceTitle">💲 누진 렌즈 가격표</h2>
+            <button class="clear-history" id="lensResetBtn" type="button" data-i18n="reset">초기화</button>
           </div>
-          <div class="brand-tabs" role="tablist" aria-label="브랜드 선택">
+          <div class="brand-tabs" role="tablist" aria-label="브랜드 선택" data-i18n-aria="brandAria">
             <button class="brand-tab on" type="button" role="tab" data-brand="essilor" aria-selected="true">
               <span class="brand-name">Essilor</span>
-              <span class="brand-sub">일반 누진</span>
+              <span class="brand-sub" data-i18n="brandEssilorSub">일반 누진</span>
             </button>
             <button class="brand-tab" type="button" role="tab" data-brand="hoya" aria-selected="false">
               <span class="brand-name">HOYA</span>
-              <span class="brand-sub">일반 · 변색</span>
+              <span class="brand-sub" data-i18n="brandHoyaSub">일반 · 변색</span>
             </button>
             <button class="brand-tab" type="button" role="tab" data-brand="hanmi" aria-selected="false">
-              <span class="brand-name">한미 (Hanmi)</span>
-              <span class="brand-sub">일반 · 변색</span>
+              <span class="brand-name" data-i18n="brandHanmiName">한미 (Hanmi)</span>
+              <span class="brand-sub" data-i18n="brandHanmiSub">일반 · 변색</span>
             </button>
           </div>
           <div class="lens-types" id="lensTypes" hidden>
-            <button class="type-tab on" type="button" data-type="clear" data-type-brand="hoya" aria-pressed="true">HOYA (일반)</button>
-            <button class="type-tab" type="button" data-type="tran" data-type-brand="hoya" aria-pressed="false">HOYA TRAN (변색)</button>
-            <button class="type-tab on" type="button" data-type="clear" data-type-brand="hanmi" aria-pressed="true" hidden>한미 (일반)</button>
-            <button class="type-tab" type="button" data-type="tran" data-type-brand="hanmi" aria-pressed="false" hidden>한미 TRAN (변색)</button>
+            <button class="type-tab on" type="button" data-type="clear" data-type-brand="hoya" aria-pressed="true" data-i18n="hoyaClear">HOYA (일반)</button>
+            <button class="type-tab" type="button" data-type="tran" data-type-brand="hoya" aria-pressed="false" data-i18n="hoyaTran">HOYA TRAN (변색)</button>
+            <button class="type-tab on" type="button" data-type="clear" data-type-brand="hanmi" aria-pressed="true" hidden data-i18n="hanmiClear">한미 (일반)</button>
+            <button class="type-tab" type="button" data-type="tran" data-type-brand="hanmi" aria-pressed="false" hidden data-i18n="hanmiTran">한미 TRAN (변색)</button>
           </div>
-          <div class="lens-hint">원하는 가격 칸을 누르면 바로 선택돼요 · 단위: 원(KRW)</div>
+          <div class="lens-hint" data-i18n="priceHint">원하는 가격 칸을 누르면 바로 선택돼요 · 단위: 원(KRW)</div>
           <div class="lens-table-wrap">
             <table class="lens-table" id="lensPriceTable">
               <thead>
                 <tr>
-                  <th class="row-head">굴절률</th>
+                  <th class="row-head" data-i18n="thIndex">굴절률</th>
                   <th class="g3-col" hidden>GRADE3</th>
                   <th>GRADE4</th>
                   <th>GRADE5</th>
@@ -970,68 +995,68 @@
           </div>
 
           <div class="lens-section">
-            <div class="lens-section-title">➕ 옵션 <span>추가 금액</span></div>
+            <div class="lens-section-title"><span class="lst-main" data-i18n="optTitle">➕ 옵션</span> <span data-i18n="optExtra">추가 금액</span></div>
             <div class="opt-grid" id="lensOptions">
               <button class="opt-btn" data-opt="transitions" data-brand-opt="essilor" type="button" aria-pressed="false">
                 <span class="opt-top"><span class="opt-name">Transitions</span><span class="opt-tick">✓</span></span>
-                <span class="opt-sub">변색 · <b>+200,000원</b></span>
+                <span class="opt-sub" data-i18n-html="optTransitionsSub">변색 · <b>+200,000원</b></span>
               </button>
               <button class="opt-btn" data-opt="color" type="button" aria-pressed="false">
                 <span class="opt-top"><span class="opt-name">Color</span><span class="opt-tick">✓</span></span>
-                <span class="opt-sub">컬러 · <b>+30,000원</b></span>
+                <span class="opt-sub" data-i18n-html="optColorSub">컬러 · <b>+30,000원</b></span>
               </button>
               <button class="opt-btn" data-opt="upgrade" data-brand-opt="hoya" type="button" aria-pressed="false" hidden>
                 <span class="opt-top"><span class="opt-name">UPGRADE TRANSITION</span><span class="opt-tick">✓</span></span>
-                <span class="opt-sub">변색 업그레이드 · <b>+40,000원</b></span>
+                <span class="opt-sub" data-i18n-html="optUpgradeSub">변색 업그레이드 · <b>+40,000원</b></span>
               </button>
             </div>
           </div>
 
           <div class="lens-section">
-            <div class="lens-section-title">🕶️ 안경테 / 추가 금액 <span>선택 · 기본 0원</span></div>
+            <div class="lens-section-title"><span class="lst-main" data-i18n="frameTitle">🕶️ 안경테 / 추가 금액</span> <span data-i18n="frameOpt">선택 · 기본 0원</span></div>
             <div class="extra-row">
-              <input type="text" inputmode="numeric" class="extra-input" id="lensExtra" placeholder="0" autocomplete="off" aria-label="안경테 또는 추가 금액" />
-              <span class="extra-unit">원</span>
-              <button class="clear-btn" id="lensExtraClear" type="button" title="지우기">×</button>
+              <input type="text" inputmode="numeric" class="extra-input" id="lensExtra" placeholder="0" autocomplete="off" aria-label="안경테 또는 추가 금액" data-i18n-aria="frameAria" />
+              <span class="extra-unit" data-i18n="won">원</span>
+              <button class="clear-btn" id="lensExtraClear" type="button" title="지우기" data-i18n-title="clear">×</button>
             </div>
           </div>
 
           <div class="quote-box">
-            <div class="quote-label">견적 합계</div>
-            <div class="quote-summary" id="lensSummary">가격표에서 굴절률과 GRADE를 선택하세요</div>
+            <div class="quote-label" data-i18n="quoteLabel">견적 합계</div>
+            <div class="quote-summary" id="lensSummary" data-i18n="pickPrompt">가격표에서 굴절률과 GRADE를 선택하세요</div>
             <div class="quote-total" id="lensTotal">0<span>원</span></div>
             <div id="lensBreakdownWrap" hidden><div class="quote-breakdown" id="lensBreakdown"></div></div>
-            <div class="quote-fx-label">현재 환율 기준 외화 환산</div>
+            <div class="quote-fx-label" data-i18n="fxPreviewLabel">현재 환율 기준 외화 환산</div>
             <div class="fx-preview" id="lensFxPreview"></div>
             <div class="fx-note" id="lensFxNote"></div>
-            <button class="apply-btn" id="lensApplyBtn" type="button">➡️ 환율 계산기에 적용</button>
+            <button class="apply-btn" id="lensApplyBtn" type="button" data-i18n="applyToFx">➡️ 환율 계산기에 적용</button>
           </div>
         </div>
 
         <div class="card" id="lensViewerCard">
           <div class="panel-head">
-            <h2 class="panel-title">👓 실사 시야 비교</h2>
+            <h2 class="panel-title" data-i18n="viewerTitle">👓 실사 시야 비교</h2>
             <div class="head-actions">
               <span class="viewer-grade-badge" id="viewerGradeBadge">Grade 4</span>
-              <button class="expand-btn" id="viewerExpandBtn" type="button" aria-haspopup="dialog">⛶ 크게 보기</button>
+              <button class="expand-btn" id="viewerExpandBtn" type="button" aria-haspopup="dialog" data-i18n="expand">⛶ 크게 보기</button>
             </div>
           </div>
-          <div class="catalog-note">등급을 넘기면 <b>모래시계 모양</b>의 선명 구간(위 원경 · 가운데 좁은 누진대 · 아래 근경)이 스르륵 넓어지고 주변부 흐림도 함께 바뀌어요. 사진을 좌우로 밀어도 넘어가요.</div>
+          <div class="catalog-note" data-i18n-html="viewerNote">등급을 넘기면 <b>모래시계 모양</b>의 선명 구간(위 원경 · 가운데 좁은 누진대 · 아래 근경)이 스르륵 넓어지고 주변부 흐림도 함께 바뀌어요. 사진을 좌우로 밀어도 넘어가요.</div>
 
           <div class="range-viewer">
-            <div class="scene-switch" role="group" aria-label="상황 선택">
-              <button class="scene-btn on" data-scene="daily" type="button" aria-pressed="true">🏙️ 일상 · 스마트폰</button>
-              <button class="scene-btn" data-scene="drive" type="button" aria-pressed="false">🚗 운전 · 실외</button>
+            <div class="scene-switch" role="group" aria-label="상황 선택" data-i18n-aria="sceneAria">
+              <button class="scene-btn on" data-scene="daily" type="button" aria-pressed="true" data-i18n="sceneDaily">🏙️ 일상 · 스마트폰</button>
+              <button class="scene-btn" data-scene="drive" type="button" aria-pressed="false" data-i18n="sceneDrive">🚗 운전 · 실외</button>
             </div>
             <div class="range-lens" id="rangeLens" data-scene="daily">
               <div class="scene-stack">
                 <picture class="scene-shot on" id="shotDaily">
                   <source type="image/webp" srcset="assets/scene-daily.webp" />
-                  <img class="scene-img" src="assets/scene-daily.jpg" alt="일상 장면 — 창밖 도심 원경, 모니터 중간거리, 손에 든 스마트폰 근거리" decoding="async" />
+                  <img class="scene-img" src="assets/scene-daily.jpg" alt="일상 장면 — 창밖 도심 원경, 모니터 중간거리, 손에 든 스마트폰 근거리" data-i18n-alt="altDaily" decoding="async" />
                 </picture>
                 <picture class="scene-shot" id="shotDrive">
                   <source type="image/webp" srcset="assets/scene-drive.webp" />
-                  <img class="scene-img" src="assets/scene-drive.jpg" alt="운전 장면 — 고속도로 표지판 원경, 내비게이션 화면 중간거리, 계기판 근거리" decoding="async" />
+                  <img class="scene-img" src="assets/scene-drive.jpg" alt="운전 장면 — 고속도로 표지판 원경, 내비게이션 화면 중간거리, 계기판 근거리" data-i18n-alt="altDrive" decoding="async" />
                 </picture>
               </div>
               <div class="gs-veil"></div>
@@ -1047,25 +1072,25 @@
                   </span>
                 </div>
               </div>
-              <span class="gs-caption" id="lensBadge">Grade 4 · 일반 누진 다초점</span>
+              <span class="gs-caption" id="lensBadge" data-i18n-html="stageCaption">Grade 4 · 일반 누진 다초점</span>
             </div>
 
-            <div class="zone-chips" id="zoneChips" role="group" aria-label="원거리·중간거리·근거리 구간">
-              <span class="zone-chip" data-zone="far"><i>원거리</i><b>5m+</b></span>
-              <span class="zone-chip" data-zone="mid"><i>중간거리</i><b>60cm</b></span>
-              <span class="zone-chip" data-zone="near"><i>근거리</i><b>40cm</b></span>
+            <div class="zone-chips" id="zoneChips" role="group" aria-label="원거리·중간거리·근거리 구간" data-i18n-aria="zoneChipsAria">
+              <span class="zone-chip" data-zone="far"><i data-i18n="zoneFar">원거리</i><b>5m+</b></span>
+              <span class="zone-chip" data-zone="mid"><i data-i18n="zoneMid">중간거리</i><b>60cm</b></span>
+              <span class="zone-chip" data-zone="near"><i data-i18n="zoneNear">근거리</i><b>40cm</b></span>
             </div>
 
             <div class="range-stats" aria-live="polite">
               <div class="range-stat">
-                <span class="rs-k">유효 시야 폭</span>
+                <span class="rs-k" data-i18n="clearField">유효 시야 폭</span>
                 <span class="rs-v" id="rangeWidthVal">44%</span>
                 <span class="rs-sub" id="rangeWidthSub">G1 19% → G7 84%</span>
               </div>
               <div class="range-stat">
-                <span class="rs-k">주변부 왜곡</span>
+                <span class="rs-k" data-i18n="peripheral">주변부 왜곡</span>
                 <span class="rs-v" id="rangeDistortVal">보통</span>
-                <span class="rs-sub">G1 높음 → G7 최소</span>
+                <span class="rs-sub" data-i18n="distSub">G1 높음 → G7 최소</span>
               </div>
             </div>
             <div class="range-meter" id="rangeMeter" aria-hidden="true">
@@ -1075,10 +1100,10 @@
           </div>
 
           <div class="grade-nav" id="gradeNav">
-            <button class="gnav-btn" id="gradePrev" type="button">◀ 이전 등급</button>
-            <button class="gnav-btn" id="gradeNext" type="button">다음 등급 ▶</button>
+            <button class="gnav-btn" id="gradePrev" type="button" data-i18n="prevGrade">◀ 이전 등급</button>
+            <button class="gnav-btn" id="gradeNext" type="button" data-i18n="nextGrade">다음 등급 ▶</button>
           </div>
-          <div class="grade-steps" id="gradeSteps" role="tablist" aria-label="누진 렌즈 등급">
+          <div class="grade-steps" id="gradeSteps" role="tablist" aria-label="누진 렌즈 등급" data-i18n-aria="gradeAria">
             <button class="gstep ref" data-g="1" type="button" role="tab" aria-selected="false">G1</button>
             <button class="gstep ref" data-g="2" type="button" role="tab" aria-selected="false">G2</button>
             <button class="gstep ref" data-g="3" type="button" role="tab" aria-selected="false">G3</button>
@@ -1087,13 +1112,13 @@
             <button class="gstep" data-g="6" type="button" role="tab" aria-selected="false">G6</button>
             <button class="gstep" data-g="7" type="button" role="tab" aria-selected="false">G7</button>
           </div>
-          <button class="apply-grade-btn" id="gradeApplyBtn" type="button">이 등급(Grade 4) 가격표에 적용</button>
-          <div class="range-tip" id="gradeApplyTip">누르면 위 가격표에서 이 등급이 바로 선택돼요.</div>
+          <button class="apply-grade-btn" id="gradeApplyBtn" type="button" data-i18n="applyGrade">이 등급(Grade 4) 가격표에 적용</button>
+          <div class="range-tip" id="gradeApplyTip" data-i18n="applyGradeTip">누르면 위 가격표에서 이 등급이 바로 선택돼요.</div>
 
           <div class="viewer-detail" id="gradeDetail"></div>
 
           <details class="compare-wrap">
-            <summary>전체 7단계 한눈에 비교</summary>
+            <summary data-i18n="compareSummary">전체 7단계 한눈에 비교</summary>
             <div class="compare-list" id="gradeCompare"></div>
           </details>
 
@@ -1103,42 +1128,241 @@
     </section>
   </div>
 
-  <div class="viewer-modal" id="viewerModal" hidden role="dialog" aria-modal="true" aria-label="시야 변화 뷰어 크게 보기">
+  <div class="viewer-modal" id="viewerModal" hidden role="dialog" aria-modal="true" aria-label="시야 변화 뷰어 크게 보기" data-i18n-aria="modalAria">
     <div class="viewer-modal-card">
       <div class="viewer-modal-bar">
-        <div class="viewer-modal-title">👓 실사 시야 비교 · <b id="modalGradeLabel">Grade 4</b></div>
-        <button class="modal-close-btn" id="viewerModalClose" type="button">✕ 닫기</button>
+        <div class="viewer-modal-title"><span data-i18n="modalTitle">👓 실사 시야 비교 ·</span> <b id="modalGradeLabel">Grade 4</b></div>
+        <button class="modal-close-btn" id="viewerModalClose" type="button" data-i18n="close">✕ 닫기</button>
       </div>
       <div class="viewer-modal-body" id="viewerModalBody"></div>
     </div>
   </div>
 
-  <div class="toast" id="toast">최신 환율을 불러왔어요</div>
+  <div class="toast" id="toast" data-i18n="toastRates">최신 환율을 불러왔어요</div>
 
   <script>
+    /* ───────── 🌐 언어 (KO / EN) ───────── */
+    const I18N = {
+      ko: {
+        refresh: "새로고침", tabAria: "계산기 선택",
+        tabFx: "💱 환율 계산기", tabCalc: "🧮 일반 계산기", tabLens: "👓 렌즈 견적",
+        titleFx: "💱 실시간 환율 계산기", titleCalc: "🧮 일반 계산기", titleLens: "👓 렌즈 견적",
+        docFx: "실시간 환율 계산기 — 까비 계산기", docCalc: "일반 계산기 — 까비 계산기", docLens: "누진 렌즈 견적 — 까비 계산기",
+        subCalc: "사칙연산 · 괄호 · % · 환율 연동",
+        subLens: "누진다초점 · 옵션 · 안경테 견적",
+        loadingRates: "실시간 환율 불러오는 중...",
+        fromAmount: "보내는 금액", toAmount: "받는 금액", clear: "지우기", swap: "통화 바꾸기",
+        feeToggle: "⚙️ 환전 수수료 · 카드 수수료 반영",
+        feeBase: "기준율 (0%)", fee90: "우대 90% (+0.18%)", fee80: "우대 80% (+0.35%)", feeCard: "해외결제 (+1.2%)", feeNormal: "일반환전 (+1.75%)",
+        feeNote0: "현재 매매기준율 그대로 계산 중입니다.",
+        feeNoteX: "기준 환율에 +{pct}% 수수료를 반영해 계산 중입니다.",
+        feeBadge: "수수료 +{pct}% 적용",
+        searchPh: "통화 검색 (예: 엔, IDR)",
+        majorCurrencies: "🌍 주요 통화 한눈에 보기",
+        calcApplyLabel: "이 결과를 환율 계산기에 적용",
+        applyCurrencyAria: "적용 통화",
+        applyFrom: "➡️ 보내는 금액으로 적용", applyTo: "받는 금액으로 적용",
+        recentCalc: "🕘 최근 계산", clearAll: "전체 지우기",
+        calcTip: "계산 결과를 위 버튼으로 환율 계산기에 그대로 넘길 수 있어요.<br />키보드: 숫자 · + − × ÷ · Enter(=) · Backspace · Esc",
+        histEmpty: "아직 계산 이력이 없어요.<br>= 를 누르면 여기에 쌓여요.",
+        ariaAc: "전체 지우기", ariaBack: "한 글자 지우기", ariaPct: "퍼센트", ariaDiv: "나누기",
+        ariaMul: "곱하기", ariaSub: "빼기", ariaAdd: "더하기", ariaParen: "괄호", ariaDot: "소수점", ariaEq: "계산하기",
+        priceTitle: "💲 누진 렌즈 가격표", reset: "초기화",
+        priceHint: "원하는 가격 칸을 누르면 바로 선택돼요 · 단위: 원(KRW)",
+        brandAria: "브랜드 선택", brandEssilorSub: "일반 누진", brandHoyaSub: "일반 · 변색",
+        brandHanmiName: "한미 (Hanmi)", brandHanmiSub: "일반 · 변색", brandHanmi: "한미", brandHanmiTran: "한미 TRAN",
+        hoyaClear: "HOYA (일반)", hoyaTran: "HOYA TRAN (변색)",
+        hanmiClear: "한미 (일반)", hanmiTran: "한미 TRAN (변색)",
+        thIndex: "굴절률",
+        optTitle: "➕ 옵션", optExtra: "추가 금액",
+        optTransitionsSub: "변색 · <b>+200,000원</b>", optColorSub: "컬러 · <b>+30,000원</b>",
+        optUpgradeSub: "변색 업그레이드 · <b>+40,000원</b>",
+        frameTitle: "🕶️ 안경테 / 추가 금액", frameOpt: "선택 · 기본 0원", frameAria: "안경테 또는 추가 금액", won: "원",
+        quoteLabel: "견적 합계", pickPrompt: "가격표에서 굴절률과 GRADE를 선택하세요",
+        fxPreviewLabel: "현재 환율 기준 외화 환산", applyToFx: "➡️ 환율 계산기에 적용",
+        viewerTitle: "👓 실사 시야 비교", expand: "⛶ 크게 보기",
+        viewerNote: "등급을 넘기면 <b>모래시계 모양</b>의 선명 구간(위 원경 · 가운데 좁은 누진대 · 아래 근경)이 스르륵 넓어지고 주변부 흐림도 함께 바뀌어요. 사진을 좌우로 밀어도 넘어가요.",
+        sceneAria: "상황 선택", sceneDaily: "🏙️ 일상 · 스마트폰", sceneDrive: "🚗 운전 · 실외",
+        zoneFar: "원거리", zoneMid: "중간거리", zoneNear: "근거리",
+        clearField: "유효 시야 폭", peripheral: "주변부 왜곡", distSub: "G1 높음 → G7 최소",
+        gradeAria: "누진 렌즈 등급",
+        altDaily: "일상 장면 — 창밖 도심 원경, 모니터 중간거리, 손에 든 스마트폰 근거리",
+        altDrive: "운전 장면 — 고속도로 표지판 원경, 내비게이션 화면 중간거리, 계기판 근거리",
+        prevGrade: "◀ 이전 등급", nextGrade: "다음 등급 ▶",
+        compareSummary: "전체 7단계 한눈에 비교", compareHead: "D·I·N·왜곡",
+        modalAria: "시야 변화 뷰어 크게 보기", modalTitle: "👓 실사 시야 비교 ·", close: "✕ 닫기",
+        distHigh: "높음", distMid: "보통", distLow: "낮음", distVeryLow: "매우 낮음", distMin: "최소",
+        stageCaption: "Grade {g} · 일반 누진 다초점",
+        zoneChipsAria: "원거리·중간거리·근거리 구간",
+        applyGrade: "이 등급(Grade {g}) 가격표에 적용",
+        applyGradeNone: "Grade 1~3은 참고용 · 가격표 없음",
+        applyGradeNoneHanmi: "Grade 1~2는 참고용 · 가격표 없음",
+        applyGradeTip: "누르면 위 가격표에서 이 등급이 바로 선택돼요.",
+        applyGradeTipNone: "Grade 1~3은 가격표에 없는 참고 등급이에요.",
+        applyGradeTipNoneHanmi: "Grade 1~2는 가격표에 없는 참고 등급이에요.",
+        currentGrade: "현재 등급", pros: "장점", cons: "아쉬운 점",
+        priceRef: "가격표에는 Grade 4~7만 있어요 (참고용 등급)",
+        priceRefHanmi: "가격표에는 Grade 3~7만 있어요 (참고용 등급)",
+        fxEmpty: "렌즈를 선택하면 주요 외화로 환산해 드려요.",
+        fxNote: "기준: 1 USD = {rate} KRW (매매기준율)",
+        bdTransitions: "Transitions (변색)", bdColor: "Color (컬러)", bdUpgrade: "UPGRADE TRANSITION (변색 업그레이드)",
+        bdFrame: "안경테 / 추가 금액",
+        sumUpgrade: "UPGRADE TRANSITION {amount}원", sumFrame: "안경테 {amount}원",
+        toastGrade: "Grade {g} · 유효 시야 {w}%",
+        toastSceneDaily: "🏙️ 일상 · 스마트폰 장면", toastSceneDrive: "🚗 운전 · 실외 장면",
+        toastGradeApplied: "{index} · Grade {g} 가격표에 적용했어요",
+        toastReset: "견적을 초기화했어요",
+        toastPickLens: "먼저 렌즈를 선택해 주세요",
+        toastSentFx: "{amount}원을 환율 계산기에 넣었어요",
+        toastCalcFirst: "먼저 계산을 해 주세요",
+        toastCalcCant: "이 금액은 환율 계산기에 적용할 수 없어요",
+        toastApplied: "{text} {code} 적용했어요",
+        toastDiv0: "0으로는 나눌 수 없어요",
+        toastCheckExpr: "계산식을 확인해 주세요",
+        toastHistCleared: "계산 이력을 지웠어요",
+        toastHistLoaded: "계산 결과를 불러왔어요",
+        toastRates: "최신 환율을 불러왔어요",
+        toastNet: "네트워크 연결을 확인해 주세요",
+        rateUpdated: "기준: {date}", ratesSaved: "저장된 환율",
+        quickKRW: ["+1만", "+5만", "+10만", "+100만"],
+        quickUnit: ["+10", "+50", "+100", "+500"]
+      },
+      en: {
+        refresh: "Refresh", tabAria: "Choose a tab",
+        tabFx: "💱 FX Converter", tabCalc: "🧮 Calculator", tabLens: "👓 Lens Quote",
+        titleFx: "💱 Live FX Converter", titleCalc: "🧮 Calculator", titleLens: "👓 Lens Quote",
+        docFx: "Live FX converter — Kkabi Calculator", docCalc: "Calculator — Kkabi Calculator", docLens: "Progressive lens quote — Kkabi Calculator",
+        subCalc: "Arithmetic · parentheses · % · linked to FX rates",
+        subLens: "Progressive lenses · options · frame & quote",
+        loadingRates: "Loading live rates...",
+        fromAmount: "You send", toAmount: "They receive", clear: "Clear", swap: "Swap currencies",
+        feeToggle: "⚙️ Include exchange & card fees",
+        feeBase: "Base rate (0%)", fee90: "Preferential 90% (+0.18%)", fee80: "Preferential 80% (+0.35%)", feeCard: "Overseas card (+1.2%)", feeNormal: "Standard exchange (+1.75%)",
+        feeNote0: "Calculating at the base rate with no fee.",
+        feeNoteX: "Calculating with a +{pct}% fee on the base rate.",
+        feeBadge: "Fee +{pct}%",
+        searchPh: "Search currency (e.g. yen, IDR)",
+        majorCurrencies: "🌍 Major currencies at a glance",
+        calcApplyLabel: "Send this result to the FX converter",
+        applyCurrencyAria: "Currency to apply",
+        applyFrom: "➡️ Apply as amount sent", applyTo: "Apply as amount received",
+        recentCalc: "🕘 Recent calculations", clearAll: "Clear all",
+        calcTip: "Send a result straight to the FX converter with the buttons above.<br />Keyboard: digits · + − × ÷ · Enter(=) · Backspace · Esc",
+        histEmpty: "No calculations yet.<br />Press = and they'll stack up here.",
+        ariaAc: "Clear all", ariaBack: "Delete one character", ariaPct: "Percent", ariaDiv: "Divide",
+        ariaMul: "Multiply", ariaSub: "Subtract", ariaAdd: "Add", ariaParen: "Parentheses", ariaDot: "Decimal point", ariaEq: "Equals",
+        priceTitle: "💲 Progressive Lens Price List", reset: "Reset",
+        priceHint: "Tap a price cell to select it · Prices in KRW",
+        brandAria: "Choose a brand", brandEssilorSub: "Standard progressive", brandHoyaSub: "Clear · Photochromic",
+        brandHanmiName: "Hanmi", brandHanmiSub: "Clear · Photochromic", brandHanmi: "Hanmi", brandHanmiTran: "Hanmi TRAN",
+        hoyaClear: "HOYA (Clear)", hoyaTran: "HOYA TRAN (Photochromic)",
+        hanmiClear: "Hanmi (Clear)", hanmiTran: "Hanmi TRAN (Photochromic)",
+        thIndex: "Index",
+        optTitle: "➕ Options", optExtra: "extra cost",
+        optTransitionsSub: "Photochromic · <b>+200,000 KRW</b>", optColorSub: "Tint · <b>+30,000 KRW</b>",
+        optUpgradeSub: "Upgrade to Transition · <b>+40,000 KRW</b>",
+        frameTitle: "🕶️ Frame / Extra", frameOpt: "optional · 0 KRW", frameAria: "Frame or extra amount", won: "KRW",
+        quoteLabel: "Estimated total", pickPrompt: "Pick an index and a grade in the price table",
+        fxPreviewLabel: "Converted at today's rate", applyToFx: "➡️ Apply to FX converter",
+        viewerTitle: "👓 Real-scene vision comparison", expand: "⛶ Fullscreen",
+        viewerNote: "Change the grade and the <b>hourglass-shaped clear field</b> — wide distance at the top, a narrow waist in the middle, near vision at the bottom — eases wider as the peripheral blur fades. You can swipe the photo left or right too.",
+        sceneAria: "Choose a scene", sceneDaily: "🏙️ Daily · Smartphone", sceneDrive: "🚗 Driving · Outdoor",
+        zoneFar: "Far", zoneMid: "Mid", zoneNear: "Near",
+        clearField: "Clear field width", peripheral: "Peripheral distortion", distSub: "G1 high → G7 minimal",
+        gradeAria: "Progressive lens grade",
+        altDaily: "Daily scene — city view through the window, monitor at mid range, smartphone held near",
+        altDrive: "Driving scene — highway signs far away, navigation screen at mid range, dashboard close up",
+        prevGrade: "◀ Previous grade", nextGrade: "Next grade ▶",
+        compareSummary: "Compare all 7 grades", compareHead: "D·I·N·Distortion",
+        modalAria: "Enlarged vision viewer", modalTitle: "👓 Real-scene vision ·", close: "✕ Close",
+        distHigh: "High", distMid: "Moderate", distLow: "Low", distVeryLow: "Very low", distMin: "Minimal",
+        stageCaption: "Grade {g} · Standard progressive",
+        zoneChipsAria: "Far, mid and near ranges",
+        applyGrade: "Apply Grade {g} to the price table",
+        applyGradeNone: "Grades 1–3 are reference only · not priced",
+        applyGradeNoneHanmi: "Grades 1–2 are reference only · not priced",
+        applyGradeTip: "Tap and this grade gets selected in the price table above.",
+        applyGradeTipNone: "Grades 1–3 are reference grades that aren't in the price table.",
+        applyGradeTipNoneHanmi: "Grades 1–2 are reference grades that aren't in the price table.",
+        currentGrade: "Current grade", pros: "Pros", cons: "Cons",
+        priceRef: "Only Grades 4–7 are priced (reference grade)",
+        priceRefHanmi: "Only Grades 3–7 are priced (reference grade)",
+        fxEmpty: "Pick a lens and we'll convert the total into major currencies.",
+        fxNote: "Base: 1 USD = {rate} KRW (base rate)",
+        bdTransitions: "Transitions (photochromic)", bdColor: "Color (tint)", bdUpgrade: "Upgrade Transition (photochromic)",
+        bdFrame: "Frame / extra",
+        sumUpgrade: "UPGRADE TRANSITION {amount} KRW", sumFrame: "Frame {amount} KRW",
+        toastGrade: "Grade {g} · clear field {w}%",
+        toastSceneDaily: "🏙️ Daily · smartphone scene", toastSceneDrive: "🚗 Driving · outdoor scene",
+        toastGradeApplied: "{index} · Grade {g} applied to the price table",
+        toastReset: "Quote reset",
+        toastPickLens: "Pick a lens first",
+        toastSentFx: "Sent {amount} KRW to the FX converter",
+        toastCalcFirst: "Do a calculation first",
+        toastCalcCant: "This amount can't be applied to the FX converter",
+        toastApplied: "Applied {text} {code}",
+        toastDiv0: "Can't divide by zero",
+        toastCheckExpr: "Please check the expression",
+        toastHistCleared: "Calculation history cleared",
+        toastHistLoaded: "Result loaded",
+        toastRates: "Live rates updated",
+        toastNet: "Check your network connection",
+        rateUpdated: "Updated: {date}", ratesSaved: "Saved rates",
+        quickKRW: ["+10K", "+50K", "+100K", "+1M"],
+        quickUnit: ["+10", "+50", "+100", "+500"]
+      }
+    };
+
+    let lang = (() => {
+      try {
+        const q = new URLSearchParams(location.search).get("lang");
+        if (q === "en" || q === "ko") return q;
+        const s = localStorage.getItem("lens_lang");
+        if (s === "en" || s === "ko") return s;
+      } catch (e) {}
+      return "ko";
+    })();
+
+    function t(key, vars) {
+      const pack = I18N[lang] || I18N.ko;
+      let s = pack[key];
+      if (s == null) s = I18N.ko[key];
+      if (s == null) return key;
+      if (typeof s !== "string") return s;
+      if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] != null ? vars[k] : m));
+      return s;
+    }
+    function isEn() { return lang === "en"; }
+    function fmtN(num, opt) { return Number(num).toLocaleString(isEn() ? "en-US" : "ko-KR", opt); }
+    function curName(code) {
+      const m = CURRENCY_META[code];
+      if (!m) return code;
+      return isEn() && m.en ? m.en : m.name;
+    }
+
     const CURRENCY_META = {
-      KRW: { name: "대한민국 원", flag: "🇰🇷", unit100: false },
-      USD: { name: "미국 달러", flag: "🇺🇸", unit100: false },
-      JPY: { name: "일본 엔", flag: "🇯🇵", unit100: true },
-      EUR: { name: "유럽 유로", flag: "🇪🇺", unit100: false },
-      CNY: { name: "중국 위안", flag: "🇨🇳", unit100: false },
-      IDR: { name: "인도네시아 루피아", flag: "🇮🇩", unit100: true },
-      INR: { name: "인도 루피", flag: "🇮🇳", unit100: false },
-      TWD: { name: "대만 달러", flag: "🇹🇼", unit100: false },
-      VND: { name: "베트남 동", flag: "🇻🇳", unit100: true },
-      THB: { name: "태국 바트", flag: "🇹🇭", unit100: false },
-      GBP: { name: "영국 파운드", flag: "🇬🇧", unit100: false },
-      HKD: { name: "홍콩 달러", flag: "🇭🇰", unit100: false },
-      SGD: { name: "싱가포르 달러", flag: "🇸🇬", unit100: false },
-      AUD: { name: "호주 달러", flag: "🇦🇺", unit100: false },
-      CAD: { name: "캐나다 달러", flag: "🇨🇦", unit100: false },
-      CHF: { name: "스위스 프랑", flag: "🇨🇭", unit100: false },
-      PHP: { name: "필리핀 페소", flag: "🇵🇭", unit100: false },
-      MYR: { name: "말레이시아 링깃", flag: "🇲🇾", unit100: false },
-      NZD: { name: "뉴질랜드 달러", flag: "🇳🇿", unit100: false },
-      TRY: { name: "튀르키예 리라", flag: "🇹🇷", unit100: false },
-      MXN: { name: "멕시코 페소", flag: "🇲🇽", unit100: false },
-      BRL: { name: "브라질 헤알", flag: "🇧🇷", unit100: false }
+      KRW: { name: "대한민국 원", en: "South Korean won", flag: "🇰🇷", unit100: false },
+      USD: { name: "미국 달러", en: "US dollar", flag: "🇺🇸", unit100: false },
+      JPY: { name: "일본 엔", en: "Japanese yen", flag: "🇯🇵", unit100: true },
+      EUR: { name: "유럽 유로", en: "Euro", flag: "🇪🇺", unit100: false },
+      CNY: { name: "중국 위안", en: "Chinese yuan", flag: "🇨🇳", unit100: false },
+      IDR: { name: "인도네시아 루피아", en: "Indonesian rupiah", flag: "🇮🇩", unit100: true },
+      INR: { name: "인도 루피", en: "Indian rupee", flag: "🇮🇳", unit100: false },
+      TWD: { name: "대만 달러", en: "New Taiwan dollar", flag: "🇹🇼", unit100: false },
+      VND: { name: "베트남 동", en: "Vietnamese dong", flag: "🇻🇳", unit100: true },
+      THB: { name: "태국 바트", en: "Thai baht", flag: "🇹🇭", unit100: false },
+      GBP: { name: "영국 파운드", en: "British pound", flag: "🇬🇧", unit100: false },
+      HKD: { name: "홍콩 달러", en: "Hong Kong dollar", flag: "🇭🇰", unit100: false },
+      SGD: { name: "싱가포르 달러", en: "Singapore dollar", flag: "🇸🇬", unit100: false },
+      AUD: { name: "호주 달러", en: "Australian dollar", flag: "🇦🇺", unit100: false },
+      CAD: { name: "캐나다 달러", en: "Canadian dollar", flag: "🇨🇦", unit100: false },
+      CHF: { name: "스위스 프랑", en: "Swiss franc", flag: "🇨🇭", unit100: false },
+      PHP: { name: "필리핀 페소", en: "Philippine peso", flag: "🇵🇭", unit100: false },
+      MYR: { name: "말레이시아 링깃", en: "Malaysian ringgit", flag: "🇲🇾", unit100: false },
+      NZD: { name: "뉴질랜드 달러", en: "New Zealand dollar", flag: "🇳🇿", unit100: false },
+      TRY: { name: "튀르키예 리라", en: "Turkish lira", flag: "🇹🇷", unit100: false },
+      MXN: { name: "멕시코 페소", en: "Mexican peso", flag: "🇲🇽", unit100: false },
+      BRL: { name: "브라질 헤알", en: "Brazilian real", flag: "🇧🇷", unit100: false }
     };
     const PRIORITY_ORDER = ["KRW", "USD", "JPY", "EUR", "CNY", "IDR", "INR", "TWD", "VND", "THB", "GBP", "HKD", "SGD", "AUD", "CAD", "CHF", "PHP", "MYR"];
 
@@ -1194,11 +1418,17 @@
       if (!Number.isFinite(num)) return "";
       const zeroDec = ["KRW", "JPY", "VND", "IDR"].includes(code);
       const decimals = zeroDec ? (num > 0 && num < 10 ? 2 : 0) : 2;
-      return num.toLocaleString("ko-KR", { minimumFractionDigits: 0, maximumFractionDigits: decimals });
+      return num.toLocaleString(isEn() ? "en-US" : "ko-KR", { minimumFractionDigits: 0, maximumFractionDigits: decimals });
     }
     function formatKoreanUnit(num, code) {
       if (!num || num <= 0) return "";
-      const unitLabel = code === "KRW" ? "원" : code;
+      const unitLabel = code === "KRW" ? t("won") : code;
+      if (isEn()) {
+        /* 영어 모드에서는 K/M 축약으로 표기 (예: ≈ 1.4M KRW) */
+        if (num < 1000) return "";
+        const short = num.toLocaleString("en-US", { notation: "compact", maximumFractionDigits: 1 });
+        return `≈ ${short} ${unitLabel}`;
+      }
       if (num >= 100000000) {
         const eok = Math.floor(num / 100000000);
         const man = Math.floor((num % 100000000) / 10000);
@@ -1220,7 +1450,7 @@
       const codes = getSortedCodes();
       const build = (sel) => codes.map(c => {
         const m = getMeta(c);
-        return `<option value="${c}" ${c === sel ? "selected" : ""}>${m.flag} ${c} · ${m.name}</option>`;
+        return `<option value="${c}" ${c === sel ? "selected" : ""}>${m.flag} ${c} · ${curName(c)}</option>`;
       }).join("");
       fromSelect.innerHTML = build(fromCur);
       toSelect.innerHTML = build(toCur);
@@ -1228,9 +1458,9 @@
     }
     function renderQuickChips() {
       const big = ["KRW", "JPY", "VND", "IDR"].includes(fromCur);
-      const steps = big
-        ? [{ label: "+1만", val: 10000 }, { label: "+5만", val: 50000 }, { label: "+10만", val: 100000 }, { label: "+100만", val: 1000000 }]
-        : [{ label: "+10", val: 10 }, { label: "+50", val: 50 }, { label: "+100", val: 100 }, { label: "+500", val: 500 }];
+      const labels = big ? t("quickKRW") : t("quickUnit");
+      const values = big ? [10000, 50000, 100000, 1000000] : [10, 50, 100, 500];
+      const steps = values.map((val, i) => ({ label: labels[i], val }));
       quickChips.innerHTML = steps.map(s => `<button class="chip-btn" data-add="${s.val}" type="button">${s.label}</button>`).join("");
     }
     function getUnitRate(from, to) {
@@ -1243,7 +1473,7 @@
         ratePill.textContent = `100 ${fromCur} = ${formatNum(raw * 100, toCur)} ${toCur}`;
       } else {
         const dp = raw < 1 ? 4 : 2;
-        ratePill.textContent = `1 ${fromCur} = ${raw.toLocaleString("ko-KR", { maximumFractionDigits: dp })} ${toCur}`;
+        ratePill.textContent = `1 ${fromCur} = ${raw.toLocaleString(isEn() ? "en-US" : "ko-KR", { maximumFractionDigits: dp })} ${toCur}`;
       }
     }
     function updateFeeUI() {
@@ -1251,10 +1481,10 @@
         btn.classList.toggle("active", Math.abs(parseFloat(btn.dataset.pct) - feePct) < 0.001);
       });
       if (feePct > 0) {
-        feeNote.textContent = `기준 환율에 +${feePct}% 수수료를 반영해 계산 중입니다.`;
-        feeAppliedBadge.textContent = `수수료 +${feePct}% 적용`;
+        feeNote.textContent = t("feeNoteX", { pct: feePct });
+        feeAppliedBadge.textContent = t("feeBadge", { pct: feePct });
       } else {
-        feeNote.textContent = "현재 매매기준율(수수료 0%)로 계산 중입니다.";
+        feeNote.textContent = t("feeNote0");
         feeAppliedBadge.textContent = "";
       }
     }
@@ -1283,7 +1513,7 @@
       if (!raw) return;
       const cleaned = raw.replace(/,/g, "").replace(/[^\d.]/g, "");
       const parts = cleaned.split(".");
-      const intPart = parts[0] ? Number(parts[0]).toLocaleString("ko-KR") : "0";
+      const intPart = parts[0] ? Number(parts[0]).toLocaleString(isEn() ? "en-US" : "ko-KR") : "0";
       el.value = parts.length > 1 ? `${intPart}.${parts[1].slice(0, 4)}` : intPart;
     }
     function renderMultiList() {
@@ -1295,7 +1525,7 @@
       const filtered = allCodes.filter(c => {
         if (!q) return favSet.has(c) || PRIORITY_ORDER.slice(0, 13).includes(c);
         const m = getMeta(c);
-        return c.toLowerCase().includes(q) || m.name.toLowerCase().includes(q);
+        return c.toLowerCase().includes(q) || m.name.toLowerCase().includes(q) || (m.en || "").toLowerCase().includes(q);
       });
       filtered.sort((a, b) => (favSet.has(a) ? 0 : 1) - (favSet.has(b) ? 0 : 1));
       multiList.innerHTML = filtered.slice(0, 24).map(code => {
@@ -1310,7 +1540,7 @@
             <div class="multi-left">
               <button class="fav-btn ${favSet.has(code) ? "on" : ""}" data-fav="${code}" type="button">★</button>
               <span class="flag">${m.flag}</span>
-              <div class="cur-meta"><div class="cur-code">${code}</div><div class="cur-name">${m.name}</div></div>
+              <div class="cur-meta"><div class="cur-code">${code}</div><div class="cur-name">${curName(code)}</div></div>
             </div>
             <div class="multi-right">
               <div class="multi-val">${baseAmount ? formatNum(converted, code) : "0"} ${code}</div>
@@ -1320,9 +1550,22 @@
         `;
       }).join("");
     }
-    function applyData(ratesMap, updatedLabel) {
+    let rateTs = null;
+    let rateSource = null; /* null = 로딩 중, "cache" = 저장된 환율, "live" = 방금 받은 환율 */
+    function rateLabel(ts) {
+      if (!ts) return t("ratesSaved");
+      const date = new Date(ts).toLocaleString(isEn() ? "en-US" : "ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+      return t("rateUpdated", { date });
+    }
+    function updateRateLabel() {
+      if (rateTs) { updatedAtEl.textContent = rateLabel(rateTs); return; }
+      updatedAtEl.textContent = rateSource ? t("ratesSaved") : t("loadingRates");
+    }
+    function applyData(ratesMap, ts, source) {
       rates = ratesMap;
-      updatedAtEl.textContent = updatedLabel;
+      rateTs = ts || null;
+      rateSource = source === undefined ? "live" : source;
+      updateRateLabel();
       populateSelects();
       renderQuickChips();
       updateFeeUI();
@@ -1336,13 +1579,12 @@
         const data = await res.json();
         if (data && data.result === "success" && data.rates) {
           const ts = data.time_last_update_unix ? new Date(data.time_last_update_unix * 1000) : new Date();
-          const label = "기준: " + ts.toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
-          try { localStorage.setItem("fx_rates_cache", JSON.stringify({ rates: data.rates, label, at: Date.now() })); } catch (e) {}
-          applyData(data.rates, label);
-          if (showMsg) showToast("최신 환율을 불러왔어요");
+          try { localStorage.setItem("fx_rates_cache", JSON.stringify({ rates: data.rates, ts: ts.getTime(), at: Date.now() })); } catch (e) {}
+          applyData(data.rates, ts.getTime(), "live");
+          if (showMsg) showToast(t("toastRates"));
         }
       } catch (e) {
-        if (showMsg) showToast("네트워크 연결을 확인해 주세요");
+        if (showMsg) showToast(t("toastNet"));
       } finally {
         refreshBtn.classList.remove("loading");
       }
@@ -1378,7 +1620,7 @@
       const btn = e.target.closest("[data-add]");
       if (!btn) return;
       const next = parseNum(fromInput.value) + parseFloat(btn.dataset.add);
-      lastEdited = "from"; fromInput.value = next.toLocaleString("ko-KR");
+      lastEdited = "from"; fromInput.value = fmtN(next);
       localStorage.setItem("fx_amount", fromInput.value); recalculate();
     });
     feeToggle.addEventListener("click", () => {
@@ -1457,9 +1699,9 @@
     }
 
     const TAB_META = {
-      fx: { title: "💱 실시간 환율 계산기", doc: "실시간 환율 계산기 — 까비 계산기" },
-      calc: { title: "🧮 일반 계산기", doc: "일반 계산기 — 까비 계산기" },
-      lens: { title: "👓 렌즈 견적", doc: "누진 렌즈 견적 — 까비 계산기" }
+      fx: { title: "titleFx", doc: "docFx" },
+      calc: { title: "titleCalc", doc: "docCalc" },
+      lens: { title: "titleLens", doc: "docLens" }
     };
 
     function switchTab(tab) {
@@ -1476,8 +1718,8 @@
       panelFx.hidden = !isFx;
       panelCalc.hidden = !isCalc;
       panelLens.hidden = !isLens;
-      pageTitleEl.textContent = TAB_META[currentTab].title;
-      document.title = TAB_META[currentTab].doc;
+      pageTitleEl.textContent = t(TAB_META[currentTab].title);
+      document.title = t(TAB_META[currentTab].doc);
       updatedAtEl.hidden = !isFx;
       calcSubtitleEl.hidden = !isCalc;
       lensSubtitleEl.hidden = !isLens;
@@ -1492,7 +1734,7 @@
     function formatExprDisplay(raw) {
       return String(raw).replace(/\d+(?:\.\d*)?/g, (m) => {
         const parts = m.split(".");
-        const intPart = parts[0] ? Number(parts[0]).toLocaleString("ko-KR") : "0";
+        const intPart = parts[0] ? Number(parts[0]).toLocaleString(isEn() ? "en-US" : "ko-KR") : "0";
         return parts.length > 1 ? intPart + "." + parts[1] : intPart;
       });
     }
@@ -1504,7 +1746,7 @@
       if (abs !== 0 && (abs < 1e-6 || abs >= 1e15)) {
         return rounded.toExponential(4).replace(/\.?0+e/, "e");
       }
-      return rounded.toLocaleString("ko-KR", { maximumFractionDigits: 8 });
+      return rounded.toLocaleString(isEn() ? "en-US" : "ko-KR", { maximumFractionDigits: 8 });
     }
 
     function plainNumber(num) {
@@ -1653,7 +1895,7 @@
     function renderCalcHistory() {
       if (!calcHistoryEl) return;
       if (!calcHistory.length) {
-        calcHistoryEl.innerHTML = '<div class="hist-empty">아직 계산 이력이 없어요.<br>= 를 누르면 여기에 쌓여요.</div>';
+        calcHistoryEl.innerHTML = '<div class="hist-empty">' + t("histEmpty") + '</div>';
         return;
       }
       calcHistoryEl.innerHTML = calcHistory.map((h, i) => `
@@ -1682,11 +1924,11 @@
 
     function applyCalcToFx(target) {
       const v = currentCalcValue();
-      if (v === null) { showToast("먼저 계산을 해 주세요"); return; }
+      if (v === null) { showToast(t("toastCalcFirst")); return; }
       const plain = plainNumber(v);
-      if (plain === null) { showToast("이 금액은 환율 계산기에 적용할 수 없어요"); return; }
+      if (plain === null) { showToast(t("toastCalcCant")); return; }
       const code = (calcApplyCur && calcApplyCur.value) || "KRW";
-      const text = Number(plain).toLocaleString("ko-KR", { maximumFractionDigits: 8 });
+      const text = Number(plain).toLocaleString(isEn() ? "en-US" : "ko-KR", { maximumFractionDigits: 8 });
       if (target === "to") {
         toCur = code;
         toSelect.value = code;
@@ -1704,7 +1946,7 @@
       renderQuickChips();
       recalculate();
       switchTab("fx");
-      showToast(`${text} ${code} 적용했어요`);
+      showToast(t("toastApplied", { text, code }));
     }
 
     function calcKey(kind, val) {
@@ -1734,7 +1976,7 @@
         const target = balanceParens(trimmed);
         const res = evaluateCalc(target);
         if (!res.ok) {
-          showToast(res.err === "div0" ? "0으로는 나눌 수 없어요" : "계산식을 확인해 주세요");
+          showToast(res.err === "div0" ? t("toastDiv0") : t("toastCheckExpr"));
           return;
         }
         calcExprRaw = target;
@@ -1848,7 +2090,7 @@
       calcHistory = [];
       try { localStorage.removeItem("fx_calc_history"); } catch (e) {}
       renderCalcHistory();
-      showToast("계산 이력을 지웠어요");
+      showToast(t("toastHistCleared"));
     });
     calcHistoryEl.addEventListener("click", (e) => {
       const item = e.target.closest("[data-hist]");
@@ -1859,7 +2101,7 @@
       calcAns = h.result;
       calcJustEvaluated = true;
       renderCalc();
-      showToast("계산 결과를 불러왔어요");
+      showToast(t("toastHistLoaded"));
     });
 
     document.addEventListener("keydown", (e) => {
@@ -1934,7 +2176,7 @@
     function lensIndexesOf(sel) { return sel.brand === "hanmi" ? LENS_INDEXES_HANMI : LENS_INDEXES; }
     function lensGradesOf(sel) { return sel.brand === "hanmi" ? LENS_GRADES_HANMI : LENS_GRADES; }
     function lensBrandLabel(sel) {
-      if (sel.brand === "hanmi") return sel.hoyaType === "tran" ? "한미 TRAN" : "한미";
+      if (sel.brand === "hanmi") return sel.hoyaType === "tran" ? t("brandHanmiTran") : t("brandHanmi");
       if (sel.brand !== "hoya") return "Essilor";
       return sel.hoyaType === "tran" ? "HOYA TRAN" : "HOYA";
     }
@@ -1946,61 +2188,75 @@
         advantage: "Basic Distortion Control Tech",
         recommended: "Person looking for reasonable price",
         pros: ["가장 낮은 가격대 — 부담 없이 시작", "기본 왜곡 제어 기술 적용"],
-        cons: ["중간거리 시야 2/5 — 실내·모니터 등 중간거리가 가장 좁음", "왜곡 제어 2/5 — 주변부 왜곡이 커서 적응이 필요한 편"]
+        cons: ["중간거리 시야 2/5 — 실내·모니터 등 중간거리가 가장 좁음", "왜곡 제어 2/5 — 주변부 왜곡이 커서 적응이 필요한 편"],
+        prosEn: ["Lowest price — an easy place to start", "Basic distortion-control technology"],
+        consEn: ["Intermediate vision 2/5 — narrowest for indoor and monitor use", "Distortion control 2/5 — noticeable peripheral distortion while adapting"]
       },
       {
         grade: 2, scores: [4, 3, 4, 3],
         advantage: "Decent range of Distance View / Reasonable Price",
         recommended: "Person looking for reasonable price",
         pros: ["거리 시야 4/5 — 먼 곳이 한결 편해짐", "가격과 성능의 균형이 좋은 편"],
-        cons: ["중간거리 3/5 — 컴퓨터·실내 작업엔 다소 좁음", "왜곡 제어 3/5 — 주변부 왜곡이 남아 있음"]
+        cons: ["중간거리 3/5 — 컴퓨터·실내 작업엔 다소 좁음", "왜곡 제어 3/5 — 주변부 왜곡이 남아 있음"],
+        prosEn: ["Distance vision 4/5 — noticeably easier far away", "A good balance of price and performance"],
+        consEn: ["Intermediate 3/5 — still narrow for computer and indoor work", "Distortion control 3/5 — some peripheral distortion remains"]
       },
       {
         grade: 3, scores: [4, 4, 5, 4],
         advantage: "Wide range of Distance View",
         recommended: "Person looking for reasonable price",
         pros: ["거리 시야 4/5 · 근거리 5/5 — 일상 사용에 편안", "중간거리도 4/5로 고른 편"],
-        cons: ["Grade 4와 성능 점수는 같지만 '중간거리 확장' 기술은 없음", "왜곡 제어 4/5 — 고도수·민감한 눈엔 Grade 5가 유리"]
+        cons: ["Grade 4와 성능 점수는 같지만 '중간거리 확장' 기술은 없음", "왜곡 제어 4/5 — 고도수·민감한 눈엔 Grade 5가 유리"],
+        prosEn: ["Distance 4/5 · near 5/5 — comfortable for daily use", "Intermediate is 4/5 too, fairly even"],
+        consEn: ["Same scores as Grade 4, but without the extended-intermediate technology", "Distortion control 4/5 — high prescriptions and sensitive eyes do better with Grade 5"]
       },
       {
         grade: 4, scores: [4, 4, 5, 4],
         advantage: "Extended Intermediate View",
         recommended: "Actively Moving Eyes",
         pros: ["중간거리 시야 확장 — 매장 응대·모니터 작업에 유리", "눈을 많이 움직이며 일하는 분께 적합", "Grade 5~7보다 가격대가 낮음"],
-        cons: ["고도수·민감한 눈은 Grade 5 이상이 유리", "왜곡 제어 4/5 — Grade 5의 5/5보다 한 단계 낮음"]
+        cons: ["고도수·민감한 눈은 Grade 5 이상이 유리", "왜곡 제어 4/5 — Grade 5의 5/5보다 한 단계 낮음"],
+        prosEn: ["Extended intermediate vision — good for counters and monitor work", "Suits people whose eyes move a lot while working", "Lower price than Grades 5–7"],
+        consEn: ["High prescriptions and sensitive eyes are better with Grade 5+", "Distortion control 4/5 — one step below Grade 5's 5/5"]
       },
       {
         grade: 5, scores: [4, 4, 5, 5],
         advantage: "Minimized Distortion Wide & Soft Tech",
         recommended: "High Prescripted · Sensitive Eyes · Early Adaptation",
         pros: ["왜곡 제어 5/5 — 주변부 왜곡 최소화", "부드러운 적응 — 첫 다초점·민감한 눈에 추천", "고도수(High Prescription)에도 안정적"],
-        cons: ["양안 최적화·최대 시야 범위는 Grade 7이 더 높음", "Grade 4보다 가격이 높음"]
+        cons: ["양안 최적화·최대 시야 범위는 Grade 7이 더 높음", "Grade 4보다 가격이 높음"],
+        prosEn: ["Distortion control 5/5 — minimal peripheral distortion", "Smooth adaptation — recommended for a first progressive or sensitive eyes", "Stable even with a high prescription"],
+        consEn: ["Grade 7 goes further on binocular optimisation and maximum field", "Pricier than Grade 4"]
       },
       {
         grade: 6, scores: [4.5, 5, 4.5, 4],
         advantage: "Softer Transition with Less Distortion (For High Prescripted)",
         recommended: "OVER ADD +2.00 · Comfy Use · Failed Experience · Multi Tasker",
         pros: ["중간거리 시야 5/5 — 가장 넓은 중간 시야", "OVER ADD +2.00 이상 고도수에서도 부드러운 전환·적은 왜곡", "다초점 실패 경험·멀티태스킹 사용자에 추천"],
-        cons: ["왜곡 제어 4/5 — Grade 5·7보다 주변부 왜곡이 조금 남음", "가격대가 높은 편"]
+        cons: ["왜곡 제어 4/5 — Grade 5·7보다 주변부 왜곡이 조금 남음", "가격대가 높은 편"],
+        prosEn: ["Intermediate vision 5/5 — the widest mid-range view", "Smooth transition and low distortion even above +2.00 ADD", "Recommended after a failed progressive or for multitaskers"],
+        consEn: ["Distortion control 4/5 — slightly more peripheral distortion than Grade 5 or 7", "On the expensive side"]
       },
       {
         grade: 7, scores: [5, 5, 5, 5],
         advantage: "Harmonized Vision Control / Binocular Optimization",
         recommended: "Two Different Eyes · Widest View Range · Leisure Sport · Least Distortion · Ultimate Version",
         pros: ["전 항목 5/5 — 가장 넓고 균형 잡힌 시야", "양안 최적화 — 두 눈 도수가 다른 경우에 유리", "스포츠·레저, 최소 왜곡이 필요한 최고급형"],
-        cons: ["가격대가 가장 높음"]
+        cons: ["가격대가 가장 높음"],
+        prosEn: ["5/5 across the board — the widest, most balanced field", "Binocular optimisation — helps when the two eyes differ", "Sport and leisure, and the least distortion: the top tier"],
+        consEn: ["The highest price"]
       }
     ];
 
     /* 등급별 시야 시뮬레이션 값 — width: 선명 구간 폭(%), blur: 주변부 흐림(cqw), tint: 주변부 흐림 밀도(어둡기) */
     const LENS_VIEW = {
-      1: { width: 19, blur: 3.2, tint: 0.64, distortion: "높음", note: "선명한 구간이 좁아 먼 곳·가까운 곳을 볼 때 고개를 크게 움직여야 해요." },
-      2: { width: 26, blur: 2.75, tint: 0.55, distortion: "높음", note: "먼 곳은 편해지지만 가운데 선명 구간은 아직 좁은 편이에요." },
-      3: { width: 34, blur: 2.3, tint: 0.46, distortion: "보통", note: "일상 사용은 충분하지만 중간거리 확장 기술은 없어요." },
-      4: { width: 44, blur: 1.75, tint: 0.36, distortion: "보통", note: "매장 응대·모니터 보기 같은 중간거리가 넓어져요." },
-      5: { width: 56, blur: 1.3, tint: 0.27, distortion: "낮음", note: "왜곡이 크게 줄어 첫 누진·민감한 눈도 편해요." },
-      6: { width: 70, blur: 0.85, tint: 0.17, distortion: "매우 낮음", note: "고도수에서도 양옆이 덜 흐리고 중간거리가 가장 넓어요." },
-      7: { width: 84, blur: 0.4, tint: 0.08, distortion: "최소", note: "어느 거리든 고개를 거의 움직이지 않아도 또렷해요." }
+      1: { width: 19, blur: 3.2, tint: 0.64, dist: "distHigh", note: "선명한 구간이 좁아 먼 곳·가까운 곳을 볼 때 고개를 크게 움직여야 해요.", noteEn: "The clear zone is narrow, so you turn your head a lot to look far and near." },
+      2: { width: 26, blur: 2.75, tint: 0.55, dist: "distHigh", note: "먼 곳은 편해지지만 가운데 선명 구간은 아직 좁은 편이에요.", noteEn: "Distance is easier, but the clear zone in the middle is still fairly narrow." },
+      3: { width: 34, blur: 2.3, tint: 0.46, dist: "distMid", note: "일상 사용은 충분하지만 중간거리 확장 기술은 없어요.", noteEn: "Enough for daily use, but there is no extended-intermediate technology." },
+      4: { width: 44, blur: 1.75, tint: 0.36, dist: "distMid", note: "매장 응대·모니터 보기 같은 중간거리가 넓어져요.", noteEn: "The intermediate range widens — counters, monitors and the like." },
+      5: { width: 56, blur: 1.3, tint: 0.27, dist: "distLow", note: "왜곡이 크게 줄어 첫 누진·민감한 눈도 편해요.", noteEn: "Distortion drops sharply, so a first progressive or sensitive eyes feel comfortable." },
+      6: { width: 70, blur: 0.85, tint: 0.17, dist: "distVeryLow", note: "고도수에서도 양옆이 덜 흐리고 중간거리가 가장 넓어요.", noteEn: "Even at a high prescription the sides blur less, and the mid-range is widest." },
+      7: { width: 84, blur: 0.4, tint: 0.08, dist: "distMin", note: "어느 거리든 고개를 거의 움직이지 않아도 또렷해요.", noteEn: "Any distance stays sharp with almost no head movement." }
     };
 
     /* 등급별 모래시계(열쇠구멍) 시야 — 안경알 가로 대비 %.
@@ -2162,7 +2418,7 @@
 
     let lensTableKey = "";
     function buildLensTable(force) {
-      const key = lensSel.brand + "·" + lensSel.hoyaType;
+      const key = lensSel.brand + "·" + lensSel.hoyaType + "·" + lang;
       if (!force && key === lensTableKey) return;
       lensTableKey = key;
       const table = lensPriceTableOf(lensSel);
@@ -2173,7 +2429,7 @@
       lensPriceBody.innerHTML = indexes.map(idx => `
         <tr>
           <th class="row-head">${idx}</th>
-          ${grades.map(g => `<td><button class="price-cell" type="button" data-index="${idx}" data-grade="${g}" aria-pressed="false">${table[idx][g].toLocaleString("ko-KR")}</button></td>`).join("")}
+          ${grades.map(g => `<td><button class="price-cell" type="button" data-index="${idx}" data-grade="${g}" aria-pressed="false">${table[idx][g].toLocaleString(isEn() ? "en-US" : "ko-KR")}</button></td>`).join("")}
         </tr>
       `).join("");
     }
@@ -2227,13 +2483,13 @@
       const v = LENS_VIEW[g];
       /* 안경알 안 주변부 흐림: 등급별 모래시계(열쇠구멍) 마스크로 원경·근경은 넓게, 누진대는 좁게 남긴다. */
       renderHourglass(g, !(options && options.instant));
-      if (lensBadgeEl) lensBadgeEl.innerHTML = `Grade ${g} · 일반 누진 다초점`;
+      if (lensBadgeEl) lensBadgeEl.innerHTML = t("stageCaption", { g });
       renderScene();
 
       rangeWidthValEl.textContent = `${v.width}%`;
       rangeWidthSubEl.textContent = `G1 ${LENS_VIEW[1].width}% → G7 ${LENS_VIEW[7].width}%`;
-      rangeDistortValEl.textContent = v.distortion;
-      rangeNoteEl.textContent = v.note;
+      rangeDistortValEl.textContent = t(v.dist);
+      rangeNoteEl.textContent = isEn() && v.noteEn ? v.noteEn : v.note;
       viewerGradeBadgeEl.textContent = `Grade ${g}`;
       modalGradeLabel.textContent = `Grade ${g}`;
 
@@ -2253,11 +2509,11 @@
       const canApply = lensGradesOf(lensSel).includes("GRADE" + g);
       gradeApplyBtn.disabled = !canApply;
       gradeApplyBtn.textContent = canApply
-        ? `이 등급(Grade ${g}) 가격표에 적용`
-        : (lensSel.brand === "hanmi" ? "Grade 1~2는 참고용 · 가격표 없음" : "Grade 1~3은 참고용 · 가격표 없음");
+        ? t("applyGrade", { g })
+        : t(lensSel.brand === "hanmi" ? "applyGradeNoneHanmi" : "applyGradeNone");
       gradeApplyTip.textContent = canApply
-        ? "누르면 위 가격표에서 이 등급이 바로 선택돼요."
-        : (lensSel.brand === "hanmi" ? "Grade 1~2는 가격표에 없는 참고 등급이에요." : "Grade 1~3은 가격표에 없는 참고 등급이에요.");
+        ? t("applyGradeTip")
+        : t(lensSel.brand === "hanmi" ? "applyGradeTipNoneHanmi" : "applyGradeTipNone");
 
       gradeCompareEl.querySelectorAll(".cmp-row[data-grade]").forEach(row => {
         row.classList.toggle("on", Number(row.dataset.grade) === g);
@@ -2271,12 +2527,14 @@
       const code = "GRADE" + item.grade;
       const table = lensPriceTableOf(lensSel);
       const priceRow = lensGradesOf(lensSel).includes(code)
-        ? `<div class="grade-price"><span class="gp-brand">${lensBrandLabel(lensSel)}</span>${lensIndexesOf(lensSel).map(idx => `<span>${idx} <b>${table[idx][code].toLocaleString("ko-KR")}원</b></span>`).join("")}</div>`
-        : `<div class="grade-price ref">${lensSel.brand === "hanmi" ? "가격표에는 Grade 3~7만 있어요 (참고용 등급)" : "가격표에는 Grade 4~7만 있어요 (참고용 등급)"}</div>`;
+        ? `<div class="grade-price"><span class="gp-brand">${lensBrandLabel(lensSel)}</span>${lensIndexesOf(lensSel).map(idx => `<span>${idx} <b>${table[idx][code].toLocaleString(isEn() ? "en-US" : "ko-KR")}${isEn() ? " " : ""}${t("won")}</b></span>`).join("")}</div>`
+        : `<div class="grade-price ref">${t(lensSel.brand === "hanmi" ? "priceRefHanmi" : "priceRef")}</div>`;
+      const pros = isEn() && item.prosEn ? item.prosEn : item.pros;
+      const cons = isEn() && item.consEn ? item.consEn : item.cons;
       gradeDetailEl.innerHTML = `<div class="grade-card current">
         <div class="grade-head">
           <span class="grade-name">Grade ${item.grade}</span>
-          <span class="grade-tag">현재 등급</span>
+          <span class="grade-tag">${t("currentGrade")}</span>
         </div>
         <div class="scores">
           ${lensScoreRow("Distance", item.scores[0])}
@@ -2288,18 +2546,18 @@
         <div class="grade-line"><span class="k">Recommended Patient</span>${escapeHtml(item.recommended)}</div>
         ${priceRow}
         <div class="pros-block">
-          <div class="pros-title pro">장점</div>
-          <ul class="pros pro">${item.pros.map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
+          <div class="pros-title pro">${t("pros")}</div>
+          <ul class="pros pro">${pros.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
         </div>
         <div class="pros-block">
-          <div class="pros-title con">아쉬운 점</div>
-          <ul class="pros con">${item.cons.map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
+          <div class="pros-title con">${t("cons")}</div>
+          <ul class="pros con">${cons.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
         </div>
       </div>`;
     }
 
     function buildLensCompare() {
-      gradeCompareEl.innerHTML = `<div class="cmp-row cmp-head"><span>G</span><span>D·I·N·왜곡</span><span>Advantage</span></div>` +
+      gradeCompareEl.innerHTML = `<div class="cmp-row cmp-head"><span>G</span><span>${t("compareHead")}</span><span>Advantage</span></div>` +
         LENS_CATALOG.map(item => `<button class="cmp-row" type="button" data-grade="${item.grade}">
           <span class="cmp-g">G${item.grade}</span>
           <span class="cmp-scores">${item.scores.map(s => `<i>${Number.isInteger(s) ? s : s.toFixed(1)}</i>`).join("")}</span>
@@ -2309,7 +2567,7 @@
 
     function renderLensFx(total) {
       if (!total || !rates.KRW) {
-        lensFxPreviewEl.innerHTML = '<span class="fx-empty">렌즈를 선택하면 주요 외화로 환산해 드려요.</span>';
+        lensFxPreviewEl.innerHTML = '<span class="fx-empty">' + t("fxEmpty") + '</span>';
         lensFxNoteEl.textContent = "";
         return;
       }
@@ -2318,7 +2576,7 @@
         const m = getMeta(c);
         return `<span class="fx-chip">${m.flag} <b>${formatNum(usdAmount * rates[c], c)}</b> ${c}</span>`;
       }).join("");
-      lensFxNoteEl.textContent = `기준: 1 USD = ${formatNum(rates.KRW, "KRW")} KRW (매매기준율)`;
+      lensFxNoteEl.textContent = t("fxNote", { rate: formatNum(rates.KRW, "KRW") });
     }
 
     function renderLens() {
@@ -2349,7 +2607,7 @@
         btn.classList.toggle("on", on);
         btn.setAttribute("aria-pressed", on ? "true" : "false");
       });
-      const extraText = lensSel.extra > 0 ? lensSel.extra.toLocaleString("ko-KR") : "";
+      const extraText = lensSel.extra > 0 ? fmtN(lensSel.extra) : "";
       if (document.activeElement !== lensExtraInput && lensExtraInput.value !== extraText) {
         lensExtraInput.value = extraText;
       }
@@ -2361,25 +2619,25 @@
       const parts = [];
       if (lensSel.grade) parts.push(`${lensBrandLabel(lensSel)} ${lensSel.index} · ${lensGradeLabel()}`);
       if (lensSel.brand === "hoya") {
-        if (lensSel.upgrade) parts.push(`UPGRADE TRANSITION ${LENS_OPTIONS.upgrade.price.toLocaleString("ko-KR")}원`);
+        if (lensSel.upgrade) parts.push(t("sumUpgrade", { amount: fmtN(LENS_OPTIONS.upgrade.price) }));
       } else if (lensSel.brand === "essilor") {
         if (lensSel.transitions) parts.push("Transitions");
       }
       if (lensSel.color) parts.push("Color");
-      if (lensSel.extra > 0) parts.push(`안경테 ${lensSel.extra.toLocaleString("ko-KR")}원`);
-      lensSummaryEl.textContent = parts.length ? parts.join(" + ") : "가격표에서 굴절률과 GRADE를 선택하세요";
-      lensTotalEl.innerHTML = `${total.toLocaleString("ko-KR")}<span>원</span>`;
+      if (lensSel.extra > 0) parts.push(t("sumFrame", { amount: fmtN(lensSel.extra) }));
+      lensSummaryEl.textContent = parts.length ? parts.join(" + ") : t("pickPrompt");
+      lensTotalEl.innerHTML = `${fmtN(total)}${isEn() ? " " : ""}<span>${t("won")}</span>`;
 
       const rows = [];
       if (base) rows.push([`${lensBrandLabel(lensSel)} ${lensSel.index} · ${lensGradeLabel()}`, base]);
       if (lensSel.brand === "hoya") {
-        if (lensSel.upgrade) rows.push(["UPGRADE TRANSITION (변색 업그레이드)", LENS_OPTIONS.upgrade.price]);
+        if (lensSel.upgrade) rows.push([t("bdUpgrade"), LENS_OPTIONS.upgrade.price]);
       } else if (lensSel.brand === "essilor") {
-        if (lensSel.transitions) rows.push(["Transitions (변색)", LENS_OPTIONS.transitions.price]);
+        if (lensSel.transitions) rows.push([t("bdTransitions"), LENS_OPTIONS.transitions.price]);
       }
-      if (lensSel.color) rows.push(["Color (컬러)", LENS_OPTIONS.color.price]);
-      if (lensSel.extra > 0) rows.push(["안경테 / 추가 금액", lensSel.extra]);
-      lensBreakdownEl.innerHTML = rows.map(([k, v]) => `<div class="bd-row"><span>${escapeHtml(k)}</span><b>${v.toLocaleString("ko-KR")}원</b></div>`).join("");
+      if (lensSel.color) rows.push([t("bdColor"), LENS_OPTIONS.color.price]);
+      if (lensSel.extra > 0) rows.push([t("bdFrame"), lensSel.extra]);
+      lensBreakdownEl.innerHTML = rows.map(([k, v]) => `<div class="bd-row"><span>${escapeHtml(k)}</span><b>${fmtN(v)}${isEn() ? " " : ""}${t("won")}</b></div>`).join("");
       lensBreakdownWrap.hidden = !rows.length;
       lensApplyBtn.disabled = !total;
       renderLensFx(total);
@@ -2433,7 +2691,7 @@
       lensSel.view = g;
       persistLensSel();
       renderLens();
-      if (announce) showToast(`Grade ${g} · 유효 시야 ${LENS_VIEW[g].width}%`);
+      if (announce) showToast(t("toastGrade", { g, w: LENS_VIEW[g].width }));
     }
     gradeStepsEl.addEventListener("click", (e) => {
       const btn = e.target.closest(".gstep");
@@ -2451,7 +2709,7 @@
       renderLens();
       const box = document.querySelector("#panelLens .quote-box");
       if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
-      showToast(`${lensSel.index} · Grade ${g} 가격표에 적용했어요`);
+      showToast(t("toastGradeApplied", { index: lensSel.index, g }));
     });
     gradeCompareEl.addEventListener("click", (e) => {
       const row = e.target.closest(".cmp-row[data-grade]");
@@ -2466,7 +2724,7 @@
         lensSel.scene = next;
         persistLensSel();
         renderScene();
-        showToast(next === "drive" ? "🚗 운전 · 실외 장면" : "🏙️ 일상 · 스마트폰 장면");
+        showToast(next === "drive" ? t("toastSceneDrive") : t("toastSceneDaily"));
       });
     });
 
@@ -2569,7 +2827,7 @@
     lensExtraInput.addEventListener("input", () => {
       const digits = lensExtraInput.value.replace(/[^\d]/g, "").slice(0, 9);
       lensSel.extra = digits ? Number(digits) : 0;
-      const formatted = digits ? Number(digits).toLocaleString("ko-KR") : "";
+      const formatted = digits ? fmtN(Number(digits)) : "";
       if (lensExtraInput.value !== formatted) lensExtraInput.value = formatted;
       persistLensSel();
       renderLens();
@@ -2587,21 +2845,71 @@
       try { localStorage.removeItem("lens_sel"); } catch (e) {}
       buildLensTable(true);
       renderLens();
-      showToast("견적을 초기화했어요");
+      showToast(t("toastReset"));
     });
     lensApplyBtn.addEventListener("click", () => {
       const total = lensTotalPrice();
-      if (!total) { showToast("먼저 렌즈를 선택해 주세요"); return; }
+      if (!total) { showToast(t("toastPickLens")); return; }
       fromCur = "KRW";
       fromSelect.value = "KRW";
       try { localStorage.setItem("fx_from", "KRW"); } catch (e) {}
-      fromInput.value = total.toLocaleString("ko-KR");
+      fromInput.value = fmtN(total);
       lastEdited = "from";
       try { localStorage.setItem("fx_amount", fromInput.value); } catch (e) {}
       renderQuickChips();
       recalculate();
       switchTab("fx");
-      showToast(`${total.toLocaleString("ko-KR")}원을 환율 계산기에 넣었어요`);
+      showToast(t("toastSentFx", { amount: fmtN(total) }));
+    });
+
+    /* ───────── 🌐 언어 적용 ───────── */
+    function applyLangStatic() {
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+      document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+      document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+      document.querySelectorAll("[data-i18n-title]").forEach(el => { el.title = t(el.dataset.i18nTitle); });
+      document.querySelectorAll("[data-i18n-alt]").forEach(el => { el.alt = t(el.dataset.i18nAlt); });
+      document.querySelectorAll(".lang-btn").forEach(b => {
+        const on = b.dataset.lang === lang;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+
+    function applyLang() {
+      applyLangStatic();
+      calcSubtitleEl.textContent = t("subCalc");
+      lensSubtitleEl.textContent = t("subLens");
+      updateRateLabel();
+      populateSelects();
+      renderQuickChips();
+      updateFeeUI();
+      recalculate();
+      buildLensTable(true);
+      buildLensCompare();
+      renderLens();
+      renderCalc();
+      renderCalcHistory();
+      switchTab(currentTab);
+    }
+
+    function setLang(next) {
+      lang = next === "en" ? "en" : "ko";
+      try { localStorage.setItem("lens_lang", lang); } catch (e) {}
+      try {
+        const url = new URL(location.href);
+        if (lang === "en") url.searchParams.set("lang", "en"); else url.searchParams.delete("lang");
+        history.replaceState(null, "", url.pathname + url.search + (currentTab === "fx" ? "" : "#" + currentTab));
+      } catch (e) {}
+      applyLang();
+    }
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.lang === lang) return;
+        setLang(btn.dataset.lang);
+      });
     });
 
     buildLensTable();
@@ -2616,11 +2924,12 @@
     fromInput.value = fromAmountStr;
     try {
       const cached = JSON.parse(localStorage.getItem("fx_rates_cache") || "null");
-      if (cached && cached.rates) applyData(cached.rates, cached.label || "저장된 환율");
+      if (cached && cached.rates) applyData(cached.rates, cached.ts || null, "cache");
     } catch (e) {}
-    if (updatedAtEl.textContent === "실시간 환율 불러오는 중...") {
-      applyData(rates, "실시간 환율 불러오는 중...");
+    if (rateSource === null) {
+      applyData(rates, null, null);
     }
+    applyLang();
     fetchRates(false);
   </script>
 </body>
