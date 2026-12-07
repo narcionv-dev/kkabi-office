@@ -665,7 +665,7 @@
     .gz-label {
       position: absolute; left: 50%; transform: translate(-50%, -50%);
       color: #fff; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
-      font-size: calc(clamp(10px, 3.5cqw, 15px) * var(--gz-s, 1));
+      font-size: calc(clamp(11px, 4.7cqw, 15px) * var(--gz-s, 1));
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.72), 0 0 12px rgba(0, 0, 0, 0.38);
     }
     .gz-label--far { top: 15%; }
@@ -673,7 +673,7 @@
     .gz-label--near { top: 75%; }
     .gz-side {
       position: absolute; top: calc(var(--z-waist-y, 51%) + 10%); transform: translateY(-50%);
-      font-size: calc(clamp(8px, 2.35cqw, 11px) * var(--gz-s, 1)); font-weight: 700;
+      font-size: calc(clamp(9px, 3.2cqw, 11px) * var(--gz-s, 1)); font-weight: 700;
       color: rgba(255, 255, 255, 0.82); white-space: nowrap;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.66);
     }
@@ -735,7 +735,7 @@
     .zl-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
     .zl-dot--clear { background: #38bdf8; box-shadow: 0 0 0 1.5px rgba(56, 189, 248, 0.22); }
     .zl-dot--blur { background: #94a3b8; }
-    .zl-dash i { width: 17px; border-top: 2px dashed #64748b; flex: none; }
+    .zl-dash i { width: 14px; border-top: 2px dashed #64748b; flex: none; }
 
     /* ── 다초점 FAQ 아코디언 ──────────────────────────────────── */
     .faq-wrap { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 2px; }
@@ -3511,7 +3511,7 @@
     function paintZoneOverlay(st) {
       if (!rangeLensEl) return;
       /* 선명 구역이 좁을수록 사진 위 라벨을 조금씩 줄여 점선을 덜 넘게 한다 */
-      rangeLensEl.style.setProperty("--gz-s", (0.78 + 0.22 * Math.min(1, st.waist / 70)).toFixed(3));
+      rangeLensEl.style.setProperty("--gz-s", (0.84 + 0.16 * Math.min(1, st.waist / 70)).toFixed(3));
       if (!gzPathEl) return;
       const W = 1000, H = 677, N = 32;
       const wy = st.waistY, ry = Math.max(1, st.ry);
