@@ -3681,10 +3681,19 @@
         scene: currentScene(), zones: rangeLensEl ? rangeLensEl.getAttribute("data-zones") === "on" : false
       };
     }
+    /* 시야 영역 토글은 기본 꺼짐 — 켜둔 상태는 fx_zone_overlay 에 남겨 재방문·접기/펼치기에도 유지한다 */
+    const ZONE_OVERLAY_KEY = "fx_zone_overlay";
+    function zoneOverlayPref() {
+      try { return localStorage.getItem(ZONE_OVERLAY_KEY) === "1"; } catch (e) { return false; }
+    }
+    function setZoneOverlayPref(on) {
+      try { localStorage.setItem(ZONE_OVERLAY_KEY, on ? "1" : "0"); } catch (e) {}
+    }
     function setViewerZoneOverlay(on) {
       if (!rangeLensEl) return false;
       const next = !!on;
       rangeLensEl.setAttribute("data-zones", next ? "on" : "off");
+      setZoneOverlayPref(next);
       if (!next) { zoneTipSel = null; renderZoneTip(); }
       syncViewerZoneButton(next);
       return next;
@@ -4199,6 +4208,8 @@
         setViewerZoneOverlay(on);
       });
     }
+    /* 지난 방문에서 켜 둔 상태 복원(기본 꺼짐) — 카드를 접었다 펴도 그대로 남는다 */
+    if (rangeLensEl && zoneOverlayPref()) setViewerZoneOverlay(true);
 
     /* 키보드 ← → 로 등급 넘기기 (매장에서 보여줄 때) */
     document.addEventListener("keydown", (e) => {
@@ -4299,6 +4310,7 @@
       lensSel = { brand: "essilor", hoyaType: "clear", index: "1.6", grade: null, view: 4, scene: "daily", add: 1.5, transitions: false, color: false, upgrade: false, extra: 0 };
       lensExtraInput.value = "";
       try { localStorage.removeItem("lens_sel"); } catch (e) {}
+      setViewerZoneOverlay(false);   /* 초기화는 시야 영역 오버레이도 기본(꺼짐)으로 되돌린다 */
       buildLensTable(true);
       renderLens();
       showToast(t("toastReset"));
