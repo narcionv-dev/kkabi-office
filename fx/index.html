@@ -286,6 +286,11 @@
 
     /* ── 👓 렌즈 견적 ── */
     .tab { font-size: clamp(11.5px, 3.3vw, 14px); line-height: 1.25; }
+    /* 네 개 탭이 한 줄에 들어가도록 좁은 화면에서는 글자를 줄인다 */
+    @media (max-width: 520px) {
+      .tabbar { gap: 3px; padding: 4px; }
+      .tab { font-size: clamp(10px, 2.75vw, 12px); padding: 9px 2px; word-break: keep-all; }
+    }
     .lens-hint { font-size: 12px; color: var(--text-sub); margin-bottom: 10px; }
     .lens-table-wrap { overflow-x: auto; margin: 0 -2px; padding: 0 2px 4px; -webkit-overflow-scrolling: touch; }
     .lens-table { width: 100%; border-collapse: separate; border-spacing: 4px; min-width: 288px; }
