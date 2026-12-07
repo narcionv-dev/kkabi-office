@@ -3696,9 +3696,9 @@
     /* ✨ 스크래치 레이어 — 단계별로 개수·굵기·진하기가 다르다. (0 일반 / 1 초발수 / 2 고강도) */
     function coatScratchMarks(tier) {
       const cfg = [
-        { count: 46, w: [0.6, 1.9], op: [0.34, 0.85], len: [16, 55], gouges: 4, scuff: 14, seed: 1301 },
-        { count: 18, w: [0.4, 0.95], op: [0.12, 0.30], len: [10, 32], gouges: 1, scuff: 5, seed: 2711 },
-        { count: 6, w: [0.24, 0.50], op: [0.03, 0.08], len: [8, 22], gouges: 0, scuff: 1, seed: 3701 }
+        { count: 72, w: [0.32, 0.9], op: [0.26, 0.72], len: [9, 34], gouges: 2, scuff: 16, seed: 1301 },
+        { count: 26, w: [0.28, 0.7], op: [0.10, 0.26], len: [8, 26], gouges: 1, scuff: 6, seed: 2711 },
+        { count: 8, w: [0.20, 0.40], op: [0.02, 0.07], len: [6, 18], gouges: 0, scuff: 1, seed: 3701 }
       ][tier];
       const rng = coatRng(cfg.seed);
       const r = (a, b) => a + rng() * (b - a);
@@ -3722,8 +3722,8 @@
         const x0 = r(4, 96), y0 = r(6, 94);
         const ang = rng() * Math.PI * 2, len = r(38, 76);
         const d = coatArcPath(x0, y0, x0 + Math.cos(ang) * len, y0 + Math.sin(ang) * len, (rng() - 0.5) * 12);
-        deep += '<path d="' + d + '" stroke="#16202c" stroke-opacity="0.38" stroke-width="' + r(2.0, 2.8).toFixed(2) + '" transform="translate(0.7 0.9)" />';
-        deep += '<path d="' + d + '" stroke="#fff" stroke-opacity="' + r(0.5, 0.8).toFixed(3) + '" stroke-width="' + r(1.5, 2.2).toFixed(2) + '" />';
+        deep += '<path d="' + d + '" stroke="#16202c" stroke-opacity="0.34" stroke-width="' + r(1.4, 2.0).toFixed(2) + '" transform="translate(0.6 0.8)" />';
+        deep += '<path d="' + d + '" stroke="#fff" stroke-opacity="' + r(0.45, 0.8).toFixed(3) + '" stroke-width="' + r(1.0, 1.6).toFixed(2) + '" />';
       }
       return '<g fill="none" stroke-linecap="round" stroke-linejoin="round">' + fine + scuff + deep + '</g>';
     }
