@@ -93,6 +93,46 @@
       background: var(--card); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
     }
+
+    /* ───────── 접기·펼치기 카드 (details.fold-card) ─────────
+       <details class="card fold-card" data-fold="id"> 안에
+       <summary class="fold-head"> + <div class="fold-body"> 를 둔다.
+       열림 상태는 fx_fold_state 에 {id: true} 로 남고 기본은 접힘이다. */
+    details.fold-card { padding: 0; overflow: hidden; }
+    .fold-card > summary.fold-head {
+      display: flex; align-items: center; gap: 8px; min-height: 46px;
+      padding: 13px 16px; cursor: pointer; list-style: none;
+      font-family: inherit; touch-action: manipulation;
+    }
+    .fold-card > summary.fold-head::-webkit-details-marker { display: none; }
+    .fold-card > summary.fold-head::marker { content: ""; }
+    .fold-card > summary.fold-head:hover .fold-title { color: var(--accent-text); }
+    .fold-card > summary.fold-head:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 12px;
+    }
+    .fold-head .fold-title {
+      flex: 1 1 auto; min-width: 0; margin: 0;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .fold-meta {
+      flex: 0 1 auto; min-width: 0; max-width: 45%;
+      font-size: 11.5px; font-weight: 800; color: var(--accent-text);
+      background: var(--accent-soft); border-radius: 999px; padding: 3px 9px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .fold-chev { flex: none; width: 12px; text-align: center; font-size: 10px; color: var(--text-sub); }
+    .fold-chev::before { content: "▸"; display: inline-block; transition: transform 0.2s ease; }
+    .fold-card[open] > .fold-head .fold-chev::before { transform: rotate(90deg); }
+    .fold-card[open] > .fold-head { border-bottom: 1px dashed var(--border); }
+    .fold-body { padding: 0 16px 16px; }
+    @media (min-width: 1180px) {
+      .fold-card > summary.fold-head { padding: 17px 22px; }
+      .fold-body { padding: 0 22px 20px; }
+    }
+    /* 「실사 시야 비교」 접기 카드 — 본문 첫 줄은 등급 배지 + 크게 보기 */
+    #lensViewerCard > .fold-body { padding-top: 12px; }
+    .viewer-tools { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-bottom: 10px; }
     .currency-box {
       background: var(--card-sub); border: 1px solid var(--border);
       border-radius: 14px; padding: 12px 14px; transition: border-color 0.15s;
@@ -675,8 +715,7 @@
     /* ── 시야 영역 토글 + 색 범례 ─────────────────────────────────
        토글은 Add 줄 아래 자기 줄에 두고, 범례는 그 오른쪽에서 줄바꿈으로 흐른다.
        사진·Add 슬라이더·거리 칩·등급 이동 버튼·캡션 칩 위에 겹치지 않는 자리다. */
-    .zone-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 8px; }
-    .zone-toggle {
+    .zone-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 8px; }    .zone-toggle {
       flex: none; min-height: 40px; border: 1.5px solid var(--border); background: var(--card-sub);
       color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 800;
       padding: 9px 14px; border-radius: 11px; cursor: pointer; touch-action: manipulation;
@@ -947,6 +986,54 @@
       }
       .viewer-modal-body .range-lens { width: 100%; }
     }
+
+    /* ───────── 🔍 렌즈 설계 비교 (구면 · 단면 · 양면 비구면) ───────── */
+    .asp-card { margin-top: 14px; }
+    .asp-wrap { display: block; max-width: 640px; margin: 0 auto; }
+    .asp-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 2px 0 10px; }
+    .asp-power {
+      display: flex; align-items: center; gap: 8px; flex: 1 1 170px; min-width: 0;
+      font-size: 11.5px; font-weight: 800; color: var(--text-sub);
+    }
+    .asp-power input { flex: 1; min-width: 0; accent-color: var(--accent); }
+    .asp-power b { font-size: 12.5px; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .asp-grid-btn {
+      border: 1.5px solid var(--border); background: var(--card-sub); color: var(--text-sub);
+      font-family: inherit; font-size: 11.5px; font-weight: 800; padding: 7px 10px;
+      border-radius: 10px; cursor: pointer; white-space: nowrap; touch-action: manipulation;
+    }
+    .asp-grid-btn.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+    .asp-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .asp-item { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+    .asp-lens {
+      position: relative; width: 100%; aspect-ratio: 1; border-radius: 50%;
+      overflow: hidden; background: #0b1220;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+    .asp-lens img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .asp-soft {
+      position: absolute; inset: 0;
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 28%, rgba(0,0,0,0.5) 58%, rgba(0,0,0,1) 88%);
+      mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 28%, rgba(0,0,0,0.5) 58%, rgba(0,0,0,1) 88%);
+    }
+    .asp-soft img { filter: blur(var(--asp-blur, 1.6px)) saturate(0.94); }
+    .asp-grid { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.6; transition: opacity 0.2s ease; }
+    .asp-wrap.nogrid .asp-grid { opacity: 0; }
+    .asp-hint {
+      margin: 10px 0 0; padding: 8px 10px; border-radius: 10px;
+      background: var(--accent-soft); color: var(--accent-text);
+      font-size: 11.5px; font-weight: 700; line-height: 1.5; word-break: keep-all;
+    }
+    .asp-cap { text-align: center; min-width: 0; width: 100%; }
+    .asp-cap b {
+      display: block; font-size: 11.5px; font-weight: 800;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .asp-cap small {
+      display: block; font-size: 10px; color: var(--text-sub); line-height: 1.35; margin-top: 1px;
+      word-break: keep-all; overflow-wrap: anywhere;
+    }
+    .asp-note { font-size: 11px; color: var(--text-sub); margin: 10px 0 0; line-height: 1.55; word-break: keep-all; }
 
     /* ───────── 🛡️ 렌즈 코팅 비교 (일반 · 초발수 · 고강도) ───────── */
     .ccp-card { margin-top: 14px; }
@@ -1562,13 +1649,16 @@
           </div>
         </div>
 
-        <div class="card" id="lensViewerCard">
-          <div class="panel-head">
-            <h2 class="panel-title" data-i18n="viewerTitle">👓 실사 시야 비교</h2>
-            <div class="head-actions">
-              <span class="viewer-grade-badge" id="viewerGradeBadge">Grade 4</span>
-              <button class="expand-btn" id="viewerExpandBtn" type="button" aria-haspopup="dialog" data-i18n="expand">⛶ 크게 보기</button>
-            </div>
+        <details class="card fold-card" id="lensViewerCard" data-fold="viewer">
+          <summary class="fold-head">
+            <h2 class="panel-title fold-title" data-i18n="viewerTitle">👓 실사 시야 비교</h2>
+            <span class="fold-meta" id="viewerFoldMeta">Grade 4 · Add +1.50</span>
+            <span class="fold-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="fold-body">
+          <div class="viewer-tools">
+            <span class="viewer-grade-badge" id="viewerGradeBadge">Grade 4</span>
+            <button class="expand-btn" id="viewerExpandBtn" type="button" aria-haspopup="dialog" data-i18n="expand">⛶ 크게 보기</button>
           </div>
           <div class="catalog-note" data-i18n-html="viewerNote">등급과 <b>Add</b>를 바꾸면 <b>모래시계 모양</b>의 선명 구간(위 원경 · 가운데 좁은 누진대 · 아래 근경)과 구역별 흐림이 함께 바뀌어요. 사진을 좌우로 밀면 시선과 구역 경계가 같이 움직여요.</div>
 
@@ -1709,14 +1799,69 @@
           </details>
 
           <div class="catalog-option"><b>Option</b> · Anti Blue-ray, Transitions, Polarized, Sunglasses lens</div>
-        </div>
+          </div>
+        </details>
       </div>
 
+      <!-- 🔍 렌즈 설계 비교 (구면 · 단면 비구면 · 양면 비구면) -->
+      <details class="card fold-card asp-card" id="aspCard" data-fold="asp">
+        <summary class="fold-head">
+          <h2 class="panel-title fold-title" data-i18n="aspTitle">🔍 렌즈 설계 비교</h2>
+          <span class="fold-meta" id="aspFoldMeta">−6.00D</span>
+          <span class="fold-chev" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
+          <p class="lens-hint" data-i18n="aspSub">같은 장면을 세 가지 설계로 나란히 비교해요. 도수가 높을수록 차이가 커집니다.</p>
+          <div class="asp-wrap" id="aspWrap">
+            <div class="asp-tools">
+              <label class="asp-power" for="gdAspPower">
+                <span data-i18n="aspPower">도수</span>
+                <input type="range" id="gdAspPower" min="10" max="90" step="5" value="60" />
+                <b id="gdAspPowerVal">−6.00</b>
+              </label>
+              <button class="asp-grid-btn on" id="gdAspGrid" type="button" aria-pressed="true" data-i18n="aspGrid" data-i18n-aria="aspGridAria">격자</button>
+            </div>
+            <div class="asp-row" id="aspRow">
+              <div class="asp-item" data-asp="0">
+                <div class="asp-lens">
+                  <img src="assets/scene-daily.webp" alt="" decoding="async" />
+                  <span class="asp-soft"><img src="assets/scene-daily.webp" alt="" decoding="async" /></span>
+                  <svg class="asp-grid" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+                </div>
+                <div class="asp-cap"><b data-i18n="aspName0">구면</b><small data-i18n="aspSub0">가장자리 흐림 큼</small></div>
+              </div>
+              <div class="asp-item" data-asp="1">
+                <div class="asp-lens">
+                  <img src="assets/scene-daily.webp" alt="" decoding="async" />
+                  <span class="asp-soft"><img src="assets/scene-daily.webp" alt="" decoding="async" /></span>
+                  <svg class="asp-grid" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+                </div>
+                <div class="asp-cap"><b data-i18n="aspName1">단면 비구면</b><small data-i18n="aspSub1">왜곡 줄어듦</small></div>
+              </div>
+              <div class="asp-item" data-asp="2">
+                <div class="asp-lens">
+                  <img src="assets/scene-daily.webp" alt="" decoding="async" />
+                  <span class="asp-soft"><img src="assets/scene-daily.webp" alt="" decoding="async" /></span>
+                  <svg class="asp-grid" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+                </div>
+                <div class="asp-cap"><b data-i18n="aspName2">양면 비구면</b><small data-i18n="aspSub2">가장 깨끗</small></div>
+              </div>
+            </div>
+            <p class="asp-hint" id="gdAspHint"></p>
+            <p class="asp-note" data-i18n="aspNote">격자를 켜면 가장자리에서 선이 휘는 정도가 보여요. 실제 착용감은 도수·테 크기·피팅에 따라 달라집니다.</p>
+          </div>
+        </div>
+      </details>
+
       <!-- 🛡️ 렌즈 코팅 비교 -->
-      <div class="card ccp-card" id="coatCard">
+      <details class="card fold-card ccp-card" id="coatCard" data-fold="coat">
+        <summary class="fold-head">
+          <h2 class="panel-title fold-title" data-i18n="ccpTitle">🛡️ 렌즈 코팅 비교 — 일반 · 초발수 · 고강도</h2>
+          <span class="fold-chev" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body" id="coatFoldBody">
         <div class="ccp-head">
           <div>
-            <h2 class="panel-title" data-i18n="ccpTitle">🛡️ 렌즈 코팅 비교 — 일반 · 초발수 · 고강도</h2>
             <p class="ccp-sub" data-i18n="ccpSub">같은 장면을 세 가지 코팅으로 나란히 보세요. 손님께 보여줄 때는 크게 보기가 편해요.</p>
           </div>
           <button class="expand-btn" id="coatExpandBtn" type="button" aria-haspopup="dialog" data-i18n="expand">⛶ 크게 보기</button>
@@ -1775,7 +1920,8 @@
           <p class="ccp-note" id="coatNote"></p>
           <p class="ccp-tip" data-i18n="coatTapHint">원을 누르면 크게 볼 수 있어요.</p>
         </div>
-      </div>
+        </div>
+      </details>
     </section>
 
 
@@ -3499,6 +3645,7 @@
     const rangeMeterEl = document.getElementById("rangeMeter");
     const rangeNoteEl = document.getElementById("rangeNote");
     const viewerGradeBadgeEl = document.getElementById("viewerGradeBadge");
+    const viewerFoldMetaEl = document.getElementById("viewerFoldMeta");
     const gradeStepsEl = document.getElementById("gradeSteps");
     const gradePrevBtn = document.getElementById("gradePrev");
     const gradeNextBtn = document.getElementById("gradeNext");
@@ -3653,6 +3800,7 @@
       if (rangeAddValEl) rangeAddValEl.textContent = viewAddLabel(st.add);
       if (rangeAddEl && document.activeElement !== rangeAddEl) rangeAddEl.value = String(st.add);
       viewerGradeBadgeEl.textContent = `Grade ${g}`;
+      if (viewerFoldMetaEl) viewerFoldMetaEl.textContent = `Grade ${g} · Add ${viewAddLabel(st.add)}`;
       modalGradeLabel.textContent = `Grade ${g}`;
     }
 
@@ -3992,6 +4140,10 @@
       lens.style.width = width + "px";
     }
     window.addEventListener("resize", fitViewerStage);
+    /* 접힌 카드를 펼칠 때 모달 크기를 다시 잰다(공통 뼈대가 보내는 foldopen) */
+    document.addEventListener("foldopen", (e) => {
+      if (e.detail && e.detail.id === "viewer") fitViewerStage();
+    });
     if (window.ResizeObserver) {
       new ResizeObserver(() => fitViewerStage()).observe(viewerModalBody);
     }
@@ -4104,6 +4256,7 @@
       renderCalc();
       renderCalcHistory();
       coatApplyScene();
+      aspApplyLang();
       applyTryLang();
       renderFaq();
       switchTab(currentTab);
@@ -4346,6 +4499,191 @@
       faqQ5: "第一次配戴要注意什么？",
       faqA5: "下楼梯时脚下会落在下方区域而显得模糊，可低头用镜片上方视野逐级确认。开车时正前方用上方区域，看后视镜和仪表盘时转头确认。最初几天可能仍有晃动感，上下楼梯和开车放慢一些更稳妥。"
     });
+
+    /* ───────── 🔍 렌즈 설계 비교 카드 문구 (KO/EN/中文) ─────────
+       상담 탭을 없애면서 함께 빠졌던 카드의 원래 문구를 그대로 되살린다. */
+    Object.assign(I18N.ko, {
+      aspTitle: "🔍 렌즈 설계 비교",
+      aspSub: "같은 장면을 세 가지 설계로 나란히 비교해요. 도수가 높을수록 차이가 커집니다.",
+      aspPower: "도수",
+      aspGrid: "격자",
+      aspGridAria: "격자 보기",
+      aspNote: "격자를 켜면 가장자리에서 선이 휘는 정도가 보여요. 실제 착용감은 도수·테 크기·피팅에 따라 달라집니다.",
+      aspHintHigh: "−6.00 이상 고도수에서는 구면의 가장자리 늘어남과 흐림이 확실히 커져요. 비구면을 권하기 좋은 지점이에요.",
+      aspHintMid: "중간 도수에서는 가장자리 왜곡 차이가 서서히 보이기 시작해요.",
+      aspHintLow: "저도수에서는 세 설계의 차이가 크지 않아요. 두께·무게 이점 위주로 설명하면 좋아요.",
+      aspName0: "구면",
+      aspSub0: "가장자리 흐림 큼",
+      aspName1: "단면 비구면",
+      aspSub1: "왜곡 줄어듦",
+      aspName2: "양면 비구면",
+      aspSub2: "가장 깨끗"
+    });
+    Object.assign(I18N.en, {
+      aspTitle: "🔍 Lens design comparison",
+      aspSub: "The same scene through three designs. The higher the prescription, the bigger the difference.",
+      aspPower: "Power",
+      aspGrid: "Grid",
+      aspGridAria: "Show grid",
+      aspNote: "Turn the grid on to see how far the lines bend at the edges. How it feels depends on the prescription, frame size and fitting.",
+      aspHintHigh: "Above −6.00 the spherical lens clearly stretches and blurs at the edges — a good moment to suggest an aspheric.",
+      aspHintMid: "At middle powers the difference in edge distortion starts to show.",
+      aspHintLow: "At low powers the three designs differ little; lead with thickness and weight instead.",
+      aspName0: "Spherical",
+      aspSub0: "Edges stretch and blur",
+      aspName1: "Front aspheric",
+      aspSub1: "Less edge distortion",
+      aspName2: "Double aspheric",
+      aspSub2: "Flattest and cleanest"
+    });
+    Object.assign(I18N.zh, {
+      aspTitle: "🔍 镜片设计对比",
+      aspSub: "同一场景对比三种设计。度数越高差别越明显。",
+      aspPower: "度数",
+      aspGrid: "网格",
+      aspGridAria: "显示网格",
+      aspNote: "打开网格可以看到边缘线条弯曲的程度。实际佩戴感受取决于度数、镜框大小与适配。",
+      aspHintHigh: "−6.00 以上高度数时，球面镜片边缘的拉伸和模糊明显加大，是推荐非球面的好时机。",
+      aspHintMid: "中等度数时，边缘变形差异开始显现。",
+      aspHintLow: "低度数时三种设计差别不大，可从厚度和重量讲起。",
+      aspName0: "球面",
+      aspSub0: "边缘拉伸、模糊明显",
+      aspName1: "单面非球面",
+      aspSub1: "边缘变形减少",
+      aspName2: "双面非球面",
+      aspSub2: "最平坦清晰"
+    });
+
+    /* ───────── 접기·펼치기 카드 공통 뼈대 ─────────
+       마크업: <details class="card fold-card" id="..." data-fold="id">
+                 <summary class="fold-head"><h2 class="panel-title fold-title">…</h2>
+                   <span class="fold-meta">현재 값</span><span class="fold-chev"></span></summary>
+                 <div class="fold-body"> … </div>
+               </details>
+       - 기본은 접힘, 열림 상태는 localStorage fx_fold_state = {"id": true} 로 기억.
+       - Enter/Space 는 <summary> 기본 동작으로 열리고 닫힌다(별도 키 핸들러 없음).
+       - 열릴 때마다 details 에서 "foldopen" 이벤트가 버블링된다 (detail: {id, initial}).
+         펼친 뒤 크기를 재는 카드는 document.addEventListener("foldopen", …) 로 다시 맞추면 된다. */
+    const FOLD_KEY = "fx_fold_state";
+    function foldStateAll() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(FOLD_KEY) || "{}");
+        return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+      } catch (e) { return {}; }
+    }
+    function isFoldOpen(id) { return foldStateAll()[id] === true; }
+    function setFold(id, open) {
+      if (!id) return;
+      const all = foldStateAll();
+      all[id] = !!open;
+      try { localStorage.setItem(FOLD_KEY, JSON.stringify(all)); } catch (e) {}
+    }
+    function foldById(id) { return document.querySelector('details.fold-card[data-fold="' + id + '"]'); }
+    function initFoldCards(root) {
+      (root || document).querySelectorAll("details.fold-card[data-fold]").forEach(card => {
+        const id = card.dataset.fold;
+        if (!id || card.dataset.foldInit === "1") return;
+        card.dataset.foldInit = "1";
+        card.open = isFoldOpen(id);
+        card.addEventListener("toggle", () => {
+          const open = card.open;
+          const changed = isFoldOpen(id) !== open;
+          if (changed) setFold(id, open);
+          if (open) card.dispatchEvent(new CustomEvent("foldopen", { bubbles: true, detail: { id: id, initial: !changed } }));
+        });
+      });
+    }
+    initFoldCards();
+
+    /* ───────── 🔍 설계 비교 — 같은 장면을 구면 / 단면 / 양면 비구면으로 ───────── */
+    const ASP_CFG = [{ k: 0.36, blur: 3.4, clear: 20 }, { k: 0.17, blur: 1.8, clear: 28 }, { k: 0.05, blur: 0.75, clear: 38 }];
+    let aspPower = 60;
+    let aspGridOn = true;
+    let aspRaf = 0;
+    const aspWrapEl = document.getElementById("aspWrap");
+    const aspRowEl = document.getElementById("aspRow");
+    const aspPowerValEl = document.getElementById("gdAspPowerVal");
+    const aspHintEl = document.getElementById("gdAspHint");
+    const aspFoldMetaEl = document.getElementById("aspFoldMeta");
+
+    function aspWarpPoint(x, y, k) {
+      const dx = x - 50, dy = y - 50;
+      const r = Math.hypot(dx, dy) / 50;
+      const s = 1 + k * r * r;
+      return [50 + dx * s, 50 + dy * s];
+    }
+
+    function aspPaint() {
+      if (!aspRowEl) return;
+      const power = aspPower / 10;
+      const factor = Math.pow(power / 6, 0.9);
+      aspRowEl.querySelectorAll(".asp-item").forEach(item => {
+        const i = Number(item.dataset.asp) || 0;
+        const cfg = ASP_CFG[i] || ASP_CFG[0];
+        const softImg = item.querySelector(".asp-soft img");
+        if (softImg) softImg.style.setProperty("--asp-blur", Math.max(0.2, cfg.blur * factor).toFixed(2) + "px");
+        /* 설계별로 선명한 구간도 다르다 — 구면은 중심만 맑고 비구면은 더 넓게 맑다 */
+        const soft = item.querySelector(".asp-soft");
+        if (soft) {
+          const a = cfg.clear;
+          const mask = "radial-gradient(circle at 50% 50%, rgba(0,0,0,0) " + a + "%, rgba(0,0,0,0.5) " + (a + 18) + "%, rgba(0,0,0,1) " + Math.min(92, a + 40) + "%)";
+          soft.style.webkitMaskImage = mask;
+          soft.style.maskImage = mask;
+        }
+        const svg = item.querySelector(".asp-grid");
+        if (!svg) return;
+        const k = cfg.k * (power / 6);
+        let out = "";
+        for (let x = 10; x <= 90; x += 10) {
+          const pts = [];
+          for (let y = -10; y <= 110; y += 4) {
+            const p = aspWarpPoint(x, y, k);
+            pts.push(p[0].toFixed(2) + "," + p[1].toFixed(2));
+          }
+          out += `<polyline points="${pts.join(" ")}" fill="none" stroke="#fff" stroke-width="0.45" stroke-opacity="0.55" stroke-linecap="round"/>`;
+        }
+        for (let y = 10; y <= 90; y += 10) {
+          const pts = [];
+          for (let x = -10; x <= 110; x += 4) {
+            const p = aspWarpPoint(x, y, k);
+            pts.push(p[0].toFixed(2) + "," + p[1].toFixed(2));
+          }
+          out += `<polyline points="${pts.join(" ")}" fill="none" stroke="#fff" stroke-width="0.45" stroke-opacity="0.55" stroke-linecap="round"/>`;
+        }
+        svg.innerHTML = out;
+      });
+      if (aspPowerValEl) aspPowerValEl.textContent = "−" + power.toFixed(2);
+      if (aspFoldMetaEl) aspFoldMetaEl.textContent = "−" + power.toFixed(2) + "D";
+      if (aspHintEl) aspHintEl.textContent = t(power >= 6 ? "aspHintHigh" : (power >= 3.5 ? "aspHintMid" : "aspHintLow"));
+    }
+    function aspRequestPaint() {
+      if (aspRaf) return;
+      aspRaf = requestAnimationFrame(() => { aspRaf = 0; aspPaint(); });
+    }
+    function aspApplyLang() { aspPaint(); }
+
+    (function initAspCompare() {
+      const slider = document.getElementById("gdAspPower");
+      if (slider) {
+        aspPower = Number(slider.value) || 60;
+        slider.addEventListener("input", () => {
+          aspPower = Number(slider.value) || 60;
+          aspRequestPaint();
+        });
+      }
+      const gridBtn = document.getElementById("gdAspGrid");
+      if (gridBtn) {
+        gridBtn.classList.toggle("on", aspGridOn);
+        gridBtn.setAttribute("aria-pressed", aspGridOn ? "true" : "false");
+        gridBtn.addEventListener("click", () => {
+          aspGridOn = !aspGridOn;
+          gridBtn.classList.toggle("on", aspGridOn);
+          gridBtn.setAttribute("aria-pressed", aspGridOn ? "true" : "false");
+          if (aspWrapEl) aspWrapEl.classList.toggle("nogrid", !aspGridOn);
+        });
+      }
+      aspPaint();
+    })();
 
     const panelTry = document.getElementById("panelTry");
     const trySubtitleEl = document.getElementById("trySubtitle");
@@ -4734,7 +5072,9 @@
     }
     function closeCoatModal() {
       if (!coatModalEl || coatModalEl.hidden) return;
-      if (coatCardEl) coatCardEl.appendChild(coatBodyEl);
+      const coatHome = document.getElementById("coatFoldBody");
+      if (coatHome) coatHome.appendChild(coatBodyEl);
+      else if (coatCardEl) coatCardEl.appendChild(coatBodyEl);
       coatModalEl.hidden = true;
       if (!viewerModal || viewerModal.hidden) document.body.classList.remove("modal-open");
       coatApplyScene();
