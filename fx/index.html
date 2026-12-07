@@ -713,11 +713,22 @@
     body.modal-open { overflow: hidden; }
     .viewer-modal {
       position: fixed; inset: 0; z-index: 120;
-      display: flex; flex-direction: column; gap: 10px;
-      padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
-      background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      padding: 12px;
+      background: rgba(8, 13, 24, 0.55);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
     }
-    .viewer-modal-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .viewer-modal-card {
+      width: min(1460px, 100%);
+      max-height: min(92dvh, 100%);
+      display: flex; flex-direction: column; gap: 10px;
+      padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+      background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 20px;
+      box-shadow: 0 24px 70px rgba(8, 14, 28, 0.45);
+      overflow: hidden;
+    }
+    .viewer-modal-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex: none; }
     .viewer-modal-title { font-size: 14px; font-weight: 800; }
     .viewer-modal-title b { color: var(--accent-text); }
     .modal-close-btn {
@@ -727,17 +738,20 @@
       touch-action: manipulation; box-shadow: var(--shadow); white-space: nowrap;
     }
     .viewer-modal-body {
-      flex: 1; min-height: 0; width: 100%; max-width: 1480px; margin: 0 auto;
-      display: flex; flex-direction: column; gap: 10px;
+      flex: 1 1 auto; min-height: 0; width: 100%; max-width: 1480px; margin: 0 auto;
+      display: flex; flex-direction: column; justify-content: center; gap: 10px;
+      justify-content: safe center;
+      overflow-x: hidden; overflow-y: auto;
     }
-    .viewer-modal-body { justify-content: center; }
     .viewer-modal-body .range-viewer {
-      flex: 1; min-height: 0; width: 100%; max-width: 1220px; margin: 0 auto;
+      flex: none; min-height: 0; width: 100%; max-width: 1220px; margin: 0 auto;
       display: flex; flex-direction: column; gap: 10px;
     }
+    /* 스테이지는 스크립트(fitViewerStage)가 남는 높이에 맞춰 px로 지정한다.
+       스크립트가 돌기 전에는 92dvh 기준으로 한 화면에 들어오도록 미리 잡아 둔다. */
     .viewer-modal-body .range-lens {
       flex: none; height: auto; aspect-ratio: 16 / 10;
-      width: min(100%, calc((100vh - 352px) * 1.6)); margin: 0 auto;
+      width: min(100%, max(280px, calc((92dvh - 300px) * 1.6))); margin: 0 auto;
       border-radius: 22px;
     }
     .viewer-modal-body .range-stats, .viewer-modal-body .range-meter { display: none; }
@@ -750,6 +764,16 @@
     .viewer-modal-body .scene-switch { margin-bottom: 0; }
     .viewer-modal-body .gs-caption { font-size: 13px; padding: 6px 15px; }
     .viewer-modal-body .zone-chips { display: none; }
+    @media (max-width: 719px) {
+      .viewer-modal { padding: 0; background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .viewer-modal-card {
+        width: 100%; height: 100dvh; max-height: 100dvh;
+        border: 0; border-radius: 0;
+        padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+        box-shadow: none;
+      }
+      .viewer-modal-body .range-lens { width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -1079,11 +1103,13 @@
   </div>
 
   <div class="viewer-modal" id="viewerModal" hidden role="dialog" aria-modal="true" aria-label="시야 변화 뷰어 크게 보기">
-    <div class="viewer-modal-bar">
-      <div class="viewer-modal-title">👓 실사 시야 비교 · <b id="modalGradeLabel">Grade 4</b></div>
-      <button class="modal-close-btn" id="viewerModalClose" type="button">✕ 닫기</button>
+    <div class="viewer-modal-card">
+      <div class="viewer-modal-bar">
+        <div class="viewer-modal-title">👓 실사 시야 비교 · <b id="modalGradeLabel">Grade 4</b></div>
+        <button class="modal-close-btn" id="viewerModalClose" type="button">✕ 닫기</button>
+      </div>
+      <div class="viewer-modal-body" id="viewerModalBody"></div>
     </div>
-    <div class="viewer-modal-body" id="viewerModalBody"></div>
   </div>
 
   <div class="toast" id="toast">최신 환율을 불러왔어요</div>
@@ -2235,6 +2261,7 @@
       gradeCompareEl.querySelectorAll(".cmp-row[data-grade]").forEach(row => {
         row.classList.toggle("on", Number(row.dataset.grade) === g);
       });
+      if (typeof fitViewerStage === "function") fitViewerStage();
     }
 
     function renderGradeDetail() {
@@ -2475,8 +2502,32 @@
 
     /* ── ⛶ 크게 보기 모달 ── */
     let viewerModalAnchors = [];
+    let viewerStageWidth = 0;
+    /* 모달 안에서 안경 시야 스테이지가 '남는 높이'에 맞춰지도록 폭을 계산한다.
+       장면 토글·G1~G7 버튼·안내문이 스크롤 없이 한 화면에 모두 보이게 하는 핵심. */
+    function fitViewerStage() {
+      if (!viewerModal || viewerModal.hidden || !viewerModalBody) return;
+      const lens = viewerModalBody.querySelector(".range-lens");
+      if (!lens) return;
+      const h = (sel) => {
+        const el = viewerModalBody.querySelector(sel);
+        return el && el.getClientRects().length ? el.getBoundingClientRect().height : 0;
+      };
+      const GAP = 10;
+      const reserve = h(".scene-switch") + h(".range-note") + h(".grade-nav") + h(".grade-steps") + GAP * 4;
+      const availH = Math.max(160, viewerModalBody.clientHeight - reserve);
+      const width = Math.round(Math.min(viewerModalBody.clientWidth, availH * 1.6));
+      if (width === viewerStageWidth) return;
+      viewerStageWidth = width;
+      lens.style.width = width + "px";
+    }
+    window.addEventListener("resize", fitViewerStage);
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => fitViewerStage()).observe(viewerModalBody);
+    }
     function openViewerModal() {
       if (!viewerModal || !viewerModal.hidden) return;
+      viewerStageWidth = 0;
       const nodes = [viewerBlockEl, gradeNavEl, gradeStepsEl].filter(Boolean);
       viewerModalAnchors = nodes.map(el => {
         const mark = document.createComment("viewer-anchor");
@@ -2487,6 +2538,8 @@
       viewerModal.hidden = false;
       document.body.classList.add("modal-open");
       renderLensViewer();
+      fitViewerStage();
+      requestAnimationFrame(fitViewerStage);
       viewerModalClose.focus({ preventScroll: true });
     }
     function closeViewerModal() {
@@ -2497,6 +2550,9 @@
       viewerModalAnchors = [];
       viewerModal.hidden = true;
       document.body.classList.remove("modal-open");
+      viewerStageWidth = 0;
+      const lens = viewerModalBody.querySelector(".range-lens");
+      if (lens) lens.style.width = "";
       renderLensViewer();
       if (viewerExpandBtn) viewerExpandBtn.focus({ preventScroll: true });
     }
