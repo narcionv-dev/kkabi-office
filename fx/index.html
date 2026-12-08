@@ -1922,9 +1922,9 @@
                       <svg class="gz-svg" viewBox="0 0 1000 677" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                         <path class="gz-line" id="gzPath" d=""></path>
                       </svg>
-                      <button class="gz-label gz-hot gz-label--far" type="button" data-gzone="far" data-lbl-long="zoneLblFar" data-lbl-short="zoneLblFarShort" data-i18n="zoneLblFar">원거리 (5m+ 먼 곳)</button>
-                      <button class="gz-label gz-hot gz-label--mid" type="button" data-gzone="mid" data-lbl-long="zoneLblMid" data-lbl-short="zoneLblMidShort" data-i18n="zoneLblMid">누진대 (60cm 중간)</button>
-                      <button class="gz-label gz-hot gz-label--near" type="button" data-gzone="near" data-lbl-long="zoneLblNear" data-lbl-short="zoneLblNearShort" data-i18n="zoneLblNear">근거리 (40cm 가까이)</button>
+                      <button class="gz-label gz-hot gz-label--far" type="button" data-gzone="far" data-lbl-long="zoneLblFar" data-lbl-short="zoneLblFarShort">원거리 (5m+ 먼 곳)</button>
+                      <button class="gz-label gz-hot gz-label--mid" type="button" data-gzone="mid" data-lbl-long="zoneLblMid" data-lbl-short="zoneLblMidShort">누진대 (60cm 중간)</button>
+                      <button class="gz-label gz-hot gz-label--near" type="button" data-gzone="near" data-lbl-long="zoneLblNear" data-lbl-short="zoneLblNearShort">근거리 (40cm 가까이)</button>
                       <button class="gz-side gz-hot gz-side--l" type="button" data-gzone="peri" data-i18n="zoneLblPeri">주변부 흐림</button>
                       <button class="gz-side gz-hot gz-side--r" type="button" data-gzone="peri" data-i18n="zoneLblPeri">주변부 흐림</button>
                     </span>
@@ -3954,9 +3954,14 @@
       const clearPct = parseFloat(rangeLensEl.style.getPropertyValue("--z-clear")) || 50;
       const clearPx = w * 0.82 * (clearPct / 100);
       const short = w > 0 && (w < 520 || clearPx < 140);
+      /* 괄호 안 거리 값은 그 장면의 zones 값을 그대로 넣는다 — 문구는 I18N 의 {d} 자리표시자 */
+      const zones = (SCENES[currentScene()] || SCENES.daily).zones;
+      const order = { far: 0, mid: 1, near: 2 };
       gzLabelEls.forEach(el => {
         const key = el.dataset[short ? "lblShort" : "lblLong"];
-        const txt = key ? t(key) : "";
+        if (!key) return;
+        const zone = zones[order[el.dataset.gzone]];
+        const txt = t(key, { d: zone || "" });
         if (txt && el.textContent !== txt) el.textContent = txt;
       });
     }
@@ -4261,10 +4266,14 @@
     }
 
     /* 실사 장면별 거리 값과 구역별 시야 폭 비율 (누진대는 중간거리가 가장 좁음) */
-    /* bands: 원거리 띠 끝(far) · 누진대 허리 높이(mid) · 근거리 띠 시작(near) — 안경알 높이 % */
+    /* zones: 그 장면의 거리 값 — 거리 칩과 사진 위 라벨 문구가 이 값을 그대로 쓴다
+       tops: 사진 위 라벨 높이(안경알 높이 %, 위·아래 라벨) — 가운데 라벨은 누진대 허리(--z-waist-y)를 따라간다
+       bands: 원거리 띠 끝(far) · 누진대 허리 높이(mid) · 근거리 띠 시작(near) — 안경알 높이 %
+       두 장면의 bands·tops 는 같은 값으로 둔다 — 장면을 바꿔도 안경알 안 구역 배치와 라벨 자리가 같아야
+       같은 렌즈를 보고 있다는 것이 읽힌다(운전 장면만 라벨이 아래에 몰려 겹치던 문제의 원인). */
     const SCENES = {
-      daily: { zones: ["5m+", "60cm", "40cm"], tops: [15, 44, 78], bands: { far: 34, mid: 51, near: 66 } },
-      drive: { zones: ["50m+", "70cm", "50cm"], tops: [14, 64, 85], bands: { far: 52, mid: 66, near: 79 } }
+      daily: { zones: ["5m+", "60cm", "40cm"], tops: [15, 51, 72], bands: { far: 34, mid: 51, near: 66 } },
+      drive: { zones: ["50m+", "70cm", "50cm"], tops: [15, 51, 72], bands: { far: 34, mid: 51, near: 66 } }
     };
 
     function currentScene() {
@@ -4288,6 +4297,13 @@
           if (dist[i]) el.textContent = dist[i];
         });
       }
+      /* 사진 위 라벨 높이 — 장면 preset 의 tops 가 정한다(가운데 라벨은 높이를 --z-waist-y 에 맡긴다) */
+      const tops = SCENES[scene].tops || [];
+      gzLabelEls.forEach(el => {
+        const idx = el.dataset.gzone === "far" ? 0 : el.dataset.gzone === "near" ? 2 : -1;
+        if (idx < 0 || tops[idx] == null) return;
+        el.style.top = tops[idx] + "%";
+      });
       rangeLensEl.setAttribute("data-scene", scene);
     }
 
@@ -4961,13 +4977,13 @@
     Object.assign(I18N.ko, {
       zoneMode: "시야 영역",
       zoneModeAria: "사진 위에 시야 구역 표시",
-      zoneLblFar: "원거리 (5m+ 먼 곳)",
-      zoneLblMid: "누진대 (60cm 중간)",
-      zoneLblNear: "근거리 (40cm 가까이)",
+      zoneLblFar: "원거리 ({d} 먼 곳)",
+      zoneLblMid: "누진대 ({d} 중간)",
+      zoneLblNear: "근거리 ({d} 가까이)",
       zoneLblPeri: "주변부 흐림",
-      zoneLblFarShort: "원거리 5m+",
-      zoneLblMidShort: "누진대 60cm",
-      zoneLblNearShort: "근거리 40cm",
+      zoneLblFarShort: "원거리 {d}",
+      zoneLblMidShort: "누진대 {d}",
+      zoneLblNearShort: "근거리 {d}",
       zoneLegendClear: "선명 구역",
       zoneLegendBlur: "흐림 구역",
       zoneLegendDash: "점선 = 선명·흐림 경계",
@@ -4992,13 +5008,13 @@
     Object.assign(I18N.en, {
       zoneMode: "Vision zones",
       zoneModeAria: "Show the vision zones over the photo",
-      zoneLblFar: "Distance (5m+ away)",
-      zoneLblMid: "Corridor (60cm, mid)",
-      zoneLblNear: "Near (40cm close)",
+      zoneLblFar: "Distance ({d} away)",
+      zoneLblMid: "Corridor ({d}, mid)",
+      zoneLblNear: "Near ({d} close)",
       zoneLblPeri: "Peripheral blur",
-      zoneLblFarShort: "Distance 5m+",
-      zoneLblMidShort: "Corridor 60cm",
-      zoneLblNearShort: "Near 40cm",
+      zoneLblFarShort: "Distance {d}",
+      zoneLblMidShort: "Corridor {d}",
+      zoneLblNearShort: "Near {d}",
       zoneLegendClear: "Clear zone",
       zoneLegendBlur: "Blurred zone",
       zoneLegendDash: "Dashed line = clear / blur boundary",
@@ -5023,13 +5039,13 @@
     Object.assign(I18N.zh, {
       zoneMode: "视野区域",
       zoneModeAria: "在照片上显示视野区域",
-      zoneLblFar: "远距（5m+ 远处）",
-      zoneLblMid: "渐进带（60cm 中距）",
-      zoneLblNear: "近距（40cm 近处）",
+      zoneLblFar: "远距（{d} 远处）",
+      zoneLblMid: "渐进带（{d} 中距）",
+      zoneLblNear: "近距（{d} 近处）",
       zoneLblPeri: "周边模糊",
-      zoneLblFarShort: "远距 5m+",
-      zoneLblMidShort: "渐进带 60cm",
-      zoneLblNearShort: "近距 40cm",
+      zoneLblFarShort: "远距 {d}",
+      zoneLblMidShort: "渐进带 {d}",
+      zoneLblNearShort: "近距 {d}",
       zoneLegendClear: "清晰区",
       zoneLegendBlur: "模糊区",
       zoneLegendDash: "虚线 = 清晰与模糊的边界",
