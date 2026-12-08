@@ -10415,7 +10415,7 @@
       var fm = document.getElementById("dsnFloatMain");
       var fs = document.getElementById("dsnFloatSpec");
       var word = t(met.dHoriz <= 0 ? "dsnEdgeWord" : "dsnCenterWord");
-      if (fm) fm.textContent = t("dsnFloatMain", { grade: t(m.grade), word: word, mm: Number(met.maxThick).toFixed(1) });
+      if (fm) fm.textContent = t("dsnFloatMain", { grade: m.label + " " + t(m.grade), word: word, mm: Number(met.maxThick).toFixed(1) });
       if (fs) fs.textContent = t("dsnFloatSpec", { abbe: m.abbe, sg: Number(m.sg).toFixed(2), e: Math.abs(met.decent).toFixed(1) });
       var svg = document.getElementById("dsnSvg");
       if (svg) svg.setAttribute("aria-label", t("dsnSecAria", { grade: t(m.grade), word: word, mm: Number(met.maxThick).toFixed(1) }));
