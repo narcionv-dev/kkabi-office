@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>v56 viewport harness (temporary)</title>
+<style>
+  html, body { margin: 0; background: #7b8794; font-family: system-ui, sans-serif; }
+  .wrap { display: flex; gap: 14px; align-items: flex-start; padding: 10px; }
+  iframe { border: 0; display: block; background: #fff; box-shadow: 0 4px 18px rgba(0,0,0,.35); }
+  .cap { color: #fff; font-size: 12px; padding: 2px 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <div class="cap" id="cap1"></div>
+    <iframe id="f1" width="390" height="844" src="about:blank"></iframe>
+  </div>
+  <div>
+    <div class="cap" id="cap2"></div>
+    <iframe id="f2" width="1280" height="900" src="about:blank"></iframe>
+  </div>
+</div>
+<script>
+  var q = new URLSearchParams(location.search);
+  var w = parseInt(q.get("w") || "390", 10);
+  var h = parseInt(q.get("h") || "844", 10);
+  var lang = q.get("lang") || "ko";
+  var dark = q.get("dark") === "1";
+  var tall = q.get("tall") === "1";
+  var only = q.get("only") || "both";
+  var DARK_CSS = ":root{--bg:#0f172a;--card:#1e293b;--card-sub:#162032;--text:#f8fafc;--text-sub:#94a3b8;--border:#334155;--accent:#3b82f6;--accent-soft:rgba(59,130,246,.16);--accent-text:#60a5fa;--chip-bg:#273449;--chip-hover:#334155;--good:#34d399;--shadow:0 4px 16px rgba(0,0,0,.28)}";
+  function setup(f, cap, width, height, label) {
+    if (only !== "both" && only !== label) { f.parentNode.style.display = "none"; return; }
+    f.width = width;
+    f.height = tall ? Math.max(height, 1800) : height;
+    cap.textContent = width + "×" + height + (dark ? " dark" : " light") + " · " + lang + (tall ? " · tall" : "");
+    f.src = "index.html?lang=" + lang + "#design";
+    f.addEventListener("load", function () {
+      if (!dark) return;
+      var s = f.contentDocument.createElement("style");
+      s.textContent = DARK_CSS;
+      f.contentDocument.head.appendChild(s);
+    });
+  }
+  setup(document.getElementById("f1"), document.getElementById("cap1"), w, h, "a");
+  setup(document.getElementById("f2"), document.getElementById("cap2"), only === "both" ? 1280 : w, only === "both" ? 900 : h, "b");
+</script>
+</body>
+</html>
