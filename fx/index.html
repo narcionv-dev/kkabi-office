@@ -2645,6 +2645,12 @@
     .dsn-range:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 999px; }
     .dsn-note { font-size: 11px; color: var(--text-sub); line-height: 1.55; margin: 0; }
     .dsn-note + .dsn-note { margin-top: 3px; }
+    /* 태블릿(한 칸 구성) — 무대가 화면 폭을 다 먹으면 좌우만 비어 단면이 작아 보인다.
+       폭을 잡고 가운데 두고, 그만큼 높여 단면을 키운다. */
+    @media (min-width: 520px) and (max-width: 899px) {
+      .dsn-stage { max-width: 560px; margin-inline: auto; }
+      .dsn-svg { height: clamp(336px, 58vw, 460px); }
+    }
 
     /* 좁은 화면에서는 무대 바로 아래에 슬라이더를 — 돌리는 즉시 단면이 바뀌는 것이 보이게 */
     @media (max-width: 899px) {
@@ -2666,6 +2672,12 @@
     }
     /* 다섯 칸 탭 — 390px 에서도 한 줄에 들어가도록 폭·글자를 나눈다 */
     .tab[data-tab="design"] { flex: 1.04; }
+    /* 좁은 화면에서는 EN 탭 라벨만 짧은 이름으로 — 긴 라벨이 두 줄로 접혀 탭바가 높아지는 것을 막는다 */
+    .tab .tab-s { display: none; }
+    @media (max-width: 719px) {
+      html[lang="en"] .tab .tab-l { display: none; }
+      html[lang="en"] .tab .tab-s { display: inline; }
+    }
     @media (max-width: 430px) {
       .tabbar { gap: 2px; padding: 3px; }
       .tab { font-size: clamp(9.5px, 2.55vw, 11.5px); padding: 8px 1px; line-height: 1.16; letter-spacing: -0.03em; }
@@ -2698,11 +2710,11 @@
     </div>
 
     <div class="tabbar" role="tablist" aria-label="계산기 선택" data-i18n-aria="tabAria">
-      <button class="tab active" data-tab="fx" type="button" role="tab" aria-selected="true" data-i18n="tabFx">💱 환율 계산기</button>
-      <button class="tab" data-tab="calc" type="button" role="tab" aria-selected="false" data-i18n="tabCalc">🧮 일반 계산기</button>
-      <button class="tab" data-tab="lens" type="button" role="tab" aria-selected="false" data-i18n="tabLens">👓 렌즈 견적</button>
-      <button class="tab" data-tab="try" type="button" role="tab" aria-selected="false" data-i18n="tabTry">🧪 체험</button>
-      <button class="tab" data-tab="design" type="button" role="tab" aria-selected="false" data-i18n="tabDesign">🔬 렌즈 설계</button>
+      <button class="tab active" data-tab="fx" type="button" role="tab" aria-selected="true" aria-label="환율 계산기" data-i18n-aria="tabFx"><span class="tab-l" data-i18n="tabFx">💱 환율 계산기</span><span class="tab-s" data-i18n="tabFxShort" aria-hidden="true">💱 환율</span></button>
+      <button class="tab" data-tab="calc" type="button" role="tab" aria-selected="false" aria-label="일반 계산기" data-i18n-aria="tabCalc"><span class="tab-l" data-i18n="tabCalc">🧮 일반 계산기</span><span class="tab-s" data-i18n="tabCalcShort" aria-hidden="true">🧮 계산</span></button>
+      <button class="tab" data-tab="lens" type="button" role="tab" aria-selected="false" aria-label="렌즈 견적" data-i18n-aria="tabLens"><span class="tab-l" data-i18n="tabLens">👓 렌즈 견적</span><span class="tab-s" data-i18n="tabLensShort" aria-hidden="true">👓 견적</span></button>
+      <button class="tab" data-tab="try" type="button" role="tab" aria-selected="false" aria-label="체험" data-i18n-aria="tabTry"><span class="tab-l" data-i18n="tabTry">🧪 체험</span><span class="tab-s" data-i18n="tabTryShort" aria-hidden="true">🧪 체험</span></button>
+      <button class="tab" data-tab="design" type="button" role="tab" aria-selected="false" aria-label="렌즈 설계" data-i18n-aria="tabDesign"><span class="tab-l" data-i18n="tabDesign">🔬 렌즈 설계</span><span class="tab-s" data-i18n="tabDesignShort" aria-hidden="true">🔬 설계</span></button>
     </div>
 
     <section class="panel" id="panelFx">
@@ -3990,6 +4002,7 @@
       ko: {
         refresh: "새로고침", tabAria: "계산기 선택",
         tabFx: "💱 환율 계산기", tabCalc: "🧮 일반 계산기", tabLens: "👓 렌즈 견적",
+        tabFxShort: "💱 환율", tabCalcShort: "🧮 계산", tabLensShort: "👓 견적",
         titleFx: "💱 실시간 환율 계산기", titleCalc: "🧮 일반 계산기", titleLens: "👓 렌즈 견적",
         docFx: "실시간 환율 계산기 — 까비 계산기", docCalc: "일반 계산기 — 까비 계산기", docLens: "누진 렌즈 견적 — 까비 계산기",
         subCalc: "사칙연산 · 괄호 · % · 환율 연동",
@@ -4133,6 +4146,7 @@
       en: {
         refresh: "Refresh", tabAria: "Choose a tab",
         tabFx: "💱 FX Converter", tabCalc: "🧮 Calculator", tabLens: "👓 Lens Quote",
+        tabFxShort: "💱 FX", tabCalcShort: "🧮 Calc", tabLensShort: "👓 Lens",
         titleFx: "💱 Live FX Converter", titleCalc: "🧮 Calculator", titleLens: "👓 Lens Quote",
         docFx: "Live FX converter — Kkabi Calculator", docCalc: "Calculator — Kkabi Calculator", docLens: "Progressive lens quote — Kkabi Calculator",
         subCalc: "Arithmetic · parentheses · % · linked to FX rates",
@@ -4276,6 +4290,7 @@
       zh: {
         refresh: "刷新", tabAria: "选择计算器",
         tabFx: "💱 汇率计算器", tabCalc: "🧮 普通计算器", tabLens: "👓 镜片报价",
+        tabFxShort: "💱 汇率", tabCalcShort: "🧮 计算", tabLensShort: "👓 报价",
         titleFx: "💱 实时汇率计算器", titleCalc: "🧮 普通计算器", titleLens: "👓 镜片报价",
         docFx: "实时汇率计算器 — Kkabi 计算器", docCalc: "普通计算器 — Kkabi 计算器", docLens: "渐进镜片报价 — Kkabi 计算器",
         subCalc: "四则运算 · 括号 · % · 联动汇率",
@@ -6717,6 +6732,7 @@
     /* 기존 I18N 블록은 건드리지 않고, 세 언어 팩에 체험 탭 키만 덧붙인다 */
     Object.assign(I18N.ko, {
       tabTry: "🧪 체험",
+      tabTryShort: "🧪 체험",
       titleTry: "🧪 렌즈 체험",
       docTry: "변색 · 편광 · 가입도 체험 — 까비 계산기",
       subTry: "가입도 시야 · 변색 농도 · 편광 반사",
@@ -6756,6 +6772,7 @@
     });
     Object.assign(I18N.en, {
       tabTry: "🧪 Try",
+      tabTryShort: "🧪 Try",
       titleTry: "🧪 Lens lab",
       docTry: "Photochromic · polarized · Add — Kkabi Calculator",
       subTry: "Add vision · tint density · polarized glare",
@@ -6795,6 +6812,7 @@
     });
     Object.assign(I18N.zh, {
       tabTry: "🧪 体验",
+      tabTryShort: "🧪 体验",
       titleTry: "🧪 镜片体验",
       docTry: "变色 · 偏光 · 加入度体验 — Kkabi 计算器",
       subTry: "加入度视野 · 变色浓度 · 偏光反射",
@@ -10062,7 +10080,7 @@
       { k: "axis", label: "dsnAxis", aria: "dsnAxisAria", min: 0, max: 180, step: 5, def: 0 },
       { k: "add", label: "dsnAdd", aria: "dsnAddAria", min: 0, max: 3.5, step: 0.25, def: 0 },
       { k: "bc", label: "dsnBc", aria: "dsnBcAria", min: 0.5, max: 10, step: 0.25, def: 4 },
-      { k: "dia", label: "dsnDia", aria: "dsnDiaAria", min: 44, max: 72, step: 1, def: 54 },
+      { k: "dia", label: "dsnDia", aria: "dsnDiaAria", min: 38, max: 64, step: 1, def: 50 },
       { k: "pd", label: "dsnPd", aria: "dsnPdAria", min: 50, max: 76, step: 0.5, def: 64 }
     ];
     var DSN_METRICS = ["dsnCenter", "dsnEdge", "dsnDiameter", "dsnBcK", "dsnPower", "dsnIndexK", "dsnWeight", "dsnAbbe"];
@@ -10227,7 +10245,7 @@
     }
 
     function dsnLoad() {
-      var out = { index: "1.60", sph: -4, cyl: 0, axis: 0, add: 0, bc: null, dia: 54, pd: 64 };
+      var out = { index: "1.60", sph: -4, cyl: 0, axis: 0, add: 0, bc: null, dia: 50, pd: 64 };
       try {
         var raw = JSON.parse(localStorage.getItem(DSN_STORE) || "null");
         if (raw && typeof raw === "object") {
@@ -10235,7 +10253,13 @@
           if (mm && mm.key === raw.index) out.index = raw.index;
           LENS_DESIGN_SLIDERS.forEach(function (s) {
             var v = Number(raw[s.k]);
-            if (isFinite(v)) out[s.k] = Math.min(s.max, Math.max(s.min, v));
+            if (!isFinite(v)) return;
+            /* 테(A)는 범위(38~64) 밖으로 저장된 이전 값을 기본값으로 되돌린다 */
+            if (s.k === "dia") {
+              out.dia = (v >= s.min && v <= s.max) ? v : s.def;
+              return;
+            }
+            out[s.k] = Math.min(s.max, Math.max(s.min, v));
           });
         }
       } catch (e) {}
@@ -10448,6 +10472,7 @@
     /* 문구 — 기존 I18N 팩은 그대로 두고 렌즈 설계 탭 키만 덧붙인다 */
     Object.assign(I18N.ko, {
       tabDesign: "🔬 렌즈 설계",
+      tabDesignShort: "🔬 설계",
       titleDesign: "🔬 렌즈 설계",
       docDesign: "굴절률 · 도수 · 두께 설계 — 까비 계산기",
       subDesign: "굴절률 · 도수 · 두께 · 무게 설계",
@@ -10458,17 +10483,18 @@
       dsnFloatMain: "{grade} · {word} {mm}mm",
       dsnFloatSpec: "아베수 {abbe} · 비중 {sg} · 편심 {e}mm",
       dsnEdgeWord: "가장자리", dsnCenterWord: "중심",
-      dsnCenter: "중심 두께", dsnEdge: "가장자리 두께", dsnDiameter: "직경", dsnBcK: "베이스 커브",
+      dsnCenter: "중심 두께", dsnEdge: "가장자리 두께", dsnDiameter: "테(A)", dsnBcK: "베이스 커브",
       dsnPower: "도수", dsnIndexK: "굴절률", dsnWeight: "무게 (추정)", dsnAbbe: "아베수",
-      dsnSph: "Sph", dsnCyl: "Cyl", dsnAxis: "Axis", dsnAdd: "Add", dsnBc: "BC", dsnDia: "직경", dsnPd: "PD",
+      dsnSph: "Sph", dsnCyl: "Cyl", dsnAxis: "Axis", dsnAdd: "Add", dsnBc: "BC", dsnDia: "테(A)", dsnPd: "PD",
       dsnSphAria: "구면 도수 (Sph)", dsnCylAria: "난시 도수 (Cyl)", dsnAxisAria: "축 (Axis)",
-      dsnAddAria: "가입도 (Add)", dsnBcAria: "베이스 커브 (BC)", dsnDiaAria: "렌즈 직경 (A)", dsnPdAria: "동공 거리 (PD)",
-      dsnNote: "사지타(sag) 근사 — 수평 경선 도수 Sph+Cyl·sin²Axis, 편심은 (직경+다리 18−PD)/2 로 잡았습니다.",
+      dsnAddAria: "가입도 (Add)", dsnBcAria: "베이스 커브 (BC)", dsnDiaAria: "테 폭 (A)", dsnPdAria: "동공 거리 (PD)",
+      dsnNote: "사지타(sag) 근사 — 수평 경선 도수 Sph+Cyl·sin²Axis, 편심은 (테(A)+다리 18−PD)/2 로 잡았습니다.",
       dsnEstNote: "≈ 표시는 추정치예요. 실제 두께·무게는 테 모양·가공·렌즈 설계에 따라 달라집니다.",
       dsnSecAria: "렌즈 단면 — {grade}, {word} 두께 {mm}mm"
     });
     Object.assign(I18N.en, {
       tabDesign: "🔬 Lens Design",
+      tabDesignShort: "🔬 Design",
       titleDesign: "🔬 Lens Design",
       docDesign: "Index · power · thickness — Kkabi Calculator",
       subDesign: "Index · power · thickness · weight",
@@ -10479,17 +10505,18 @@
       dsnFloatMain: "{grade} · {word} {mm}mm",
       dsnFloatSpec: "Abbe {abbe} · SG {sg} · decentre {e}mm",
       dsnEdgeWord: "edge", dsnCenterWord: "centre",
-      dsnCenter: "Centre thickness", dsnEdge: "Edge thickness", dsnDiameter: "Diameter", dsnBcK: "Base curve",
+      dsnCenter: "Centre thickness", dsnEdge: "Edge thickness", dsnDiameter: "A (frame)", dsnBcK: "Base curve",
       dsnPower: "Power", dsnIndexK: "Index", dsnWeight: "Weight (est.)", dsnAbbe: "Abbe",
-      dsnSph: "Sph", dsnCyl: "Cyl", dsnAxis: "Axis", dsnAdd: "Add", dsnBc: "BC", dsnDia: "Dia", dsnPd: "PD",
+      dsnSph: "Sph", dsnCyl: "Cyl", dsnAxis: "Axis", dsnAdd: "Add", dsnBc: "BC", dsnDia: "A (frame)", dsnPd: "PD",
       dsnSphAria: "Sphere power (Sph)", dsnCylAria: "Cylinder power (Cyl)", dsnAxisAria: "Axis",
-      dsnAddAria: "Near addition (Add)", dsnBcAria: "Base curve (BC)", dsnDiaAria: "Lens diameter (A)", dsnPdAria: "Pupillary distance (PD)",
-      dsnNote: "Sagittal approximation — horizontal meridian power Sph+Cyl·sin²Axis, decentration (diameter + 18 bridge − PD)/2.",
+      dsnAddAria: "Near addition (Add)", dsnBcAria: "Base curve (BC)", dsnDiaAria: "Eye size (A)", dsnPdAria: "Pupillary distance (PD)",
+      dsnNote: "Sagittal approximation — horizontal meridian power Sph+Cyl·sin²Axis, decentration (frame A + 18 bridge − PD)/2.",
       dsnEstNote: "≈ marks an estimate. Real thickness and weight vary with frame shape, edging and lens design.",
       dsnSecAria: "Lens section — {grade}, {word} thickness {mm}mm"
     });
     Object.assign(I18N.zh, {
       tabDesign: "🔬 镜片设计",
+      tabDesignShort: "🔬 设计",
       titleDesign: "🔬 镜片设计",
       docDesign: "折射率 · 度数 · 厚度 — Kkabi 计算器",
       subDesign: "折射率 · 度数 · 厚度 · 重量",
@@ -10500,12 +10527,12 @@
       dsnFloatMain: "{grade} · {word} {mm}mm",
       dsnFloatSpec: "阿贝数 {abbe} · 比重 {sg} · 偏心 {e}mm",
       dsnEdgeWord: "边缘", dsnCenterWord: "中心",
-      dsnCenter: "中心厚度", dsnEdge: "边缘厚度", dsnDiameter: "直径", dsnBcK: "基弧",
+      dsnCenter: "中心厚度", dsnEdge: "边缘厚度", dsnDiameter: "框宽(A)", dsnBcK: "基弧",
       dsnPower: "度数", dsnIndexK: "折射率", dsnWeight: "重量 (估算)", dsnAbbe: "阿贝数",
-      dsnSph: "Sph", dsnCyl: "Cyl", dsnAxis: "Axis", dsnAdd: "Add", dsnBc: "BC", dsnDia: "直径", dsnPd: "PD",
+      dsnSph: "Sph", dsnCyl: "Cyl", dsnAxis: "Axis", dsnAdd: "Add", dsnBc: "BC", dsnDia: "框宽(A)", dsnPd: "PD",
       dsnSphAria: "球镜度数 (Sph)", dsnCylAria: "柱镜度数 (Cyl)", dsnAxisAria: "轴位 (Axis)",
-      dsnAddAria: "加入度 (Add)", dsnBcAria: "基弧 (BC)", dsnDiaAria: "镜片直径 (A)", dsnPdAria: "瞳距 (PD)",
-      dsnNote: "矢高(sag)近似 — 水平子午线度数 Sph+Cyl·sin²Axis，偏心按 (直径+鼻梁 18−PD)/2 计算。",
+      dsnAddAria: "加入度 (Add)", dsnBcAria: "基弧 (BC)", dsnDiaAria: "镜框宽度 (A)", dsnPdAria: "瞳距 (PD)",
+      dsnNote: "矢高(sag)近似 — 水平子午线度数 Sph+Cyl·sin²Axis，偏心按 (框宽 A+鼻梁 18−PD)/2 计算。",
       dsnEstNote: "≈ 为估算值。实际厚度与重量会随镜框形状、加工与镜片设计变化。",
       dsnSecAria: "镜片截面 — {grade}，{word}厚度 {mm}mm"
     });
