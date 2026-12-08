@@ -3728,6 +3728,15 @@
     const HOURGLASS_POW = 1.55;      /* 좁혀지는 지수 */
     const HOURGLASS_BEND = 0.74;     /* 허리 둥글림 시작 위치(0~1, 1=허리) */
     const HOURGLASS_GATHER = 2.0;    /* 표본을 허리 쪽에 몰는 정도(1=균등) */
+    /* ── 흐림 조정 손잡이 ─────────────────────────────────────────────
+       "흐린 부분을 조금 더/덜" 요청은 이 두 숫자만 바꾸면 전체에 반영된다.
+       · BLUR_GAIN   : 구역 흐림(--z-blur-far/-near/-side) 세기 배율. 1 = 원래, 1.18 = 18% 짙게.
+       · CLEAR_SHRINK: 선명 모래시계의 세 폭(허리·위·아래)을 좁히는 비율. 0.05 = 5% 좁게 → 흐린 면적이 그만큼 늘어난다.
+         등급표(LENS_HOURGLASS) 값은 건드리지 않고 그리는 순간에만 곱한다 — 윤곽(clip-path)과
+         까바 점선(--z-outline)·노출 폭(--z-clear*)이 모두 같은 값으로 줄어 경계가 계속 맞는다. */
+    const BLUR_GAIN = 1.18;
+    const CLEAR_SHRINK = 0.05;
+    const clearWidth = w => w * (1 - CLEAR_SHRINK);   /* 등급표 선명 폭 % → 실제로 그리는 폭 % */
     /* 한쪽 곡선의 폭 비율 h(t) — t=0 끝, t=1 허리. h(0)=0, h(1)=1, h'(1)=h''(1)=0 */
     function hourglassBlend(t, bend, p) {
       if (t <= bend) return Math.pow(t, p);
@@ -3752,9 +3761,9 @@
     function hourglassOutline(st) {
       const N = HOURGLASS_STEPS;
       const wy = clampNum(st.waistY, 8, 92);
-      const wt = (100 - st.topClear) / 2;
-      const wa = (100 - st.waist) / 2;
-      const wb = (100 - st.bottomClear) / 2;
+      const wt = clearWidth((100 - st.topClear) / 2);
+      const wa = clearWidth((100 - st.waist) / 2);
+      const wb = clearWidth((100 - st.bottomClear) / 2);
       const skew = Number(st.skew) || 0;
       const dep = d => clampNum(d + skew, 0.5, 49.5);
       const topSide = hourglassSide(wt, wa, N)
@@ -3816,9 +3825,9 @@
       const core = clampNum(100 - (5.5 / Math.max(4, rx)) * 100, 34, 90);
 
       /* 흐림(cqw) — 등급이 높을수록 약하고, Add 가 클수록 짙다. 근거리가 Add 에 가장 민감하다. */
-      const blurSide = 0.45 + v.blur * 0.85 * (0.78 + 0.45 * a);
-      const blurFar = 0.30 + v.blur * 0.34 * (0.60 + 0.75 * a);
-      const blurNear = 0.35 + v.blur * 0.50 * (0.45 + 1.25 * a);
+      const blurSide = (0.45 + v.blur * 0.85 * (0.78 + 0.45 * a)) * BLUR_GAIN;
+      const blurFar = (0.30 + v.blur * 0.34 * (0.60 + 0.75 * a)) * BLUR_GAIN;
+      const blurNear = (0.35 + v.blur * 0.50 * (0.45 + 1.25 * a)) * BLUR_GAIN;
 
       /* 거리별 평점 — 카탈로그 점수를 기준으로 Add 효과를 더한다 */
       const cat = LENS_CATALOG.find(x => x.grade === g) || { scores: [3, 3, 3, 3] };
@@ -3858,9 +3867,9 @@
       css.setProperty("--z-blur-near", st.blurNear.toFixed(2) + "cqw");
       css.setProperty("--z-blur-side", st.blurSide.toFixed(2) + "cqw");
       /* 점선·라벨을 얹을 때 바로 쓸 수 있는 선명 구간 폭 */
-      css.setProperty("--z-clear", st.waist.toFixed(1) + "%");
-      css.setProperty("--z-clear-top", st.topClear.toFixed(1) + "%");
-      css.setProperty("--z-clear-bottom", st.bottomClear.toFixed(1) + "%");
+      css.setProperty("--z-clear", clearWidth(st.waist).toFixed(1) + "%");
+      css.setProperty("--z-clear-top", clearWidth(st.topClear).toFixed(1) + "%");
+      css.setProperty("--z-clear-bottom", clearWidth(st.bottomClear).toFixed(1) + "%");
       /* 모래시계 윤곽 — .gs-clear 의 clip-path 가 그대로 읽는다. 까바 오버레이(점선)도 이 값을 쓴다.
          보간 중인 상태(st)는 outline 배열이 목표값에 머무르므로 매번 숫자에서 다시 그린다. */
       css.setProperty("--z-outline", polygonFromPoints(hourglassOutline(st)));
