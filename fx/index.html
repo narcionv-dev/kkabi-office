@@ -10136,9 +10136,10 @@
         if (pts[i].s1 > sMax) sMax = pts[i].s1;
         if (pts[i].t > tMax) tMax = pts[i].t;
       }
-      /* 두께는 키워 차이를 보이게 하고, 곡률은 고정 배율(2.4u/mm)로 두어 BC 를 바꾸면 곡률이 눈에 보이게 한다 */
-      var kt = 0.52 * DSN_VB.budget / Math.max(0.6, tMax);
-      var ks = Math.min(2.4, 0.16 * DSN_VB.budget / Math.max(0.05, sMax));
+      /* 세로 배율(ky)을 기준으로 두께만 2.6배 과장 — 단면이 렌즈 비례를 유지하면서 두께 차이는 보인다 */
+      var kyBase = (DSN_VB.y1 - DSN_VB.y0) / (2 * rDraw);
+      var kt = 2.6 * kyBase;
+      var ks = Math.min(0.95 * kyBase, 0.34 * DSN_VB.budget / Math.max(0.05, sMax));
       var total = tMax * kt + sMax * ks;
       var x0 = (320 - total) / 2;
       var front = [], back = [];
