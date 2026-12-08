@@ -1545,7 +1545,8 @@
        스테이지와 같은 크기(100cqw × 62.5cqw)로 깔고 원 위치만큼 음수로 밀어
        배경 사진과 한 픽셀도 어긋나지 않게 맞춘다. (좌표는 모두 cqw) */
     .dl-card .panel-title { word-break: keep-all; }
-    #dualLensCard .fold-meta { max-width: 56%; }
+    #dualLensCard .fold-meta { max-width: 46%; }
+    @media (min-width: 720px) { #dualLensCard .fold-meta { max-width: 56%; } }
     .dl-body { min-width: 0; }
     .dl-side-switch {
       display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
