@@ -1814,7 +1814,7 @@
       .dl-modal-body .dl-scenes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
       .dl-modal-body .dl-scene { width: auto; padding: 6px 5px; font-size: 11px; line-height: 1.2; white-space: normal; text-align: center; }
     }
-    .dl-modal-body #dlExpandBtn { display: none; }
+    .dl-modal-body #dlExpandBtn, .dl-modal-body .dl-rx-tools { display: none; }
     .dl-modal .modal-close-btn { min-height: 44px; }
     .dl-modal-body .dl-stage { max-width: min(100%, calc((92dvh - 200px) * 1.6)); }
     .dl-modal-body .dl-tags { max-width: min(100%, calc((92dvh - 200px) * 1.6)); }
@@ -1860,6 +1860,11 @@
 
     /* 도수 시뮬레이션 — 큰 슬라이더 · 굵은 트랙 · 26px 썸 */
     .dl-rx-pane { display: block; }
+    .dl-rx-tools {
+      display: flex; justify-content: flex-end;
+      width: 100%; max-width: 680px; margin: 0 auto 8px;
+    }
+    .dl-rx-tools .expand-btn { min-height: 44px; }
     .dl-rx-stage {
       position: relative; width: 100%; max-width: 680px; margin: 0 auto;
       display: flex; flex-direction: column; gap: 8px;
@@ -3171,6 +3176,11 @@
               <!-- 📐 도수 시뮬레이션 모드 — SPH·CYL·AXIS·ADD·PD 슬라이더와
                    도수에 따라 두께·굴곡이 부드럽게 바뀌는 렌즈 단면. -->
               <div class="dl-pane dl-rx-pane" id="dlRxPane" role="tabpanel" aria-labelledby="dlModeRx" hidden>
+
+                <!-- 크게 보기 — 비교 판의 버튼과 같은 모달을 연다(모달 안에서는 숨김) -->
+                <div class="dl-rx-tools">
+                  <button class="expand-btn" id="dlRxExpandBtn" type="button" aria-haspopup="dialog" data-i18n="expand">⛶ 크게 보기</button>
+                </div>
 
                 <div class="dl-rx-stage" id="dlRxStage">
                   <div class="dl-rx-top">
@@ -6291,6 +6301,8 @@
       renderCalcHistory();
       coatApplyScene();
       dlApply();
+      /* #dlRxShape 배지·단면 aria 는 JS 가 그리므로 언어가 바뀌면 다시 그려 준다 */
+      if (dlMode === "rx") { dlRxSyncInputs(); dlRxApply(false); }
       aspApplyLang();
       applyTryLang();
       myoApplyLang();
@@ -8108,6 +8120,7 @@
     const dlModalBodyEl = document.getElementById("dlModalBody");
     const dlModalCloseEl = document.getElementById("dlModalClose");
     const dlExpandBtnEl = document.getElementById("dlExpandBtn");
+    const dlRxExpandBtnEl = document.getElementById("dlRxExpandBtn");
     const dlFoldMetaEl = document.getElementById("dlFoldMeta");
     const dlComparePaneEl = document.getElementById("dlComparePane");
     const dlRxPaneEl = document.getElementById("dlRxPane");
@@ -8239,7 +8252,8 @@
       if (dlComparePaneEl) dlComparePaneEl.hidden = dlMode !== "compare";
       if (dlRxPaneEl) dlRxPaneEl.hidden = dlMode !== "rx";
       dlApply();
-      if (dlMode === "rx") dlRxApply(false);
+      /* 모드를 다시 열 때도 두께 카드의 최신 SPH·CYL·PD 를 먼저 슬라이더·배지에 옮긴 뒤 그린다 */
+      if (dlMode === "rx") { dlRxSyncInputs(); dlRxApply(false); }
     }
     function openDlModal() {
       if (!dlModalEl || !dlModalEl.hidden) return;
@@ -8257,7 +8271,9 @@
       const stillOpen = document.querySelector(".viewer-modal:not([hidden]), .ccp-modal:not([hidden]), .tzoom:not([hidden]), .dl-modal:not([hidden])");
       if (!stillOpen) document.body.classList.remove("modal-open");
       dlApply();
-      if (dlExpandBtnEl) dlExpandBtnEl.focus({ preventScroll: true });
+      /* 지금 모드에서 보이는 크게 보기 버튼으로 초점을 돌려준다 */
+      const backBtn = (dlMode === "rx" && dlRxExpandBtnEl) ? dlRxExpandBtnEl : dlExpandBtnEl;
+      if (backBtn) backBtn.focus({ preventScroll: true });
     }
     document.querySelectorAll("#dlSideSwitch .dl-side-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -8326,6 +8342,7 @@
       });
     });
     if (dlExpandBtnEl) dlExpandBtnEl.addEventListener("click", openDlModal);
+    if (dlRxExpandBtnEl) dlRxExpandBtnEl.addEventListener("click", openDlModal);
     if (dlModalCloseEl) dlModalCloseEl.addEventListener("click", closeDlModal);
     if (dlModalEl) dlModalEl.addEventListener("click", (e) => { if (e.target === dlModalEl) closeDlModal(); });
     document.addEventListener("keydown", (e) => {
@@ -8716,6 +8733,9 @@
         thkState[inp.dataset.k] = v;
         thkSave();
         thkRender();
+        /* 도수 시뮬레이션 모드도 같은 상태를 본다 — 슬라이더·배지·단면까지 같이 맞춘다 */
+        dlRxSyncInputs();
+        dlRxApply(true);
       });
       return box;
     }
@@ -9255,7 +9275,8 @@
        단면의 mm 눈금(kt·ks)은 고정이라, 도수를 바꾸면 두께 차이가 그림 폭으로 그대로 보인다.
        값이 바뀌면 이전 단면 → 새 단면을 300ms 동안 부드럽게 보간해 그린다(SVG path 는
        CSS transition 이 안 되므로 requestAnimationFrame 으로 점 좌표를 이어 붙인다). */
-    var DL_RX_VB = { w: 340, h: 220, y0: 12, y1: 180, kt: 16, ks: 6, n: 28 };
+    /* w·h 는 SVG 의 viewBox(0 0 400 240)와 같은 값이어야 단면·광학 중심선이 좌우로 균형 있게 선다 */
+    var DL_RX_VB = { w: 400, h: 240, y0: 12, y1: 180, kt: 16, ks: 6, n: 28 };
     var DL_RX_DUR = 300;
     var DL_RX_ADD_MM = 0.35;   /* ADD 1.00D 마다 아래쪽 근거리 존이 조금 불룩해진다(과장 표시) */
     var DL_RX_SLIDERS = [
@@ -9428,6 +9449,8 @@
       var reduce = false;
       try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
       if (!animate || !dlRxView || reduce) {
+        /* 진행 중인 보간 프레임이 있으면 먼저 멈춘다 — 남겨 두면 null 단면을 보간하다 오류가 난다 */
+        if (dlRxRaf) { cancelAnimationFrame(dlRxRaf); dlRxRaf = 0; }
         dlRxView = to;
         dlRxFrom = null;
         dlRxTo = null;
