@@ -3671,7 +3671,7 @@
          표본은 HOURGLASS_GATHER 로 허리 쪽에 몰아, 둥글게 도는 구간을 촘촘히 그린다. */
     const HOURGLASS_STEPS = 15;      /* 한쪽(끝→허리) 표본 수 → 전체 62점 고정 */
     const HOURGLASS_POW = 1.55;      /* 좁혀지는 지수 */
-    const HOURGLASS_BEND = 0.80;     /* 허리 둥글림 시작 위치(0~1, 1=허리) */
+    const HOURGLASS_BEND = 0.74;     /* 허리 둥글림 시작 위치(0~1, 1=허리) */
     const HOURGLASS_GATHER = 2.0;    /* 표본을 허리 쪽에 몰는 정도(1=균등) */
     /* 한쪽 곡선의 폭 비율 h(t) — t=0 끝, t=1 허리. h(0)=0, h(1)=1, h'(1)=h''(1)=0 */
     function hourglassBlend(t, bend, p) {
