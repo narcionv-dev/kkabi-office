@@ -641,12 +641,13 @@
       opacity: 0; transition: opacity 0.22s ease;
       background-image: none;
     }
+    /* 원거리 파랑은 밝은 하늘 배경에서 옅게 보여 alpha 를 한 단계 올렸다(구간 위치는 그대로) */
     #rangeLens[data-zone-hl="far"] .gs-zone-hl {
       opacity: 1;
       background-image: linear-gradient(180deg,
-        rgba(59, 130, 246, 0.34) 0,
-        rgba(59, 130, 246, 0.30) calc(var(--z-far-end, 34%) - 6%),
-        rgba(59, 130, 246, 0.12) calc(var(--z-far-end, 34%) + 1%),
+        rgba(59, 130, 246, 0.46) 0,
+        rgba(59, 130, 246, 0.42) calc(var(--z-far-end, 34%) - 6%),
+        rgba(59, 130, 246, 0.17) calc(var(--z-far-end, 34%) + 1%),
         rgba(59, 130, 246, 0) calc(var(--z-far-end, 34%) + 5%));
     }
     #rangeLens[data-zone-hl="mid"] .gs-zone-hl {
@@ -668,9 +669,6 @@
     #rangeLens[data-zone-hl="far"] .gz-label--far.gz-hot.on { box-shadow: 0 0 0 1.5px #3b82f6, 0 2px 8px rgba(0, 0, 0, 0.32); }
     #rangeLens[data-zone-hl="mid"] .gz-label--mid.gz-hot.on { box-shadow: 0 0 0 1.5px #f59e0b, 0 2px 8px rgba(0, 0, 0, 0.32); }
     #rangeLens[data-zone-hl="near"] .gz-label--near.gz-hot.on { box-shadow: 0 0 0 1.5px #10b981, 0 2px 8px rgba(0, 0, 0, 0.32); }
-    .zone-chip[data-zone="far"].on::before { background: #3b82f6; }
-    .zone-chip[data-zone="mid"].on::before { background: #f59e0b; }
-    .zone-chip[data-zone="near"].on::before { background: #10b981; }
     .gs-gloss {
       position: absolute; inset: 0; pointer-events: none;
       background:
@@ -1073,7 +1071,8 @@
     .asp-card { margin-top: 14px; }
     /* 체험 탭에서는 한 줄 전체를 쓰고, 격자 gap 이 이미 간격을 만든다 */
     .try-layout .asp-card, .try-layout .ccp-card { margin-top: 0; grid-column: 1 / -1; }
-    .asp-wrap { display: block; max-width: 640px; margin: 0 auto; }
+    /* 데스크톱에서 카드 폭을 다 쓰도록 — 640px 고정이면 좌우 여백만 넓어 보였다 */
+    .asp-wrap { display: block; max-width: 100%; margin: 0 auto; }
     .asp-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 2px 0 10px; }
     .asp-power {
       display: flex; align-items: center; gap: 8px; flex: 1 1 170px; min-width: 0;
@@ -1529,6 +1528,97 @@
       white-space: nowrap;
     }
     #tryPolarScenes .tpl-btn.on { background: var(--card); color: var(--accent-text); box-shadow: var(--shadow); }
+
+    /* ───────── 🔎 렌즈 두께 비교 (체험 탭) ─────────
+       두 단면을 좁은 화면에서는 위아래, 넓은 화면(≥820px)에서는 좌우로 놓고 같은 입력으로 비교한다.
+       그림 폭만 VIS_GAIN(1.8)배로 벌려 차이를 보이게 하고, 숫자는 계산값 그대로 보여 준다. */
+    .thk-panes { display: block; }
+    .thk-pane { min-width: 0; }
+    .thk-chips {
+      display: flex; gap: 4px; padding: 4px; margin-top: 10px;
+      background: var(--card-sub); border: 1px solid var(--border); border-radius: 999px;
+    }
+    .thk-chip {
+      flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      border: none; background: transparent; color: var(--text-sub);
+      font-family: inherit; font-size: 14px; font-weight: 800; letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums; padding: 7px 2px; border-radius: 999px;
+      cursor: pointer; touch-action: manipulation; white-space: nowrap;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .thk-chip::before {
+      content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--chip-hover); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+      transition: background 0.14s ease, box-shadow 0.14s ease;
+    }
+    .thk-chip:hover { color: var(--text); }
+    .thk-chip.on { background: var(--card); color: var(--text); box-shadow: var(--shadow); }
+    .thk-chip.on::before { background: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16); }
+    .thk-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .thk-stage {
+      position: relative; width: 100%; height: 150px; margin-top: 8px;
+      border-radius: 14px; overflow: hidden; background: #0b1220;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 6px 16px rgba(15, 23, 42, 0.16);
+    }
+    .thk-svg { display: block; width: 100%; height: 100%; }
+    .thk-tagbox {
+      position: absolute; left: 8px; right: 8px; top: 8px; z-index: 2;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; pointer-events: none;
+    }
+    .thk-amp, .thk-est {
+      font-size: 10px; font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums;
+      color: #cfe3ff; background: rgba(10, 18, 32, 0.62); border: 1px solid rgba(148, 197, 255, 0.32);
+      padding: 3px 7px; border-radius: 999px; white-space: nowrap;
+    }
+    .thk-est { color: #cbd5e1; border-color: rgba(203, 213, 225, 0.26); }
+    .thk-pill { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; margin-top: 7px; }
+    .thk-pill b { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+    .thk-pill small { font-size: 11.5px; font-weight: 600; color: var(--text-sub); font-variant-numeric: tabular-nums; }
+    .thk-rule { border: 0; border-top: 1px dashed var(--border); margin: 12px 0 0; }
+    .thk-amp-note { margin: 10px 0 0; font-size: 11px; font-weight: 700; color: var(--text-sub); text-align: center; }
+    .thk-rows { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; }
+    .thk-row { display: flex; align-items: center; gap: 8px; min-height: 24px; font-size: 12px; }
+    .thk-row-g {
+      flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      font-weight: 700; color: var(--text-sub);
+    }
+    .thk-row-bar { flex: 0 0 54px; height: 5px; border-radius: 999px; background: var(--chip-bg); overflow: hidden; }
+    .thk-row-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #93c5fd, #2563eb); }
+    .thk-row-v { flex: none; width: 52px; text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .thk-row-p {
+      flex: none; width: 46px; text-align: right; font-size: 11.5px; font-weight: 800;
+      font-variant-numeric: tabular-nums; color: var(--text-sub);
+    }
+    .thk-row-p.thin { color: var(--good); }
+    .thk-row-p.thick { color: #b45309; }
+    .thk-sliders { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; }
+    .thk-slider {
+      display: grid; grid-template-columns: 46px minmax(0, 1fr) 54px; align-items: center; gap: 8px;
+      min-height: 34px; padding: 0 10px; border-radius: 12px;
+      background: var(--card-sub); border: 1px solid var(--border);
+    }
+    .thk-slider-k {
+      font-size: 11.5px; font-weight: 800; color: var(--text-sub);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .thk-slider input { width: 100%; min-width: 0; accent-color: var(--accent); }
+    .thk-slider-v { text-align: right; font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .thk-summary { margin: 12px 0 0; font-size: 13px; font-weight: 800; line-height: 1.5; word-break: keep-all; }
+    .thk-note { margin: 8px 0 0; font-size: 11px; line-height: 1.6; color: var(--text-sub); word-break: keep-all; }
+    @media (min-width: 820px) {
+      .thk-panes {
+        display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: 18px; align-items: start;
+      }
+      .thk-rule { display: none; }
+      .thk-pane[data-pane="cmp"] { border-left: 1px dashed var(--border); padding-left: 18px; }
+      .thk-stage { height: 190px; }
+      /* 넓은 화면에서 수치줄·슬라이더가 카드 폭 끝까지 늘어나지 않게 가운데로 모은다 */
+      .thk-rows, .thk-sliders, .thk-summary, .thk-note, .thk-amp-note { max-width: 720px; margin-left: auto; margin-right: auto; }
+      /* 이름과 막대 사이가 벌어지지 않게 — 남는 폭은 막대가 가져간다 */
+      .thk-row-g { flex: 0 1 auto; max-width: 46%; }
+      .thk-row-bar { flex: 1 1 auto; }
+    }
 
     .tzoom {
       position: fixed; inset: 0; z-index: 140;
@@ -2152,6 +2242,61 @@
           <button class="try-polar-btn on" id="tryPolarToggle" type="button" aria-pressed="true" data-i18n="tryPolarOn">편광 ON · 반사 차단</button>
           <p class="tpl-warn" data-i18n="tryLcdNote">⚠️ 액정 화면은 편광 렌즈와 각도가 어긋나면 검게 보일 수 있어요. 내비게이션·스마트폰을 자주 본다면 화면 각도를 확인하세요.</p>
         </div>
+
+
+        <!-- 🔎 렌즈 두께 비교 -->
+        <details class="card fold-card try-card--wide thk-card" id="thickCard" data-fold="thick">
+          <summary class="fold-head">
+            <h2 class="panel-title fold-title" data-i18n="thickTitle">🔎 렌즈 두께 비교</h2>
+            <span class="fold-meta" id="thickFoldMeta">7.6 → 5.9mm</span>
+            <span class="fold-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="fold-body">
+            <p class="lens-hint" data-i18n="thickSub">Sph·Cyl·Axis·테(A)·DBL·PD를 맞추면 굴절률별 가장자리 두께가 나옵니다. 두께는 추정치예요.</p>
+
+            <div class="thk-panes">
+              <!-- 단면 뷰 A — 기준 -->
+              <div class="thk-pane" data-pane="ref">
+                <div class="thk-chips" id="thkChipsRef" role="radiogroup" data-i18n-aria="thickChipsRefAria"></div>
+                <div class="thk-stage">
+                  <div class="thk-tagbox" aria-hidden="true">
+                    <span class="thk-est" data-i18n="thickEstimate">추정</span>
+                    <span class="thk-amp" id="thkAmpRef">×1.8 확대</span>
+                  </div>
+                  <svg class="thk-svg" id="thkSvgRef" viewBox="0 0 320 170" role="img" aria-label=""></svg>
+                </div>
+                <div class="thk-pill">
+                  <b id="thkRefTitle">1.56 중굴절 · 가장자리 7.6mm</b>
+                  <small id="thkRefSpec">아베수 37 · 비중 1.28 · 편심 2.0mm</small>
+                </div>
+              </div>
+
+              <hr class="thk-rule" />
+
+              <!-- 단면 뷰 B — 비교 -->
+              <div class="thk-pane" data-pane="cmp">
+                <div class="thk-chips" id="thkChipsCmp" role="radiogroup" data-i18n-aria="thickChipsCmpAria"></div>
+                <div class="thk-stage">
+                  <div class="thk-tagbox" aria-hidden="true">
+                    <span class="thk-est" data-i18n="thickEstimate">추정</span>
+                    <span class="thk-amp" id="thkAmpCmp">×1.8 확대</span>
+                  </div>
+                  <svg class="thk-svg" id="thkSvgCmp" viewBox="0 0 320 170" role="img" aria-label=""></svg>
+                </div>
+                <div class="thk-pill">
+                  <b id="thkCmpTitle">1.74 특고굴절 · 가장자리 5.9mm (−21%)</b>
+                  <small id="thkCmpSpec">아베수 33 · 비중 1.47 · 편심 2.0mm</small>
+                </div>
+              </div>
+            </div>
+
+            <p class="thk-amp-note" data-i18n="thickAmpNotice">비교용 확대 표시 · 실측 두께는 아래 수치</p>
+            <div class="thk-rows" id="thkRows"></div>
+            <div class="thk-sliders" id="thkSliders"></div>
+            <p class="thk-summary" id="thkSummary"></p>
+            <p class="thk-note" data-i18n="thickNote">사지타(sag) 근사 — 수평 경선 도수 Sph+Cyl·sin²Axis, 편심 d=(A+DBL−PD)/2, 근시 중심 1.0mm(원시 1.2mm+사지타) 기준. 실제 두께는 테 모양·가공·렌즈 설계에 따라 달라집니다. (추정)</p>
+          </div>
+        </details>
 
 
         <!-- 🔍 렌즈 설계 비교 (구면 · 단면 비구면 · 양면 비구면) -->
@@ -5207,6 +5352,125 @@
       aspSub2: "最平坦清晰"
     });
 
+    /* ───────── 🔎 렌즈 두께 비교 — 세 언어 문구 ───────── */
+    Object.assign(I18N.ko, {
+      thickTitle: "🔎 렌즈 두께 비교",
+      thickSub: "Sph·Cyl·Axis·테(A)·DBL·PD를 맞추면 굴절률별 가장자리 두께가 나옵니다. 두께는 추정치예요.",
+      thickFoldMeta: "{refMm} → {cmpMm}mm",
+      thickChipsRefAria: "기준 굴절률 선택",
+      thickChipsCmpAria: "비교 굴절률 선택",
+      thickGrade156: "중굴절",
+      thickGrade160: "고굴절",
+      thickGrade167: "초고굴절",
+      thickGrade174: "특고굴절",
+      thickEdgeWord: "가장자리",
+      thickCenterWord: "중심",
+      thickLabel: "{grade} · {edgeWord} {mm}mm",
+      thickLabelDelta: "{grade} · {edgeWord} {mm}mm ({pct})",
+      thickLabelSpec: "아베수 {abbe} · 비중 {sg} · 편심 {d}mm",
+      thickDeltaSame: "기준과 같은 굴절률이에요",
+      thickAmpBadge: "×{gain} 확대",
+      thickAmpNotice: "비교용 확대 표시 · 실측 두께는 아래 수치",
+      thickRow: "{grade} · {mm}mm",
+      thickRowDelta: "{grade} · {mm}mm ({pct})",
+      thickSummary: "{thin}는 {thick}보다 가장자리가 {pct}% 얇아요 · 약 {ratio}배 · {thinMm}mm vs {thickMm}mm (추정)",
+      thickSummaryCenter: "{thin}는 {thick}보다 중심이 {pct}% 얇아요 · 약 {ratio}배 · {thinMm}mm vs {thickMm}mm (추정)",
+      thickSummarySame: "네 굴절률의 두께가 같아요 (추정)",
+      thickEstimate: "추정",
+      thickNote: "사지타(sag) 근사 — 수평 경선 도수 Sph+Cyl·sin²Axis, 편심 d=(A+DBL−PD)/2, 근시 중심 1.0mm(원시 1.2mm+사지타) 기준. 실제 두께는 테 모양·가공·렌즈 설계에 따라 달라집니다. (추정)",
+      thickSph: "Sph",
+      thickCyl: "Cyl",
+      thickAxis: "Axis",
+      thickFrame: "테(A)",
+      thickDbl: "DBL",
+      thickPd: "PD",
+      thickSphAria: "구면 도수 (Sph)",
+      thickCylAria: "난시 도수 (Cyl)",
+      thickAxisAria: "난시 축 (Axis)",
+      thickFrameAria: "렌즈 폭 A",
+      thickDblAria: "브릿지 폭 DBL",
+      thickPdAria: "동공 거리 PD",
+      thickSvgAria: "{grade} 렌즈 단면 · {edgeWord} {mm}mm (그림은 비교용 확대)"
+    });
+    Object.assign(I18N.en, {
+      thickTitle: "🔎 Lens thickness comparison",
+      thickSub: "Set Sph, Cyl, Axis, frame width (A), DBL and PD to see the edge thickness for each refractive index. Thickness is an estimate.",
+      thickFoldMeta: "{refMm} → {cmpMm} mm",
+      thickChipsRefAria: "Choose the reference refractive index",
+      thickChipsCmpAria: "Choose the refractive index to compare",
+      thickGrade156: "mid-index",
+      thickGrade160: "high-index",
+      thickGrade167: "ultra-high-index",
+      thickGrade174: "special high-index",
+      thickEdgeWord: "edge",
+      thickCenterWord: "centre",
+      thickLabel: "{grade} · {edgeWord} {mm} mm",
+      thickLabelDelta: "{grade} · {edgeWord} {mm} mm ({pct})",
+      thickLabelSpec: "Abbe {abbe} · SG {sg} · decentration {d} mm",
+      thickDeltaSame: "Same index as the reference",
+      thickAmpBadge: "×{gain} zoom",
+      thickAmpNotice: "Enlarged so the difference shows · real thickness is in the figures below",
+      thickRow: "{grade} · {mm} mm",
+      thickRowDelta: "{grade} · {mm} mm ({pct})",
+      thickSummary: "{thin} is about {ratio}× thinner at the edge than {thick} ({pct}% thinner) · {thinMm} mm vs {thickMm} mm (estimate)",
+      thickSummaryCenter: "{thin} is about {ratio}× thinner at the centre than {thick} ({pct}% thinner) · {thinMm} mm vs {thickMm} mm (estimate)",
+      thickSummarySame: "All four indexes give the same thickness (estimate)",
+      thickEstimate: "estimate",
+      thickNote: "Sag approximation — horizontal power Sph + Cyl·sin²Axis, decentration d = (A + DBL − PD)/2, 1.0 mm centre for myopia (1.2 mm + sag for hyperopia). Real thickness varies with frame shape, finishing and lens design. (estimate)",
+      thickSph: "Sph",
+      thickCyl: "Cyl",
+      thickAxis: "Axis",
+      thickFrame: "A (frame)",
+      thickDbl: "DBL",
+      thickPd: "PD",
+      thickSphAria: "Spherical power (Sph)",
+      thickCylAria: "Cylinder power (Cyl)",
+      thickAxisAria: "Axis",
+      thickFrameAria: "Lens width A",
+      thickDblAria: "Bridge width DBL",
+      thickPdAria: "Pupillary distance PD",
+      thickSvgAria: "{grade} lens cross-section · {edgeWord} {mm} mm (drawing enlarged for comparison)"
+    });
+    Object.assign(I18N.zh, {
+      thickTitle: "🔎 镜片厚度对比",
+      thickSub: "设置 Sph、Cyl、Axis、镜框宽度(A)、DBL、PD 后，即可查看各折射率的边缘厚度。厚度为估算值。",
+      thickFoldMeta: "{refMm} → {cmpMm} mm",
+      thickChipsRefAria: "选择基准折射率",
+      thickChipsCmpAria: "选择对比折射率",
+      thickGrade156: "中折射率",
+      thickGrade160: "高折射率",
+      thickGrade167: "超高折射率",
+      thickGrade174: "特高折射率",
+      thickEdgeWord: "边缘",
+      thickCenterWord: "中心",
+      thickLabel: "{grade} · {edgeWord} {mm} mm",
+      thickLabelDelta: "{grade} · {edgeWord} {mm} mm（{pct}）",
+      thickLabelSpec: "阿贝数 {abbe} · 比重 {sg} · 偏心 {d} mm",
+      thickDeltaSame: "与基准折射率相同",
+      thickAmpBadge: "放大 ×{gain}",
+      thickAmpNotice: "为便于比较已放大显示 · 实际厚度见下方数值",
+      thickRow: "{grade} · {mm} mm",
+      thickRowDelta: "{grade} · {mm} mm（{pct}）",
+      thickSummary: "{thin} 的边缘比 {thick} 薄约 {pct}%，约为其 1/{ratio} · {thinMm}mm / {thickMm}mm（估算）",
+      thickSummaryCenter: "{thin} 的中心比 {thick} 薄约 {pct}%，约为其 1/{ratio} · {thinMm}mm / {thickMm}mm（估算）",
+      thickSummarySame: "四种折射率的厚度相同（估算）",
+      thickEstimate: "估算",
+      thickNote: "矢高(sag)近似 — 水平径线度数 Sph+Cyl·sin²Axis，偏心 d = (A + DBL − PD)/2，近视中心厚 1.0mm（远视 1.2mm + 矢高）。实际厚度随镜框形状、加工与镜片设计而不同。（估算）",
+      thickSph: "Sph",
+      thickCyl: "Cyl",
+      thickAxis: "Axis",
+      thickFrame: "框宽(A)",
+      thickDbl: "DBL",
+      thickPd: "PD",
+      thickSphAria: "球镜度数 (Sph)",
+      thickCylAria: "柱镜度数 (Cyl)",
+      thickAxisAria: "散光轴位 (Axis)",
+      thickFrameAria: "镜片宽度 A",
+      thickDblAria: "鼻梁宽度 DBL",
+      thickPdAria: "瞳距 PD",
+      thickSvgAria: "{grade} 镜片截面 · {edgeWord} {mm} mm（图示为便于比较已放大）"
+    });
+
     /* ───────── 접기·펼치기 카드 공통 뼈대 ─────────
        마크업: <details class="card fold-card" id="..." data-fold="id">
                  <summary class="fold-head"><h2 class="panel-title fold-title">…</h2>
@@ -5582,6 +5846,7 @@
       tryApplyEnv(tryEnvPct);
       trySetPolar(tryPolarOn);
       trySetPolarScene(tryPolarScene);
+      thkRender();
     }
 
     function applyTryLang() {
@@ -5590,6 +5855,7 @@
       trySetPolar(tryPolarOn);
       tryZoomPaintPolarImgs();
       tryZoomSync();
+      thkRender();
     }
 
     renderCalc();
@@ -5993,6 +6259,309 @@
         }
       }
     }, true);
+
+    /* ───────── 🔎 렌즈 두께 비교 (체험 탭) ─────────
+       두께 = 사지타(sag) 근사. option-pro 의 calcThickness() 와 같은 식·같은 상수(근시 중심 1.0mm).
+       가장자리 = 근시면 귀쪽(가장 두꺼운 쪽), 원시면 중심이 가장 두껍다.
+       그림 폭만 VIS_GAIN 배로 벌리고, 화면에 쓰는 숫자는 모두 계산값 그대로다. */
+    var VIS_GAIN = 1.8;   /* 그림 전용 — 표시 숫자에는 절대 곱하지 않는다 */
+    var THK_STORE = "fx_thk_state";
+    var THK_IDX = [
+      { key: "1.56", label: "1.56", n: 1.556, abbe: 37, sg: 1.28, grade: "thickGrade156" },
+      { key: "1.6", label: "1.60", n: 1.597, abbe: 41, sg: 1.3, grade: "thickGrade160" },
+      { key: "1.67", label: "1.67", n: 1.665, abbe: 32, sg: 1.36, grade: "thickGrade167" },
+      { key: "1.74", label: "1.74", n: 1.738, abbe: 33, sg: 1.47, grade: "thickGrade174" }
+    ];
+    var THK_SLIDERS = [
+      { k: "sph", label: "thickSph", aria: "thickSphAria", min: -15, max: 8, step: 0.25, def: -10 },
+      { k: "cyl", label: "thickCyl", aria: "thickCylAria", min: -6, max: 0, step: 0.25, def: 0 },
+      { k: "axis", label: "thickAxis", aria: "thickAxisAria", min: 0, max: 180, step: 5, def: 0 },
+      { k: "a", label: "thickFrame", aria: "thickFrameAria", min: 38, max: 64, step: 0.5, def: 50 },
+      { k: "dbl", label: "thickDbl", aria: "thickDblAria", min: 14, max: 26, step: 0.5, def: 18 },
+      { k: "pd", label: "thickPd", aria: "thickPdAria", min: 50, max: 76, step: 0.5, def: 64 }
+    ];
+    var thkState = null;
+
+    /* 사지타 근사 — 코·귀 반지름을 따로 잡고, 수평 경선 도수로 계산한다(option-pro 와 동일) */
+    function thkEdgeOf(pres, n) {
+      var rad = pres.axis * Math.PI / 180;
+      var dHoriz = pres.sph + pres.cyl * Math.sin(rad) * Math.sin(rad);
+      var d = (pres.a + pres.dbl - pres.pd) / 2;
+      var rN = Math.max(5, pres.a / 2 - d);
+      var rT = Math.max(5, pres.a / 2 + d);
+      var q = 2000 * (n - 1);
+      var sagN = Math.abs(dHoriz) * rN * rN / q;
+      var sagT = Math.abs(dHoriz) * rT * rT / q;
+      var center, nasal, temporal, maxThick;
+      if (dHoriz <= 0) {
+        center = 1.0;
+        nasal = center + sagN;
+        temporal = center + sagT;
+        maxThick = Math.max(nasal, temporal);
+      } else {
+        center = 1.2 + Math.max(sagN, sagT);
+        nasal = center - sagN;
+        temporal = center - sagT;
+        maxThick = center;
+      }
+      return { dHoriz: dHoriz, d: d, nasal: nasal, temporal: temporal, center: center, maxThick: maxThick };
+    }
+
+    function thkNum(v, dec) { return Number(v).toFixed(dec); }
+    function thkSign(v, dec) {
+      var s = Math.abs(Number(v)).toFixed(dec);
+      return (v > 0 ? "+" : v < 0 ? "−" : "") + s;
+    }
+    function thkMmText(v) { return thkNum(v, 1) + unitSpace() + "mm"; }
+    function thkSliderText(k, v) {
+      if (k === "axis") return Math.round(v) + "°";
+      if (k === "sph" || k === "cyl") return thkSign(v, 2);
+      return Math.round(v * 10) % 10 === 0 ? String(Math.round(v)) : Number(v).toFixed(1);
+    }
+    function thkGradeLabel(ix) { return ix.label + " " + t(ix.grade); }
+
+    function thkLoad() {
+      var def = { ref: "1.56", cmp: "1.74", sph: -10, cyl: 0, axis: 0, a: 50, dbl: 18, pd: 64 };
+      var out = {}, k;
+      for (k in def) if (Object.prototype.hasOwnProperty.call(def, k)) out[k] = def[k];
+      try {
+        var raw = JSON.parse(localStorage.getItem(THK_STORE) || "null");
+        if (!raw || typeof raw !== "object") return out;
+        THK_IDX.forEach(function (ix) {
+          if (ix.key === raw.ref) out.ref = raw.ref;
+          if (ix.key === raw.cmp) out.cmp = raw.cmp;
+        });
+        THK_SLIDERS.forEach(function (s) {
+          var v = Number(raw[s.k]);
+          if (isFinite(v)) out[s.k] = Math.min(s.max, Math.max(s.min, v));
+        });
+      } catch (e) {}
+      return out;
+    }
+    function thkSave() {
+      try { localStorage.setItem(THK_STORE, JSON.stringify(thkState)); } catch (e) {}
+    }
+
+    function thkPick(pane, key) {
+      if (!THK_IDX) return;
+      if (!thkState) thkState = thkLoad();
+      thkState[pane === "cmp" ? "cmp" : "ref"] = key;
+      thkSave();
+      thkRender();
+    }
+
+    function thkBuildChips(pane) {
+      var box = document.getElementById(pane === "cmp" ? "thkChipsCmp" : "thkChipsRef");
+      if (!box || box.dataset.built === "1" || !THK_IDX) return box;
+      box.innerHTML = THK_IDX.map(function (ix) {
+        return '<button class="thk-chip" type="button" role="radio" aria-checked="false" tabindex="-1" data-idx="'
+          + ix.key + '">' + ix.label + '</button>';
+      }).join("");
+      box.dataset.built = "1";
+      box.addEventListener("click", function (e) {
+        var b = e.target.closest ? e.target.closest(".thk-chip") : null;
+        if (b) thkPick(pane, b.dataset.idx);
+      });
+      box.addEventListener("keydown", function (e) {
+        if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].indexOf(e.key) < 0) return;
+        var chips = Array.prototype.slice.call(box.querySelectorAll(".thk-chip"));
+        var i = chips.indexOf(document.activeElement);
+        if (i < 0) return;
+        e.preventDefault();
+        var back = e.key === "ArrowLeft" || e.key === "ArrowUp";
+        var nx = chips[(i + (back ? chips.length - 1 : 1)) % chips.length];
+        thkPick(pane, nx.dataset.idx);
+        nx.focus();
+      });
+      return box;
+    }
+
+    function thkBuildSliders() {
+      var box = document.getElementById("thkSliders");
+      if (!box || box.dataset.built === "1" || !THK_SLIDERS) return box;
+      box.innerHTML = THK_SLIDERS.map(function (s) {
+        return '<label class="thk-slider">'
+          + '<span class="thk-slider-k"></span>'
+          + '<input type="range" data-k="' + s.k + '" min="' + s.min + '" max="' + s.max + '" step="' + s.step + '">'
+          + '<b class="thk-slider-v"></b>'
+          + '</label>';
+      }).join("");
+      box.dataset.built = "1";
+      box.addEventListener("input", function (e) {
+        var inp = e.target;
+        if (!inp || !inp.dataset || !inp.dataset.k) return;
+        var v = Number(inp.value);
+        if (!isFinite(v)) return;
+        if (!thkState) thkState = thkLoad();
+        thkState[inp.dataset.k] = v;
+        thkSave();
+        thkRender();
+      });
+      return box;
+    }
+
+    /* 단면 그림 — 폭은 VIS_GAIN 배로 벌린 drawMm, 치수 글자는 실측 mm 를 그대로 받는다 */
+    /* 단면 그림 — 폭은 VIS_GAIN 배로 벌린 drawMm, 치수 글자는 실측 mm 를 그대로 받는다 */
+    function thkSvgMarkup(drawMm, maxDraw, dimText, pane) {
+      var VBW = 320, PAD = 92, Y0 = 8, Y1 = 126, DIM = 141, TXT = 163;
+      var k = (VBW - PAD * 2) / Math.max(0.5, maxDraw);
+      var w = Math.max(10, drawMm * k), hw = w / 2, cx = VBW / 2;
+      var n = function (v) { return (Math.round(v * 10) / 10).toFixed(1); };
+      var r = Math.min(18, hw * 0.42);        /* 모서리 둥글림 */
+      var bow = hw * 0.06;                    /* 좌우 면이 안쪽으로 살짝 굽는 정도 */
+      var my = (Y0 + Y1) / 2;
+      var path = "M" + n(cx - hw + r) + " " + n(Y0)
+        + "L" + n(cx + hw - r) + " " + n(Y0)
+        + "Q" + n(cx + hw) + " " + n(Y0) + " " + n(cx + hw) + " " + n(Y0 + r)
+        + "Q" + n(cx + hw - bow) + " " + n(my) + " " + n(cx + hw) + " " + n(Y1 - r)
+        + "Q" + n(cx + hw) + " " + n(Y1) + " " + n(cx + hw - r) + " " + n(Y1)
+        + "L" + n(cx - hw + r) + " " + n(Y1)
+        + "Q" + n(cx - hw) + " " + n(Y1) + " " + n(cx - hw) + " " + n(Y1 - r)
+        + "Q" + n(cx - hw + bow) + " " + n(my) + " " + n(cx - hw) + " " + n(Y0 + r)
+        + "Q" + n(cx - hw) + " " + n(Y0) + " " + n(cx - hw + r) + " " + n(Y0) + " Z";
+      var gid = "thkGrad-" + pane;
+      var rimW = Math.min(46, Math.max(26, w * 0.42));
+      var rim = function (y) {
+        return '<rect x="' + n(cx - rimW / 2) + '" y="' + n(y) + '" width="' + n(rimW) + '" height="8" rx="2.5"'
+          + ' fill="#1b2740" stroke="rgba(203,225,255,0.42)" stroke-width="1"/>';
+      };
+      var dim = '<line x1="' + n(cx - hw) + '" y1="' + DIM + '" x2="' + n(cx + hw) + '" y2="' + DIM + '" stroke="#7cb3ff" stroke-width="1.2" stroke-linecap="round"/>'
+        + '<line x1="' + n(cx - hw) + '" y1="' + (DIM - 6) + '" x2="' + n(cx - hw) + '" y2="' + (DIM + 6) + '" stroke="#7cb3ff" stroke-width="1.2" stroke-linecap="round"/>'
+        + '<line x1="' + n(cx + hw) + '" y1="' + (DIM - 6) + '" x2="' + n(cx + hw) + '" y2="' + (DIM + 6) + '" stroke="#7cb3ff" stroke-width="1.2" stroke-linecap="round"/>'
+        + '<text x="' + cx + '" y="' + TXT + '" text-anchor="middle" fill="#d7e8ff" font-size="12" font-weight="800"'
+        + ' style="font-variant-numeric:tabular-nums">' + escapeHtml(dimText) + '</text>';
+      return '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="0">'
+        + '<stop offset="0" stop-color="#a8ccf8" stop-opacity="0.40"/>'
+        + '<stop offset="0.42" stop-color="#e2f0ff" stop-opacity="0.20"/>'
+        + '<stop offset="1" stop-color="#96c1f4" stop-opacity="0.42"/>'
+        + '</linearGradient></defs>'
+        + '<path d="' + path + '" fill="url(#' + gid + ')" stroke="rgba(230,242,255,0.7)" stroke-width="1.1"/>'
+        + rim(Y0 - 6) + rim(Y1 - 2)
+        + dim;
+    }
+
+    function thkRender() {
+      var card = document.getElementById("thickCard");
+      if (!card || !THK_IDX || !THK_SLIDERS) return;
+      if (!thkState) thkState = thkLoad();
+      var st = thkState;
+      var pres = { sph: st.sph, cyl: st.cyl, axis: st.axis, a: st.a, dbl: st.dbl, pd: st.pd };
+      var rows = THK_IDX.map(function (ix) { return { ix: ix, r: thkEdgeOf(pres, ix.n) }; });
+      var maxEdge = 0, minEdge = 1e9;
+      rows.forEach(function (o) {
+        if (o.r.maxThick > maxEdge) maxEdge = o.r.maxThick;
+        if (o.r.maxThick < minEdge) minEdge = o.r.maxThick;
+      });
+      var drawOf = function (mm) { return minEdge + VIS_GAIN * (mm - minEdge); };
+      var maxDraw = drawOf(maxEdge);
+      var hyper = rows[0].r.dHoriz > 0;
+      var word = t(hyper ? "thickCenterWord" : "thickEdgeWord");
+      var refO = rows.filter(function (o) { return o.ix.key === st.ref; })[0] || rows[0];
+      var cmpO = rows.filter(function (o) { return o.ix.key === st.cmp; })[0] || rows[0];
+      var refMm = refO.r.maxThick;
+      var gapPct = Math.round((1 - Math.min.apply(null, rows.map(function (o) { return o.r.maxThick; })) / Math.max.apply(null, rows.map(function (o) { return o.r.maxThick; }))) * 100);
+
+      /* 4종 한 줄 요약 — 실제 계산값으로만 만든다 */
+      var thickO = rows[0], thinO = rows[0];
+      rows.forEach(function (o) {
+        if (o.r.maxThick > thickO.r.maxThick) thickO = o;
+        if (o.r.maxThick < thinO.r.maxThick) thinO = o;
+      });
+      var sumText = gapPct < 1 ? t("thickSummarySame") : t(hyper ? "thickSummaryCenter" : "thickSummary", {
+        thin: thinO.ix.label, thick: thickO.ix.label,
+        pct: gapPct,
+        ratio: (thickO.r.maxThick / thinO.r.maxThick).toFixed(1),
+        thinMm: thkNum(thinO.r.maxThick, 1), thickMm: thkNum(thickO.r.maxThick, 1)
+      });
+      var sumEl = document.getElementById("thkSummary");
+      if (sumEl) sumEl.textContent = sumText;
+
+      /* 접힌 채로도 두께가 보이게 — fold-meta 에 기준 → 비교 */
+      var metaEl = document.getElementById("thickFoldMeta");
+      if (metaEl) {
+        metaEl.textContent = t("thickFoldMeta", { refMm: thkNum(refMm, 1), cmpMm: thkNum(cmpO.r.maxThick, 1) });
+        metaEl.title = sumText;
+      }
+
+      /* 단면 뷰 두 개 */
+      [
+        { id: "ref", chips: "thkChipsRef", svg: "thkSvgRef", title: "thkRefTitle", spec: "thkRefSpec", amp: "thkAmpRef", key: st.ref },
+        { id: "cmp", chips: "thkChipsCmp", svg: "thkSvgCmp", title: "thkCmpTitle", spec: "thkCmpSpec", amp: "thkAmpCmp", key: st.cmp }
+      ].forEach(function (p) {
+        var box = thkBuildChips(p.id);
+        if (box) {
+          Array.prototype.slice.call(box.querySelectorAll(".thk-chip")).forEach(function (b) {
+            var on = b.dataset.idx === p.key;
+            b.classList.toggle("on", on);
+            b.setAttribute("aria-checked", on ? "true" : "false");
+            b.tabIndex = on ? 0 : -1;
+          });
+        }
+        var o = rows.filter(function (x) { return x.ix.key === p.key; })[0] || rows[0];
+        var mm = o.r.maxThick;
+        var grade = thkGradeLabel(o.ix);
+        var same = p.id === "cmp" && p.key === st.ref;
+        var dPct = Math.round((mm / refMm - 1) * 100);
+        var pctTxt = dPct === 0 ? "" : (dPct > 0 ? "+" : "−") + Math.abs(dPct) + "%";
+        var titleEl = document.getElementById(p.title);
+        if (titleEl) {
+          titleEl.textContent = (p.id === "cmp" && pctTxt)
+            ? t("thickLabelDelta", { grade: grade, edgeWord: word, mm: thkNum(mm, 1), pct: pctTxt })
+            : t("thickLabel", { grade: grade, edgeWord: word, mm: thkNum(mm, 1) });
+        }
+        var specEl = document.getElementById(p.spec);
+        if (specEl) {
+          specEl.textContent = same
+            ? t("thickDeltaSame")
+            : t("thickLabelSpec", { abbe: o.ix.abbe, sg: thkNum(o.ix.sg, 2), d: thkNum(o.r.d, 1) });
+        }
+        var ampEl = document.getElementById(p.amp);
+        if (ampEl) ampEl.textContent = t("thickAmpBadge", { gain: thkNum(VIS_GAIN, 1) });
+        var svg = document.getElementById(p.svg);
+        if (svg) {
+          svg.innerHTML = thkSvgMarkup(drawOf(mm), maxDraw, thkMmText(mm), p.id);
+          svg.setAttribute("aria-label", t("thickSvgAria", { grade: grade, edgeWord: word, mm: thkNum(mm, 1) }));
+        }
+      });
+
+      /* 4종 실측 수치 — 막대는 mm 비율, 오른쪽 숫자는 계산값 */
+      var rowsEl = document.getElementById("thkRows");
+      if (rowsEl) {
+        rowsEl.innerHTML = rows.map(function (o) {
+          var mm = o.r.maxThick;
+          var d = Math.round((mm / refMm - 1) * 100);
+          var pctTxt = d === 0 ? "" : (d > 0 ? "+" : "−") + Math.abs(d) + "%";
+          var grade = thkGradeLabel(o.ix);
+          var full = d === 0
+            ? t("thickRow", { grade: grade, mm: thkNum(mm, 1) })
+            : t("thickRowDelta", { grade: grade, mm: thkNum(mm, 1), pct: pctTxt });
+          var bw = Math.max(6, Math.round(mm / maxEdge * 100));
+          return '<div class="thk-row" title="' + escapeHtml(full) + '">'
+            + '<span class="thk-row-g">' + escapeHtml(grade) + '</span>'
+            + '<span class="thk-row-bar"><i style="width:' + bw + '%"></i></span>'
+            + '<span class="thk-row-v">' + escapeHtml(thkMmText(mm)) + '</span>'
+            + '<span class="thk-row-p ' + (d < 0 ? 'thin' : d > 0 ? 'thick' : '') + '">' + escapeHtml(pctTxt) + '</span>'
+            + '</div>';
+        }).join("");
+      }
+
+      /* 슬라이더 6종 */
+      var slBox = thkBuildSliders();
+      if (slBox) {
+        THK_SLIDERS.forEach(function (s) {
+          var inp = slBox.querySelector('input[data-k="' + s.k + '"]');
+          if (!inp) return;
+          if (Number(inp.value) !== Number(st[s.k])) inp.value = st[s.k];
+          var txt = thkSliderText(s.k, st[s.k]);
+          inp.setAttribute("aria-label", t(s.aria));
+          inp.setAttribute("aria-valuetext", txt);
+          var lab = inp.parentNode;
+          if (lab && lab.querySelector(".thk-slider-k")) lab.querySelector(".thk-slider-k").textContent = t(s.label);
+          if (lab && lab.querySelector(".thk-slider-v")) lab.querySelector(".thk-slider-v").textContent = txt;
+        });
+      }
+    }
+    thkRender();
 
     // Init
     fromInput.value = fromAmountStr;
