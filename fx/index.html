@@ -631,6 +631,46 @@
       clip-path: var(--z-outline, none);
       will-change: clip-path;
     }
+    /* 거리 구간 강조 — 거리 칩이나 사진 위 라벨을 누르면 그 구간만 색으로 덮는다.
+       모래시계 안쪽으로만 보이도록 같은 폴리곤으로 자르고, 경계는 --z-far-end·--z-near-start
+       를 그대로 써서 점선·라벨과 같은 속도로 함께 움직인다. */
+    .gs-zone-hl {
+      position: absolute; inset: 0; z-index: 5; pointer-events: none;
+      -webkit-clip-path: var(--z-outline, none);
+      clip-path: var(--z-outline, none);
+      opacity: 0; transition: opacity 0.22s ease;
+      background-image: none;
+    }
+    #rangeLens[data-zone-hl="far"] .gs-zone-hl {
+      opacity: 1;
+      background-image: linear-gradient(180deg,
+        rgba(59, 130, 246, 0.34) 0,
+        rgba(59, 130, 246, 0.30) calc(var(--z-far-end, 34%) - 6%),
+        rgba(59, 130, 246, 0.12) calc(var(--z-far-end, 34%) + 1%),
+        rgba(59, 130, 246, 0) calc(var(--z-far-end, 34%) + 5%));
+    }
+    #rangeLens[data-zone-hl="mid"] .gs-zone-hl {
+      opacity: 1;
+      background-image: linear-gradient(180deg,
+        rgba(245, 158, 11, 0) calc(var(--z-far-end, 34%) - 5%),
+        rgba(245, 158, 11, 0.34) calc(var(--z-far-end, 34%) + 2%),
+        rgba(245, 158, 11, 0.34) calc(var(--z-near-start, 66%) - 2%),
+        rgba(245, 158, 11, 0) calc(var(--z-near-start, 66%) + 5%));
+    }
+    #rangeLens[data-zone-hl="near"] .gs-zone-hl {
+      opacity: 1;
+      background-image: linear-gradient(180deg,
+        rgba(16, 185, 129, 0) calc(var(--z-near-start, 66%) - 5%),
+        rgba(16, 185, 129, 0.30) calc(var(--z-near-start, 66%) + 1%),
+        rgba(16, 185, 129, 0.38) 100%);
+    }
+    /* 강조 중인 구간의 라벨·칩은 같은 색 선으로 표시해 한 쌍으로 보이게 한다 */
+    #rangeLens[data-zone-hl="far"] .gz-label--far.gz-hot.on { box-shadow: 0 0 0 1.5px #3b82f6, 0 2px 8px rgba(0, 0, 0, 0.32); }
+    #rangeLens[data-zone-hl="mid"] .gz-label--mid.gz-hot.on { box-shadow: 0 0 0 1.5px #f59e0b, 0 2px 8px rgba(0, 0, 0, 0.32); }
+    #rangeLens[data-zone-hl="near"] .gz-label--near.gz-hot.on { box-shadow: 0 0 0 1.5px #10b981, 0 2px 8px rgba(0, 0, 0, 0.32); }
+    .zone-chip[data-zone="far"].on::before { background: #3b82f6; }
+    .zone-chip[data-zone="mid"].on::before { background: #f59e0b; }
+    .zone-chip[data-zone="near"].on::before { background: #10b981; }
     .gs-gloss {
       position: absolute; inset: 0; pointer-events: none;
       background:
@@ -708,7 +748,13 @@
       flex: 1; display: flex; align-items: baseline; justify-content: center; gap: 4px;
       background: var(--card-sub); border: 1px solid var(--border); border-radius: 10px;
       padding: 5px 4px; font-size: 10.5px; font-weight: 700; color: var(--text-sub); white-space: nowrap;
+      font-family: inherit; cursor: pointer; text-align: center;
+      transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
+    .zone-chip:hover { border-color: var(--text-sub); }
+    /* 누른 구간 = 사진 위 그 구역이 같은 색으로 강조된다 */
+    .zone-chip.on { background: var(--card); border-color: var(--text); box-shadow: 0 0 0 1.5px var(--text) inset; color: var(--text); }
+    .zone-chip:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
     .zone-chip::before {
       content: ""; width: 5px; height: 5px; border-radius: 50%; background: #3b82f6;
       flex: none; align-self: center;
@@ -766,6 +812,10 @@
       font-size: 11px; font-weight: 700; line-height: 1.5; word-break: keep-all;
     }
     .zone-bar.on .zone-tip { display: block; }
+    /* 지금 강조 중인 거리 구간을 설명 줄 왼쪽 띠 색으로도 알린다 */
+    .zone-bar[data-zone-hl="far"] .zone-tip { box-shadow: inset 3px 0 0 #3b82f6; }
+    .zone-bar[data-zone-hl="mid"] .zone-tip { box-shadow: inset 3px 0 0 #f59e0b; }
+    .zone-bar[data-zone-hl="near"] .zone-tip { box-shadow: inset 3px 0 0 #10b981; }
 
     /* ── 다초점 FAQ 아코디언 ──────────────────────────────────── */
     .faq-wrap { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 2px; }
@@ -1021,6 +1071,8 @@
 
     /* ───────── 🔍 렌즈 설계 비교 (구면 · 단면 · 양면 비구면) ───────── */
     .asp-card { margin-top: 14px; }
+    /* 체험 탭에서는 한 줄 전체를 쓰고, 격자 gap 이 이미 간격을 만든다 */
+    .try-layout .asp-card, .try-layout .ccp-card { margin-top: 0; grid-column: 1 / -1; }
     .asp-wrap { display: block; max-width: 640px; margin: 0 auto; }
     .asp-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 2px 0 10px; }
     .asp-power {
@@ -1863,6 +1915,7 @@
                     <span class="gs-zone gs-zone--far"></span>
                     <span class="gs-zone gs-zone--near"></span>
                     <span class="gs-clear"></span>
+                    <span class="gs-zone-hl" aria-hidden="true"></span>
                     <span class="gs-gloss"></span>
                     <!-- 시야 영역 모드 — 흰 점선 경계(실제 선명·흐림 경계) + 사진 위 라벨 -->
                     <span class="gs-zones" id="gsZones" role="group" data-i18n-aria="zoneModeAria">
@@ -1898,9 +1951,9 @@
             </div>
 
             <div class="zone-chips" id="zoneChips" role="group" aria-label="원거리·중간거리·근거리 구간" data-i18n-aria="zoneChipsAria">
-              <span class="zone-chip" data-zone="far"><i data-i18n="zoneFar">원거리</i><b>5m+</b><span class="zc-r">4/5</span></span>
-              <span class="zone-chip" data-zone="mid"><i data-i18n="zoneMid">중간거리</i><b>60cm</b><span class="zc-r">4/5</span></span>
-              <span class="zone-chip" data-zone="near"><i data-i18n="zoneNear">근거리</i><b>40cm</b><span class="zc-r">5/5</span></span>
+              <button class="zone-chip" type="button" data-zone="far" aria-pressed="false"><i data-i18n="zoneFar">원거리</i><b>5m+</b><span class="zc-r">4/5</span></button>
+              <button class="zone-chip" type="button" data-zone="mid" aria-pressed="false"><i data-i18n="zoneMid">중간거리</i><b>60cm</b><span class="zc-r">4/5</span></button>
+              <button class="zone-chip" type="button" data-zone="near" aria-pressed="false"><i data-i18n="zoneNear">근거리</i><b>40cm</b><span class="zc-r">5/5</span></button>
             </div>
 
             <div class="range-scores" id="rangeScores" aria-live="polite">
@@ -1963,7 +2016,7 @@
             <div class="compare-list" id="gradeCompare"></div>
           </details>
 
-          <!-- 다초점 FAQ — 문구는 progressive-faq-i18n.json, renderFaq()가 언어별로 채운다 -->
+          <!-- 다초점 FAQ — renderFaq()가 언어별 문구를 채운다 -->
           <details class="faq-wrap" id="progFaq">
             <summary class="faq-summary">
               <span data-i18n="faqTitle">다초점 FAQ</span>
@@ -1977,125 +2030,6 @@
         </details>
       </div>
 
-      <!-- 🔍 렌즈 설계 비교 (구면 · 단면 비구면 · 양면 비구면) -->
-      <details class="card fold-card asp-card" id="aspCard" data-fold="asp">
-        <summary class="fold-head">
-          <h2 class="panel-title fold-title" data-i18n="aspTitle">🔍 렌즈 설계 비교</h2>
-          <span class="fold-meta" id="aspFoldMeta">−6.00D</span>
-          <span class="fold-chev" aria-hidden="true"></span>
-        </summary>
-        <div class="fold-body">
-          <p class="lens-hint" data-i18n="aspSub">같은 장면을 세 가지 설계로 나란히 비교해요. 도수가 높을수록 차이가 커집니다.</p>
-          <div class="asp-wrap" id="aspWrap">
-            <div class="asp-tools">
-              <label class="asp-power" for="gdAspPower">
-                <span data-i18n="aspPower">도수</span>
-                <input type="range" id="gdAspPower" min="10" max="90" step="5" value="60" />
-                <b id="gdAspPowerVal">−6.00</b>
-              </label>
-              <button class="asp-grid-btn on" id="gdAspGrid" type="button" aria-pressed="true" data-i18n="aspGrid" data-i18n-aria="aspGridAria">격자</button>
-            </div>
-            <div class="asp-row" id="aspRow">
-              <div class="asp-item" data-asp="0">
-                <div class="asp-lens">
-                  <img src="assets/scene-daily.webp" alt="" decoding="async" />
-                  <span class="asp-soft"><img src="assets/scene-daily.webp" alt="" decoding="async" /></span>
-                  <svg class="asp-grid" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
-                </div>
-                <div class="asp-cap"><b data-i18n="aspName0">구면</b><small data-i18n="aspSub0">가장자리 흐림 큼</small></div>
-              </div>
-              <div class="asp-item" data-asp="1">
-                <div class="asp-lens">
-                  <img src="assets/scene-daily.webp" alt="" decoding="async" />
-                  <span class="asp-soft"><img src="assets/scene-daily.webp" alt="" decoding="async" /></span>
-                  <svg class="asp-grid" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
-                </div>
-                <div class="asp-cap"><b data-i18n="aspName1">단면 비구면</b><small data-i18n="aspSub1">왜곡 줄어듦</small></div>
-              </div>
-              <div class="asp-item" data-asp="2">
-                <div class="asp-lens">
-                  <img src="assets/scene-daily.webp" alt="" decoding="async" />
-                  <span class="asp-soft"><img src="assets/scene-daily.webp" alt="" decoding="async" /></span>
-                  <svg class="asp-grid" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
-                </div>
-                <div class="asp-cap"><b data-i18n="aspName2">양면 비구면</b><small data-i18n="aspSub2">가장 깨끗</small></div>
-              </div>
-            </div>
-            <p class="asp-hint" id="gdAspHint"></p>
-            <p class="asp-note" data-i18n="aspNote">격자를 켜면 가장자리에서 선이 휘는 정도가 보여요. 실제 착용감은 도수·테 크기·피팅에 따라 달라집니다.</p>
-          </div>
-        </div>
-      </details>
-
-      <!-- 🛡️ 렌즈 코팅 비교 -->
-      <details class="card fold-card ccp-card" id="coatCard" data-fold="coat">
-        <summary class="fold-head">
-          <h2 class="panel-title fold-title" data-i18n="ccpTitle">🛡️ 렌즈 코팅 비교 — 일반 · 초발수 · 고강도</h2>
-          <span class="fold-chev" aria-hidden="true"></span>
-        </summary>
-        <div class="fold-body" id="coatFoldBody">
-        <div class="ccp-head">
-          <div>
-            <p class="ccp-sub" data-i18n="ccpSub">같은 장면을 세 가지 코팅으로 나란히 보세요. 손님께 보여줄 때는 크게 보기가 편해요.</p>
-          </div>
-          <button class="expand-btn" id="coatExpandBtn" type="button" aria-haspopup="dialog" data-i18n="expand">⛶ 크게 보기</button>
-        </div>
-
-        <div class="ccp-body" id="coatBody">
-          <div class="scene-switch ccp-switch" id="coatScenes" role="group" aria-label="코팅 비교 장면 선택" data-i18n-aria="ccpSceneAria">
-            <button class="ccp-sbtn on" type="button" data-cscene="night" aria-pressed="true" data-i18n="ccpSceneNight">🌙 야간 시야</button>
-            <button class="ccp-sbtn" type="button" data-cscene="scratch" aria-pressed="false" data-i18n="ccpSceneScratch">✨ 스크래치</button>
-            <button class="ccp-sbtn" type="button" data-cscene="print" aria-pressed="false" data-i18n="ccpScenePrint">👆 지문·오염</button>
-          </div>
-
-          <div class="ccp-stage" id="coatStage" data-cscene="night">
-            <div class="ccp-bgs" aria-hidden="true">
-              <img data-bg="night" src="assets/coat-night.webp" alt="" decoding="async" />
-              <img data-bg="scratch" src="assets/coat-scratch.webp" alt="" decoding="async" />
-              <img data-bg="print" src="assets/coat-fingerprint.webp" alt="" decoding="async" />
-            </div>
-            <div class="ccp-row" id="coatRow" role="group" aria-label="코팅별 비교" data-i18n-aria="ccpRowAria">
-              <button class="ccp-item" type="button" data-tier="0" aria-pressed="true" aria-label="일반렌즈" data-i18n-aria="coatStd">
-                <span class="ccp-lens">
-                  <span class="ccp-scene"><img src="assets/coat-night.webp" alt="" decoding="async" /></span>
-                  <span class="ccp-bloom"></span>
-                  <span class="ccp-haze"></span>
-                  <svg class="ccp-marks" data-mk="scratch" viewBox="0 0 100 100" aria-hidden="true"></svg>
-                  <svg class="ccp-marks" data-mk="print" viewBox="0 0 100 100" aria-hidden="true"></svg>
-                  <span class="ccp-sheen"></span>
-                </span>
-                <span class="ccp-cap"><span data-i18n="coatStd">일반렌즈</span><small></small></span>
-              </button>
-              <button class="ccp-item" type="button" data-tier="1" aria-pressed="false" aria-label="초발수렌즈" data-i18n-aria="coatHydro">
-                <span class="ccp-lens">
-                  <span class="ccp-scene"><img src="assets/coat-night.webp" alt="" decoding="async" /></span>
-                  <span class="ccp-bloom"></span>
-                  <span class="ccp-haze"></span>
-                  <svg class="ccp-marks" data-mk="scratch" viewBox="0 0 100 100" aria-hidden="true"></svg>
-                  <svg class="ccp-marks" data-mk="print" viewBox="0 0 100 100" aria-hidden="true"></svg>
-                  <span class="ccp-sheen"></span>
-                </span>
-                <span class="ccp-cap"><span data-i18n="coatHydro">초발수렌즈</span><small></small></span>
-              </button>
-              <button class="ccp-item" type="button" data-tier="2" aria-pressed="false" aria-label="고강도렌즈" data-i18n-aria="coatHard">
-                <span class="ccp-lens">
-                  <span class="ccp-scene"><img src="assets/coat-night.webp" alt="" decoding="async" /></span>
-                  <span class="ccp-bloom"></span>
-                  <span class="ccp-haze"></span>
-                  <svg class="ccp-marks" data-mk="scratch" viewBox="0 0 100 100" aria-hidden="true"></svg>
-                  <svg class="ccp-marks" data-mk="print" viewBox="0 0 100 100" aria-hidden="true"></svg>
-                  <span class="ccp-sheen"></span>
-                </span>
-                <span class="ccp-cap"><span data-i18n="coatHard">고강도렌즈</span><small></small></span>
-              </button>
-            </div>
-          </div>
-
-          <p class="ccp-note" id="coatNote"></p>
-          <p class="ccp-tip" data-i18n="coatTapHint">원을 누르면 크게 볼 수 있어요.</p>
-        </div>
-        </div>
-      </details>
     </section>
 
 
@@ -2218,6 +2152,127 @@
           <button class="try-polar-btn on" id="tryPolarToggle" type="button" aria-pressed="true" data-i18n="tryPolarOn">편광 ON · 반사 차단</button>
           <p class="tpl-warn" data-i18n="tryLcdNote">⚠️ 액정 화면은 편광 렌즈와 각도가 어긋나면 검게 보일 수 있어요. 내비게이션·스마트폰을 자주 본다면 화면 각도를 확인하세요.</p>
         </div>
+
+
+        <!-- 🔍 렌즈 설계 비교 (구면 · 단면 비구면 · 양면 비구면) -->
+        <details class="card fold-card asp-card" id="aspCard" data-fold="asp">
+          <summary class="fold-head">
+            <h2 class="panel-title fold-title" data-i18n="aspTitle">🔍 렌즈 설계 비교</h2>
+            <span class="fold-meta" id="aspFoldMeta">−6.00D</span>
+            <span class="fold-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="fold-body">
+            <p class="lens-hint" data-i18n="aspSub">같은 장면을 세 가지 설계로 나란히 비교해요. 도수가 높을수록 차이가 커집니다.</p>
+            <div class="asp-wrap" id="aspWrap">
+              <div class="asp-tools">
+                <label class="asp-power" for="gdAspPower">
+                  <span data-i18n="aspPower">도수</span>
+                  <input type="range" id="gdAspPower" min="10" max="90" step="5" value="60" />
+                  <b id="gdAspPowerVal">−6.00</b>
+                </label>
+                <button class="asp-grid-btn on" id="gdAspGrid" type="button" aria-pressed="true" data-i18n="aspGrid" data-i18n-aria="aspGridAria">격자</button>
+              </div>
+              <div class="asp-row" id="aspRow">
+                <div class="asp-item" data-asp="0">
+                  <div class="asp-lens">
+                    <img src="assets/scene-daily.webp" alt="" decoding="async" />
+                    <span class="asp-soft"><img src="assets/scene-daily.webp" alt="" decoding="async" /></span>
+                    <svg class="asp-grid" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+                  </div>
+                  <div class="asp-cap"><b data-i18n="aspName0">구면</b><small data-i18n="aspSub0">가장자리 흐림 큼</small></div>
+                </div>
+                <div class="asp-item" data-asp="1">
+                  <div class="asp-lens">
+                    <img src="assets/scene-daily.webp" alt="" decoding="async" />
+                    <span class="asp-soft"><img src="assets/scene-daily.webp" alt="" decoding="async" /></span>
+                    <svg class="asp-grid" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+                  </div>
+                  <div class="asp-cap"><b data-i18n="aspName1">단면 비구면</b><small data-i18n="aspSub1">왜곡 줄어듦</small></div>
+                </div>
+                <div class="asp-item" data-asp="2">
+                  <div class="asp-lens">
+                    <img src="assets/scene-daily.webp" alt="" decoding="async" />
+                    <span class="asp-soft"><img src="assets/scene-daily.webp" alt="" decoding="async" /></span>
+                    <svg class="asp-grid" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+                  </div>
+                  <div class="asp-cap"><b data-i18n="aspName2">양면 비구면</b><small data-i18n="aspSub2">가장 깨끗</small></div>
+                </div>
+              </div>
+              <p class="asp-hint" id="gdAspHint"></p>
+              <p class="asp-note" data-i18n="aspNote">격자를 켜면 가장자리에서 선이 휘는 정도가 보여요. 실제 착용감은 도수·테 크기·피팅에 따라 달라집니다.</p>
+            </div>
+          </div>
+        </details>
+
+        <!-- 🛡️ 렌즈 코팅 비교 -->
+        <details class="card fold-card ccp-card" id="coatCard" data-fold="coat">
+          <summary class="fold-head">
+            <h2 class="panel-title fold-title" data-i18n="ccpTitle">🛡️ 렌즈 코팅 비교 — 일반 · 초발수 · 고강도</h2>
+            <span class="fold-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="fold-body" id="coatFoldBody">
+          <div class="ccp-head">
+            <div>
+              <p class="ccp-sub" data-i18n="ccpSub">같은 장면을 세 가지 코팅으로 나란히 보세요. 손님께 보여줄 때는 크게 보기가 편해요.</p>
+            </div>
+            <button class="expand-btn" id="coatExpandBtn" type="button" aria-haspopup="dialog" data-i18n="expand">⛶ 크게 보기</button>
+          </div>
+
+          <div class="ccp-body" id="coatBody">
+            <div class="scene-switch ccp-switch" id="coatScenes" role="group" aria-label="코팅 비교 장면 선택" data-i18n-aria="ccpSceneAria">
+              <button class="ccp-sbtn on" type="button" data-cscene="night" aria-pressed="true" data-i18n="ccpSceneNight">🌙 야간 시야</button>
+              <button class="ccp-sbtn" type="button" data-cscene="scratch" aria-pressed="false" data-i18n="ccpSceneScratch">✨ 스크래치</button>
+              <button class="ccp-sbtn" type="button" data-cscene="print" aria-pressed="false" data-i18n="ccpScenePrint">👆 지문·오염</button>
+            </div>
+
+            <div class="ccp-stage" id="coatStage" data-cscene="night">
+              <div class="ccp-bgs" aria-hidden="true">
+                <img data-bg="night" src="assets/coat-night.webp" alt="" decoding="async" />
+                <img data-bg="scratch" src="assets/coat-scratch.webp" alt="" decoding="async" />
+                <img data-bg="print" src="assets/coat-fingerprint.webp" alt="" decoding="async" />
+              </div>
+              <div class="ccp-row" id="coatRow" role="group" aria-label="코팅별 비교" data-i18n-aria="ccpRowAria">
+                <button class="ccp-item" type="button" data-tier="0" aria-pressed="true" aria-label="일반렌즈" data-i18n-aria="coatStd">
+                  <span class="ccp-lens">
+                    <span class="ccp-scene"><img src="assets/coat-night.webp" alt="" decoding="async" /></span>
+                    <span class="ccp-bloom"></span>
+                    <span class="ccp-haze"></span>
+                    <svg class="ccp-marks" data-mk="scratch" viewBox="0 0 100 100" aria-hidden="true"></svg>
+                    <svg class="ccp-marks" data-mk="print" viewBox="0 0 100 100" aria-hidden="true"></svg>
+                    <span class="ccp-sheen"></span>
+                  </span>
+                  <span class="ccp-cap"><span data-i18n="coatStd">일반렌즈</span><small></small></span>
+                </button>
+                <button class="ccp-item" type="button" data-tier="1" aria-pressed="false" aria-label="초발수렌즈" data-i18n-aria="coatHydro">
+                  <span class="ccp-lens">
+                    <span class="ccp-scene"><img src="assets/coat-night.webp" alt="" decoding="async" /></span>
+                    <span class="ccp-bloom"></span>
+                    <span class="ccp-haze"></span>
+                    <svg class="ccp-marks" data-mk="scratch" viewBox="0 0 100 100" aria-hidden="true"></svg>
+                    <svg class="ccp-marks" data-mk="print" viewBox="0 0 100 100" aria-hidden="true"></svg>
+                    <span class="ccp-sheen"></span>
+                  </span>
+                  <span class="ccp-cap"><span data-i18n="coatHydro">초발수렌즈</span><small></small></span>
+                </button>
+                <button class="ccp-item" type="button" data-tier="2" aria-pressed="false" aria-label="고강도렌즈" data-i18n-aria="coatHard">
+                  <span class="ccp-lens">
+                    <span class="ccp-scene"><img src="assets/coat-night.webp" alt="" decoding="async" /></span>
+                    <span class="ccp-bloom"></span>
+                    <span class="ccp-haze"></span>
+                    <svg class="ccp-marks" data-mk="scratch" viewBox="0 0 100 100" aria-hidden="true"></svg>
+                    <svg class="ccp-marks" data-mk="print" viewBox="0 0 100 100" aria-hidden="true"></svg>
+                    <span class="ccp-sheen"></span>
+                  </span>
+                  <span class="ccp-cap"><span data-i18n="coatHard">고강도렌즈</span><small></small></span>
+                </button>
+              </div>
+            </div>
+
+            <p class="ccp-note" id="coatNote"></p>
+            <p class="ccp-tip" data-i18n="coatTapHint">원을 누르면 크게 볼 수 있어요.</p>
+          </div>
+          </div>
+        </details>
 
       </div>
     </section>
@@ -3810,6 +3865,10 @@
          보간 중인 상태(st)는 outline 배열이 목표값에 머무르므로 매번 숫자에서 다시 그린다. */
       css.setProperty("--z-outline", polygonFromPoints(hourglassOutline(st)));
       paintZoneOverlay(st);
+      /* 라벨 긴/짧은 표기는 방금 갱신한 --z-clear 폭을 기준으로 정한다.
+         보간 중에도 매 프레임 다시 맞춰서, 애니메이션이 끝난 뒤 마지막 프레임 값과
+         라벨 표기가 항상 일치하게 한다(직전 폭 기준으로 굳는 현상 방지). */
+      syncZoneLabelText();
     }
 
     /* ── 구역 라벨 = 매장 설명용 핫스펏 ────────────────────────────
@@ -3817,24 +3876,63 @@
        사실 한 줄을 토글·범례 아래(zoneTip)에 바로 보여준다. */
     const zoneTipEl = document.getElementById("zoneTip");
     const gzHotEls = Array.prototype.slice.call(document.querySelectorAll(".gz-hot"));
+    const zoneChipEls = Array.prototype.slice.call(document.querySelectorAll(".zone-chip[data-zone]"));
     let zoneTipSel = null;
     const ZONE_TIP_KEY = { far: "zoneTipFar", mid: "zoneTipMid", near: "zoneTipNear", peri: "zoneTipPeri" };
+    /* 모래시계 안에서 색으로 덮을 수 있는 거리 구간(주변부는 띠가 없어 색만 지운다) */
+    const ZONE_BAND = { far: 1, mid: 1, near: 1 };
     function renderZoneTip() {
       if (!zoneTipEl) return;
       zoneTipEl.textContent = zoneTipSel ? t(ZONE_TIP_KEY[zoneTipSel] || "zoneOnHint") : t("zoneOnHint");
       gzHotEls.forEach(btn => btn.classList.toggle("on", btn.dataset.gzone === zoneTipSel));
+    }
+    /* 칩·라벨과 모래시계 안 강조 띠를 같은 구간으로 맞춘다 */
+    function highlightZoneBand(zone) {
+      const band = zone && ZONE_BAND[zone] ? zone : null;
+      if (rangeLensEl) {
+        if (band) rangeLensEl.setAttribute("data-zone-hl", band);
+        else rangeLensEl.removeAttribute("data-zone-hl");
+      }
+      if (zoneBarEl) {
+        if (band) zoneBarEl.setAttribute("data-zone-hl", band);
+        else zoneBarEl.removeAttribute("data-zone-hl");
+      }
+      zoneChipEls.forEach(el => {
+        const on = !!band && el.dataset.zone === band;
+        el.classList.toggle("on", on);
+        el.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    /* 거리 칩이나 사진 위 구역 라벨을 누르면: 시야 영역이 꺼져 있으면 켜고,
+       그 구간을 모래시계 안에서 색으로 강조하면서 아래 한 줄 설명도 함께 바꿔 준다. */
+    function selectZone(zone) {
+      if (!rangeLensEl) return;
+      if (rangeLensEl.getAttribute("data-zones") !== "on") setViewerZoneOverlay(true);
+      zoneTipSel = zone || null;
+      renderZoneTip();
+      highlightZoneBand(zoneTipSel);
     }
     gzHotEls.forEach(btn => {
       /* 라벨을 누를 때 사진 끌기(시선 이동)가 같이 시작되지 않게 한다 */
       btn.addEventListener("pointerdown", (e) => e.stopPropagation());
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
-        zoneTipSel = btn.dataset.gzone;
-        renderZoneTip();
+        selectZone(btn.dataset.gzone);
       });
       btn.addEventListener("focus", () => {
-        zoneTipSel = btn.dataset.gzone;
-        renderZoneTip();
+        selectZone(btn.dataset.gzone);
+      });
+    });
+    /* 거리 칩 — 같은 칩을 다시 누르면 강조만 끈다(시야 영역은 켜 둔 채로) */
+    zoneChipEls.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (btn.classList.contains("on")) {
+          zoneTipSel = null;
+          renderZoneTip();
+          highlightZoneBand(null);
+          return;
+        }
+        selectZone(btn.dataset.zone);
       });
     });
 
@@ -4006,7 +4104,7 @@
       const next = !!on;
       rangeLensEl.setAttribute("data-zones", next ? "on" : "off");
       setZoneOverlayPref(next);
-      if (!next) { zoneTipSel = null; renderZoneTip(); }
+      if (!next) { zoneTipSel = null; renderZoneTip(); highlightZoneBand(null); }
       syncViewerZoneButton(next);
       return next;
     }
@@ -4687,7 +4785,7 @@
     }
 
     /* ── 다초점 FAQ — 5문항 아코디언 (기본 닫힘, 한 번에 하나만 열기) ──
-       문구는 progressive-faq-i18n.json 그대로. 질문 줄 min-height 48px로 터치 영역을 맞춘다. */
+       문구는 I18N 의 faqQ1~5 · faqA1~5 키. 질문 줄 min-height 48px로 터치 영역을 맞춘다. */
     function renderFaq() {
       if (!progFaqListEl) return;
       let html = "";
@@ -4850,7 +4948,7 @@
       tryLcdNote: "⚠️ 液晶屏与偏光镜片角度不合时会变黑。若常看导航或手机，请先确认屏幕角度。"
     });
 
-    /* ── 시야 영역 모드 · 다초점 FAQ 문구 (work/kkabi-office/progressive-faq-i18n.json) ── */
+    /* ── 시야 영역 모드 · 다초점 FAQ 문구 ── */
     Object.assign(I18N.ko, {
       zoneMode: "시야 영역",
       zoneModeAria: "사진 위에 시야 구역 표시",
@@ -4858,7 +4956,7 @@
       zoneLblMid: "누진대 (60cm 중간)",
       zoneLblNear: "근거리 (40cm 가까이)",
       zoneLblPeri: "주변부 흐림",
-zoneLblFarShort: "원거리 5m+",
+      zoneLblFarShort: "원거리 5m+",
       zoneLblMidShort: "누진대 60cm",
       zoneLblNearShort: "근거리 40cm",
       zoneLegendClear: "선명 구역",
@@ -4889,7 +4987,7 @@ zoneLblFarShort: "원거리 5m+",
       zoneLblMid: "Corridor (60cm, mid)",
       zoneLblNear: "Near (40cm close)",
       zoneLblPeri: "Peripheral blur",
-zoneLblFarShort: "Distance 5m+",
+      zoneLblFarShort: "Distance 5m+",
       zoneLblMidShort: "Corridor 60cm",
       zoneLblNearShort: "Near 40cm",
       zoneLegendClear: "Clear zone",
@@ -4920,7 +5018,7 @@ zoneLblFarShort: "Distance 5m+",
       zoneLblMid: "渐进带（60cm 中距）",
       zoneLblNear: "近距（40cm 近处）",
       zoneLblPeri: "周边模糊",
-zoneLblFarShort: "远距 5m+",
+      zoneLblFarShort: "远距 5m+",
       zoneLblMidShort: "渐进带 60cm",
       zoneLblNearShort: "近距 40cm",
       zoneLegendClear: "清晰区",
