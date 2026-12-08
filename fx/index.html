@@ -1547,6 +1547,15 @@
     .dl-card .panel-title { word-break: keep-all; }
     #dualLensCard .fold-meta { max-width: 46%; }
     @media (min-width: 720px) { #dualLensCard .fold-meta { max-width: 56%; } }
+    /* 좁은 화면 — 요약(fold-meta)이 잘리지 않게 제목 아래 한 줄을 다 쓴다 */
+    @media (max-width: 719px) {
+      #dualLensCard > summary.fold-head { flex-wrap: wrap; row-gap: 6px; }
+      #dualLensCard .fold-chev { order: 2; }
+      #dualLensCard .fold-meta {
+        order: 3; flex: 1 1 100%; max-width: 100%;
+        text-align: center; white-space: normal; overflow: visible; text-overflow: clip;
+      }
+    }
     .dl-body { min-width: 0; }
     .dl-side-switch {
       display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
@@ -1571,24 +1580,31 @@
     .dl-side-btn.on small { opacity: 0.94; }
     .dl-side-btn:active { transform: scale(0.988); }
 
+    /* 조작부는 스테이지(최대 1080px)와 같은 폭에 맞춰 가운데 정렬한다 */
+    .dl-side-switch,
+    .dl-row { width: 100%; max-width: 1080px; margin-left: auto; margin-right: auto; }
     .dl-row { margin-top: 10px; }
     .dl-row-k {
       display: block; margin: 0 0 5px 3px;
       font-size: 11px; font-weight: 800; color: var(--text-sub); letter-spacing: 0.01em;
     }
+    /* 옵션 3종·등급 3종 모두 같은 3등분 폭으로 채워 두 행의 폭 균형을 맞춘다 */
     .dl-pills { display: flex; flex-wrap: wrap; gap: 5px; }
     .dl-pill {
-      flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 8px 12px;
+      flex: 1 1 0; min-width: 0; min-height: 44px; padding: 7px 10px;
+      display: inline-flex; align-items: center; justify-content: center;
       border: 1.5px solid var(--border); border-radius: 999px;
       background: var(--card-sub); color: var(--text-sub);
       font-family: inherit; font-size: clamp(11px, 2.9vw, 13px); font-weight: 800;
-      letter-spacing: -0.01em; line-height: 1.2; cursor: pointer; touch-action: manipulation;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      letter-spacing: -0.01em; line-height: 1.2; text-align: center;
+      cursor: pointer; touch-action: manipulation;
+      white-space: normal; overflow-wrap: break-word; word-break: keep-all;
       transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
     .dl-pill.on { border-color: var(--accent); background: var(--accent); color: #fff; }
     .dl-pill:active { transform: scale(0.985); }
-    .dl-pill--grade { flex: 0 1 auto; min-width: 92px; }
+    .dl-pill--grade { flex: 1 1 0; min-width: 0; }
+    .dl-card .expand-btn { min-height: 44px; }
 
     .dl-scene-row {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -1596,7 +1612,7 @@
     }
     .dl-scenes { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
     .dl-scene {
-      min-height: 38px; padding: 8px 11px; border: 1.5px solid var(--border); border-radius: 999px;
+      min-height: 44px; padding: 8px 11px; border: 1.5px solid var(--border); border-radius: 999px;
       background: var(--card-sub); color: var(--text-sub); font-family: inherit;
       font-size: clamp(11px, 2.9vw, 12.5px); font-weight: 800; white-space: nowrap;
       cursor: pointer; touch-action: manipulation;
@@ -1685,13 +1701,53 @@
     }
     .dl-tag {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      min-width: 0; padding: 5px 10px; border-radius: 999px;
+      min-width: 0; padding: 6px 10px; border-radius: 999px;
       background: var(--accent-soft); color: var(--accent-text);
-      font-size: clamp(10.5px, 2.7vw, 12.5px); font-weight: 800; line-height: 1.2;
-      white-space: nowrap; overflow: hidden;
+      font-size: clamp(10.5px, 2.7vw, 12.5px); font-weight: 800; line-height: 1.25;
+      white-space: normal; text-align: center;
     }
     .dl-tag b { flex: none; font-size: 0.95em; letter-spacing: 0.02em; }
-    .dl-tag span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .dl-tag span { min-width: 0; white-space: normal; overflow-wrap: break-word; word-break: keep-all; }
+
+    /* ── 등급·종류별 광학 스펙 요약 — 사실 기반 표준 범위만 담는다 ── */
+    .dl-spec { margin: 10px auto 0; width: 100%; max-width: 1080px; }
+    .dl-spec-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+      margin: 0 2px 5px;
+    }
+    .dl-spec-title { font-size: 12px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
+    .dl-spec-basis { font-size: 10.5px; font-weight: 700; color: var(--text-sub); white-space: nowrap; }
+    .dl-spec-grid {
+      display: grid; grid-template-columns: minmax(56px, 0.8fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    }
+    .dl-spec-grid > * { background: var(--card-sub); }
+    .dl-spec-h, .dl-spec-k, .dl-spec-v { padding: 7px 8px; font-size: 11px; line-height: 1.3; }
+    .dl-spec-h {
+      display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap;
+      background: var(--card); color: var(--text); font-weight: 800; text-align: center;
+    }
+    .dl-spec-h b {
+      flex: none; padding: 1px 5px; border-radius: 999px;
+      background: var(--accent); color: #fff; font-size: 10px; letter-spacing: 0.02em;
+    }
+    .dl-spec-h-k { display: flex; flex-direction: column; align-items: center; line-height: 1.2; min-width: 0; }
+    .dl-spec-h-opt { font-size: 10.5px; font-weight: 700; color: var(--text-sub); word-break: keep-all; }
+    .dl-spec-h-grade { font-size: 11px; font-weight: 800; color: var(--text); }
+    @media (min-width: 720px) {
+      .dl-spec-h-k { flex-direction: row; align-items: baseline; gap: 5px; }
+      .dl-spec-h-opt::after { content: "·"; margin-left: 5px; color: var(--text-sub); }
+    }
+    .dl-spec-k { display: flex; align-items: center; font-weight: 700; color: var(--text-sub); word-break: keep-all; }
+    .dl-spec-v {
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .dl-spec-note {
+      margin: 6px 2px 0; font-size: 10.5px; line-height: 1.5; color: var(--text-sub);
+      word-break: keep-all;
+    }
 
     /* ── 크게 보기 ── */
     .dl-modal {
@@ -1726,7 +1782,8 @@
           "opt stage"
           "grade stage"
           "scene stage"
-          "note tags";
+          "note tags"
+          "note spec";
         align-content: center; gap: 10px 20px;
       }
       .dl-modal-body .dl-hint { grid-area: hint; margin: 0; }
@@ -1736,16 +1793,20 @@
       .dl-modal-body .dl-row--scene { grid-area: scene; margin: 0; }
       .dl-modal-body .dl-stage { grid-area: stage; align-self: center; justify-self: stretch; margin: 0; }
       .dl-modal-body .dl-tags { grid-area: tags; margin: 0; }
+      .dl-modal-body .dl-spec { grid-area: spec; margin: 0; max-width: 100%; }
       .dl-modal-body .try-note { grid-area: note; margin: 0; }
-      .dl-modal-body .dl-side-switch { grid-template-columns: 1fr; }
+      .dl-modal-body .dl-side-switch { grid-template-columns: 1fr 1fr; }
       .dl-modal-body .dl-pills { flex-direction: column; }
       .dl-modal-body .dl-pill, .dl-modal-body .dl-pill--grade { flex: 1 1 auto; min-width: 0; }
-      .dl-modal-body .dl-scenes { flex-direction: column; }
-      .dl-modal-body .dl-scene { width: 100%; text-align: left; }
+      /* 장면 3종은 한 줄로 — 왼쪽 조작부 높이를 줄여 스펙 표까지 한눈에 들어오게 */
+      .dl-modal-body .dl-scenes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+      .dl-modal-body .dl-scene { width: auto; padding: 6px 5px; font-size: 11px; line-height: 1.2; white-space: normal; text-align: center; }
     }
     .dl-modal-body #dlExpandBtn { display: none; }
+    .dl-modal .modal-close-btn { min-height: 44px; }
     .dl-modal-body .dl-stage { max-width: min(100%, calc((92dvh - 200px) * 1.6)); }
     .dl-modal-body .dl-tags { max-width: min(100%, calc((92dvh - 200px) * 1.6)); }
+    .dl-modal-body .dl-spec { max-width: min(100%, calc((92dvh - 200px) * 1.6)); }
     @media (max-width: 719px) {
       .dl-modal { padding: 0; background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
       .dl-modal-card {
@@ -1756,6 +1817,7 @@
       .dl-modal-body { justify-content: flex-start; }
       .dl-modal-body .dl-stage { max-width: 100%; }
       .dl-modal-body .dl-tags { max-width: 100%; }
+      .dl-modal-body .dl-spec { max-width: 100%; }
     }
 
     /* ───────── 🧪 렌즈 체험 (가입도 시야 · 변색 · 편광) ───────── */
@@ -2921,6 +2983,28 @@
                 <span class="dl-tag"><b data-i18n="dlBadgeR">R</b><span id="dlTagR">청광 Gray · Premium</span></span>
               </div>
 
+              <div class="dl-spec" id="dlSpec" role="group" data-i18n-aria="dlSpecAria">
+                <div class="dl-spec-head">
+                  <span class="dl-spec-title" data-i18n="dlSpecTitle">광학 스펙 비교</span>
+                  <span class="dl-spec-basis" data-i18n="dlSpecBasis">일반 광학 표준 범위</span>
+                </div>
+                <div class="dl-spec-grid">
+                  <span class="dl-spec-h" aria-hidden="true"></span>
+                  <span class="dl-spec-h"><b data-i18n="dlBadgeL">L</b><span class="dl-spec-h-k"><span class="dl-spec-h-opt" id="dlSpecOptL">일반</span><span class="dl-spec-h-grade" id="dlSpecGradeL">Basic</span></span></span>
+                  <span class="dl-spec-h"><b data-i18n="dlBadgeR">R</b><span class="dl-spec-h-k"><span class="dl-spec-h-opt" id="dlSpecOptR">청광 Gray</span><span class="dl-spec-h-grade" id="dlSpecGradeR">Premium</span></span></span>
+                  <span class="dl-spec-k" data-i18n="dlSpecReflect">반사율</span>
+                  <span class="dl-spec-v" id="dlSpecReflectL">1.5–2.0%</span>
+                  <span class="dl-spec-v" id="dlSpecReflectR">0.3–0.6%</span>
+                  <span class="dl-spec-k" data-i18n="dlSpecVlt">광투과율</span>
+                  <span class="dl-spec-v" id="dlSpecVltL">96–97%</span>
+                  <span class="dl-spec-v" id="dlSpecVltR">90–91%</span>
+                  <span class="dl-spec-k" data-i18n="dlSpecBlue">청광 차단율</span>
+                  <span class="dl-spec-v" id="dlSpecBlueL">5–10%</span>
+                  <span class="dl-spec-v" id="dlSpecBlueR">20–35%</span>
+                </div>
+                <p class="dl-spec-note" data-i18n="dlSpecNote">AR 코팅 국제기준(ISO 8980-4)과 청광 렌즈 측정값을 참고한 대표 범위예요. 반사율·광투과율은 렌즈 양면 합계, 청광 차단율은 400–455nm 구간 기준이고, 같은 등급·색상이라도 제품·제조사에 따라 달라집니다.</p>
+              </div>
+
               <p class="try-note" data-i18n="dlNote">청광차단은 푸른 빛을 덜어 눈이 편해 보이는 느낌이고, 등급이 올라갈수록 표면 반사광이 줄고 대비·선명도가 올라가요. 화면 표현은 실제 착용과 차이가 있을 수 있어요.</p>
             </div>
           </div>
@@ -3535,10 +3619,10 @@
         coatTapHint: "원을 누르면 크게 볼 수 있어요.",
         coatModalTitle: "🛡️ 렌즈 코팅 비교", coatModalAria: "코팅 비교 크게 보기",
         dlTitle: "👓 좌·우 렌즈 비교",
-        dlSub: "한 장면 위에 원형 렌즈 두 개를 나란히 놓고, 왼쪽·오른쪽 렌즈의 옵션과 등급을 따로 바꿔 보세요. 원 바깥은 맨눈, 원 안은 렌즈를 통과한 모습이에요.",
-        dlSideAria: "설정할 렌즈 쪽", dlSideL: "왼쪽 렌즈", dlSideR: "오른쪽 렌즈",
-        dlPickLAria: "왼쪽 렌즈 설정", dlPickRAria: "오른쪽 렌즈 설정",
-        dlOptTitle: "렌즈 옵션", dlOptAria: "렌즈 옵션 선택",
+        dlSub: "같은 장면 위에 원형 렌즈 두 개를 나란히 놓고, 왼쪽·오른쪽의 종류와 등급을 따로 바꿔 보세요. 원 바깥은 맨눈, 원 안은 렌즈로 본 모습이에요.",
+        dlSideAria: "조절할 렌즈 선택", dlSideL: "왼쪽 렌즈", dlSideR: "오른쪽 렌즈",
+        dlPickLAria: "왼쪽 렌즈 조절", dlPickRAria: "오른쪽 렌즈 조절",
+        dlOptTitle: "렌즈 종류", dlOptAria: "렌즈 종류 선택",
         dlOptClear: "일반렌즈", dlOptGray: "청광차단 Gray", dlOptBrown: "청광차단 Brown",
         dlOptClearShort: "일반", dlOptGrayShort: "청광 Gray", dlOptBrownShort: "청광 Brown",
         dlGradeTitle: "렌즈 등급", dlGradeAria: "렌즈 등급 선택",
@@ -3546,7 +3630,11 @@
         dlSceneStreet: "🌇 야외 풍경", dlSceneDaily: "🏙️ 실내 · 모니터", dlSceneDrive: "🚗 운전",
         dlAltStreet: "야외 거리 풍경", dlAltDaily: "실내 일상 풍경", dlAltDrive: "운전 중 도로 풍경",
         dlBadgeL: "L", dlBadgeR: "R",
-        dlNote: "청광차단은 푸른 빛을 덜어 눈이 편해 보이는 느낌이고, 등급이 올라갈수록 표면 반사광이 줄고 대비·선명도가 올라가요. 화면 표현은 실제 착용과 차이가 있을 수 있어요.",
+        dlSpecTitle: "광학 스펙 비교", dlSpecBasis: "일반 광학 표준 범위",
+        dlSpecAria: "좌·우 렌즈 광학 스펙 비교",
+        dlSpecReflect: "반사율", dlSpecVlt: "광투과율", dlSpecBlue: "청광 차단율",
+        dlSpecNote: "AR 코팅 국제기준(ISO 8980-4)과 청광 렌즈 측정값을 참고한 대표 범위예요. 반사율·광투과율은 렌즈 양면 합계, 청광 차단율은 400–455nm 구간 기준이고, 같은 등급·색상이라도 제품·제조사에 따라 달라집니다.",
+        dlNote: "청광차단은 푸른 빛을 덜어내 색이 차분하게 보이고, 등급이 올라갈수록 표면 반사가 줄어 대비가 또렷해 보여요. 화면 표현은 실제 착용과 다를 수 있어요.",
         dlModalAria: "좌·우 렌즈 비교 크게 보기", dlModalTitle: "👓 좌·우 렌즈 비교",
 
       },
@@ -3656,11 +3744,11 @@
         coatSpecNote: "Typical figures based on general optical and coating standards. Actual values differ by product and manufacturer even under the same coating name.",
         coatTapHint: "Tap a circle to see it larger.",
         coatModalTitle: "🛡️ Lens coating comparison", coatModalAria: "Enlarged coating comparison",
-        dlTitle: "👓 Left · Right Lens Compare",
-        dlSub: "Two round lenses on one scene — set each side's option and grade separately. Outside the circles is the naked view; inside is through the lens.",
+        dlTitle: "👓 Left vs Right Lens",
+        dlSub: "Two round lenses on one scene — choose the type and grade for each side separately. Outside the circles is the bare scene; inside is the view through the lens.",
         dlSideAria: "Lens side to adjust", dlSideL: "Left lens", dlSideR: "Right lens",
         dlPickLAria: "Adjust the left lens", dlPickRAria: "Adjust the right lens",
-        dlOptTitle: "Lens option", dlOptAria: "Choose a lens option",
+        dlOptTitle: "Lens type", dlOptAria: "Choose a lens type",
         dlOptClear: "Clear lens", dlOptGray: "Blue-light Gray", dlOptBrown: "Blue-light Brown",
         dlOptClearShort: "Clear", dlOptGrayShort: "BL Gray", dlOptBrownShort: "BL Brown",
         dlGradeTitle: "Lens grade", dlGradeAria: "Choose a lens grade",
@@ -3668,8 +3756,12 @@
         dlSceneStreet: "🌇 Outdoors", dlSceneDaily: "🏙️ Indoor · Monitor", dlSceneDrive: "🚗 Driving",
         dlAltStreet: "Street scene", dlAltDaily: "Indoor everyday scene", dlAltDrive: "Road scene while driving",
         dlBadgeL: "L", dlBadgeR: "R",
-        dlNote: "A blue-light tint softens cool light, and higher grades cut surface glare while lifting contrast and clarity. The on-screen look may differ from real wear.",
-        dlModalAria: "Left and right lens comparison, enlarged", dlModalTitle: "👓 Left · Right Lens Compare",
+        dlSpecTitle: "Optical spec comparison", dlSpecBasis: "Typical optical range",
+        dlSpecAria: "Optical specs for the left and right lenses",
+        dlSpecReflect: "Reflectance", dlSpecVlt: "Light transmission", dlSpecBlue: "Blue-violet cut",
+        dlSpecNote: "Typical ranges based on the AR coating standard (ISO 8980-4) and measured blue-light lenses. Reflectance and transmission are totals for both lens surfaces; blue-violet cut is measured at 400–455 nm. Values differ by product and manufacturer.",
+        dlNote: "A blue-light filter takes out some blue-violet light so colors look calmer, and higher grades cut surface reflections for crisper contrast. The on-screen result may differ from real wear.",
+        dlModalAria: "Left and right lens comparison, enlarged", dlModalTitle: "👓 Left vs Right Lens",
 
       },
       zh: {
@@ -3779,18 +3871,22 @@
         coatTapHint: "点击圆形可以放大查看。",
         coatModalTitle: "🛡️ 镜片镀膜对比", coatModalAria: "放大查看镀膜对比",
         dlTitle: "👓 左右镜片对比",
-        dlSub: "在同一画面中并列两片圆形镜片，可分别设置左右两侧的选项与等级。圆圈外为裸眼，圆圈内为透过镜片所见。",
-        dlSideAria: "选择要设置的镜片", dlSideL: "左眼镜片", dlSideR: "右眼镜片",
-        dlPickLAria: "设置左眼镜片", dlPickRAria: "设置右眼镜片",
-        dlOptTitle: "镜片选项", dlOptAria: "选择镜片选项",
-        dlOptClear: "普通镜片", dlOptGray: "防蓝光 灰", dlOptBrown: "防蓝光 棕",
+        dlSub: "在同一画面上并排放置两片圆形镜片，左右两侧的类型与等级可分别设置。圆圈外是裸眼所见，圆圈内是透过镜片所见。",
+        dlSideAria: "选择要调节的镜片", dlSideL: "左眼镜片", dlSideR: "右眼镜片",
+        dlPickLAria: "调节左眼镜片", dlPickRAria: "调节右眼镜片",
+        dlOptTitle: "镜片类型", dlOptAria: "选择镜片类型",
+        dlOptClear: "普通镜片", dlOptGray: "防蓝光·灰", dlOptBrown: "防蓝光·棕",
         dlOptClearShort: "普通", dlOptGrayShort: "防蓝光灰", dlOptBrownShort: "防蓝光棕",
         dlGradeTitle: "镜片等级", dlGradeAria: "选择镜片等级",
         dlSceneAria: "选择背景场景",
         dlSceneStreet: "🌇 户外街景", dlSceneDaily: "🏙️ 室内 · 显示器", dlSceneDrive: "🚗 驾驶",
         dlAltStreet: "户外街景", dlAltDaily: "室内日常场景", dlAltDrive: "驾驶道路场景",
         dlBadgeL: "L", dlBadgeR: "R",
-        dlNote: "防蓝光会减弱冷色光，看起来更舒适；等级越高，表面反光越少、对比度与清晰度越高。画面效果可能与实际佩戴不同。",
+        dlSpecTitle: "光学参数对比", dlSpecBasis: "一般光学标准范围",
+        dlSpecAria: "左右镜片光学参数对比",
+        dlSpecReflect: "反射率", dlSpecVlt: "可见光透过率", dlSpecBlue: "蓝紫光阻隔率",
+        dlSpecNote: "参考 AR 镀膜国际标准（ISO 8980-4）与防蓝光镜片实测值的典型范围。反射率、透过率为两面合计，蓝紫光阻隔率按 400–455nm 计；同等级、同色系产品也会因厂商不同而有差异。",
+        dlNote: "防蓝光会削弱一部分蓝紫光，画面色调更柔和；等级越高，表面反光越少，对比更清晰。画面效果可能与实际佩戴不同。",
         dlModalAria: "左右镜片对比放大", dlModalTitle: "👓 左右镜片对比",
 
       }
@@ -7680,6 +7776,27 @@
       l: { lens: "dlLensL", img: "dlImgL", tint: "dlTintL", tag: "dlTagL", sub: "dlSideSubL" },
       r: { lens: "dlLensR", img: "dlImgR", tint: "dlTintR", tag: "dlTagR", sub: "dlSideSubR" }
     };
+    /* 등급·종류별 광학 스펙 — 일반 광학 표준 범위(ISO 8980-4 등)의 대표값.
+       r: 반사율(양면 합계 %), v: 광투과율(%), b: 청광(400–455nm) 차단율(%).
+       등급은 반사율·광투과율을, 종류(청광차단)는 광투과율 하락·청광 차단율을 좌우한다. */
+    const DL_SPEC = {
+      basic: {
+        clear: { r: "1.5–2.0", v: "96–97", b: "5–10" },
+        gray: { r: "1.5–2.0", v: "88–90", b: "20–35" },
+        brown: { r: "1.5–2.0", v: "88–90", b: "20–35" }
+      },
+      standard: {
+        clear: { r: "0.8–1.2", v: "97–98", b: "5–10" },
+        gray: { r: "0.8–1.2", v: "89–90", b: "20–35" },
+        brown: { r: "0.8–1.2", v: "89–90", b: "20–35" }
+      },
+      premium: {
+        clear: { r: "0.3–0.6", v: "98–99", b: "5–10" },
+        gray: { r: "0.3–0.6", v: "90–91", b: "20–35" },
+        brown: { r: "0.3–0.6", v: "90–91", b: "20–35" }
+      }
+    };
+    const DL_SPEC_UNIT = "%";
     let dlScene = "street";
     let dlSide = "l";
     const dlState = {
@@ -7721,6 +7838,18 @@
       const subEl = document.getElementById(refs.sub);
       if (tagEl) tagEl.textContent = text;
       if (subEl) subEl.textContent = dlOptName(st.opt, true) + " · " + dlGradeName(st.grade);
+      dlSpecPaint(side, st);
+    }
+    function dlSpecPaint(side, st) {
+      const S = side === "r" ? "R" : "L";
+      const byGrade = DL_SPEC[st.grade] || DL_SPEC.basic;
+      const spec = byGrade[st.opt] || byGrade.clear;
+      const put = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      put("dlSpecOpt" + S, dlOptName(st.opt, true));
+      put("dlSpecGrade" + S, dlGradeName(st.grade));
+      put("dlSpecReflect" + S, spec.r + DL_SPEC_UNIT);
+      put("dlSpecVlt" + S, spec.v + DL_SPEC_UNIT);
+      put("dlSpecBlue" + S, spec.b + DL_SPEC_UNIT);
     }
     function dlApply() {
       const src = DL_SCENES[dlScene] || DL_SCENES.street;
