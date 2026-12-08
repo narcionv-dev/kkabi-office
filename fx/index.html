@@ -3872,7 +3872,9 @@
         dlModalAria: "좌·우 렌즈 비교 크게 보기", dlModalTitle: "👓 좌·우 렌즈 비교",
         dlModeAria: "화면 모드 선택",
         dlModeCompare: "렌즈 비교 모드", dlModeRx: "도수 시뮬레이션 모드",
-        dlFoldMetaRx: "SPH {sph} · 가장자리 {edge}mm",
+        dlFoldMetaRxMinus: "SPH {sph} · 가장자리 {t}mm",
+        dlFoldMetaRxPlus: "SPH {sph} · 최대 {t}mm",
+        dlFoldMetaRxFlat: "SPH {sph} · 중심 {t}mm",
         dlRxSub: "SPH·CYL·AXIS·ADD·PD를 움직이면 렌즈 단면의 두께와 굴곡이 바로 바뀝니다. 값은 아래 렌즈 두께 비교 카드와 같이 움직여요.",
         dlRxSphSub: "구면 도수", dlRxCylSub: "난시 도수", dlRxAxisSub: "난시 축",
         dlRxAddSub: "가입도", dlRxPdSub: "동공 거리",
@@ -4013,7 +4015,9 @@
         dlModalAria: "Left and right lens comparison, enlarged", dlModalTitle: "👓 Left vs Right Lens",
         dlModeAria: "Choose a view mode",
         dlModeCompare: "Lens compare", dlModeRx: "Prescription simulation",
-        dlFoldMetaRx: "SPH {sph} · edge {edge}mm",
+        dlFoldMetaRxMinus: "SPH {sph} · edge {t}mm",
+        dlFoldMetaRxPlus: "SPH {sph} · max {t}mm",
+        dlFoldMetaRxFlat: "SPH {sph} · centre {t}mm",
         dlRxSub: "Move SPH, CYL, AXIS, ADD or PD and the lens cross-section changes thickness and curve right away. These values move together with the thickness card below.",
         dlRxSphSub: "Sphere", dlRxCylSub: "Cylinder", dlRxAxisSub: "Axis",
         dlRxAddSub: "Near add", dlRxPdSub: "Pupil dist.",
@@ -4154,7 +4158,9 @@
         dlModalAria: "左右镜片对比放大", dlModalTitle: "👓 左右镜片对比",
         dlModeAria: "选择画面模式",
         dlModeCompare: "镜片对比模式", dlModeRx: "度数模拟模式",
-        dlFoldMetaRx: "SPH {sph} · 边缘{edge}mm",
+        dlFoldMetaRxMinus: "SPH {sph} · 边缘{t}mm",
+        dlFoldMetaRxPlus: "SPH {sph} · 最大{t}mm",
+        dlFoldMetaRxFlat: "SPH {sph} · 中心{t}mm",
         dlRxSub: "拖动 SPH、CYL、AXIS、ADD、PD，镜片截面的厚度与曲率会立刻变化。这些数值与下方镜片厚度对比卡同步。",
         dlRxSphSub: "球镜度数", dlRxCylSub: "柱镜度数", dlRxAxisSub: "散光轴位",
         dlRxAddSub: "加入度", dlRxPdSub: "瞳距",
@@ -8187,6 +8193,15 @@
       put("dlSpecVlt" + S, spec.v + DL_SPEC_UNIT);
       put("dlSpecBlue" + S, spec.b + DL_SPEC_UNIT);
     }
+    /* 도수 모드 접힌 카드 요약 — 단면 형태에 따라 부르는 이름과 값이 다르다.
+       마이너스(근시)는 가장자리가, 플러스(원시)는 최대(중심)가, 무도수는 중심이 두꺼워진다. */
+    function dlFoldMetaRxText(v) {
+      if (!v) return "";
+      const shape = v.shape === "plus" ? "plus" : (v.shape === "flat" ? "flat" : "minus");
+      const val = shape === "plus" ? v.max : (shape === "flat" ? v.center : v.edge);
+      const key = "dlFoldMetaRx" + shape.charAt(0).toUpperCase() + shape.slice(1);
+      return t(key, { sph: thkSign(dlRxPres().sph, 2), t: thkNum(val, 1) });
+    }
     function dlApply() {
       const src = DL_SCENES[dlScene] || DL_SCENES.street;
       if (dlStageEl) dlStageEl.dataset.scene = dlScene;
@@ -8227,10 +8242,7 @@
       /* 접힌 채로도 지금 상태가 보이게 — 모드에 따라 다른 요약을 보여 준다 */
       if (dlFoldMetaEl) {
         if (dlMode === "rx" && dlRxView) {
-          const stx = thkState || thkLoad();
-          dlFoldMetaEl.textContent = t("dlFoldMetaRx", {
-            sph: thkSign(stx.sph, 2), edge: thkNum(dlRxView.edge, 1)
-          });
+          dlFoldMetaEl.textContent = dlFoldMetaRxText(dlRxView);
         } else {
           dlFoldMetaEl.textContent = dlOptName(dlState.l.opt, true) + " " + dlGradeName(dlState.l.grade)
             + " ↔ " + dlOptName(dlState.r.opt, true) + " " + dlGradeName(dlState.r.grade);
@@ -9411,7 +9423,7 @@
       }
       svg.setAttribute("aria-label", t("dlRxSvgAria", { center: f(v.center), edge: f(v.edge) }));
       if (dlFoldMetaEl && dlMode === "rx") {
-        dlFoldMetaEl.textContent = t("dlFoldMetaRx", { sph: thkSign(dlRxPres().sph, 2), edge: f(v.max) });
+        dlFoldMetaEl.textContent = dlFoldMetaRxText(v);
       }
     }
 
