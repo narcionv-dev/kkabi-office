@@ -1239,6 +1239,41 @@
     }
     .ccp-tip { margin: 4px 0 0; font-size: 10.5px; font-weight: 600; color: var(--text-sub); opacity: 0.82; }
 
+    /* ───────── 📖 착용 가이드 · 렌즈 관리 (렌즈 탭 · FAQ와 같은 결) ───────── */
+    .care-card { grid-column: 1 / -1; }
+    .care-card > .fold-body { padding-top: 12px; }
+    .care-cols { display: block; }
+    .care-det {
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--card-sub); overflow: hidden;
+    }
+    .care-det + .care-det { margin-top: 8px; }
+    .care-det > summary {
+      min-height: 48px; display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+      list-style: none; cursor: pointer; font-family: inherit;
+      font-size: 13px; font-weight: 800; color: var(--text);
+      line-height: 1.4; word-break: keep-all; touch-action: manipulation;
+    }
+    .care-det > summary::-webkit-details-marker { display: none; }
+    .care-det > summary::marker { content: ""; }
+    .care-det > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 12px; }
+    .care-det[open] > summary { color: var(--accent-text); border-bottom: 1px solid var(--border); }
+    .care-chev {
+      flex: none; margin-left: auto; font-size: 10px; font-style: normal;
+      color: var(--text-sub); transition: transform 0.2s ease;
+    }
+    .care-det[open] > summary .care-chev { transform: rotate(180deg); }
+    .care-list {
+      margin: 0; padding: 10px 14px 12px 30px;
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .care-list li { font-size: 12px; line-height: 1.6; color: var(--text-sub); word-break: keep-all; }
+    .care-list li b { display: block; margin-bottom: 1px; font-size: 12.5px; font-weight: 800; color: var(--text); }
+    @media (min-width: 820px) {
+      .care-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: start; }
+      .care-det + .care-det { margin-top: 0; }
+    }
+
     /* ── 코팅 비교 크게 보기 ── */
     .ccp-modal {
       position: fixed; inset: 0; z-index: 130;
@@ -2186,6 +2221,33 @@
           <div class="catalog-option"><b>Option</b> · Anti Blue-ray, Transitions, Polarized, Sunglasses lens</div>
           </div>
         </details>
+
+        <!-- 📖 착용 가이드 · 렌즈 관리 — 누진 렌즈를 쓰는 동안의 기본 안내 -->
+        <details class="card fold-card care-card" id="careCard" data-fold="care">
+          <summary class="fold-head">
+            <h2 class="panel-title fold-title" data-i18n="careTitle">📖 착용 가이드 · 렌즈 관리</h2>
+            <span class="fold-meta" data-i18n="careFoldMeta">누진 5 · 관리 5</span>
+            <span class="fold-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="fold-body">
+            <div class="care-cols">
+              <details class="care-det" data-care="wear" open>
+                <summary>
+                  <span data-i18n="careWearTitle">누진 적응 5원칙</span>
+                  <i class="care-chev" aria-hidden="true">▾</i>
+                </summary>
+                <ol class="care-list" id="careWearList"></ol>
+              </details>
+              <details class="care-det" data-care="clean">
+                <summary>
+                  <span data-i18n="careCleanTitle">렌즈 관리 5수칙</span>
+                  <i class="care-chev" aria-hidden="true">▾</i>
+                </summary>
+                <ol class="care-list" id="careCleanList"></ol>
+              </details>
+            </div>
+          </div>
+        </details>
       </div>
 
     </section>
@@ -2273,7 +2335,7 @@
               <div class="tp-cap"><b data-i18n="tryGray">그레이</b><span class="tp-pct" id="tryGrayPct">0%</span></div>
             </div>
           </div>
-          <p class="try-note" data-i18n="tryPhotoNote">자외선을 받으면 진해지고 자외선이 줄면 다시 투명해져요. 차 안은 유리가 자외선을 막아 20% 안팎만 착색되고, 여름처럼 뜨거울 때는 열 때문에 조금 옅어집니다.</p>
+          <p class="try-note" data-i18n="tryPhotoNote">자외선을 받으면 진해지고 자외선이 줄면 다시 투명해져요. 차 안은 유리가 자외선을 막아 18% 안팎만 착색되고, 여름처럼 뜨거울 때는 열 때문에 조금 옅어집니다.</p>
         </div>
 
         <!-- 🕶️ 편광 -->
@@ -2371,7 +2433,7 @@
         <details class="card fold-card try-card--wide crv-card" id="curveCard" data-fold="curve">
           <summary class="fold-head">
             <h2 class="panel-title fold-title" data-i18n="curveTitle">🔎 렌즈 커브 비교</h2>
-            <span class="fold-meta" id="curveFoldMeta">BC 0.50 · 후면 −10.56D</span>
+            <span class="fold-meta" id="curveFoldMeta">BC 0.50 · 후면 −10.52D</span>
             <span class="fold-chev" aria-hidden="true"></span>
           </summary>
           <div class="fold-body">
@@ -2541,6 +2603,15 @@
             <p class="ccp-note" id="coatNote"></p>
             <p class="ccp-tip" data-i18n="coatTapHint">원을 누르면 크게 볼 수 있어요.</p>
           </div>
+
+          <!-- 코팅 FAQ — 크게 보기(#coatBody 이동)에는 데려가지 않고 카드에 남긴다. renderFaq()가 4문항을 채운다 -->
+          <details class="faq-wrap" id="coatFaq">
+            <summary class="faq-summary">
+              <span data-i18n="coatFaqTitle">코팅 FAQ</span>
+              <i class="faq-caret">▾</i>
+            </summary>
+            <div class="faq-panel" id="coatFaqList" role="group" data-i18n-aria="coatFaqPanelTitle"></div>
+          </details>
           </div>
         </details>
 
@@ -4433,6 +4504,7 @@
     const zoneBarEl = document.getElementById("zoneBar");
     const viewerZoneBtn = document.getElementById("viewerZoneBtn");
     const progFaqListEl = document.getElementById("progFaqList");
+    const coatFaqListEl = document.getElementById("coatFaqList");
     const lensBadgeEl = document.getElementById("lensBadge");
     const zoneChipsEl = document.getElementById("zoneChips");
     const rangeWidthValEl = document.getElementById("rangeWidthVal");
@@ -5075,29 +5147,134 @@
       aspApplyLang();
       applyTryLang();
       renderFaq();
+      renderCare();
       renderZoneTip();
       switchTab(currentTab);
     }
 
-    /* ── 다초점 FAQ — 5문항 아코디언 (기본 닫힘, 한 번에 하나만 열기) ──
-       문구는 I18N 의 faqQ1~5 · faqA1~5 키. 질문 줄 min-height 48px로 터치 영역을 맞춘다. */
-    function renderFaq() {
-      if (!progFaqListEl) return;
-      let html = "";
-      for (let n = 1; n <= 5; n++) {
-        html += '<details class="faq-item">'
-          + '<summary><span>' + escapeHtml(t("faqQ" + n)) + '</span><i class="faq-chev">▾</i></summary>'
-          + '<div class="faq-a">' + escapeHtml(t("faqA" + n)) + '</div>'
+    /* ── FAQ 아코디언 — 문구는 I18N 키, 기본 닫힘, 한 번에 하나만 열기 ──
+       다초점 FAQ 는 faqQ0(누진다초점이란?)~faqQ5 6문항, 코팅 FAQ 는 coatFaqQ1~4 4문항.
+       질문 줄 min-height 48px로 터치 영역을 맞춘다. */
+    function faqFill(box, prefix, nums) {
+      if (!box) return;
+      box.innerHTML = nums.map(function (n) {
+        return '<details class="faq-item">'
+          + '<summary><span>' + escapeHtml(t(prefix + "Q" + n)) + '</span><i class="faq-chev">▾</i></summary>'
+          + '<div class="faq-a">' + escapeHtml(t(prefix + "A" + n)) + '</div>'
           + '</details>';
-      }
-      progFaqListEl.innerHTML = html;
-      progFaqListEl.querySelectorAll("details.faq-item").forEach(item => {
-        item.addEventListener("toggle", () => {
+      }).join("");
+      box.querySelectorAll("details.faq-item").forEach(function (item) {
+        item.addEventListener("toggle", function () {
           if (!item.open) return;
-          progFaqListEl.querySelectorAll("details.faq-item[open]").forEach(other => {
+          box.querySelectorAll("details.faq-item[open]").forEach(function (other) {
             if (other !== item) other.open = false;
           });
         });
+      });
+    }
+    function renderFaq() {
+      faqFill(progFaqListEl, "faq", [0, 1, 2, 3, 4, 5]);
+      faqFill(coatFaqListEl, "coatFaq", [1, 2, 3, 4]);
+    }
+
+    /* ── 📖 착용 가이드 · 렌즈 관리 — 누진 적응 5원칙 · 렌즈 관리 5수칙 ──
+       렌즈 탭 접기 카드(#careCard) 안의 두 목록을 지금 언어로 채운다. */
+    const CARE_GUIDE = {
+      wear: [
+        {
+          t: { ko: "먼 곳 · 계단", en: "Distance and stairs", zh: "远距与楼梯" },
+          b: {
+            ko: "멀리 볼 때는 턱을 살짝 당겨 렌즈 위쪽으로 보세요. 계단을 내려갈 때는 고개를 숙여 발밑을 위쪽 시야로 보면 덜 울렁입니다.",
+            en: "For distance, tuck the chin slightly and look through the upper lens. On stairs, lower your head and use the upper field for your feet — less swaying.",
+            zh: "看远处时微微收下巴，用镜片上部看。下楼梯时低头，用上方视野看脚下，晃动感更小。"
+          }
+        },
+        {
+          t: { ko: "가까운 곳", en: "Close work", zh: "近距离" },
+          b: {
+            ko: "폰이나 책을 볼 때는 정면을 본 채 눈동자만 아래로 내려 렌즈 아래쪽으로 봅니다. 볼 것을 살짝 아래에 두면 목도 편해요.",
+            en: "For a phone or book, keep facing forward and drop your eyes to the lower lens. Holding it slightly lower keeps the neck comfortable.",
+            zh: "看手机或书时保持面朝前方，只把视线下移到镜片下部。把东西放低一点，脖子也更舒服。"
+          }
+        },
+        {
+          t: { ko: "좌우 살피기", en: "Looking sideways", zh: "看两侧" },
+          b: {
+            ko: "옆을 볼 때 눈만 돌리면 가장자리 흐림이 그대로 보여요. 코가 그 방향을 향하도록 고개를 함께 돌려 렌즈 가운데로 보세요.",
+            en: "Turning only your eyes shows the blurred edges. Turn your head with your nose toward that side so you look through the centre.",
+            zh: "只转眼球会看到边缘模糊。让鼻尖跟着转向那一侧，用镜片中央去看。"
+          }
+        },
+        {
+          t: { ko: "피팅 점검", en: "Fitting check", zh: "配适检查" },
+          b: {
+            ko: "안경이 흘러내리면 초점 위치가 어긋나 어지러워요. 코받침·높이·정점간거리를 6개월에 한 번 확인하세요.",
+            en: "If the frame slides down, the optical centre shifts and you feel dizzy. Check nose pads, height and vertex distance every six months.",
+            zh: "镜架下滑会让光学中心移位，容易头晕。每六个月检查鼻托、高度和顶点距离。"
+          }
+        },
+        {
+          t: { ko: "양손으로 착탈", en: "Two hands", zh: "双手摘戴" },
+          b: {
+            ko: "한 손으로 벗으면 테가 틀어져 좌우 높이가 달라집니다. 항상 양손으로 안경다리를 잡고 쓰고 벗으세요.",
+            en: "Taking glasses off with one hand twists the frame and changes the height. Always use both hands.",
+            zh: "单手摘镜会让镜架变形、左右高低不一。请始终用双手拿镜腿摘戴。"
+          }
+        }
+      ],
+      clean: [
+        {
+          t: { ko: "흐르는 물 · 중성세제", en: "Running water, mild soap", zh: "流水与中性洗剂" },
+          b: {
+            ko: "마른 천으로 먼지째 닦으면 흠집이 생겨요. 찬물에 주방용 중성세제 한 방울로 가볍게 씻으세요.",
+            en: "Wiping dust off dry scratches the lens. Rinse with cool water and a drop of neutral dish soap.",
+            zh: "干擦会把灰尘磨进镜片。用凉水加一滴中性洗洁精轻轻清洗。"
+          }
+        },
+        {
+          t: { ko: "전용 극세사로", en: "Microfibre only", zh: "只用超细纤维布" },
+          b: {
+            ko: "물기를 털어낸 뒤 안경 전용 극세사 천으로 눌러 닦아요. 티슈나 옷자락은 코팅을 긁습니다.",
+            en: "Shake off the water and press dry with a lens microfibre cloth. Tissues and clothing scratch the coating.",
+            zh: "甩掉水珠后，用眼镜专用超细纤维布按压吸干。纸巾和衣角会划伤镀膜。"
+          }
+        },
+        {
+          t: { ko: "뜨거운 물 · 사우나 금지", en: "No hot water or sauna", zh: "忌热水与桑拿" },
+          b: {
+            ko: "60°C 이상은 렌즈와 코팅이 다르게 늘어 미세 균열이 생겨요. 사우나·샤워 때는 벗어 두세요.",
+            en: "Above 60°C the lens and coating expand differently and micro-cracks appear. Take them off in the sauna or shower.",
+            zh: "60°C 以上镜片与镀膜膨胀不同，会产生细裂纹。桑拿、洗澡时请摘下。"
+          }
+        },
+        {
+          t: { ko: "차 안 대시보드 금지", en: "Not on the dashboard", zh: "不要放在车内仪表台" },
+          b: {
+            ko: "햇빛 드는 차 안은 온도가 급상승해 코팅과 변색 기능이 가장 빨리 상하는 곳이에요.",
+            en: "A sunny car heats up fast — the most common cause of coating damage and weak photochromic performance.",
+            zh: "阳光下的车内温度骤升，是镀膜受损和变色功能衰减最常见的原因。"
+          }
+        },
+        {
+          t: { ko: "알코올 · 강알칼리 주의", en: "Avoid alcohol and strong alkali", zh: "避开酒精与强碱" },
+          b: {
+            ko: "소독용 알코올·아세톤·강알칼리 세제는 코팅을 상하게 해요. 6개월에 한 번 매장에서 초음파 세척과 나사 점검을 받으세요.",
+            en: "Rubbing alcohol, acetone and strong alkaline cleaners damage the coating. Have an ultrasonic clean and screw check every six months.",
+            zh: "消毒酒精、丙酮、强碱性清洁剂会损伤镀膜。每六个月到店做超声波清洗并检查螺丝。"
+          }
+        }
+      ]
+    };
+    const careWearListEl = document.getElementById("careWearList");
+    const careCleanListEl = document.getElementById("careCleanList");
+    function renderCare() {
+      [[careWearListEl, "wear"], [careCleanListEl, "clean"]].forEach(function (pair) {
+        var box = pair[0];
+        if (!box) return;
+        box.innerHTML = CARE_GUIDE[pair[1]].map(function (item) {
+          return '<li><b>' + escapeHtml(item.t[lang] || item.t.ko) + '</b>'
+            + escapeHtml(item.b[lang] || item.b.ko) + '</li>';
+        }).join("");
       });
     }
 
@@ -5151,7 +5328,7 @@
       tryBrown: "브라운",
       tryGray: "그레이",
       tryTintPct: "{p}% 착색",
-      tryPhotoNote: "자외선을 받으면 진해지고 자외선이 줄면 다시 투명해져요. 차 안은 유리가 자외선을 막아 20% 안팎만 착색되고, 여름처럼 뜨거울 때는 열 때문에 조금 옅어집니다.",
+      tryPhotoNote: "자외선을 받으면 진해지고 자외선이 줄면 다시 투명해져요. 차 안은 유리가 자외선을 막아 18% 안팎만 착색되고, 여름처럼 뜨거울 때는 열 때문에 조금 옅어집니다.",
       tryPolarTitle: "🕶️ 편광 렌즈 체험",
       tryPolarSub: "수면·도로·자동차 유리의 수평 반사광이 편광으로 어떻게 사라지는지 비교해요.",
       tryPolarSceneAria: "편광 장면 선택",
@@ -5190,7 +5367,7 @@
       tryBrown: "Brown",
       tryGray: "Gray",
       tryTintPct: "{p}% tint",
-      tryPhotoNote: "The lenses darken in UV and clear again without it. Car glass blocks most UV, so they tint only about 20% inside a car, and summer heat makes them a little lighter.",
+      tryPhotoNote: "The lenses darken in UV and clear again without it. Car glass blocks most UV, so they tint only about 18% inside a car, and summer heat makes them a little lighter.",
       tryPolarTitle: "🕶️ Polarized lenses",
       tryPolarSub: "See how horizontal glare from water, road and car glass disappears through a polarizing filter.",
       tryPolarSceneAria: "Choose a glare scene",
@@ -5229,7 +5406,7 @@
       tryBrown: "棕色",
       tryGray: "灰色",
       tryTintPct: "染色 {p}%",
-      tryPhotoNote: "遇紫外线变深，紫外线减少后恢复透明。车窗玻璃阻挡紫外线，车内仅约20%染色；夏季高温会因热量而略浅。",
+      tryPhotoNote: "遇紫外线变深，紫外线减少后恢复透明。车窗玻璃阻挡紫外线，车内仅约18%染色；夏季高温会因热量而略浅。",
       tryPolarTitle: "🕶️ 偏光镜片体验",
       tryPolarSub: "对比水面、路面、车窗的水平反光如何被偏光消除。",
       tryPolarSceneAria: "选择反光场景",
@@ -5264,6 +5441,8 @@
       zoneTipPeri: "점선 바깥 좌우 가장자리예요. 도수 차이로 흐리고 울렁여 보이는 구간입니다.",
       faqTitle: "다초점 FAQ",
       faqPanelTitle: "누진다초점 자주 묻는 질문",
+      faqQ0: "누진다초점이란 무엇인가요?",
+      faqA0: "한 장의 렌즈 안에서 위에서 아래로 도수가 서서히 바뀌는 렌즈예요. 위쪽은 먼 곳, 아래쪽은 가까운 곳에 맞춰져 있어 안경 한 켤레로 거리마다 다른 곳을 봅니다. 경계선이 없어 겉보기에는 단초점과 비슷하지만, 좌우 가장자리에는 도수 차이에서 생기는 흐림이 남습니다.",
       faqQ1: "원거리와 근거리 시야가 나뉘는 이유는 무엇인가요?",
       faqA1: "누진다초점렌즈는 한 장 안에서 도수가 위에서 아래로 서서히 바뀝니다. 위쪽은 5m 이상 먼 곳, 가운데는 60cm 안팎의 화면·주방, 아래쪽은 40cm 안팎의 책·스마트폰에 맞춰져 있어 보는 거리에 따라 쓰는 구역이 달라집니다.",
       faqQ2: "주변부가 왜곡되어(울렁여) 보이는 이유는 무엇인가요?",
@@ -5295,6 +5474,8 @@
       zoneTipPeri: "The left and right edges outside the dashed line, where the power change makes the view blurred and wavy.",
       faqTitle: "Progressive FAQ",
       faqPanelTitle: "Progressive lens questions",
+      faqQ0: "What is a progressive lens?",
+      faqA0: "A lens whose power changes gradually from top to bottom. The top is set for distance and the bottom for near work, so one pair covers each viewing distance. There is no dividing line, so it looks much like a single-vision lens, but the left and right edges keep the blur that the changing power leaves behind.",
       faqQ1: "Why are distance and near vision in separate zones?",
       faqA1: "A progressive lens changes power gradually from top to bottom. The upper part is set for things 5m and further, the middle for screens and counters around 60cm, and the lower part for books and phones around 40cm, so the zone the eye uses depends on how far you look.",
       faqQ2: "Why does the edge of the lens look distorted or wavy?",
@@ -5326,6 +5507,8 @@
       zoneTipPeri: "虚线以外的左右边缘，因度数变化而发虚、发晃的范围。",
       faqTitle: "渐进多焦点 FAQ",
       faqPanelTitle: "渐进多焦点常见问题",
+      faqQ0: "什么是渐进多焦点镜片？",
+      faqA0: "同一片镜片从上到下度数逐渐变化的镜片。上方对应远处，下方对应近处，一副眼镜即可看不同距离。没有分界线，外观与单焦点镜片相近，但左右边缘会留下由度数差产生的模糊。",
       faqQ1: "为什么远距和近距视野分在不同区域？",
       faqA1: "渐进多焦点镜片在同一片镜片上让度数从上到下逐渐变化。上方对应5m以外的远处，中间对应约60cm的屏幕、厨房台面，下方对应约40cm的书本和手机，因此看不同距离时使用的区域也不同。",
       faqQ2: "为什么镜片周边看起来会变形、发晃？",
@@ -5533,7 +5716,7 @@
       thickLabelDelta: "{grade} · {edgeWord} {mm} mm ({pct})",
       thickLabelSpec: "Abbe {abbe} · SG {sg} · decentration {d} mm",
       thickDeltaSame: "Same index as the reference",
-      thickAmpBadge: "Difference ×{gain} emphasised",
+      thickAmpBadge: "{gain}× difference",
       thickAmpNotice: "Difference emphasised so it shows · real thickness is in the figures below",
       thickRow: "{grade} · {mm} mm",
       thickRowDelta: "{grade} · {mm} mm ({pct})",
@@ -5695,6 +5878,57 @@
       curveExagBadge: "截面放大 ×{k}",
       curveRecSource: "建议基弧依据通用球面设计参考表（OptiCampus）；以产品图表为准。",
       curveNote: "基弧为镜片钟（1.530）读数，实际前表面度数 = 读数 × (n−1)/0.530。厚度采用矢高(sag)近似——水平径线 Sph+Cyl·sin²Axis，近视中心 1.0mm、远视边缘 1.2mm。截面为便于观察已放大绘制。（估算）"
+    });
+
+    /* ───────── 📖 착용 가이드 · 렌즈 관리 + 🛡️ 코팅 FAQ 제목 (KO/EN/中文) ─────────
+       목록 본문은 CARE_GUIDE, 코팅 FAQ 본문은 coatFaqQ1~4 · coatFaqA1~4. */
+    Object.assign(I18N.ko, {
+      careTitle: "📖 착용 가이드 · 렌즈 관리",
+      careFoldMeta: "누진 5 · 관리 5",
+      careWearTitle: "누진 적응 5원칙",
+      careCleanTitle: "렌즈 관리 5수칙",
+      coatFaqTitle: "코팅 FAQ",
+      coatFaqPanelTitle: "코팅 자주 묻는 질문",
+      coatFaqQ1: "일반 · 초발수 · 고강도 코팅은 무엇이 다른가요?",
+      coatFaqA1: "일반 코팅은 기본 하드코트에 반사 방지층을 더한 가장 흔한 구성이에요. 초발수 코팅은 표면 에너지를 낮춰 물방울과 기름때가 달라붙지 않고 굴러떨어지게 하고, 고강도 코팅은 표면 경도를 높여 작은 흠집과 마모를 줄입니다. 세 가지 모두 렌즈 표면에 여러 층으로 얇게 올라갑니다.",
+      coatFaqQ2: "야간에 불빛이 번져 보이는 건 코팅 때문인가요?",
+      coatFaqA2: "번짐의 주된 원인은 렌즈 표면 반사와 표면에 남은 먼지·기름이에요. 반사 방지층이 없는 렌즈는 가로등·전조등 빛이 표면에서 그대로 반사되어 동그랗게 번지고, 지문이 묻은 렌즈도 같은 번짐을 만듭니다. 깨끗이 닦은 렌즈에 반사 방지 코팅이 있으면 번짐이 가장 적어요.",
+      coatFaqQ3: "초발수 코팅은 얼마나 오래가나요?",
+      coatFaqA3: "표면층이 닳기 때문에 영구적이지 않고, 보통 6개월에서 1년 사이에 발수 효과가 줄어듭니다. 마른 천으로 자주 닦거나 뜨거운 물·세제로 씻으면 더 빨리 닳습니다. 효과가 떨어지면 물방울이 맺히고 얼룩이 남기 쉬워집니다.",
+      coatFaqQ4: "고강도 코팅이면 흠집이 생기지 않나요?",
+      coatFaqA4: "표면 경도가 높아 작은 마모에는 강하지만, 흠집이 전혀 생기지 않는 것은 아니에요. 모래 같은 단단한 입자, 뜨거운 열, 알코올·강알칼리 세제에는 오히려 약합니다. 마른 천으로 먼지를 닦는 습관이 코팅 수명을 가장 크게 좌우합니다."
+    });
+    Object.assign(I18N.en, {
+      careTitle: "📖 Wearing guide · lens care",
+      careFoldMeta: "5 adapting · 5 care",
+      careWearTitle: "5 rules for adapting to progressives",
+      careCleanTitle: "5 lens care rules",
+      coatFaqTitle: "Coating FAQ",
+      coatFaqPanelTitle: "Coating questions",
+      coatFaqQ1: "What is the difference between standard, hydrophobic and hard coatings?",
+      coatFaqA1: "A standard coating is the usual stack of a hard coat plus anti-reflection layers. A hydrophobic coating lowers the surface energy so water and grease bead up and roll off, and a hard coating raises surface hardness to reduce small scratches and wear. All three sit on the lens as several very thin layers.",
+      coatFaqQ2: "Do coatings cause the glare around lights at night?",
+      coatFaqA2: "Most glare comes from reflections off the lens surface and from dust or grease left on it. A lens without anti-reflection layers reflects streetlights and headlights straight back and they bloom into rings, and a lens with fingerprints does the same. A clean lens with anti-reflection layers shows the least glare.",
+      coatFaqQ3: "How long does a hydrophobic coating last?",
+      coatFaqA3: "The surface layer wears down, so it does not last forever — the water-repellent effect usually fades somewhere between six months and a year. Wiping with a dry cloth, hot water or strong detergent wears it faster. Once it fades, water beads stay and stains are left behind.",
+      coatFaqQ4: "Does a hard coating stop scratches?",
+      coatFaqA4: "Its higher surface hardness stands up to fine wear, but it does not make the lens scratch-proof. Hard grit like sand, high heat, and alcohol or strong alkaline cleaners do more damage to it. Wiping dust off with a dry cloth is what decides how long a coating lasts."
+    });
+    Object.assign(I18N.zh, {
+      careTitle: "📖 佩戴指南 · 镜片保养",
+      careFoldMeta: "渐进 5 · 保养 5",
+      careWearTitle: "渐进适应 5 原则",
+      careCleanTitle: "镜片保养 5 守则",
+      coatFaqTitle: "镀膜常见问题",
+      coatFaqPanelTitle: "镀膜常见问题",
+      coatFaqQ1: "普通、疏水、高硬度镀膜有什么区别？",
+      coatFaqA1: "普通镀膜是最常见的组合：基础硬化层加防反射层。疏水镀膜降低表面能，让水和油污不易附着、成珠滚落；高硬度镀膜提高表面硬度，减少细小划痕和磨损。三者都是以多层极薄的膜层镀在镜片表面。",
+      coatFaqQ2: "夜间灯光发晕是镀膜造成的吗？",
+      coatFaqA2: "发晕的主要原因是镜片表面反射，以及表面残留的灰尘和油污。没有防反射层的镜片会把路灯、车灯的光直接反射回来，形成一圈光晕；沾了指纹的镜片也会这样。擦干净且有防反射层的镜片，发晕最轻。",
+      coatFaqQ3: "疏水镀膜能维持多久？",
+      coatFaqA3: "表面层会逐渐磨损，并非永久，通常在6个月到1年之间疏水效果开始减弱。经常用干布擦拭，或用热水、洗洁精清洗，会磨得更快。效果减弱后，水珠容易停留并留下水痕。",
+      coatFaqQ4: "高硬度镀膜就不会有划痕吗？",
+      coatFaqA4: "表面硬度更高，对细小磨损更耐用，但并非完全不会划伤。遇到沙粒等硬颗粒、高温、酒精或强碱性清洁剂反而更脆弱。用干布擦灰尘的习惯，对镀膜寿命的影响最大。"
     });
 
     /* ───────── 접기·펼치기 카드 공통 뼈대 ─────────
@@ -6223,7 +6457,8 @@
     function closeCoatModal() {
       if (!coatModalEl || coatModalEl.hidden) return;
       const coatHome = document.getElementById("coatFoldBody");
-      if (coatHome) coatHome.appendChild(coatBodyEl);
+      /* 코팅 FAQ 는 카드에 남으므로, 비교 영역은 늘 FAQ 앞으로 돌아온다 */
+      if (coatHome) coatHome.insertBefore(coatBodyEl, coatHome.querySelector("#coatFaq"));
       else if (coatCardEl) coatCardEl.appendChild(coatBodyEl);
       coatModalEl.hidden = true;
       if (!viewerModal || viewerModal.hidden) document.body.classList.remove("modal-open");
