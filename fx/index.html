@@ -1117,6 +1117,37 @@
       word-break: keep-all; overflow-wrap: anywhere;
     }
     .asp-note { font-size: 11px; color: var(--text-sub); margin: 10px 0 0; line-height: 1.55; word-break: keep-all; }
+    /* 근시(−)·원시(+) 선택 — 같은 슬라이더를 부호만 바꿔 쓴다 */
+    .asp-sign {
+      display: inline-flex; gap: 4px; margin: 0 0 8px; padding: 3px;
+      background: var(--chip-bg); border-radius: 11px;
+    }
+    .asp-sign-btn {
+      border: 0; background: transparent; color: var(--text-sub); font-family: inherit;
+      font-size: clamp(10.5px, 2.9vw, 12.5px); font-weight: 800; padding: 6px 13px;
+      border-radius: 8px; cursor: pointer; touch-action: manipulation; white-space: nowrap;
+      line-height: 1.2;
+    }
+    .asp-sign-btn.on { background: var(--card); color: var(--accent-text); box-shadow: var(--shadow); }
+    /* 단면 — 중심·가장자리 두께감이 부호에 따라 뒤집힌다 */
+    .asp-sec {
+      margin: 10px auto 0; padding: 8px 8px 7px; border-radius: 12px;
+      max-width: 660px;
+      background: var(--card-sub); border: 1px solid var(--border);
+    }
+    .asp-sec svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .asp-sec-cap {
+      margin: 6px 2px 0; font-size: 11px; font-weight: 700; line-height: 1.5;
+      color: var(--text-sub); text-align: center; word-break: keep-all;
+    }
+    .asp-sec-note {
+      margin: 3px 2px 0; font-size: 10px; line-height: 1.45; color: var(--text-sub);
+      text-align: center; word-break: keep-all; opacity: 0.9;
+    }
+    .asp-lens img, .asp-soft img {
+      transform: scale(var(--asp-zoom, 1)); transform-origin: 50% 50%;
+      transition: transform 0.22s ease;
+    }
 
     /* ───────── 🛡️ 렌즈 코팅 비교 (일반 · 초발수 · 고강도) ───────── */
     .ccp-card { margin-top: 14px; }
@@ -1232,6 +1263,61 @@
     .ccp-stage[data-cscene="print"] .ccp-item[data-tier="0"] .ccp-haze { opacity: 0.2; }
     .ccp-stage[data-cscene="print"] .ccp-item[data-tier="1"] .ccp-haze { opacity: 0.03; }
     .ccp-stage[data-cscene="print"] .ccp-item[data-tier="2"] .ccp-haze { opacity: 0; }
+
+    /* ── 💧 물방울·발수 : 접촉각이 클수록 작고 둥글게 맺히고, 낮으면 넓게 퍼져 흘러내린다 ── */
+    .ccp-stage[data-cscene="water"] {
+      background: radial-gradient(126% 100% at 50% 0%, #2c4a66 0%, #182a3c 48%, #0b141d 100%);
+    }
+    .ccp-stage[data-cscene="water"] .ccp-bgs img { opacity: 0; }
+    .ccp-stage[data-cscene="water"] .ccp-scene img { opacity: 0; }
+    .ccp-stage[data-cscene="water"] .ccp-lens {
+      background:
+        radial-gradient(118% 118% at 30% 12%, rgba(190, 226, 255, 0.24), rgba(120, 170, 210, 0.06) 46%, rgba(9, 19, 29, 0.92) 100%),
+        linear-gradient(160deg, #2b4a63 0%, #16283a 58%, #0d1a26 100%);
+    }
+    .ccp-stage[data-cscene="water"] .ccp-marks[data-mk="water"] { opacity: 1; }
+    @keyframes ccpRun {
+      0% { transform: translateY(0); opacity: 0.9; }
+      55% { transform: translateY(9px); opacity: 0.5; }
+      100% { transform: translateY(18px); opacity: 0; }
+    }
+    .ccp-stage[data-cscene="water"] .ccp-item[data-tier="0"] .ccp-run { animation: ccpRun 3.6s ease-in infinite; }
+    .ccp-stage[data-cscene="water"] .ccp-item[data-tier="2"] .ccp-run { animation: ccpRun 5.4s ease-in infinite; }
+    @media (prefers-reduced-motion: reduce) { .ccp-run { animation: none !important; } }
+
+    /* ── 📋 코팅 스펙 수치 — 3종 비교 표 ── */
+    .ccp-spec {
+      margin: 12px auto 0; padding: 10px 10px 9px; border-radius: 12px;
+      max-width: 760px;
+      background: var(--card-sub); border: 1px solid var(--border);
+    }
+    .ccp-spec-title {
+      display: flex; align-items: center; gap: 5px; margin: 0 0 6px;
+      font-size: 11.5px; font-weight: 800; color: var(--text);
+      line-height: 1.35; word-break: keep-all;
+    }
+    .ccp-spec-title::before { content: "📋"; font-size: 12px; }
+    .ccp-spec table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .ccp-spec th, .ccp-spec td {
+      padding: 5px 2px; text-align: center; font-variant-numeric: tabular-nums;
+      font-size: clamp(9.5px, 2.7vw, 12px); line-height: 1.28; word-break: keep-all;
+    }
+    .ccp-spec thead th {
+      font-weight: 800; color: var(--text-sub);
+      border-bottom: 1px solid var(--border); padding-bottom: 6px;
+    }
+    .ccp-spec thead th:first-child, .ccp-spec tbody th { text-align: left; padding-left: 3px; }
+    .ccp-spec tbody th {
+      font-weight: 700; color: var(--text-sub);
+      font-size: clamp(9px, 2.6vw, 11.5px); line-height: 1.28;
+    }
+    .ccp-spec tbody tr + tr th, .ccp-spec tbody tr + tr td { border-top: 1px solid var(--border); }
+    .ccp-spec td { font-weight: 800; color: var(--text); }
+    .ccp-spec td.best { color: var(--accent-text); }
+    .ccp-spec-note {
+      margin: 7px 0 0; font-size: 10.5px; line-height: 1.5;
+      color: var(--text-sub); word-break: keep-all;
+    }
 
     .ccp-note {
       margin: 9px 0 0; font-size: 11.5px; font-weight: 600; line-height: 1.55;
@@ -2529,6 +2615,10 @@
           <div class="fold-body">
             <p class="lens-hint" data-i18n="aspSub">같은 장면을 세 가지 설계로 나란히 비교해요. 도수가 높을수록 차이가 커집니다.</p>
             <div class="asp-wrap" id="aspWrap">
+              <div class="asp-sign" id="aspSign" role="radiogroup" data-i18n-aria="aspSignAria">
+                <button class="asp-sign-btn on" type="button" role="radio" aria-checked="true" data-sign="-1" data-i18n="aspSignMinus">근시 −</button>
+                <button class="asp-sign-btn" type="button" role="radio" aria-checked="false" data-sign="1" data-i18n="aspSignPlus">원시 +</button>
+              </div>
               <div class="asp-tools">
                 <label class="asp-power" for="gdAspPower">
                   <span data-i18n="aspPower">도수</span>
@@ -2563,6 +2653,11 @@
                   <div class="asp-cap"><b data-i18n="aspName2">양면 비구면</b><small data-i18n="aspSub2">가장 깨끗</small></div>
                 </div>
               </div>
+              <div class="asp-sec" id="aspSec">
+                <svg id="aspSecSvg" viewBox="0 0 320 64" role="img" aria-label=""></svg>
+                <p class="asp-sec-cap" id="aspSecCap"></p>
+                <p class="asp-sec-note" data-i18n="aspSecNote">1.56 굴절률 · 테 50□(DBL 18 · PD 64) 기준 사지타 근사예요. 단면은 모양이 보이게 과장했습니다.</p>
+              </div>
               <p class="asp-hint" id="gdAspHint"></p>
               <p class="asp-note" data-i18n="aspNote">격자를 켜면 가장자리에서 선이 휘는 정도가 보여요. 실제 착용감은 도수·테 크기·피팅에 따라 달라집니다.</p>
             </div>
@@ -2588,6 +2683,7 @@
               <button class="ccp-sbtn on" type="button" data-cscene="night" aria-pressed="true" data-i18n="ccpSceneNight">🌙 야간 시야</button>
               <button class="ccp-sbtn" type="button" data-cscene="scratch" aria-pressed="false" data-i18n="ccpSceneScratch">✨ 스크래치</button>
               <button class="ccp-sbtn" type="button" data-cscene="print" aria-pressed="false" data-i18n="ccpScenePrint">👆 지문·오염</button>
+              <button class="ccp-sbtn" type="button" data-cscene="water" aria-pressed="false" data-i18n="ccpSceneWater">💧 물방울</button>
             </div>
 
             <div class="ccp-stage" id="coatStage" data-cscene="night">
@@ -2604,6 +2700,7 @@
                     <span class="ccp-haze"></span>
                     <svg class="ccp-marks" data-mk="scratch" viewBox="0 0 100 100" aria-hidden="true"></svg>
                     <svg class="ccp-marks" data-mk="print" viewBox="0 0 100 100" aria-hidden="true"></svg>
+                    <svg class="ccp-marks" data-mk="water" viewBox="0 0 100 100" aria-hidden="true"></svg>
                     <span class="ccp-sheen"></span>
                   </span>
                   <span class="ccp-cap"><span data-i18n="coatStd">일반렌즈</span><small></small></span>
@@ -2615,6 +2712,7 @@
                     <span class="ccp-haze"></span>
                     <svg class="ccp-marks" data-mk="scratch" viewBox="0 0 100 100" aria-hidden="true"></svg>
                     <svg class="ccp-marks" data-mk="print" viewBox="0 0 100 100" aria-hidden="true"></svg>
+                    <svg class="ccp-marks" data-mk="water" viewBox="0 0 100 100" aria-hidden="true"></svg>
                     <span class="ccp-sheen"></span>
                   </span>
                   <span class="ccp-cap"><span data-i18n="coatHydro">초발수렌즈</span><small></small></span>
@@ -2626,6 +2724,7 @@
                     <span class="ccp-haze"></span>
                     <svg class="ccp-marks" data-mk="scratch" viewBox="0 0 100 100" aria-hidden="true"></svg>
                     <svg class="ccp-marks" data-mk="print" viewBox="0 0 100 100" aria-hidden="true"></svg>
+                    <svg class="ccp-marks" data-mk="water" viewBox="0 0 100 100" aria-hidden="true"></svg>
                     <span class="ccp-sheen"></span>
                   </span>
                   <span class="ccp-cap"><span data-i18n="coatHard">고강도렌즈</span><small></small></span>
@@ -2635,6 +2734,49 @@
 
             <p class="ccp-note" id="coatNote"></p>
             <p class="ccp-tip" data-i18n="coatTapHint">원을 누르면 크게 볼 수 있어요.</p>
+
+          </div>
+
+          <!-- 코팅 스펙 수치 — 비교 장면과 함께 모달로 가지 않고 카드에 남는다 -->
+          <div class="ccp-spec" id="coatSpec">
+            <h3 class="ccp-spec-title" data-i18n="coatSpecTitle">코팅 스펙 비교</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="coatSpecItem">항목</th>
+                  <th data-i18n="coatSpecStd">일반</th>
+                  <th data-i18n="coatSpecHydro">초발수</th>
+                  <th data-i18n="coatSpecHard">고강도</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th data-i18n="coatSpecReflect">잔여 반사율 (%)</th>
+                  <td>2.0–3.0</td>
+                  <td class="best">0.4–0.8</td>
+                  <td>1.2–2.0</td>
+                </tr>
+                <tr>
+                  <th data-i18n="coatSpecContact">물방울 접촉각 (°)</th>
+                  <td>70–90</td>
+                  <td class="best">110–120</td>
+                  <td>95–105</td>
+                </tr>
+                <tr>
+                  <th data-i18n="coatSpecSlide">흘러내림 각 (°)</th>
+                  <td>&gt;35</td>
+                  <td class="best">&lt;10</td>
+                  <td>15–25</td>
+                </tr>
+                <tr>
+                  <th data-i18n="coatSpecHardness">표면 경도 (H)</th>
+                  <td>2–3</td>
+                  <td>3–4</td>
+                  <td class="best">5–7</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="ccp-spec-note" data-i18n="coatSpecNote">일반 광학·코팅 표준 범위를 참고한 대표값이에요. 같은 이름의 코팅이라도 제품·제조사에 따라 수치가 달라집니다.</p>
           </div>
 
           <!-- 코팅 FAQ — 크게 보기(#coatBody 이동)에는 데려가지 않고 카드에 남긴다. renderFaq()가 4문항을 채운다 -->
@@ -2831,15 +2973,22 @@
         quickUnit: ["+10", "+50", "+100", "+500"],
         ccpTitle: "🛡️ 렌즈 코팅 비교 — 일반 · 초발수 · 고강도",
         ccpSub: "같은 장면을 세 가지 코팅으로 나란히 보세요. 손님께 보여줄 때는 크게 보기가 편해요.",
-        ccpSceneAria: "코팅 비교 장면 선택", ccpSceneNight: "🌙 야간 시야", ccpSceneScratch: "✨ 스크래치", ccpScenePrint: "👆 지문·오염",
+        ccpSceneAria: "코팅 비교 장면 선택", ccpSceneNight: "🌙 야간 시야", ccpSceneScratch: "✨ 스크래치", ccpScenePrint: "👆 지문·오염", ccpSceneWater: "💧 물방울",
         ccpRowAria: "코팅별 비교",
         coatStd: "일반렌즈", coatHydro: "초발수렌즈", coatHard: "고강도렌즈",
         coatTraitNight0: "빛 번짐 심함", coatTraitNight1: "약간 번짐", coatTraitNight2: "선명",
         coatTraitScratch0: "진한 긁힘", coatTraitScratch1: "옅은 긁힘", coatTraitScratch2: "거의 없음",
         coatTraitPrint0: "진한 지문", coatTraitPrint1: "옅은 지문", coatTraitPrint2: "흔적 없음",
+        coatTraitWater0: "넓게 퍼짐·자국", coatTraitWater1: "둥글게 맺힘", coatTraitWater2: "보통 맺힘",
         coatNoteNight: "밤길 불빛이 일반렌즈에서는 크게 번지고, 초발수렌즈는 조금만 번지며, 고강도렌즈는 가장 또렷해요.",
         coatNoteScratch: "잔긁힘과 깊은 긁힘이 일반렌즈에 진하고 많게 남고, 초발수렌즈는 옅게, 고강도렌즈는 거의 생기지 않아요.",
         coatNotePrint: "손자국이 일반렌즈에는 또렷하게 묻고, 초발수렌즈는 옅게 남으며, 고강도렌즈는 닦으면 흔적이 거의 없어요.",
+        coatNoteWater: "물방울이 일반렌즈에서는 넓게 퍼져 흘러내리며 자국을 남기고, 초발수렌즈는 작고 둥글게 맺혀 잘 흘러내리며, 고강도렌즈는 그 중간 정도로 맺혀요.",
+        coatSpecTitle: "코팅 스펙 비교",
+        coatSpecItem: "항목", coatSpecStd: "일반", coatSpecHydro: "초발수", coatSpecHard: "고강도",
+        coatSpecReflect: "잔여 반사율 (%)", coatSpecContact: "물방울 접촉각 (°)",
+        coatSpecSlide: "흘러내림 각 (°)", coatSpecHardness: "표면 경도 (H)",
+        coatSpecNote: "일반 광학·코팅 표준 범위를 참고한 대표값이에요. 같은 이름의 코팅이라도 제품·제조사에 따라 수치가 달라집니다.",
         coatTapHint: "원을 누르면 크게 볼 수 있어요.",
         coatModalTitle: "🛡️ 렌즈 코팅 비교", coatModalAria: "코팅 비교 크게 보기",
 
@@ -2932,15 +3081,22 @@
         quickUnit: ["+10", "+50", "+100", "+500"],
         ccpTitle: "🛡️ Lens Coating Comparison — Standard · Super-hydrophobic · High-hardness",
         ccpSub: "The same scene through three coatings, side by side. Use Fullscreen when you show a customer.",
-        ccpSceneAria: "Choose a coating scene", ccpSceneNight: "🌙 Night vision", ccpSceneScratch: "✨ Scratches", ccpScenePrint: "👆 Fingerprints",
+        ccpSceneAria: "Choose a coating scene", ccpSceneNight: "🌙 Night vision", ccpSceneScratch: "✨ Scratches", ccpScenePrint: "👆 Fingerprints", ccpSceneWater: "💧 Beading",
         ccpRowAria: "Comparison by coating",
         coatStd: "Standard lens", coatHydro: "Super-hydrophobic", coatHard: "High-hardness",
         coatTraitNight0: "Heavy glare", coatTraitNight1: "Mild glare", coatTraitNight2: "Sharp",
         coatTraitScratch0: "Deep scratches", coatTraitScratch1: "Light scratches", coatTraitScratch2: "Almost none",
         coatTraitPrint0: "Heavy prints", coatTraitPrint1: "Light prints", coatTraitPrint2: "No trace",
+        coatTraitWater0: "Spreads wide, marks", coatTraitWater1: "Beads up round", coatTraitWater2: "Moderate beading",
         coatNoteNight: "On a night road the lights bloom heavily through a standard lens, only slightly through a super-hydrophobic one, and stay crispest on high-hardness.",
         coatNoteScratch: "Fine and deep scratches stay dense and bright on a standard lens, faint on a super-hydrophobic one, and hardly appear at all on high-hardness.",
         coatNotePrint: "Fingerprints sit boldly on a standard lens, lightly on a super-hydrophobic one, and leave almost no trace on high-hardness once wiped.",
+        coatNoteWater: "Water spreads wide and runs off leaving marks on a standard lens, beads up small and round and rolls away on a super-hydrophobic one, and sits in between on high-hardness.",
+        coatSpecTitle: "Coating spec comparison",
+        coatSpecItem: "Item", coatSpecStd: "Standard", coatSpecHydro: "Super-hydro", coatSpecHard: "Hard",
+        coatSpecReflect: "Residual reflection (%)", coatSpecContact: "Contact angle (°)",
+        coatSpecSlide: "Sliding angle (°)", coatSpecHardness: "Surface hardness (H)",
+        coatSpecNote: "Typical figures based on general optical and coating standards. Actual values differ by product and manufacturer even under the same coating name.",
         coatTapHint: "Tap a circle to see it larger.",
         coatModalTitle: "🛡️ Lens coating comparison", coatModalAria: "Enlarged coating comparison",
 
@@ -3033,15 +3189,22 @@
         quickUnit: ["+10", "+50", "+100", "+500"],
         ccpTitle: "🛡️ 镜片镀膜对比 — 普通 · 超疏水 · 高强度",
         ccpSub: "同一场景、三种镀膜并排对比。给客人看时请用放大查看。",
-        ccpSceneAria: "选择镀膜对比场景", ccpSceneNight: "🌙 夜间视野", ccpSceneScratch: "✨ 划痕", ccpScenePrint: "👆 指纹·污渍",
+        ccpSceneAria: "选择镀膜对比场景", ccpSceneNight: "🌙 夜间视野", ccpSceneScratch: "✨ 划痕", ccpScenePrint: "👆 指纹·污渍", ccpSceneWater: "💧 水滴",
         ccpRowAria: "按镀膜对比",
         coatStd: "普通镜片", coatHydro: "超疏水镜片", coatHard: "高强度镜片",
         coatTraitNight0: "光晕严重", coatTraitNight1: "轻微光晕", coatTraitNight2: "清晰",
         coatTraitScratch0: "划痕深多", coatTraitScratch1: "划痕浅淡", coatTraitScratch2: "几乎没有",
         coatTraitPrint0: "指纹明显", coatTraitPrint1: "指纹浅淡", coatTraitPrint2: "几乎无痕",
+        coatTraitWater0: "摊开、易留水痕", coatTraitWater1: "圆润成珠", coatTraitWater2: "中等成珠",
         coatNoteNight: "夜间路灯在普通镜片上晕开得很厉害，超疏水镜片只有轻微光晕，高强度镜片最为清晰。",
         coatNoteScratch: "细小划痕与深划痕在普通镜片上又密又明显，超疏水镜片较浅，高强度镜片几乎不会出现。",
         coatNotePrint: "指纹在普通镜片上很醒目，超疏水镜片只留下淡淡痕迹，高强度镜片一擦就几乎看不到。",
+        coatNoteWater: "普通镜片上水滴摊得较宽、容易留下水痕；超疏水镜片上水滴小而圆、容易滚落；高强度镜片介于两者之间。",
+        coatSpecTitle: "镀膜参数对比",
+        coatSpecItem: "项目", coatSpecStd: "普通", coatSpecHydro: "疏水", coatSpecHard: "高硬度",
+        coatSpecReflect: "剩余反射率（%）", coatSpecContact: "水滴接触角（°）",
+        coatSpecSlide: "滑落角（°）", coatSpecHardness: "表面硬度（H）",
+        coatSpecNote: "以上为参考一般光学与镀膜标准的典型数值，实际会因产品、厂商不同而有差异。",
         coatTapHint: "点击圆形可以放大查看。",
         coatModalTitle: "🛡️ 镜片镀膜对比", coatModalAria: "放大查看镀膜对比",
 
@@ -5648,7 +5811,7 @@
       aspGrid: "격자",
       aspGridAria: "격자 보기",
       aspNote: "격자를 켜면 가장자리에서 선이 휘는 정도가 보여요. 실제 착용감은 도수·테 크기·피팅에 따라 달라집니다.",
-      aspHintHigh: "−6.00 이상 고도수에서는 구면의 가장자리 늘어남과 흐림이 확실히 커져요. 비구면을 권하기 좋은 지점이에요.",
+      aspHintHigh: "−6.00 이상 고도수에서는 구면의 가장자리 늘어남과 흐림이 확실히 커져요. 세 설계의 차이가 가장 크게 벌어지는 구간이에요.",
       aspHintMid: "중간 도수에서는 가장자리 왜곡 차이가 서서히 보이기 시작해요.",
       aspHintLow: "저도수에서는 세 설계의 차이가 크지 않아요. 두께·무게 이점 위주로 설명하면 좋아요.",
       aspName0: "구면",
@@ -5656,7 +5819,17 @@
       aspName1: "단면 비구면",
       aspSub1: "왜곡 줄어듦",
       aspName2: "양면 비구면",
-      aspSub2: "가장 깨끗"
+      aspSub2: "가장 깨끗",
+      /* 원시(+) 쪽 그림·문구 */
+      aspSignAria: "도수 부호 선택",
+      aspSignMinus: "근시 −", aspSignPlus: "원시 +",
+      aspSubP0: "주변부 확대 왜곡 큼", aspSubP1: "왜곡 줄어듦", aspSubP2: "가장 깨끗",
+      aspHintPHigh: "＋6.00 이상 고도수 원시에서는 구면의 주변부 늘어남과 흐림이 커지고 중심 두께도 빠르게 늘어나요.",
+      aspHintPMid: "중간 도수 원시에서는 중심 두께와 주변부 왜곡 차이가 서서히 나타나요.",
+      aspHintPLow: "저도수 원시에서는 세 설계의 차이가 작고 중심 두께도 거의 같아요.",
+      aspSecCapMinus: "근시(−) 단면 · 중심 {c}mm · 가장자리 {e}mm · 상 ×{zoom}",
+      aspSecCapPlus: "원시(+) 단면 · 중심 {c}mm · 가장자리 {e}mm · 상 ×{zoom}",
+      aspSecNote: "1.56 굴절률 · 테 50□(DBL 18 · PD 64) 기준 사지타 근사예요. 단면은 모양이 보이게 과장했습니다."
     });
     Object.assign(I18N.en, {
       aspTitle: "🔍 Lens design comparison",
@@ -5665,7 +5838,7 @@
       aspGrid: "Grid",
       aspGridAria: "Show grid",
       aspNote: "Turn the grid on to see how far the lines bend at the edges. How it feels depends on the prescription, frame size and fitting.",
-      aspHintHigh: "Above −6.00 the spherical lens clearly stretches and blurs at the edges — a good moment to suggest an aspheric.",
+      aspHintHigh: "Above −6.00 the spherical lens clearly stretches and blurs at the edges — that is where the three designs differ most.",
       aspHintMid: "At middle powers the difference in edge distortion starts to show.",
       aspHintLow: "At low powers the three designs differ little; lead with thickness and weight instead.",
       aspName0: "Spherical",
@@ -5673,7 +5846,16 @@
       aspName1: "Front aspheric",
       aspSub1: "Less edge distortion",
       aspName2: "Double aspheric",
-      aspSub2: "Flattest and cleanest"
+      aspSub2: "Flattest and cleanest",
+      aspSignAria: "Choose the sign of the power",
+      aspSignMinus: "Minus −", aspSignPlus: "Plus +",
+      aspSubP0: "Edges stretch more", aspSubP1: "Less edge distortion", aspSubP2: "Flattest and cleanest",
+      aspHintPHigh: "Above +6.00 the spherical lens stretches and blurs more at the edges, and the centre thickens quickly.",
+      aspHintPMid: "At middle plus powers the centre thickness and edge distortion start to differ.",
+      aspHintPLow: "At low plus powers the three designs differ little and centre thickness is nearly the same.",
+      aspSecCapMinus: "Minus (−) section · centre {c} mm · edge {e} mm · image ×{zoom}",
+      aspSecCapPlus: "Plus (+) section · centre {c} mm · edge {e} mm · image ×{zoom}",
+      aspSecNote: "Sagittal approximation at 1.56 with a 50□ frame (DBL 18 · PD 64). The section is exaggerated so the shape shows."
     });
     Object.assign(I18N.zh, {
       aspTitle: "🔍 镜片设计对比",
@@ -5682,7 +5864,7 @@
       aspGrid: "网格",
       aspGridAria: "显示网格",
       aspNote: "打开网格可以看到边缘线条弯曲的程度。实际佩戴感受取决于度数、镜框大小与适配。",
-      aspHintHigh: "−6.00 以上高度数时，球面镜片边缘的拉伸和模糊明显加大，是推荐非球面的好时机。",
+      aspHintHigh: "−6.00 以上高度数时，球面镜片边缘的拉伸和模糊明显加大，也是三种设计差别最大的区间。",
       aspHintMid: "中等度数时，边缘变形差异开始显现。",
       aspHintLow: "低度数时三种设计差别不大，可从厚度和重量讲起。",
       aspName0: "球面",
@@ -5690,7 +5872,16 @@
       aspName1: "单面非球面",
       aspSub1: "边缘变形减少",
       aspName2: "双面非球面",
-      aspSub2: "最平坦清晰"
+      aspSub2: "最平坦清晰",
+      aspSignAria: "选择度数符号",
+      aspSignMinus: "近视 −", aspSignPlus: "远视 +",
+      aspSubP0: "周边放大变形明显", aspSubP1: "边缘变形减少", aspSubP2: "最平坦清晰",
+      aspHintPHigh: "＋6.00 以上高度远视时，球面镜片周边拉伸和模糊更明显，中心厚度也增加得很快。",
+      aspHintPMid: "中等远视度数时，中心厚度与周边变形的差异逐渐显现。",
+      aspHintPLow: "低度远视时三种设计差别不大，中心厚度也几乎相同。",
+      aspSecCapMinus: "近视（−）断面 · 中心 {c} mm · 边缘 {e} mm · 成像 ×{zoom}",
+      aspSecCapPlus: "远视（+）断面 · 中心 {c} mm · 边缘 {e} mm · 成像 ×{zoom}",
+      aspSecNote: "以 1.56 折射率、50□ 镜框（DBL 18 · PD 64）为基准的矢高近似。断面为便于观察已作夸张处理。"
     });
 
     /* ───────── 🔎 렌즈 두께 비교 — 세 언어 문구 ───────── */
@@ -6013,7 +6204,8 @@
 
     /* ───────── 🔍 설계 비교 — 같은 장면을 구면 / 단면 / 양면 비구면으로 ───────── */
     const ASP_CFG = [{ k: 0.36, blur: 3.4, clear: 20 }, { k: 0.17, blur: 1.8, clear: 28 }, { k: 0.05, blur: 0.75, clear: 38 }];
-    let aspPower = 60;
+    let aspPower = 60;      /* 슬라이더 값 ÷ 10 = 도수 크기(D) */
+    let aspSign = -1;       /* −1 근시 · +1 원시 */
     let aspGridOn = true;
     let aspRaf = 0;
     const aspWrapEl = document.getElementById("aspWrap");
@@ -6021,6 +6213,43 @@
     const aspPowerValEl = document.getElementById("gdAspPowerVal");
     const aspHintEl = document.getElementById("gdAspHint");
     const aspFoldMetaEl = document.getElementById("aspFoldMeta");
+    const aspSignEl = document.getElementById("aspSign");
+    const aspSecSvgEl = document.getElementById("aspSecSvg");
+    const aspSecCapEl = document.getElementById("aspSecCap");
+
+    /* 근시·원시 단면의 중심/가장자리 두께 — 두께 카드와 같은 사지타 근사, 1.56 · 테 50□(DBL 18 · PD 64) */
+    function aspThkModel(sign, power) {
+      const n = 1.556, a = 50, dbl = 18, pd = 64;
+      const d = (a + dbl - pd) / 2;
+      const rN = Math.max(5, a / 2 - d), rT = Math.max(5, a / 2 + d);
+      const q = 2000 * (n - 1);
+      const dH = sign * power;
+      const sagN = Math.abs(dH) * rN * rN / q;
+      const sagT = Math.abs(dH) * rT * rT / q;
+      /* 근시는 중심 1.0mm 고정·가장자리가 두꺼워지고, 원시는 가장자리 1.2mm·중심이 두꺼워진다 */
+      if (dH <= 0) return { center: 1.0, edge: 1.0 + sagT };
+      return { center: 1.2 + Math.max(sagN, sagT), edge: 1.2 };
+    }
+    /* 단면 그림 — 양면 대칭 프로파일. 근시는 허리가 잘롭하고, 원시는 가운데가 부푼다. */
+    function aspSecMarkup(m) {
+      const cx = 160, cy = 32, halfW = 118, kt = 4.6, N = 56;
+      const top = [], bot = [];
+      for (let i = 0; i <= N; i++) {
+        const x = i / N * 2 - 1;
+        const t = m.edge + (m.center - m.edge) * (1 - x * x);
+        const y = Math.max(0.9, t * kt / 2);
+        const px = (cx + x * halfW).toFixed(1);
+        top.push(px + "," + (cy - y).toFixed(1));
+        bot.push(px + "," + (cy + y).toFixed(1));
+      }
+      const d = "M" + top.join(" L") + " L" + bot.reverse().join(" L") + " Z";
+      const cHalf = Math.max(0.9, m.center * kt / 2);
+      const eHalf = Math.max(0.9, m.edge * kt / 2);
+      return '<line x1="' + (cx - halfW - 9) + '" y1="' + cy + '" x2="' + (cx + halfW + 10) + '" y2="' + cy + '" stroke="#64748b" stroke-opacity="0.32" stroke-width="0.8" stroke-dasharray="3 3" />'
+        + '<path d="' + d + '" fill="rgba(59,130,246,0.16)" stroke="#3b82f6" stroke-opacity="0.9" stroke-width="1.2" stroke-linejoin="round" />'
+        + '<line x1="' + cx + '" y1="' + (cy - cHalf).toFixed(1) + '" x2="' + cx + '" y2="' + (cy + cHalf).toFixed(1) + '" stroke="#ef4444" stroke-opacity="0.85" stroke-width="1.1" />'
+        + '<line x1="' + (cx + halfW) + '" y1="' + (cy - eHalf).toFixed(1) + '" x2="' + (cx + halfW) + '" y2="' + (cy + eHalf).toFixed(1) + '" stroke="#0ea5e9" stroke-opacity="0.9" stroke-width="1.1" />';
+    }
 
     function aspWarpPoint(x, y, k) {
       const dx = x - 50, dy = y - 50;
@@ -6033,11 +6262,17 @@
       if (!aspRowEl) return;
       const power = aspPower / 10;
       const factor = Math.pow(power / 6, 0.9);
+      const plus = aspSign > 0;
+      const zoom = 1 / (1 - 0.012 * aspSign * power);   /* 12mm 정점거리 기준 상 배율 */
+      const drawZoom = 1.15 * zoom;                      /* 줄어들 때도 원 안을 채우도록 */
       aspRowEl.querySelectorAll(".asp-item").forEach(item => {
         const i = Number(item.dataset.asp) || 0;
         const cfg = ASP_CFG[i] || ASP_CFG[0];
         const softImg = item.querySelector(".asp-soft img");
-        if (softImg) softImg.style.setProperty("--asp-blur", Math.max(0.2, cfg.blur * factor).toFixed(2) + "px");
+        const baseImg = item.querySelector(".asp-lens > img");
+        const blurPx = Math.max(0.2, cfg.blur * factor * (plus ? 1.06 : 1));
+        if (softImg) softImg.style.setProperty("--asp-blur", blurPx.toFixed(2) + "px");
+        [baseImg, softImg].forEach(im => { if (im) im.style.setProperty("--asp-zoom", drawZoom.toFixed(3)); });
         /* 설계별로 선명한 구간도 다르다 — 구면은 중심만 맑고 비구면은 더 넓게 맑다 */
         const soft = item.querySelector(".asp-soft");
         if (soft) {
@@ -6048,7 +6283,7 @@
         }
         const svg = item.querySelector(".asp-grid");
         if (!svg) return;
-        const k = cfg.k * (power / 6);
+        const k = cfg.k * (power / 6) * (plus ? 1.25 : 1);
         let out = "";
         for (let x = 10; x <= 90; x += 10) {
           const pts = [];
@@ -6067,10 +6302,24 @@
           out += `<polyline points="${pts.join(" ")}" fill="none" stroke="#fff" stroke-width="0.45" stroke-opacity="0.55" stroke-linecap="round"/>`;
         }
         svg.innerHTML = out;
+        /* 부호에 따라 캡션도 바뀐다 — 원시는 주변부 확대 왜곡이 더 크다 */
+        const small = item.querySelector(".asp-cap small");
+        if (small) small.textContent = t((plus ? "aspSubP" : "aspSub") + i);
       });
-      if (aspPowerValEl) aspPowerValEl.textContent = "−" + power.toFixed(2);
-      if (aspFoldMetaEl) aspFoldMetaEl.textContent = "−" + power.toFixed(2) + "D";
-      if (aspHintEl) aspHintEl.textContent = t(power >= 6 ? "aspHintHigh" : (power >= 3.5 ? "aspHintMid" : "aspHintLow"));
+      const shown = (aspSign < 0 ? "−" : "+") + power.toFixed(2);
+      if (aspPowerValEl) aspPowerValEl.textContent = shown;
+      if (aspFoldMetaEl) aspFoldMetaEl.textContent = shown + "D";
+      if (aspHintEl) aspHintEl.textContent = t((plus ? "aspHintP" : "aspHint") + (power >= 6 ? "High" : (power >= 3.5 ? "Mid" : "Low")));
+      const sliderEl = document.getElementById("gdAspPower");
+      if (sliderEl) sliderEl.setAttribute("aria-valuetext", shown);
+      /* 단면 — 중심·가장자리 두께감이 부호에 따라 뒤집힌다 */
+      const sec = aspThkModel(aspSign, power);
+      if (aspSecSvgEl) aspSecSvgEl.innerHTML = aspSecMarkup(sec);
+      const capText = t(plus ? "aspSecCapPlus" : "aspSecCapMinus", {
+        c: sec.center.toFixed(1), e: sec.edge.toFixed(1), zoom: zoom.toFixed(2)
+      });
+      if (aspSecCapEl) aspSecCapEl.textContent = capText;
+      if (aspSecSvgEl) aspSecSvgEl.setAttribute("aria-label", capText);
     }
     function aspRequestPaint() {
       if (aspRaf) return;
@@ -6085,6 +6334,22 @@
         slider.addEventListener("input", () => {
           aspPower = Number(slider.value) || 60;
           aspRequestPaint();
+        });
+      }
+      /* 근시(−) / 원시(+) — 같은 슬라이더를 부호만 바꾸고, 그림·단면·문구가 함께 바뀐다 */
+      if (aspSignEl) {
+        aspSignEl.querySelectorAll(".asp-sign-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const v = Number(btn.dataset.sign) < 0 ? -1 : 1;
+            if (v === aspSign) return;
+            aspSign = v;
+            aspSignEl.querySelectorAll(".asp-sign-btn").forEach(b => {
+              const on = Number(b.dataset.sign) === aspSign;
+              b.classList.toggle("on", on);
+              b.setAttribute("aria-checked", on ? "true" : "false");
+            });
+            aspPaint();
+          });
         });
       }
       const gridBtn = document.getElementById("gdAspGrid");
@@ -6378,9 +6643,10 @@
     const COAT_TRAITS = {
       night: ["coatTraitNight0", "coatTraitNight1", "coatTraitNight2"],
       scratch: ["coatTraitScratch0", "coatTraitScratch1", "coatTraitScratch2"],
-      print: ["coatTraitPrint0", "coatTraitPrint1", "coatTraitPrint2"]
+      print: ["coatTraitPrint0", "coatTraitPrint1", "coatTraitPrint2"],
+      water: ["coatTraitWater0", "coatTraitWater1", "coatTraitWater2"]
     };
-    const COAT_NOTES = { night: "coatNoteNight", scratch: "coatNoteScratch", print: "coatNotePrint" };
+    const COAT_NOTES = { night: "coatNoteNight", scratch: "coatNoteScratch", print: "coatNotePrint", water: "coatNoteWater" };
     let coatScene = "night";
     let coatPick = 0;
 
@@ -6450,13 +6716,46 @@
       }
       return '<g fill="none" stroke-linecap="round" transform="rotate(-16 ' + cx + ' ' + cy + ')">' + s + '</g>';
     }
+    /* 💧 물방울 레이어 — 접촉각이 클수록 작고 둥글게 맺히고, 낮으면 넓게 퍼져 흘러내린다. (0 일반 / 1 초발수 / 2 고강도) */
+    function coatWaterMarks(tier) {
+      const cfg = [
+        { n: 15, rx: [7.5, 14], ry: [2.4, 4.2], op: [0.26, 0.44], run: 4, seed: 5209 },
+        { n: 27, rx: [2.4, 4.8], ry: [2.8, 5.2], op: [0.30, 0.54], run: 0, seed: 5807 },
+        { n: 20, rx: [3.4, 6.6], ry: [2.8, 5.0], op: [0.28, 0.48], run: 1, seed: 6311 }
+      ][tier];
+      const rng = coatRng(cfg.seed);
+      const r = (a, b) => a + rng() * (b - a);
+      let beads = "";
+      for (let i = 0; i < cfg.n; i++) {
+        const cx = r(9, 91), cy = r(9, 91);
+        const rx = r(cfg.rx[0], cfg.rx[1]);
+        const ry = r(cfg.ry[0], cfg.ry[1]);
+        const op = r(cfg.op[0], cfg.op[1]);
+        beads += '<ellipse cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" rx="' + rx.toFixed(1) + '" ry="' + ry.toFixed(1)
+          + '" fill="#cfe6fb" fill-opacity="' + (op * 0.5).toFixed(3) + '" stroke="#ffffff" stroke-opacity="' + op.toFixed(3) + '" stroke-width="0.45" />';
+        beads += '<ellipse cx="' + (cx - rx * 0.24).toFixed(1) + '" cy="' + (cy - ry * 0.32).toFixed(1) + '" rx="' + Math.max(0.3, rx * 0.3).toFixed(1)
+          + '" ry="' + Math.max(0.25, ry * 0.26).toFixed(1) + '" fill="#ffffff" fill-opacity="' + Math.min(0.95, 0.34 + op).toFixed(3) + '" />';
+      }
+      let runs = "";
+      for (let i = 0; i < cfg.run; i++) {
+        const x = r(16, 84), y = r(16, 44), len = r(26, 46), w = r(1.0, 2.2);
+        runs += '<g class="ccp-run" style="animation-delay:' + (i * 0.9).toFixed(1) + 's">'
+          + '<path d="M' + x.toFixed(1) + ' ' + (y + w).toFixed(1) + ' L' + x.toFixed(1) + ' ' + (y + len).toFixed(1)
+          + '" stroke="#eaf6ff" stroke-opacity="0.30" stroke-width="' + w.toFixed(2) + '" stroke-linecap="round" />'
+          + '<ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="' + (w * 1.05).toFixed(1) + '" ry="' + (w * 1.35).toFixed(1) + '" fill="#eaf6ff" fill-opacity="0.46" />'
+          + '</g>';
+      }
+      return '<g>' + runs + beads + '</g>';
+    }
     function paintCoatMarks() {
       document.querySelectorAll(".ccp-item").forEach(item => {
         const tier = Number(item.dataset.tier) || 0;
         const sc = item.querySelector('.ccp-marks[data-mk="scratch"]');
         const pr = item.querySelector('.ccp-marks[data-mk="print"]');
+        const wt = item.querySelector('.ccp-marks[data-mk="water"]');
         if (sc) sc.innerHTML = coatScratchMarks(tier);
         if (pr) pr.innerHTML = coatPrintMarks(tier);
+        if (wt) wt.innerHTML = coatWaterMarks(tier);
       });
     }
     function coatApplyScene() {
@@ -6466,9 +6765,11 @@
         img.classList.toggle("on", img.dataset.bg === coatScene);
       });
       const src = COAT_IMGS[coatScene];
-      document.querySelectorAll(".ccp-scene img").forEach(img => {
-        if (img.getAttribute("src") !== src) { img.dataset.fb = ""; img.setAttribute("src", src); }
-      });
+      if (src) {
+        document.querySelectorAll(".ccp-scene img").forEach(img => {
+          if (img.getAttribute("src") !== src) { img.dataset.fb = ""; img.setAttribute("src", src); }
+        });
+      }
       document.querySelectorAll(".ccp-switch .ccp-sbtn").forEach(btn => {
         const on = btn.dataset.cscene === coatScene;
         btn.classList.toggle("on", on);
@@ -6496,8 +6797,8 @@
     function closeCoatModal() {
       if (!coatModalEl || coatModalEl.hidden) return;
       const coatHome = document.getElementById("coatFoldBody");
-      /* 코팅 FAQ 는 카드에 남으므로, 비교 영역은 늘 FAQ 앞으로 돌아온다 */
-      if (coatHome) coatHome.insertBefore(coatBodyEl, coatHome.querySelector("#coatFaq"));
+      /* 스펙 표·코팅 FAQ 는 카드에 남으므로, 비교 영역은 늘 스펙 표 앞으로 돌아온다 */
+      if (coatHome) coatHome.insertBefore(coatBodyEl, coatHome.querySelector("#coatSpec") || coatHome.querySelector("#coatFaq"));
       else if (coatCardEl) coatCardEl.appendChild(coatBodyEl);
       coatModalEl.hidden = true;
       if (!viewerModal || viewerModal.hidden) document.body.classList.remove("modal-open");
