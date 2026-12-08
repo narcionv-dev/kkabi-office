@@ -1639,6 +1639,24 @@
     }
     .thk-slider input { width: 100%; min-width: 0; accent-color: var(--accent); }
     .thk-slider-v { text-align: right; font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    /* 베이스 커브 줄 — 커브 카드와 같은 상태(fx_thk_state.bc)를 함께 본다 */
+    .thk-curve {
+      margin-top: 10px; padding: 8px 10px 9px; border-radius: 12px;
+      background: var(--card-sub); border: 1px solid var(--border);
+    }
+    .thk-curve-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .thk-curve-k { font-size: 11px; font-weight: 800; color: var(--text-sub); white-space: nowrap; }
+    .thk-curve-v { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .thk-curve-top .crv-auto { margin-left: auto; }
+    .thk-curve-top .crv-shape { margin-left: 0; }
+    .thk-curve-range { display: block; width: 100%; margin: 6px 0 0; accent-color: var(--accent); }
+    .thk-curve-legend {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 2px;
+      font-size: 11px; font-weight: 800; color: var(--text-sub);
+    }
+    .thk-curve-legend b { color: var(--text); font-variant-numeric: tabular-nums; }
+    .thk-curve-legend .crv-key--b { margin-left: 8px; }
+    .thk-curve-note { margin: 6px 0 0; font-size: 10.5px; font-weight: 700; line-height: 1.55; color: var(--text-sub); word-break: keep-all; }
     .thk-summary { margin: 12px 0 0; font-size: 13px; font-weight: 800; line-height: 1.5; word-break: keep-all; }
     .thk-note { margin: 8px 0 0; font-size: 11px; line-height: 1.6; color: var(--text-sub); word-break: keep-all; }
     @media (min-width: 820px) {
@@ -1650,7 +1668,7 @@
       .thk-pane[data-pane="cmp"] { border-left: 1px dashed var(--border); padding-left: 18px; }
       .thk-stage { height: 190px; }
       /* 넓은 화면에서 수치줄·슬라이더가 카드 폭 끝까지 늘어나지 않게 가운데로 모은다 */
-      .thk-rows, .thk-sliders, .thk-summary, .thk-note, .thk-amp-note { max-width: 720px; margin-left: auto; margin-right: auto; }
+      .thk-rows, .thk-sliders, .thk-curve, .thk-summary, .thk-note, .thk-amp-note { max-width: 720px; margin-left: auto; margin-right: auto; }
       /* 이름과 막대 사이가 벌어지지 않게 — 남는 폭은 막대가 가져간다 */
       .thk-row-g { flex: 0 1 auto; max-width: 46%; }
       .thk-row-bar { flex: 1 1 auto; }
@@ -2421,6 +2439,21 @@
             </div>
 
             <p class="thk-amp-note" data-i18n="thickAmpNotice">비교용 확대 표시 · 실측 두께는 아래 수치</p>
+
+            <div class="thk-curve" id="thkCurveRow">
+              <div class="thk-curve-top">
+                <span class="thk-curve-k" data-i18n="thickCurveLabel">베이스 커브</span>
+                <b class="thk-curve-v" id="thkBCNum">0.50</b>
+                <button class="crv-auto on" id="thkBCAuto" type="button" aria-pressed="true" data-i18n="curveAuto" data-i18n-aria="curveAutoAria">자동 권장</button>
+                <span class="crv-shape" id="thkBCShape">근시 단면</span>
+              </div>
+              <input class="thk-curve-range" type="range" id="thkBC" min="0.5" max="10" step="0.25" value="0.5" aria-label="베이스 커브" data-i18n-aria="curveBCAria" />
+              <div class="thk-curve-legend">
+                <span class="crv-key crv-key--f" data-i18n="curveFront">전면</span><b id="thkBCFront">+0.52D</b>
+                <span class="crv-key crv-key--b" data-i18n="curveBack">후면</span><b id="thkBCBack">−10.52D</b>
+              </div>
+              <p class="thk-curve-note" data-i18n="thickCurveNote">베이스 커브를 바꿔도 두께 수치는 그대로예요 — 단면 모양만 달라집니다.</p>
+            </div>
             <div class="thk-rows" id="thkRows"></div>
             <div class="thk-sliders" id="thkSliders"></div>
             <p class="thk-summary" id="thkSummary"></p>
@@ -5679,6 +5712,8 @@
       thickDeltaSame: "기준과 같은 굴절률이에요",
       thickAmpBadge: "차이 {gain}배 강조",
       thickAmpNotice: "비교용 강조 표시 · 실측 두께는 아래 수치",
+      thickCurveLabel: "베이스 커브",
+      thickCurveNote: "베이스 커브를 바꿔도 두께 수치는 그대로예요 — 단면 모양만 달라집니다.",
       thickRow: "{grade} · {mm}mm",
       thickRowDelta: "{grade} · {mm}mm ({pct})",
       thickSummary: "{thin}는 {thick}보다 가장자리가 {pct}% 얇아요 · 약 {ratio}배 · {thinMm}mm vs {thickMm}mm (추정)",
@@ -5718,6 +5753,8 @@
       thickDeltaSame: "Same index as the reference",
       thickAmpBadge: "{gain}× difference",
       thickAmpNotice: "Difference emphasised so it shows · real thickness is in the figures below",
+      thickCurveLabel: "Base curve",
+      thickCurveNote: "Changing the base curve leaves the thickness figures as they are — only the cross-section shape changes.",
       thickRow: "{grade} · {mm} mm",
       thickRowDelta: "{grade} · {mm} mm ({pct})",
       thickSummary: "{thin} is about {ratio}× thinner at the edge than {thick} ({pct}% thinner) · {thinMm} mm vs {thickMm} mm (estimate)",
@@ -5757,6 +5794,8 @@
       thickDeltaSame: "与基准折射率相同",
       thickAmpBadge: "差异放大 {gain} 倍",
       thickAmpNotice: "为便于比较已强化差异 · 实际厚度见下方数值",
+      thickCurveLabel: "基弧",
+      thickCurveNote: "改变基弧不会改变厚度数值 — 只会改变截面形状。",
       thickRow: "{grade} · {mm} mm",
       thickRowDelta: "{grade} · {mm} mm（{pct}）",
       thickSummary: "{thin} 的边缘比 {thick} 薄约 {pct}%，约为其 1/{ratio} · {thinMm}mm / {thickMm}mm（估算）",
@@ -6872,43 +6911,71 @@
       return box;
     }
 
-    /* 단면 그림 — 폭은 VIS_GAIN 배로 벌린 drawMm, 치수 글자는 실측 mm 를 그대로 받는다 */
-    function thkSvgMarkup(drawMm, maxDraw, dimText, pane) {
-      var VBW = 320, PAD = 92, Y0 = 8, Y1 = 126, DIM = 141, TXT = 163;
-      var k = (VBW - PAD * 2) / Math.max(0.5, maxDraw);
-      var w = Math.max(10, drawMm * k), hw = w / 2, cx = VBW / 2;
-      var n = function (v) { return (Math.round(v * 10) / 10).toFixed(1); };
-      var r = Math.min(18, hw * 0.42);        /* 모서리 둥글림 */
-      var bow = hw * 0.06;                    /* 좌우 면이 안쪽으로 살짝 굽는 정도 */
-      var my = (Y0 + Y1) / 2;
-      var path = "M" + n(cx - hw + r) + " " + n(Y0)
-        + "L" + n(cx + hw - r) + " " + n(Y0)
-        + "Q" + n(cx + hw) + " " + n(Y0) + " " + n(cx + hw) + " " + n(Y0 + r)
-        + "Q" + n(cx + hw - bow) + " " + n(my) + " " + n(cx + hw) + " " + n(Y1 - r)
-        + "Q" + n(cx + hw) + " " + n(Y1) + " " + n(cx + hw - r) + " " + n(Y1)
-        + "L" + n(cx - hw + r) + " " + n(Y1)
-        + "Q" + n(cx - hw) + " " + n(Y1) + " " + n(cx - hw) + " " + n(Y1 - r)
-        + "Q" + n(cx - hw + bow) + " " + n(my) + " " + n(cx - hw) + " " + n(Y0 + r)
-        + "Q" + n(cx - hw) + " " + n(Y0) + " " + n(cx - hw + r) + " " + n(Y0) + " Z";
+    /* 단면 그림 — 전면(베이스 커브)과 후면의 사지타를 같은 높이에서 계산해 메니스커스 단면으로 그린다.
+       세로 = 렌즈 지름(코 rN ~ 귀 rT), 가로 = 전면 깊이 z1 과 그 높이의 두께.
+       두께는 VIS_GAIN 배로 차이만큼 더 벌리지만 최대 두께는 drawOf() 그대로라, 그림 폭과 치수 글자가 같은 값을 가리킨다.
+       베이스 커브는 모양만 바꾼다 — 두께 수치는 thkEdgeOf() 계산값이라 BC 와 무관하다. */
+    var THK_VB = { w: 320, pad: 40, y0: 24, y1: 134, dim: 148, txt: 166 };
+    var THK_THICK_SHARE = 0.80;   /* 가로 예산 중 두께 몫 — 남는 폭은 전면 깊이(사지타)가 쓴다 */
+    var THK_SAG_EXAG = 3.0;       /* 사지타 가로 배율 — 단면 곡률이 보이게(두께 배율 대비) */
+
+    /* 높이별 형상 — h 는 코(−rN)에서 귀(+rT)까지, s1 은 전면 사지타, ta 는 두께(차이만큼 벌린 값) */
+    function thkProfile(pres, n, bc, minEdge, maxMm) {
+      var g = crvGeom(pres), F1 = crvFrontPower(bc, n);
+      var grow = (VIS_GAIN - 1) * Math.max(0, maxMm - minEdge);
+      var pts = [], i, h, s1, t, ta, sagMax = 0, taMax = 0;
+      for (i = 0; i <= CRV_N; i++) {
+        h = -g.rN + (g.rN + g.rT) * i / CRV_N;
+        s1 = crvSag(F1, h, n);
+        t = crvT(g, n, h);
+        ta = t + grow;
+        pts.push({ h: h, s1: s1, ta: ta });
+        if (s1 > sagMax) sagMax = s1;
+        if (ta > taMax) taMax = ta;
+      }
+      return { pts: pts, g: g, F1: F1, sagMax: sagMax, taMax: taMax };
+    }
+
+    function thkSvgMarkup(prof, kt, ks, dimText, pane) {
+      var V = THK_VB, n = function (v) { return (Math.round(v * 10) / 10).toFixed(1); };
+      var g = prof.g, pts = prof.pts, i;
+      var ky = (V.y1 - V.y0) / (g.rN + g.rT);       /* 세로 — 렌즈 지름 */
+      var yMid = V.y0 + g.rN * ky;
+      var total = prof.taMax * kt + prof.sagMax * ks;
+      var x0 = (V.w - total) / 2;
+      var front = [], back = [], y, x;
+      for (i = 0; i < pts.length; i++) {
+        y = yMid + pts[i].h * ky;
+        x = x0 + pts[i].s1 * ks;
+        front.push({ x: x, y: y });
+        back.push({ x: x + pts[i].ta * kt, y: y });
+      }
+      var d = "M" + n(front[0].x) + " " + n(front[0].y);
+      for (i = 1; i < front.length; i++) d += "L" + n(front[i].x) + " " + n(front[i].y);
+      for (i = back.length - 1; i >= 0; i--) d += "L" + n(back[i].x) + " " + n(back[i].y);
+      d += "Z";
+      var frontLine = "M" + front.map(function (q) { return n(q.x) + " " + n(q.y); }).join("L");
+      var backLine = "M" + back.map(function (q) { return n(q.x) + " " + n(q.y); }).join("L");
+      /* 치수는 가장 두꺼운 높이 — 근시면 귀쪽, 원시면 중심 */
+      var mi = 0;
+      for (i = 1; i < pts.length; i++) if (pts[i].ta > pts[mi].ta) mi = i;
+      var xf = front[mi].x, xb = back[mi].x, yd = front[mi].y;
       var gid = "thkGrad-" + pane;
-      var rimW = Math.min(46, Math.max(26, w * 0.42));
-      var rim = function (y) {
-        return '<rect x="' + n(cx - rimW / 2) + '" y="' + n(y) + '" width="' + n(rimW) + '" height="8" rx="2.5"'
-          + ' fill="#1b2740" stroke="rgba(203,225,255,0.42)" stroke-width="1"/>';
-      };
-      var dim = '<line x1="' + n(cx - hw) + '" y1="' + DIM + '" x2="' + n(cx + hw) + '" y2="' + DIM + '" stroke="#7cb3ff" stroke-width="1.2" stroke-linecap="round"/>'
-        + '<line x1="' + n(cx - hw) + '" y1="' + (DIM - 6) + '" x2="' + n(cx - hw) + '" y2="' + (DIM + 6) + '" stroke="#7cb3ff" stroke-width="1.2" stroke-linecap="round"/>'
-        + '<line x1="' + n(cx + hw) + '" y1="' + (DIM - 6) + '" x2="' + n(cx + hw) + '" y2="' + (DIM + 6) + '" stroke="#7cb3ff" stroke-width="1.2" stroke-linecap="round"/>'
-        + '<text x="' + cx + '" y="' + TXT + '" text-anchor="middle" fill="#d7e8ff" font-size="12" font-weight="800"'
+      var seg = '<line x1="' + n(xf) + '" y1="' + n(yd) + '" x2="' + n(xb) + '" y2="' + n(yd) + '" stroke="#7cb3ff" stroke-width="1" stroke-dasharray="3 3" stroke-linecap="round"/>';
+      var dim = '<line x1="' + n(xf) + '" y1="' + V.dim + '" x2="' + n(xb) + '" y2="' + V.dim + '" stroke="#7cb3ff" stroke-width="1.2" stroke-linecap="round"/>'
+        + '<line x1="' + n(xf) + '" y1="' + (V.dim - 5) + '" x2="' + n(xf) + '" y2="' + (V.dim + 5) + '" stroke="#7cb3ff" stroke-width="1.2" stroke-linecap="round"/>'
+        + '<line x1="' + n(xb) + '" y1="' + (V.dim - 5) + '" x2="' + n(xb) + '" y2="' + (V.dim + 5) + '" stroke="#7cb3ff" stroke-width="1.2" stroke-linecap="round"/>'
+        + '<text x="' + n((xf + xb) / 2) + '" y="' + V.txt + '" text-anchor="middle" fill="#d7e8ff" font-size="12" font-weight="800"'
         + ' style="font-variant-numeric:tabular-nums">' + escapeHtml(dimText) + '</text>';
       return '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="0">'
-        + '<stop offset="0" stop-color="#a8ccf8" stop-opacity="0.40"/>'
-        + '<stop offset="0.42" stop-color="#e2f0ff" stop-opacity="0.20"/>'
-        + '<stop offset="1" stop-color="#96c1f4" stop-opacity="0.42"/>'
+        + '<stop offset="0" stop-color="#a8ccf8" stop-opacity="0.42"/>'
+        + '<stop offset="0.5" stop-color="#e2f0ff" stop-opacity="0.20"/>'
+        + '<stop offset="1" stop-color="#96c1f4" stop-opacity="0.44"/>'
         + '</linearGradient></defs>'
-        + '<path d="' + path + '" fill="url(#' + gid + ')" stroke="rgba(230,242,255,0.7)" stroke-width="1.1"/>'
-        + rim(Y0 - 6) + rim(Y1 - 2)
-        + dim;
+        + '<path d="' + d + '" fill="url(#' + gid + ')" stroke="none"/>'
+        + '<path d="' + frontLine + '" fill="none" stroke="#93c5fd" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>'
+        + '<path d="' + backLine + '" fill="none" stroke="#5eead4" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>'
+        + seg + dim;
     }
 
     /* ───────── 🔎 렌즈 커브 비교 (체험 탭) ─────────
@@ -7083,6 +7150,8 @@
         shapeEl.textContent = shapeTxt;
         shapeEl.classList.toggle("warn", biconvex);
       }
+      /* 두 카드의 베이스 커브 줄도 같은 값으로 — 두 카드가 한 상태(fx_thk_state)를 본다 */
+      thkBCSync(bc, F1, F2, shapeTxt);
       var hints = [];
       if (biconvex) hints.push(t("curveBiconvexNote"));
       if (Math.abs(pres.cyl) > 0.001) {
@@ -7165,6 +7234,53 @@
       }
     }
 
+    /* 베이스 커브 입력 — 두 카드(#thickCard · #curveCard)가 같은 fx_thk_state.bc/bcAuto 하나를 쓴다.
+       어느 쪽을 움직여도 thkRender() 로 두 카드가 함께 다시 그려진다. */
+    function crvSetBC(v) {
+      var n = Number(v);
+      if (!isFinite(n)) return;
+      if (!thkState) thkState = thkLoad();
+      thkState.bc = Math.min(CRV_BC_MAX, Math.max(CRV_BC_MIN, n));
+      thkState.bcAuto = false;
+      thkSave();
+      thkRender();
+    }
+    function crvToggleAuto() {
+      if (!thkState) thkState = thkLoad();
+      if (thkState.bcAuto) {
+        thkState.bc = crvBCNow(thkState, { sph: thkState.sph, cyl: thkState.cyl });
+        thkState.bcAuto = false;
+      } else {
+        thkState.bc = null;
+        thkState.bcAuto = true;
+      }
+      thkSave();
+      thkRender();
+    }
+
+    /* 두께 카드 쪽 베이스 커브 줄 — crvRender() 가 계산한 BC·전면·후면을 그대로 받아 표시만 한다 */
+    function thkBCSync(bc, F1, F2, shapeTxt) {
+      var st = thkState || thkLoad();
+      var inp = document.getElementById("thkBC");
+      if (inp) {
+        if (Number(inp.value) !== Number(bc)) inp.value = bc;
+        inp.setAttribute("aria-valuetext", "BC " + crvBCNum(bc) + " · " + t("curveStatFront") + " " + crvDN(F1));
+      }
+      var numEl = document.getElementById("thkBCNum");
+      if (numEl) numEl.textContent = crvBCNum(bc);
+      var autoBtn = document.getElementById("thkBCAuto");
+      if (autoBtn) {
+        autoBtn.classList.toggle("on", !!st.bcAuto);
+        autoBtn.setAttribute("aria-pressed", st.bcAuto ? "true" : "false");
+      }
+      var fEl = document.getElementById("thkBCFront");
+      if (fEl) fEl.textContent = crvDN(F1);
+      var bEl = document.getElementById("thkBCBack");
+      if (bEl) bEl.textContent = crvDN(F2);
+      var sEl = document.getElementById("thkBCShape");
+      if (sEl) sEl.textContent = shapeTxt || "";
+    }
+
     /* 커브 카드 입력 — 상태는 두께 카드와 같은 fx_thk_state 하나를 쓴다 */
     (function () {
       var sphInp = document.getElementById("crvSph");
@@ -7176,28 +7292,16 @@
         thkSave();
         thkRender();
       });
-      var bcInp = document.getElementById("crvBC");
-      if (bcInp) bcInp.addEventListener("input", function () {
-        var v = Number(bcInp.value);
-        if (!isFinite(v)) return;
-        if (!thkState) thkState = thkLoad();
-        thkState.bc = Math.min(CRV_BC_MAX, Math.max(CRV_BC_MIN, v));
-        thkState.bcAuto = false;
-        thkSave();
-        thkRender();
+      /* BC 슬라이더·자동 권장 버튼은 두 카드에 하나씩 — 같은 상태를 쓴다 */
+      ["crvBC", "thkBC"].forEach(function (id) {
+        var inp = document.getElementById(id);
+        if (!inp) return;
+        inp.addEventListener("input", function () { crvSetBC(inp.value); });
       });
-      var autoBtn = document.getElementById("crvAuto");
-      if (autoBtn) autoBtn.addEventListener("click", function () {
-        if (!thkState) thkState = thkLoad();
-        if (thkState.bcAuto) {
-          thkState.bc = crvBCNow(thkState, { sph: thkState.sph, cyl: thkState.cyl });
-          thkState.bcAuto = false;
-        } else {
-          thkState.bc = null;
-          thkState.bcAuto = true;
-        }
-        thkSave();
-        thkRender();
+      ["crvAuto", "thkBCAuto"].forEach(function (id) {
+        var btn = document.getElementById(id);
+        if (!btn) return;
+        btn.addEventListener("click", crvToggleAuto);
       });
     })();
 
@@ -7220,6 +7324,15 @@
       var refO = rows.filter(function (o) { return o.ix.key === st.ref; })[0] || rows[0];
       var cmpO = rows.filter(function (o) { return o.ix.key === st.cmp; })[0] || rows[0];
       var refMm = refO.r.maxThick;
+
+      /* 베이스 커브 — 커브 카드와 같은 fx_thk_state 값을 쓴다. BC 는 단면 모양만 바꾸고 두께 수치는 그대로 둔다 */
+      var bc = crvBCNow(st, pres);
+      var budget = THK_VB.w - THK_VB.pad * 2;
+      var kpt = THK_THICK_SHARE * budget / Math.max(0.5, maxDraw);
+      var profRef = thkProfile(pres, refO.ix.n, bc, minEdge, refO.r.maxThick);
+      var profCmp = thkProfile(pres, cmpO.ix.n, bc, minEdge, cmpO.r.maxThick);
+      var sagTop = Math.max(profRef.sagMax, profCmp.sagMax);
+      var ks = Math.min(THK_SAG_EXAG * kpt, (1 - THK_THICK_SHARE) * budget / Math.max(0.001, sagTop));
       var gapPct = Math.round((1 - Math.min.apply(null, rows.map(function (o) { return o.r.maxThick; })) / Math.max.apply(null, rows.map(function (o) { return o.r.maxThick; }))) * 100);
 
       /* 4종 한 줄 요약 — 실제 계산값으로만 만든다 */
@@ -7280,7 +7393,7 @@
         if (ampEl) ampEl.textContent = t("thickAmpBadge", { gain: thkNum(VIS_GAIN, 1) });
         var svg = document.getElementById(p.svg);
         if (svg) {
-          svg.innerHTML = thkSvgMarkup(drawOf(mm), maxDraw, thkMmText(mm), p.id);
+          svg.innerHTML = thkSvgMarkup(p.id === "ref" ? profRef : profCmp, kpt, ks, thkMmText(mm), p.id);
           svg.setAttribute("aria-label", t("thickSvgAria", { grade: grade, edgeWord: word, mm: thkNum(mm, 1) }));
         }
       });
