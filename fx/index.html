@@ -1158,12 +1158,18 @@
       color: var(--text-sub); word-break: keep-all;
     }
     .ccp-card .panel-title { word-break: keep-all; }
-    .ccp-switch { margin: 12px auto 10px; max-width: 660px; }
+    /* 장면 버튼 4개 — 좁은 화면에서 긴 EN/ZH 문구가 제각각 두 줄로 접히지 않도록
+       같은 폭의 칸으로 나눈다. 390px 에서는 2×2, 넓은 화면에서는 한 줄 4칸. */
+    .ccp-switch {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
+      gap: 5px; margin: 12px auto 10px; max-width: 660px;
+    }
     .ccp-sbtn {
-      flex: 1; border: none; background: transparent; color: var(--text-sub);
-      font-family: inherit; font-size: clamp(10.5px, 3vw, 13px); font-weight: 800;
-      padding: 8px 4px; border-radius: 9px; cursor: pointer; touch-action: manipulation;
-      white-space: normal; line-height: 1.22;
+      border: none; background: transparent; color: var(--text-sub); min-width: 0;
+      font-family: inherit; font-size: clamp(10.5px, 2.9vw, 13px); font-weight: 800;
+      padding: 8px 6px; border-radius: 9px; cursor: pointer; touch-action: manipulation;
+      white-space: nowrap; line-height: 1.22; text-align: center;
+      overflow: hidden; text-overflow: ellipsis;
     }
     .ccp-sbtn.on { background: var(--card); color: var(--accent-text); box-shadow: var(--shadow); }
 
@@ -1324,6 +1330,149 @@
       color: var(--text-sub); word-break: keep-all;
     }
     .ccp-tip { margin: 4px 0 0; font-size: 10.5px; font-weight: 600; color: var(--text-sub); opacity: 0.82; }
+
+    /* ───────── 👶 어린이 근시 관리 — 근시억제 설계 (D 묶음) ─────────
+       일반 단초점 vs 주변부 미세렌즈(근시억제) 설계를 망막 초점 단면·착용 시야·진행 비교로 보여 준다.
+       순수 광학 원리만 다룬다(상담·추천 문구 없음). */
+    .try-layout .myo-card { margin-top: 0; grid-column: 1 / -1; }
+    .myo-card > .fold-body { padding-top: 12px; }
+
+    .myo-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 2px 0 12px; }
+    .myo-pick-btn {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0;
+      text-align: left; font-family: inherit; color: var(--text-sub);
+      border: 1.5px solid var(--border); background: var(--card-sub);
+      padding: 9px 11px; border-radius: 12px; cursor: pointer; touch-action: manipulation;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .myo-pick-btn b {
+      font-size: clamp(11.5px, 3vw, 13px); font-weight: 800; color: var(--text);
+      word-break: keep-all; line-height: 1.3;
+    }
+    .myo-pick-btn small {
+      font-size: clamp(9.5px, 2.6vw, 11px); font-weight: 700; line-height: 1.32;
+      word-break: keep-all;
+    }
+    .myo-pick-btn.on { border-color: var(--accent); background: var(--accent-soft); }
+    .myo-pick-btn.on b, .myo-pick-btn.on small { color: var(--accent-text); }
+    .myo-pick-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .myo-h {
+      margin: 16px 0 7px; font-size: clamp(12px, 3.1vw, 13.5px); font-weight: 800;
+      color: var(--text); word-break: keep-all; line-height: 1.35;
+    }
+
+    /* 1 · 망막 초점 단면 */
+    .myo-sec {
+      margin: 0; padding: 8px 8px 5px; border-radius: 12px;
+      background: var(--card-sub); border: 1px solid var(--border);
+    }
+    .myo-sec svg { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+    .myo-sec-cap {
+      margin: 6px 3px 1px; font-size: 10.5px; line-height: 1.5; font-weight: 700;
+      color: var(--text-sub); text-align: center; word-break: keep-all;
+    }
+    .myo-globe { fill: rgba(59, 130, 246, 0.06); stroke: var(--text-sub); stroke-opacity: 0.5; stroke-width: 1; }
+    .myo-retina { fill: none; stroke: #f59e0b; stroke-opacity: 0.9; stroke-width: 2.4; stroke-linecap: round; }
+    .myo-lensshape { fill: rgba(59, 130, 246, 0.14); stroke: var(--accent-text); stroke-opacity: 0.85; stroke-width: 1.1; }
+    .myo-lenslet { fill: rgba(59, 130, 246, 0.2); stroke: var(--accent-text); stroke-opacity: 0.6; stroke-width: 0.8; }
+    .myo-ray-c { stroke: var(--accent); stroke-width: 1.4; stroke-linecap: round; }
+    .myo-ray-p { stroke-width: 1.4; stroke-linecap: round; fill: none; }
+    .myo-ray-p--behind { stroke: #f59e0b; stroke-opacity: 0.92; }
+    .myo-ray-p--front { stroke: #10b981; stroke-opacity: 0.92; }
+    .myo-ray-dash { fill: none; stroke-width: 1.2; stroke-dasharray: 2.6 2.6; stroke-opacity: 0.8; }
+    .myo-dot { fill: #10b981; }
+    .myo-dot--behind { fill: #f59e0b; }
+    .myo-leader { stroke: var(--text-sub); stroke-opacity: 0.55; stroke-width: 0.7; stroke-dasharray: 1.6 1.8; fill: none; }
+    .myo-label { fill: var(--text-sub); font-size: 10.5px; font-weight: 800; font-family: inherit; }
+    .myo-label--behind { fill: #b45309; }
+    .myo-label--front { fill: #047857; }
+    .myo-label--lens { fill: var(--accent-text); }
+    @media (prefers-color-scheme: dark) {
+      .myo-label--behind { fill: #fbbf24; }
+      .myo-label--front { fill: #34d399; }
+      .myo-globe { fill: rgba(59, 130, 246, 0.1); }
+    }
+
+    .myo-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+    .myo-stat {
+      min-width: 0; padding: 7px 8px; border-radius: 10px;
+      background: var(--card-sub); border: 1px solid var(--border);
+    }
+    .myo-stat b { display: block; font-size: 9.5px; font-weight: 800; color: var(--text-sub); line-height: 1.3; }
+    .myo-stat i {
+      display: block; margin-top: 2px; font-style: normal;
+      font-size: clamp(10px, 2.6vw, 11.5px); font-weight: 800; color: var(--text);
+      line-height: 1.32; word-break: keep-all;
+    }
+    .myo-stat--good i { color: var(--good); }
+    .myo-stat--warn i { color: #b45309; }
+    .myo-stat--front i { color: #047857; }
+    @media (prefers-color-scheme: dark) {
+      .myo-stat--warn i { color: #fbbf24; }
+      .myo-stat--front i { color: #34d399; }
+    }
+
+    /* 2 · 착용 시야 */
+    .myo-view { display: grid; grid-template-columns: repeat(auto-fit, minmax(238px, 1fr)); gap: 9px; }
+    .myo-pane { min-width: 0; }
+    .myo-lens {
+      position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden;
+      background: #0b1220; isolation: isolate;
+      box-shadow: 0 5px 16px rgba(15, 23, 42, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+      transition: box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+    .myo-pane:not(.on) .myo-lens { opacity: 0.86; }
+    .myo-pane.on .myo-lens { box-shadow: 0 5px 16px rgba(15, 23, 42, 0.2), 0 0 0 2px var(--accent), inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
+    .myo-lens img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .myo-soft {
+      position: absolute; inset: 0; pointer-events: none;
+      -webkit-mask-image: radial-gradient(closest-side at 50% 50%, rgba(0, 0, 0, 0) 19%, rgba(0, 0, 0, 0.28) 40%, rgba(0, 0, 0, 1) 74%);
+      mask-image: radial-gradient(closest-side at 50% 50%, rgba(0, 0, 0, 0) 19%, rgba(0, 0, 0, 0.28) 40%, rgba(0, 0, 0, 1) 74%);
+    }
+    .myo-soft img { filter: blur(var(--myo-blur, 3.2px)) saturate(0.96); }
+    .myo-pane[data-pane="control"] .myo-soft img { filter: blur(var(--myo-blur2, 1.6px)) saturate(1.02); }
+    .myo-rings {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+      opacity: var(--myo-ring, 0); transition: opacity 0.22s ease;
+    }
+    .myo-cap { text-align: center; margin-top: 5px; }
+    .myo-cap b { display: block; font-size: 11.5px; font-weight: 800; line-height: 1.3; }
+    .myo-cap small { display: block; margin-top: 1px; font-size: 10px; color: var(--text-sub); line-height: 1.35; word-break: keep-all; }
+
+    .myo-ctls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .myo-ctl {
+      display: flex; align-items: center; gap: 8px; flex: 1 1 168px; min-width: 0;
+      font-size: 11px; font-weight: 800; color: var(--text-sub);
+    }
+    .myo-ctl input { flex: 1; min-width: 0; accent-color: var(--accent); }
+    .myo-ctl b { font-size: 12px; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .myo-toggle {
+      flex: none; border: 1.5px solid var(--border); background: var(--card-sub); color: var(--text-sub);
+      font-family: inherit; font-size: 11px; font-weight: 800; padding: 7px 10px;
+      border-radius: 10px; cursor: pointer; white-space: nowrap; touch-action: manipulation;
+    }
+    .myo-toggle.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+
+    /* 3 · 진행 비교 */
+    .myo-legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 2px 0 6px; }
+    .myo-legend span { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800; color: var(--text-sub); }
+    .myo-legend i { width: 12px; height: 3px; border-radius: 2px; display: inline-block; }
+    .myo-legend i.s { background: #f59e0b; }
+    .myo-legend i.c { background: #10b981; }
+    .myo-chart {
+      margin-top: 8px; padding: 6px 6px 2px; border-radius: 12px;
+      background: var(--card-sub); border: 1px solid var(--border);
+    }
+    .myo-chart svg { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+    .myo-chart-cap { margin: 2px 2px 4px; font-size: 10.5px; font-weight: 700; color: var(--text-sub); text-align: center; word-break: keep-all; }
+    .myo-cgrid { stroke: var(--border); stroke-width: 0.8; stroke-dasharray: 2 3; }
+    .myo-caxis { fill: var(--text-sub); font-size: 9.5px; font-weight: 700; font-family: inherit; }
+    .myo-cline { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .myo-cline--s { stroke: #f59e0b; }
+    .myo-cline--c { stroke: #10b981; }
+    .myo-caregion { fill: #10b981; fill-opacity: 0.1; }
+    .myo-note { margin: 10px 0 0; font-size: 10.5px; line-height: 1.55; color: var(--text-sub); word-break: keep-all; }
 
     /* ───────── 📖 착용 가이드 · 렌즈 관리 (렌즈 탭 · FAQ와 같은 결) ───────── */
     .care-card { grid-column: 1 / -1; }
@@ -2787,6 +2936,91 @@
             </summary>
             <div class="faq-panel" id="coatFaqList" role="group" data-i18n-aria="coatFaqPanelTitle"></div>
           </details>
+          </div>
+        </details>
+
+        <!-- 👶 어린이 근시 관리 — 근시억제 설계 (D 묶음) -->
+        <details class="card fold-card myo-card" id="myopiaCard" data-fold="myopia">
+          <summary class="fold-head">
+            <h2 class="panel-title fold-title" data-i18n="myoTitle">👶 어린이 근시억제 설계</h2>
+            <span class="fold-meta" id="myoFoldMeta">일반 단초점</span>
+            <span class="fold-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="fold-body">
+            <p class="lens-hint" data-i18n="myoSub">일반 단초점과 근시억제 설계가 망막의 어느 위치에 초점을 맺는지 단면과 착용 시야로 비교해요. 중심 시력은 같고 주변부 초점 위치만 달라집니다.</p>
+
+            <div class="myo-pick" id="myoPick" role="radiogroup" data-i18n-aria="myoPickAria">
+              <button class="myo-pick-btn on" type="button" role="radio" aria-checked="true" data-mode="single">
+                <b data-i18n="myoSingle">일반 단초점</b>
+                <small data-i18n="myoSingleSub">주변부 초점 = 망막 뒤</small>
+              </button>
+              <button class="myo-pick-btn" type="button" role="radio" aria-checked="false" data-mode="control">
+                <b data-i18n="myoControl">근시억제 설계</b>
+                <small data-i18n="myoControlSub">주변부 초점 = 망막 앞</small>
+              </button>
+            </div>
+
+            <h3 class="myo-h" data-i18n="myoSecTitle">1 · 망막 초점 단면</h3>
+            <div class="myo-sec">
+              <svg id="myoSecSvg" viewBox="0 0 380 176" role="img" aria-label=""></svg>
+              <p class="myo-sec-cap" id="myoSecCap"></p>
+            </div>
+            <div class="myo-stats" id="myoStats"></div>
+
+            <h3 class="myo-h" data-i18n="myoVisionTitle">2 · 착용 시야 비교</h3>
+            <div class="myo-view" id="myoView">
+              <div class="myo-pane on" data-pane="single">
+                <div class="myo-lens">
+                  <img src="assets/scene-daily.webp" alt="" data-i18n-alt="myoViewAlt" decoding="async" />
+                  <span class="myo-soft"><img src="assets/scene-daily.webp" alt="" decoding="async" /></span>
+                </div>
+                <div class="myo-cap">
+                  <b data-i18n="myoSingle">일반 단초점</b>
+                  <small data-i18n="myoViewSingleSub">중심 선명 · 주변부 흐림</small>
+                </div>
+              </div>
+              <div class="myo-pane" data-pane="control">
+                <div class="myo-lens">
+                  <img src="assets/scene-daily.webp" alt="" data-i18n-alt="myoViewAlt" decoding="async" />
+                  <span class="myo-soft"><img src="assets/scene-daily.webp" alt="" decoding="async" /></span>
+                  <svg class="myo-rings" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+                </div>
+                <div class="myo-cap">
+                  <b data-i18n="myoControl">근시억제 설계</b>
+                  <small data-i18n="myoViewControlSub">중심 선명 · 주변부 링 영역</small>
+                </div>
+              </div>
+            </div>
+            <div class="myo-ctls">
+              <label class="myo-ctl">
+                <span data-i18n="myoAddLabel">주변부 부가</span>
+                <input type="range" id="myoAdd" min="1" max="4" step="0.25" value="2" aria-label="" data-i18n-aria="myoAddAria" />
+                <b id="myoAddVal">−2.00D</b>
+              </label>
+              <button class="myo-toggle on" id="myoRingBtn" type="button" aria-pressed="true" data-i18n="myoRing" data-i18n-aria="myoRingAria">미세렌즈 링</button>
+            </div>
+            <p class="myo-note" data-i18n="myoViewNote">중심 광학존은 두 설계 모두 같은 도수라 중심은 똑같이 선명해요. 미세렌즈 링을 켜면 중심 바깥 고리 영역만 살짝 부드러워지는 것을 볼 수 있습니다.</p>
+
+            <h3 class="myo-h" data-i18n="myoProgTitle">3 · 진행 비교 (예시)</h3>
+            <label class="myo-ctl">
+              <span data-i18n="myoAgeLabel">시작 나이</span>
+              <input type="range" id="myoAge" min="6" max="12" step="1" value="8" aria-label="" data-i18n-aria="myoAgeAria" />
+              <b id="myoAgeVal">8세</b>
+            </label>
+            <div class="myo-legend" id="myoLegend"></div>
+            <div class="myo-chart">
+              <svg id="myoChart" viewBox="0 0 340 146" role="img" aria-label=""></svg>
+              <p class="myo-chart-cap" id="myoChartCap"></p>
+            </div>
+            <p class="myo-note" data-i18n="myoProgNote">예시 모델 — 시작 나이에 따라 연간 진행량을 −0.75D부터 −0.45D까지 줄여 잡고, 근시억제 설계는 그 절반으로 가정했어요. 실제 진행은 아이마다 차이가 큽니다.</p>
+
+            <details class="faq-wrap" id="myoFaq">
+              <summary class="faq-summary">
+                <span data-i18n="myoFaqTitle">근시억제 원리 FAQ</span>
+                <i class="faq-caret">▾</i>
+              </summary>
+              <div class="faq-panel" id="myoFaqList" role="group" data-i18n-aria="myoFaqPanelTitle"></div>
+            </details>
           </div>
         </details>
 
@@ -5342,6 +5576,7 @@
       coatApplyScene();
       aspApplyLang();
       applyTryLang();
+      myoApplyLang();
       renderFaq();
       renderCare();
       renderZoneTip();
@@ -5371,6 +5606,7 @@
     function renderFaq() {
       faqFill(progFaqListEl, "faq", [0, 1, 2, 3, 4, 5]);
       faqFill(coatFaqListEl, "coatFaq", [1, 2, 3, 4]);
+      faqFill(myoFaqListEl, "myoFaq", [1, 2, 3]);
     }
 
     /* ── 📖 착용 가이드 · 렌즈 관리 — 누진 적응 5원칙 · 렌즈 관리 5수칙 ──
@@ -6110,6 +6346,176 @@
       curveNote: "基弧为镜片钟（1.530）读数，实际前表面度数 = 读数 × (n−1)/0.530。厚度采用矢高(sag)近似——水平径线 Sph+Cyl·sin²Axis，近视中心 1.0mm、远视边缘 1.2mm。截面为便于观察已放大绘制。（估算）"
     });
 
+    /* ───────── 👶 어린이 근시억제 설계 — 3개 언어 팩 (D 묶음) ───────── */
+    Object.assign(I18N.ko, {
+      myoTitle: "👶 어린이 근시억제 설계",
+      myoSub: "일반 단초점과 근시억제 설계가 망막의 어느 위치에 초점을 맺는지 단면과 착용 시야로 비교해요. 중심 시력은 같고 주변부 초점 위치만 달라집니다.",
+      myoPickAria: "렌즈 설계 선택",
+      myoSingle: "일반 단초점",
+      myoSingleSub: "주변부 초점 = 망막 뒤",
+      myoControl: "근시억제 설계",
+      myoControlSub: "주변부 초점 = 망막 앞",
+      myoSecTitle: "1 · 망막 초점 단면",
+      myoSecCapSingle: "중심 광선은 망막에 선명하게 맺히고, 주변부 광선은 망막 뒤에서 만나요(원시성 탈초점).",
+      myoSecCapControl: "중심 광선은 그대로 망막에, 주변부 광선은 미세렌즈가 더 꺾어 망막 앞에서 만나요(근시성 탈초점).",
+      myoSecAria: "눈과 렌즈의 망막 초점 단면. 중심은 망막 위, 주변부는 {where}.",
+      myoLabelLens: "렌즈",
+      myoLabelRetina: "망막",
+      myoLabelBehind: "망막 뒤",
+      myoLabelFront: "망막 앞",
+      myoLabelMicro: "미세렌즈",
+      myoWhereBehind: "망막 뒤",
+      myoWhereFront: "망막 앞",
+      myoStatCenterK: "중심 초점",
+      myoStatCenterV: "망막 위 · 선명",
+      myoStatPeriK: "주변부 초점",
+      myoStatPeriVSingle: "망막 뒤 +0.75D",
+      myoStatPeriVControl: "망막 앞 −{d}D",
+      myoStatDesignK: "설계",
+      myoStatDesignVSingle: "단일 초점",
+      myoStatDesignVControl: "주변부 미세렌즈",
+      myoFoldSingle: "일반 단초점",
+      myoFoldControl: "주변부 −{d}D · 망막 앞",
+      myoVisionTitle: "2 · 착용 시야 비교",
+      myoViewAlt: "일상 장면 — 창밖 도심 원경, 모니터 중간거리, 손에 든 스마트폰 근거리",
+      myoViewSingleSub: "중심 선명 · 주변부 흐림",
+      myoViewControlSub: "중심 선명 · 주변부 링 영역",
+      myoViewNote: "중심 광학존은 두 설계 모두 같은 도수라 중심은 똑같이 선명해요. 미세렌즈 링을 켜면 중심 바깥 고리 영역만 살짝 부드러워지는 것을 볼 수 있습니다.",
+      myoAddLabel: "주변부 부가",
+      myoAddAria: "주변부 부가 도수",
+      myoRing: "미세렌즈 링",
+      myoRingAria: "미세렌즈 링 표시",
+      myoProgTitle: "3 · 진행 비교 (예시)",
+      myoAgeLabel: "시작 나이",
+      myoAgeAria: "근시 시작 나이",
+      myoAgeShort: "{n}세",
+      myoLegendSingle: "일반 단초점",
+      myoLegendControl: "근시억제 설계",
+      myoChartCap: "{a}세 시작 · 6년 뒤 예시 — 일반 {s}D · 근시억제 {c}D",
+      myoChartAria: "일반 단초점과 근시억제 설계의 6년 누적 진행 예시 그래프",
+      myoProgNote: "예시 모델 — 시작 나이에 따라 연간 진행량을 −0.75D부터 −0.45D까지 줄여 잡고, 근시억제 설계는 그 절반으로 가정했어요. 실제 진행은 아이마다 차이가 큽니다.",
+      myoFaqTitle: "근시억제 원리 FAQ",
+      myoFaqPanelTitle: "근시억제 원리 자주 묻는 질문",
+      myoFaqQ1: "근시억제 렌즈는 어떻게 주변부 초점을 바꾸나요?",
+      myoFaqA1: "렌즈 중심은 일반 단초점과 같은 도수로 만들어 망막에 초점을 맞추고, 중심 바깥 주변부에는 작은 렌즈(미세렌즈)나 비구면 광학존을 두어 빛을 더 꺾습니다. 그래서 주변부 빛은 망막 뒤가 아니라 망막 앞쪽에서 초점을 맺습니다.",
+      myoFaqQ2: "중심 시력은 왜 그대로인가요?",
+      myoFaqA2: "중심 광학존은 도수를 바꾸지 않기 때문에 중심 시력은 일반 단초점과 같습니다. 정면을 볼 때 쓰는 영역이라, 달라지는 것은 중심 바깥으로 지나가는 빛의 초점 위치입니다.",
+      myoFaqQ3: "미세렌즈 영역은 어떤 구조인가요?",
+      myoFaqA3: "중심 광학존 바깥에 지름 1mm 안팎의 작은 렌즈들이 고리 모양으로 배열되거나, 연속된 비구면 존으로 설계됩니다. 작은 렌즈마다 도수가 더해져 주변부 빛을 망막 앞으로 보내고, 렌즈 사이 틈으로는 원래 도수의 빛이 지나갑니다."
+    });
+    Object.assign(I18N.en, {
+      myoTitle: "👶 Child myopia control",
+      myoSub: "Compare where a single-vision lens and a defocus-control design focus light on the retina, in cross-section and through the lens. Central vision is the same; only the peripheral focus moves.",
+      myoPickAria: "Choose a lens design",
+      myoSingle: "Single vision",
+      myoSingleSub: "Periphery focuses behind the retina",
+      myoControl: "Defocus control",
+      myoControlSub: "Periphery focuses in front of the retina",
+      myoSecTitle: "1 · Retinal focus cross-section",
+      myoSecCapSingle: "Central rays meet sharply on the retina; peripheral rays would meet behind it (hyperopic defocus).",
+      myoSecCapControl: "Central rays still meet on the retina; the micro-lens zones bend peripheral rays to meet in front of it (myopic defocus).",
+      myoSecAria: "Cross-section of an eye and lens showing retinal focus. The centre focuses on the retina and the periphery {where}.",
+      myoLabelLens: "Lens",
+      myoLabelRetina: "Retina",
+      myoLabelBehind: "Behind",
+      myoLabelFront: "In front",
+      myoLabelMicro: "Micro-lenses",
+      myoWhereBehind: "behind the retina",
+      myoWhereFront: "in front of the retina",
+      myoStatCenterK: "Central focus",
+      myoStatCenterV: "On the retina · sharp",
+      myoStatPeriK: "Peripheral focus",
+      myoStatPeriVSingle: "Behind +0.75\u00A0D",
+      myoStatPeriVControl: "In front −{d}\u00A0D",
+      myoStatDesignK: "Design",
+      myoStatDesignVSingle: "Single focal",
+      myoStatDesignVControl: "Peripheral micro-lenses",
+      myoFoldSingle: "Single vision",
+      myoFoldControl: "Periphery −{d}\u00A0D",
+      myoVisionTitle: "2 · Wearing view",
+      myoViewAlt: "Everyday scene — a city view through the window, a monitor at middle distance, a phone held close",
+      myoViewSingleSub: "Sharp centre · blurred periphery",
+      myoViewControlSub: "Sharp centre · ring zones outside",
+      myoViewNote: "Both designs use the same power in the central optical zone, so the centre is equally sharp. Turn on the micro-lens rings to see only the ring zone outside the centre soften slightly.",
+      myoAddLabel: "Peripheral add",
+      myoAddAria: "Peripheral add power",
+      myoRing: "Micro-lens rings",
+      myoRingAria: "Show micro-lens rings",
+      myoProgTitle: "3 · Progression (example)",
+      myoAgeLabel: "Starting age",
+      myoAgeAria: "Age myopia starts",
+      myoAgeShort: "{n}y",
+      myoLegendSingle: "Single vision",
+      myoLegendControl: "Defocus control",
+      myoChartCap: "Starting at {a} · after 6 years (example) — single vision {s} D · defocus control {c} D",
+      myoChartAria: "Example graph of cumulative 6-year progression for single vision and defocus control",
+      myoProgNote: "Example model — annual progression is set between −0.75 D and −0.45 D depending on starting age, and the defocus-control design is assumed to halve it. Real progression varies greatly between children.",
+      myoFaqTitle: "Defocus-control FAQ",
+      myoFaqPanelTitle: "Defocus-control questions",
+      myoFaqQ1: "How does a defocus-control lens move the peripheral focus?",
+      myoFaqA1: "The centre is made with the same power as a single-vision lens, so it focuses on the retina. Outside the centre, small lenslets or an aspheric optical zone add power and bend the light further, so peripheral rays focus in front of the retina instead of behind it.",
+      myoFaqQ2: "Why does central vision stay the same?",
+      myoFaqA2: "The central optical zone keeps its power, so central vision matches a single-vision lens. That is the area the eye uses looking straight ahead; what changes is where light passing outside the centre comes to focus.",
+      myoFaqQ3: "What is the micro-lens zone made of?",
+      myoFaqA3: "Outside the central zone, small lenses about 1 mm across are arranged in rings, or a continuous aspheric zone is used. Each lenslet adds power and sends peripheral light in front of the retina, while light passing between them keeps the original power."
+    });
+    Object.assign(I18N.zh, {
+      myoTitle: "👶 儿童近视控制",
+      myoSub: "对比普通单焦点镜片与离焦控制设计在视网膜上的聚焦位置，包括剖面与佩戴视野。中心视力相同，只有周边焦点位置不同。",
+      myoPickAria: "选择镜片设计",
+      myoSingle: "普通单焦点",
+      myoSingleSub: "周边焦点位于视网膜后",
+      myoControl: "离焦控制设计",
+      myoControlSub: "周边焦点位于视网膜前",
+      myoSecTitle: "1 · 视网膜聚焦剖面",
+      myoSecCapSingle: "中心光线清晰聚焦在视网膜上；周边光线会在视网膜后方会聚（远视性离焦）。",
+      myoSecCapControl: "中心光线仍在视网膜上清晰聚焦；微透镜区使周边光线在视网膜前方会聚（近视性离焦）。",
+      myoSecAria: "眼睛与镜片的视网膜聚焦剖面。中心聚焦在视网膜上，周边聚焦在{where}。",
+      myoLabelLens: "镜片",
+      myoLabelRetina: "视网膜",
+      myoLabelBehind: "视网膜后",
+      myoLabelFront: "视网膜前",
+      myoLabelMicro: "微透镜",
+      myoWhereBehind: "视网膜后方",
+      myoWhereFront: "视网膜前方",
+      myoStatCenterK: "中心焦点",
+      myoStatCenterV: "位于视网膜 · 清晰",
+      myoStatPeriK: "周边焦点",
+      myoStatPeriVSingle: "视网膜后 +0.75\u00A0D",
+      myoStatPeriVControl: "视网膜前 −{d}\u00A0D",
+      myoStatDesignK: "设计",
+      myoStatDesignVSingle: "单焦点",
+      myoStatDesignVControl: "周边微透镜",
+      myoFoldSingle: "普通单焦点",
+      myoFoldControl: "周边 −{d}\u00A0D",
+      myoVisionTitle: "2 · 佩戴视野",
+      myoViewAlt: "日常场景 — 窗外的城市远景、中距离的显示器、手边的手机",
+      myoViewSingleSub: "中心清晰 · 周边模糊",
+      myoViewControlSub: "中心清晰 · 外侧环形区",
+      myoViewNote: "两种设计的中心光学区度数相同，因此中心一样清晰。开启微透镜环后，可以看到只有中心以外的环形区域略微变柔和。",
+      myoAddLabel: "周边附加",
+      myoAddAria: "周边附加度数",
+      myoRing: "微透镜环",
+      myoRingAria: "显示微透镜环",
+      myoProgTitle: "3 · 进展对比（示例）",
+      myoAgeLabel: "开始年龄",
+      myoAgeAria: "近视开始年龄",
+      myoAgeShort: "{n}岁",
+      myoLegendSingle: "普通单焦点",
+      myoLegendControl: "离焦控制设计",
+      myoChartCap: "{a}岁开始 · 6年后示例 — 普通单焦点 {s}D · 离焦控制 {c}D",
+      myoChartAria: "普通单焦点与离焦控制设计6年累计进展示例图",
+      myoProgNote: "示例模型 — 按开始年龄把每年进展设为 −0.75D 至 −0.45D，并假设离焦控制设计使其减半。实际进展个体差异很大。",
+      myoFaqTitle: "离焦控制原理 FAQ",
+      myoFaqPanelTitle: "离焦控制原理常见问题",
+      myoFaqQ1: "离焦控制镜片如何改变周边焦点？",
+      myoFaqA1: "镜片中心采用与普通单焦点相同的度数，因此聚焦在视网膜上。中心以外布置小透镜（微透镜）或非球面光学区来增加屈光力，使周边光线在视网膜前方会聚，而不是在后方。",
+      myoFaqQ2: "为什么中心视力保持不变？",
+      myoFaqA2: "中心光学区度数不变，所以中心视力与普通单焦点相同。这是眼睛正视前方时使用的区域，改变的是从中心以外通过的光线聚焦位置。",
+      myoFaqQ3: "微透镜区是什么结构？",
+      myoFaqA3: "在中心光学区之外，直径约1毫米的小透镜呈环状排列，或采用连续的非球面区域。每个小透镜增加屈光力，把周边光线送到视网膜前方；透镜之间的缝隙仍按原度数通过。"
+    });
+
     /* ───────── 📖 착용 가이드 · 렌즈 관리 + 🛡️ 코팅 FAQ 제목 (KO/EN/中文) ─────────
        목록 본문은 CARE_GUIDE, 코팅 FAQ 본문은 coatFaqQ1~4 · coatFaqA1~4. */
     Object.assign(I18N.ko, {
@@ -6716,36 +7122,96 @@
       }
       return '<g fill="none" stroke-linecap="round" transform="rotate(-16 ' + cx + ' ' + cy + ')">' + s + '</g>';
     }
-    /* 💧 물방울 레이어 — 접촉각이 클수록 작고 둥글게 맺히고, 낮으면 넓게 퍼져 흘러내린다. (0 일반 / 1 초발수 / 2 고강도) */
+    /* 두 점 사이를 부드럽게 잇는 닫힌 유기적 윤곽 — 실제 물방울은 원판이 아니라 가장자리가 불규칙하다.
+       점 14개를 Catmull-Rom 으로 이어 닫고, 축마다 반경을 흔들어 접촉각이 다른 모양을 만든다. */
+    function coatBlobPath(cx, cy, rx, ry, rng, jag, rot) {
+      const n = 14, pts = [];
+      const cr = Math.cos(rot || 0), sr = Math.sin(rot || 0);
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2;
+        const kx = 1 + (rng() - 0.5) * 2 * jag;
+        const ky = 1 + (rng() - 0.5) * 2 * jag * 0.78;
+        const px = Math.cos(a) * rx * kx, py = Math.sin(a) * ry * ky;
+        pts.push([cx + px * cr - py * sr, cy + px * sr + py * cr]);
+      }
+      let d = "M" + pts[0][0].toFixed(2) + " " + pts[0][1].toFixed(2);
+      for (let i = 0; i < n; i++) {
+        const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+        const c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
+        const c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+        d += "C" + c1x.toFixed(2) + " " + c1y.toFixed(2) + " " + c2x.toFixed(2) + " " + c2y.toFixed(2)
+          + " " + p2[0].toFixed(2) + " " + p2[1].toFixed(2);
+      }
+      return d + "Z";
+    }
+    /* 💧 물방울 레이어 — 접촉각이 클수록 작고 둥글게 맺히고, 낮으면 넓게 퍼진다.
+       0 일반: 불규칙한 윤곽으로 납작하게 퍼진 물방울 + 흘러내린 자국
+       1 초발수: 작고 둥근 비드  ·  2 고강도: 그 중간 (0 일반 / 1 초발수 / 2 고강도) */
     function coatWaterMarks(tier) {
       const cfg = [
-        { n: 15, rx: [7.5, 14], ry: [2.4, 4.2], op: [0.26, 0.44], run: 4, seed: 5209 },
-        { n: 27, rx: [2.4, 4.8], ry: [2.8, 5.2], op: [0.30, 0.54], run: 0, seed: 5807 },
-        { n: 20, rx: [3.4, 6.6], ry: [2.8, 5.0], op: [0.28, 0.48], run: 1, seed: 6311 }
+        { n: 12, rx: [8.5, 15], ry: [3.0, 5.4], jag: 0.33, rot: 0.5, op: [0.20, 0.32], run: 3, sat: 9, seed: 5209 },
+        { n: 26, rx: [2.4, 4.5], ry: [2.5, 4.7], jag: 0.10, rot: 0.1, op: [0.24, 0.42], run: 0, sat: 4, seed: 5807 },
+        { n: 18, rx: [3.2, 6.0], ry: [2.8, 4.8], jag: 0.17, rot: 0.3, op: [0.22, 0.38], run: 1, sat: 6, seed: 6311 }
       ][tier];
       const rng = coatRng(cfg.seed);
       const r = (a, b) => a + rng() * (b - a);
+      const gid = "ccpWg" + tier;
+      let out = '<defs><radialGradient id="' + gid + '" cx="34%" cy="22%" r="88%">'
+        + '<stop offset="0" stop-color="#ffffff" stop-opacity="0.55" />'
+        + '<stop offset="0.4" stop-color="#dcefff" stop-opacity="0.30" />'
+        + '<stop offset="0.8" stop-color="#8ec5e9" stop-opacity="0.22" />'
+        + '<stop offset="1" stop-color="#1f5578" stop-opacity="0.34" />'
+        + '</radialGradient></defs>';
       let beads = "";
       for (let i = 0; i < cfg.n; i++) {
         const cx = r(9, 91), cy = r(9, 91);
         const rx = r(cfg.rx[0], cfg.rx[1]);
         const ry = r(cfg.ry[0], cfg.ry[1]);
         const op = r(cfg.op[0], cfg.op[1]);
-        beads += '<ellipse cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" rx="' + rx.toFixed(1) + '" ry="' + ry.toFixed(1)
-          + '" fill="#cfe6fb" fill-opacity="' + (op * 0.5).toFixed(3) + '" stroke="#ffffff" stroke-opacity="' + op.toFixed(3) + '" stroke-width="0.45" />';
-        beads += '<ellipse cx="' + (cx - rx * 0.24).toFixed(1) + '" cy="' + (cy - ry * 0.32).toFixed(1) + '" rx="' + Math.max(0.3, rx * 0.3).toFixed(1)
-          + '" ry="' + Math.max(0.25, ry * 0.26).toFixed(1) + '" fill="#ffffff" fill-opacity="' + Math.min(0.95, 0.34 + op).toFixed(3) + '" />';
+        const rot = (rng() - 0.5) * 2 * cfg.rot;
+        const d = coatBlobPath(cx, cy, rx, ry, rng, cfg.jag, rot);
+        /* 퍼진 물이 남긴 얇은 젖은 테두리 */
+        beads += '<path d="' + d + '" fill="none" stroke="#d9efff" stroke-opacity="' + (op * 0.42).toFixed(3)
+          + '" stroke-width="0.55" transform="translate(' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ') scale(1.09) translate('
+          + (-cx).toFixed(1) + ' ' + (-cy).toFixed(1) + ')" />';
+        /* 몸통 — 위쪽 밝고 아래쪽 진한 물의 굴절 */
+        beads += '<path d="' + d + '" fill="url(#' + gid + ')" />';
+        beads += '<path d="' + d + '" fill="none" stroke="#ffffff" stroke-opacity="' + (op * 0.95).toFixed(3) + '" stroke-width="0.42" />';
+        /* 접촉부 그림자 */
+        beads += '<path d="M' + (cx - rx * 0.6).toFixed(1) + ' ' + (cy + ry * 0.1).toFixed(1)
+          + ' Q' + cx.toFixed(1) + ' ' + (cy + ry * 0.98).toFixed(1) + ' ' + (cx + rx * 0.6).toFixed(1) + ' ' + (cy + ry * 0.1).toFixed(1)
+          + '" fill="none" stroke="#0c2c42" stroke-opacity="' + (op * 0.55).toFixed(3) + '" stroke-width="0.5" />';
+        /* 광택 — 주 광점 + 작은 보조 광점 */
+        beads += '<ellipse cx="' + (cx - rx * 0.28).toFixed(1) + '" cy="' + (cy - ry * 0.42).toFixed(1) + '" rx="' + Math.max(0.35, rx * 0.22).toFixed(1)
+          + '" ry="' + Math.max(0.28, ry * 0.26).toFixed(1) + '" fill="#ffffff" fill-opacity="' + Math.min(0.92, 0.42 + op * 0.9).toFixed(3) + '" />';
+        beads += '<ellipse cx="' + (cx + rx * 0.34).toFixed(1) + '" cy="' + (cy - ry * 0.12).toFixed(1) + '" rx="' + Math.max(0.22, rx * 0.09).toFixed(1)
+          + '" ry="' + Math.max(0.2, ry * 0.13).toFixed(1) + '" fill="#ffffff" fill-opacity="' + (0.22 + op * 0.4).toFixed(3) + '" />';
+        /* 퍼진 물방울에만 — 표면을 가로지르는 얇은 광택 줄 */
+        if (tier === 0) {
+          beads += '<path d="M' + (cx - rx * 0.52).toFixed(1) + ' ' + (cy - ry * 0.06).toFixed(1)
+            + ' Q' + cx.toFixed(1) + ' ' + (cy - ry * 0.5).toFixed(1) + ' ' + (cx + rx * 0.5).toFixed(1) + ' ' + (cy - ry * 0.02).toFixed(1)
+            + '" fill="none" stroke="#ffffff" stroke-opacity="' + (0.16 + op * 0.3).toFixed(3) + '" stroke-width="0.42" />';
+        }
       }
+      /* 작은 위성 물방울 */
+      let sat = "";
+      for (let i = 0; i < cfg.sat; i++) {
+        sat += '<circle cx="' + r(8, 92).toFixed(1) + '" cy="' + r(8, 92).toFixed(1) + '" r="' + r(0.5, 1.5).toFixed(2)
+          + '" fill="#e8f6ff" fill-opacity="' + r(0.2, 0.45).toFixed(2) + '" />';
+      }
+      /* 흘러내린 자국 — 낮은 접촉각에서만 */
       let runs = "";
       for (let i = 0; i < cfg.run; i++) {
-        const x = r(16, 84), y = r(16, 44), len = r(26, 46), w = r(1.0, 2.2);
+        const x = r(16, 84), y = r(12, 40), len = r(26, 46), w = r(1.0, 2.0);
+        const sway = r(-3, 3);
         runs += '<g class="ccp-run" style="animation-delay:' + (i * 0.9).toFixed(1) + 's">'
-          + '<path d="M' + x.toFixed(1) + ' ' + (y + w).toFixed(1) + ' L' + x.toFixed(1) + ' ' + (y + len).toFixed(1)
-          + '" stroke="#eaf6ff" stroke-opacity="0.30" stroke-width="' + w.toFixed(2) + '" stroke-linecap="round" />'
-          + '<ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="' + (w * 1.05).toFixed(1) + '" ry="' + (w * 1.35).toFixed(1) + '" fill="#eaf6ff" fill-opacity="0.46" />'
+          + '<path d="M' + x.toFixed(1) + ' ' + (y + w).toFixed(1) + ' Q' + (x + sway).toFixed(1) + ' ' + (y + len * 0.55).toFixed(1)
+          + ' ' + (x + sway * 0.4).toFixed(1) + ' ' + (y + len).toFixed(1)
+          + '" stroke="#eaf6ff" stroke-opacity="0.28" stroke-width="' + w.toFixed(2) + '" stroke-linecap="round" fill="none" />'
+          + '<ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="' + (w * 1.05).toFixed(1) + '" ry="' + (w * 1.35).toFixed(1) + '" fill="#eaf6ff" fill-opacity="0.42" />'
           + '</g>';
       }
-      return '<g>' + runs + beads + '</g>';
+      return '<g>' + out + runs + beads + sat + '</g>';
     }
     function paintCoatMarks() {
       document.querySelectorAll(".ccp-item").forEach(item => {
@@ -7740,6 +8206,252 @@
       crvRender();
     }
     thkRender();
+
+    /* ───────── 👶 어린이 근시 관리 — 근시억제 설계 (D 묶음) ─────────
+       일반 단초점 vs 주변부 미세렌즈(근시억제) 설계를
+       ① 망막 초점 단면 SVG ② 착용 시야 ③ 6년 진행 예시 그래프로 비교한다.
+       아이 상태별 상담·추천 문구는 넣지 않고 광학 원리만 보여 준다. */
+    const myoPickEl = document.getElementById("myoPick");
+    const myoSecSvgEl = document.getElementById("myoSecSvg");
+    const myoSecCapEl = document.getElementById("myoSecCap");
+    const myoStatsEl = document.getElementById("myoStats");
+    const myoFoldMetaEl = document.getElementById("myoFoldMeta");
+    const myoAddEl = document.getElementById("myoAdd");
+    const myoAddValEl = document.getElementById("myoAddVal");
+    const myoRingBtnEl = document.getElementById("myoRingBtn");
+    const myoAgeEl = document.getElementById("myoAge");
+    const myoAgeValEl = document.getElementById("myoAgeVal");
+    const myoChartEl = document.getElementById("myoChart");
+    const myoChartCapEl = document.getElementById("myoChartCap");
+    const myoLegendEl = document.getElementById("myoLegend");
+    const myoFaqListEl = document.getElementById("myoFaqList");
+    let myoMode = "single";   /* single | control */
+    let myoAdd = 2;           /* 주변부 부가 도수(D) 1.00~4.00 */
+    let myoAge = 8;           /* 근시 시작 나이 */
+    let myoRingOn = true;     /* 미세렌즈 링 표시 */
+    /* 눈걸이 단면 기준점 — 각막 왼쪽, 망막 오른쪽 끝 = 중심와 */
+    /* 눈걸이 단면 기준점 — 렌즈 x=110, 눈 중심(240,88) · 망막 반지름 42 의 오른쪽 끝이 중심와 */
+    const MYO_EYE = { cx: 240, cy: 88, rg: 46, rr: 42, lens: 110, mac: 282, behind: 348 };
+
+    function myoNeg(v) { return "−" + Math.abs(v).toFixed(2); }
+    /* 렌즈 초점 → 망막 구와 만나는 지점(밖으로 나가는 교점) */
+    function myoExit(x1, y1, x2, y2, cx, cy, r) {
+      const dx = x2 - x1, dy = y2 - y1;
+      const fx = x1 - cx, fy = y1 - cy;
+      const a = dx * dx + dy * dy, b = 2 * (fx * dx + fy * dy), c = fx * fx + fy * fy - r * r;
+      const disc = b * b - 4 * a * c;
+      if (disc < 0 || a === 0) return [x2, y2];
+      const tt = Math.max(0, Math.min(1, (-b + Math.sqrt(disc)) / (2 * a)));
+      return [x1 + dx * tt, y1 + dy * tt];
+    }
+
+    function myoSecMarkup(mode, add) {
+      const E = MYO_EYE;
+      const control = mode === "control";
+      const frontX = E.mac - (18 + add * 11);
+      const periColor = control ? "#10b981" : "#f59e0b";
+      const out = [];
+      /* 눈 · 각막 · 망막 */
+      out.push('<circle class="myo-globe" cx="' + E.cx + '" cy="' + E.cy + '" r="' + E.rg + '" />');
+      out.push('<path class="myo-globe" fill="none" d="M202 54.5 Q182 88 202 121.5" />');
+      const a0 = -62 * Math.PI / 180, a1 = 62 * Math.PI / 180;
+      out.push('<path class="myo-retina" d="M' + (E.cx + E.rr * Math.cos(a0)).toFixed(1) + ' ' + (E.cy + E.rr * Math.sin(a0)).toFixed(1)
+        + ' A' + E.rr + ' ' + E.rr + ' 0 0 1 ' + (E.cx + E.rr * Math.cos(a1)).toFixed(1) + ' ' + (E.cy + E.rr * Math.sin(a1)).toFixed(1) + '" />');
+      /* 렌즈 단면 */
+      out.push('<path class="myo-lensshape" d="M110 36 C102 54 102 122 110 140 C118 122 118 54 110 36 Z" />');
+      if (control) {
+        [46, 58, 70, 106, 118, 130].forEach(y => {
+          out.push('<circle class="myo-lenslet" cx="116" cy="' + y + '" r="4" />');
+        });
+      }
+      /* 중심 광선 — 두 설계 모두 망막(중심와)에 그대로 모인다 */
+      [66, 82].forEach(y => {
+        out.push('<path class="myo-ray-c" fill="none" d="M10 ' + y + ' L110 ' + y + ' L' + E.mac + ' 88" />');
+      });
+      out.push('<circle cx="' + E.mac + '" cy="88" r="3.4" fill="none" stroke="var(--accent)" stroke-opacity="0.4" />');
+      out.push('<circle cx="' + E.mac + '" cy="88" r="1.5" fill="var(--accent)" />');
+      /* 주변부 광선 — 일반은 망막 뒤, 근시억제는 미세렌즈가 더 꺾어 망막 앞 */
+      const focusX = control ? frontX : E.behind;
+      [44, 132].forEach(pair => {
+        const y0 = pair;
+        const ex = myoExit(E.lens, y0, focusX, 88, E.cx, E.cy, E.rr);
+        const head = 'M10 ' + y0 + ' L' + E.lens + ' ' + y0;
+        if (control) {
+          out.push('<path class="myo-ray-p myo-ray-p--front" d="' + head + ' L' + focusX + ' 88" />');
+          out.push('<path class="myo-ray-dash" stroke="' + periColor + '" d="M' + focusX + ' 88 L' + ex[0].toFixed(1) + ' ' + ex[1].toFixed(1) + '" />');
+        } else {
+          out.push('<path class="myo-ray-p myo-ray-p--behind" d="' + head + ' L' + ex[0].toFixed(1) + ' ' + ex[1].toFixed(1) + '" />');
+          out.push('<path class="myo-ray-dash" stroke="' + periColor + '" d="M' + ex[0].toFixed(1) + ' ' + ex[1].toFixed(1) + ' L' + focusX + ' 88" />');
+        }
+      });
+      /* 주변부 초점 표시 */
+      out.push('<circle cx="' + focusX.toFixed(1) + '" cy="88" r="3.4" fill="#ffffff" fill-opacity="0.85" />');
+      out.push('<circle class="' + (control ? 'myo-dot' : 'myo-dot--behind') + '" cx="' + focusX.toFixed(1) + '" cy="88" r="2.4" />');
+      /* 라벨 */
+      out.push('<text class="myo-label myo-label--lens" x="110" y="30" text-anchor="middle">' + escapeHtml(t("myoLabelLens")) + '</text>');
+      out.push('<path class="myo-leader" d="M268 146 L263 133" />');
+      out.push('<text class="myo-label" x="272" y="154" text-anchor="start">' + escapeHtml(t("myoLabelRetina")) + '</text>');
+      if (control) {
+        out.push('<path class="myo-leader" d="M' + focusX.toFixed(1) + ' 93 L' + (focusX - 5).toFixed(1) + ' 107" />');
+        out.push('<text class="myo-label myo-label--front" x="' + (focusX - 7).toFixed(1) + '" y="117" text-anchor="end">' + escapeHtml(t("myoLabelFront")) + '</text>');
+        out.push('<path class="myo-leader" d="M116 142 L118 150" />');
+        out.push('<text class="myo-label myo-label--lens" x="118" y="160" text-anchor="middle">' + escapeHtml(t("myoLabelMicro")) + '</text>');
+      } else {
+        out.push('<path class="myo-leader" d="M350 93 L358 98" />');
+        out.push('<text class="myo-label myo-label--behind" x="374" y="106" text-anchor="end">' + escapeHtml(t("myoLabelBehind")) + '</text>');
+      }
+      return out.join("");
+    }
+
+    function myoStatsMarkup(mode) {
+      const control = mode === "control";
+      return '<span class="myo-stat myo-stat--good"><b>' + escapeHtml(t("myoStatCenterK")) + '</b><i>' + escapeHtml(t("myoStatCenterV")) + '</i></span>'
+        + '<span class="myo-stat ' + (control ? "myo-stat--front" : "myo-stat--warn") + '"><b>' + escapeHtml(t("myoStatPeriK")) + '</b><i>'
+        + escapeHtml(control ? t("myoStatPeriVControl", { d: Math.abs(myoAdd).toFixed(2) }) : t("myoStatPeriVSingle")) + '</i></span>'
+        + '<span class="myo-stat"><b>' + escapeHtml(t("myoStatDesignK")) + '</b><i>'
+        + escapeHtml(control ? t("myoStatDesignVControl") : t("myoStatDesignVSingle")) + '</i></span>';
+    }
+
+    /* 미세렌즈 링 — 중심 광학존(r26) 바깥에 작은 렌즈를 고리로 늘어놓은 모습 */
+    function myoRingsMarkup() {
+      let s = '<circle cx="50" cy="50" r="26" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="0.55" stroke-dasharray="2 2.4" />';
+      const bands = [32, 37.5, 43, 48];
+      bands.forEach((rr, i) => {
+        const n = 22 + i * 8;
+        const size = 2.0 - i * 0.16;
+        for (let k = 0; k < n; k++) {
+          const a = (k / n) * Math.PI * 2 + i * 0.24;
+          s += '<circle cx="' + (50 + Math.cos(a) * rr).toFixed(2) + '" cy="' + (50 + Math.sin(a) * rr).toFixed(2)
+            + '" r="' + size.toFixed(2) + '" fill="#ffffff" fill-opacity="0.2" stroke="#ffffff" stroke-opacity="0.4" stroke-width="0.22" />';
+        }
+      });
+      return s;
+    }
+
+    /* 6년 누적 진행 예시 — 시작 나이가 어릴수록 연간 진행량을 크게 잡고,
+       근시억제 설계는 그 절반으로 가정한다(예시 모델). */
+    function myoProg(age) {
+      const s = [], c = [];
+      let accS = 0, accC = 0;
+      for (let y = 1; y <= 6; y++) {
+        const a = age + y - 1;
+        const rate = Math.max(0.15, 0.75 - 0.06 * (a - 6));
+        accS += rate;
+        accC += rate * 0.5;
+        s.push(accS);
+        c.push(accC);
+      }
+      return { s: s, c: c };
+    }
+
+    function myoChartMarkup(age) {
+      const d = myoProg(age);
+      const x0 = 30, x1 = 330, y0 = 12, y1 = 108, maxY = 4;
+      const X = i => x0 + (i / 6) * (x1 - x0);
+      const Y = v => y0 + (v / maxY) * (y1 - y0);
+      let g = "";
+      for (let v = 0; v <= 4; v++) {
+        g += '<line class="myo-cgrid" x1="' + x0 + '" y1="' + Y(v).toFixed(1) + '" x2="' + x1 + '" y2="' + Y(v).toFixed(1) + '" />';
+        g += '<text class="myo-caxis" x="' + (x0 - 5) + '" y="' + (Y(v) + 3).toFixed(1) + '" text-anchor="end">' + (v === 0 ? "0" : "−" + v) + '</text>';
+      }
+      [0, 2, 4, 6].forEach(i => {
+        g += '<text class="myo-caxis" x="' + X(i).toFixed(1) + '" y="' + (y1 + 14) + '" text-anchor="middle">'
+          + escapeHtml(t("myoAgeShort", { n: age + i })) + '</text>';
+      });
+      /* 두 선 사이 옅은 영역 — 근시억제 설계로 줄어든 진행량 */
+      const area = [[X(0), Y(0)]].concat(d.c.map((v, i) => [X(i + 1), Y(v)]))
+        .concat(d.s.map((v, i) => [X(6 - i), Y(d.s[5 - i])]));
+      g += '<polygon class="myo-caregion" points="' + area.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(" ") + '" />';
+      const lineOf = (arr, cls, color) => {
+        const pts = [[X(0), Y(0)]].concat(arr.map((v, i) => [X(i + 1), Y(v)]));
+        return '<polyline class="myo-cline ' + cls + '" points="' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(" ") + '" />'
+          + '<circle cx="' + X(6).toFixed(1) + '" cy="' + Y(arr[5]).toFixed(1) + '" r="2.6" fill="' + color + '" />';
+      };
+      g += lineOf(d.s, "myo-cline--s", "#f59e0b");
+      g += lineOf(d.c, "myo-cline--c", "#10b981");
+      return g;
+    }
+
+    function myoApply() {
+      if (!myoSecSvgEl) return;
+      const control = myoMode === "control";
+      myoSecSvgEl.innerHTML = myoSecMarkup(myoMode, myoAdd);
+      myoSecSvgEl.setAttribute("aria-label", t("myoSecAria", { where: t(control ? "myoWhereFront" : "myoWhereBehind") }));
+      if (myoSecCapEl) myoSecCapEl.textContent = t(control ? "myoSecCapControl" : "myoSecCapSingle");
+      if (myoStatsEl) myoStatsEl.innerHTML = myoStatsMarkup(myoMode);
+      if (myoFoldMetaEl) myoFoldMetaEl.textContent = control
+        ? t("myoFoldControl", { d: Math.abs(myoAdd).toFixed(2) })
+        : t("myoFoldSingle");
+      if (myoPickEl) {
+        myoPickEl.querySelectorAll(".myo-pick-btn").forEach(btn => {
+          const on = btn.dataset.mode === myoMode;
+          btn.classList.toggle("on", on);
+          btn.setAttribute("aria-checked", on ? "true" : "false");
+        });
+      }
+      document.querySelectorAll(".myo-pane").forEach(pane => {
+        pane.classList.toggle("on", pane.dataset.pane === myoMode);
+      });
+      document.querySelectorAll(".myo-lens").forEach(lens => {
+        lens.style.setProperty("--myo-blur", "3.2px");
+        lens.style.setProperty("--myo-blur2", (1.1 + (myoAdd - 1) * 0.3).toFixed(2) + "px");
+        lens.style.setProperty("--myo-ring", myoRingOn ? (0.3 + (myoAdd - 1) * 0.06).toFixed(2) : "0");
+      });
+      if (myoAddValEl) myoAddValEl.textContent = myoNeg(myoAdd) + "D";
+      if (myoRingBtnEl) {
+        myoRingBtnEl.classList.toggle("on", myoRingOn);
+        myoRingBtnEl.setAttribute("aria-pressed", myoRingOn ? "true" : "false");
+      }
+      if (myoAgeValEl) myoAgeValEl.textContent = t("myoAgeShort", { n: myoAge });
+      if (myoChartEl) {
+        myoChartEl.innerHTML = myoChartMarkup(myoAge);
+        myoChartEl.setAttribute("aria-label", t("myoChartAria"));
+      }
+      if (myoChartCapEl) {
+        const d = myoProg(myoAge);
+        myoChartCapEl.textContent = t("myoChartCap", { a: myoAge, s: myoNeg(d.s[5]), c: myoNeg(d.c[5]) });
+      }
+      if (myoLegendEl) {
+        myoLegendEl.innerHTML = '<span><i class="s"></i>' + escapeHtml(t("myoLegendSingle")) + '</span>'
+          + '<span><i class="c"></i>' + escapeHtml(t("myoLegendControl")) + '</span>';
+      }
+    }
+    function myoApplyLang() { myoApply(); }
+
+    document.querySelectorAll(".myo-rings").forEach(svg => { svg.innerHTML = myoRingsMarkup(); });
+    if (myoPickEl) {
+      myoPickEl.addEventListener("click", e => {
+        const btn = e.target.closest(".myo-pick-btn");
+        if (!btn) return;
+        myoMode = btn.dataset.mode === "control" ? "control" : "single";
+        myoApply();
+      });
+    }
+    document.querySelectorAll(".myo-pane").forEach(pane => {
+      pane.addEventListener("click", () => {
+        myoMode = pane.dataset.pane === "control" ? "control" : "single";
+        myoApply();
+      });
+    });
+    if (myoAddEl) {
+      myoAddEl.addEventListener("input", () => {
+        myoAdd = Math.max(1, Math.min(4, Number(myoAddEl.value) || 2));
+        myoApply();
+      });
+    }
+    if (myoAgeEl) {
+      myoAgeEl.addEventListener("input", () => {
+        myoAge = Math.max(6, Math.min(12, Math.round(Number(myoAgeEl.value) || 8)));
+        myoApply();
+      });
+    }
+    if (myoRingBtnEl) {
+      myoRingBtnEl.addEventListener("click", () => {
+        myoRingOn = !myoRingOn;
+        myoApply();
+      });
+    }
+    myoApply();
 
     // Init
     fromInput.value = fromAmountStr;
