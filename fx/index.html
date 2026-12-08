@@ -10412,7 +10412,8 @@
     }
 
     function dsnRender() {
-      if (!document.getElementById("panelDesign")) return;
+      /* #design 직접 링크는 이 블록이 실행되기 전에 switchTab 이 먼저 부를 수 있다 */
+      if (!LENS_DESIGN_MATERIALS || !document.getElementById("panelDesign")) return;
       if (!dsnState) dsnState = dsnLoad();
       dsnBuildPills();
       dsnBuildSliders(false);
@@ -10422,7 +10423,7 @@
       dsnKick(!!dsnCur);
     }
     function dsnApplyLang() {
-      if (!document.getElementById("panelDesign")) return;
+      if (!LENS_DESIGN_MATERIALS || !document.getElementById("panelDesign")) return;
       if (!dsnState) dsnState = dsnLoad();
       dsnBuildPills();
       dsnBuildSliders(true);
