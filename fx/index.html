@@ -2521,6 +2521,149 @@
       .tzoom-tintpick { display: flex; }
       .tzoom-shots { gap: 8px; }
     }
+
+    /* ───────── 🔬 렌즈 설계 (Lens Design) — 독립 탭 ─────────
+       어두운 광학 무대 위에 반투명 렌즈 단면을 그린다. 무대는 두 테마 모두 어둡게 두고,
+       수치 카드·슬라이더만 테마 색을 따른다. */
+    .dsn-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    @media (min-width: 900px) {
+      .dsn-layout { grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); gap: 18px; align-items: start; }
+    }
+    .dsn-visual { min-width: 0; }
+    .dsn-side { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+    .dsn-index-badge {
+      flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: var(--accent-text);
+      background: var(--accent-soft); border-radius: 999px; padding: 4px 10px; white-space: nowrap;
+    }
+
+    .dsn-stage {
+      position: relative; overflow: hidden; isolation: isolate;
+      border-radius: 20px; padding: 10px 10px 0;
+      background:
+        radial-gradient(120% 70% at 50% 6%, rgba(92, 142, 208, 0.40) 0%, rgba(28, 46, 70, 0.26) 46%, rgba(9, 15, 24, 0) 72%),
+        radial-gradient(82% 56% at 50% 98%, rgba(34, 54, 78, 0.52) 0%, rgba(10, 16, 26, 0) 70%),
+        linear-gradient(180deg, #1b2c42 0%, #16263a 32%, #101a29 70%, #0b1220 100%);
+      box-shadow: 0 16px 34px rgba(8, 15, 26, 0.34), inset 0 0 0 1px rgba(160, 200, 255, 0.14);
+    }
+    /* 무대 뒤 흐릿한 빛 번짐 — 사진 대신 부드러운 광학 배경 */
+    .dsn-stage::before {
+      content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(38% 30% at 30% 26%, rgba(120, 172, 240, 0.30), rgba(120, 172, 240, 0) 70%),
+        radial-gradient(34% 26% at 72% 60%, rgba(86, 132, 196, 0.22), rgba(86, 132, 196, 0) 72%),
+        radial-gradient(46% 22% at 50% 88%, rgba(56, 96, 150, 0.26), rgba(56, 96, 150, 0) 74%);
+      filter: blur(2px);
+    }
+    .dsn-indexbar {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px;
+      background: rgba(8, 14, 24, 0.72);
+      border: 1px solid rgba(160, 200, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 16px rgba(4, 9, 16, 0.35);
+    }
+    .dsn-pill {
+      flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      border: 0; background: transparent; color: rgba(226, 238, 252, 0.82);
+      font-family: inherit; font-size: clamp(11.5px, 3.2vw, 13px); font-weight: 800;
+      font-variant-numeric: tabular-nums; letter-spacing: -0.01em;
+      padding: 8px 2px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+      touch-action: manipulation; transition: background 0.16s ease, color 0.16s ease;
+    }
+    .dsn-pill i {
+      width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto;
+      border: 2px solid rgba(200, 220, 245, 0.55); background: transparent;
+      transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+    .dsn-pill.on { background: #e9f1fb; color: #0c1725; box-shadow: 0 2px 8px rgba(3, 8, 15, 0.35); }
+    .dsn-pill.on i { border-color: #2f7be0; background: #2f7be0; box-shadow: 0 0 0 2px rgba(47, 123, 224, 0.18); }
+    .dsn-pill:focus-visible { outline: 2px solid #7cb3ff; outline-offset: 2px; }
+
+    .dsn-canvas { position: relative; z-index: 1; margin-top: 2px; }
+    .dsn-svg {
+      display: block; width: 100%; height: clamp(238px, 60vw, 336px);
+      font-family: inherit; overflow: visible;
+    }
+    .dsn-float {
+      position: relative; z-index: 3;
+      margin: 0 4px 10px auto; width: max-content; max-width: calc(100% - 8px);
+      padding: 7px 12px 8px; border-radius: 12px;
+      background: rgba(10, 17, 28, 0.84);
+      border: 1px solid rgba(160, 200, 255, 0.2);
+      box-shadow: 0 8px 20px rgba(3, 8, 16, 0.4);
+      color: #f1f7ff; text-align: right;
+    }
+    .dsn-float b { display: block; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .dsn-float small {
+      display: block; margin-top: 2px; font-size: 10.5px; font-weight: 600;
+      color: rgba(207, 225, 248, 0.78); font-variant-numeric: tabular-nums;
+    }
+
+    .dsn-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+    .dsn-metric {
+      min-width: 0; padding: 8px 8px 9px; border-radius: 12px;
+      background: var(--card-sub); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .dsn-metric-k {
+      font-size: 10px; font-weight: 800; color: var(--text-sub); letter-spacing: -0.01em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .dsn-metric-v {
+      font-size: clamp(12.5px, 3.4vw, 15.5px); font-weight: 800; letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .dsn-metric-v small { font-size: 9.5px; font-weight: 700; color: var(--text-sub); margin-left: 1px; }
+    .dsn-metric-sub { font-size: 9px; font-weight: 700; color: var(--text-sub); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dsn-metric-sub:empty { display: none; }
+
+    .dsn-sliders { display: flex; flex-direction: column; gap: 6px; }
+    .dsn-row {
+      display: grid; grid-template-columns: 56px minmax(0, 1fr) 58px; align-items: center; gap: 8px;
+      padding: 3px 10px; min-height: 38px; border-radius: 999px;
+      background: var(--card-sub); border: 1px solid var(--border);
+    }
+    .dsn-row-k { font-size: 11px; font-weight: 800; color: var(--text-sub); letter-spacing: -0.01em; white-space: nowrap; }
+    .dsn-row-v {
+      font-size: 12.5px; font-weight: 800; text-align: right;
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .dsn-range { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; margin: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
+    .dsn-range::-webkit-slider-runnable-track {
+      height: 8px; border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent) var(--p, 50%), var(--chip-bg) var(--p, 50%), var(--chip-bg) 100%);
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+    .dsn-range::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 20px; height: 20px; margin-top: -6px;
+      border-radius: 50%; background: #fff; border: 3px solid var(--accent);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.3);
+    }
+    .dsn-range::-moz-range-track { height: 8px; border-radius: 999px; background: var(--chip-bg); box-shadow: inset 0 0 0 1px var(--border); }
+    .dsn-range::-moz-range-progress { height: 8px; border-radius: 999px; background: var(--accent); }
+    .dsn-range::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); }
+    .dsn-range:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 999px; }
+    .dsn-note { font-size: 11px; color: var(--text-sub); line-height: 1.55; margin: 0; }
+    .dsn-note + .dsn-note { margin-top: 3px; }
+
+    @media (max-width: 430px) {
+      .dsn-row { grid-template-columns: 48px minmax(0, 1fr) 54px; gap: 6px; padding: 3px 8px; }
+      .dsn-row-k { font-size: 10.5px; }
+      .dsn-row-v { font-size: 12px; }
+      .dsn-metrics { gap: 6px; }
+      .dsn-metric { padding: 7px 6px 8px; }
+      .dsn-metric-k { font-size: 9.5px; }
+      .dsn-float { padding: 6px 10px 7px; }
+      .dsn-float b { font-size: 11.5px; }
+      .dsn-float small { font-size: 10px; }
+    }
+    /* 다섯 칸 탭 — 390px 에서도 한 줄에 들어가도록 폭·글자를 나눈다 */
+    .tab[data-tab="design"] { flex: 1.04; }
+    @media (max-width: 430px) {
+      .tabbar { gap: 2px; padding: 3px; }
+      .tab { font-size: clamp(9.5px, 2.55vw, 11.5px); padding: 8px 1px; line-height: 1.16; letter-spacing: -0.03em; }
+      .tab[data-tab="try"] { flex: 0.62; }
+      .tab[data-tab="design"] { flex: 1.06; }
+    }
   </style>
 </head>
 <body>
@@ -2532,6 +2675,7 @@
         <div class="updated-at" id="calcSubtitle" hidden data-i18n="subCalc">사칙연산 · 괄호 · % · 환율 연동</div>
         <div class="updated-at" id="lensSubtitle" hidden data-i18n="subLens">누진다초점 · 옵션 · 안경테 견적</div>
         <div class="updated-at" id="trySubtitle" hidden data-i18n="subTry">가입도 시야 · 변색 농도 · 편광 반사</div>
+        <div class="updated-at" id="dsnSubtitle" hidden data-i18n="subDesign">굴절률 · 도수 · 두께 · 무게 설계</div>
       </div>
       <div class="header-tools">
         <div class="lang-switch" role="group" aria-label="Language">
@@ -2550,6 +2694,7 @@
       <button class="tab" data-tab="calc" type="button" role="tab" aria-selected="false" data-i18n="tabCalc">🧮 일반 계산기</button>
       <button class="tab" data-tab="lens" type="button" role="tab" aria-selected="false" data-i18n="tabLens">👓 렌즈 견적</button>
       <button class="tab" data-tab="try" type="button" role="tab" aria-selected="false" data-i18n="tabTry">🧪 체험</button>
+      <button class="tab" data-tab="design" type="button" role="tab" aria-selected="false" data-i18n="tabDesign">🔬 렌즈 설계</button>
     </div>
 
     <section class="panel" id="panelFx">
@@ -3644,6 +3789,91 @@
       </div>
     </section>
 
+    <!-- 🔬 렌즈 설계 — 굴절률·도수·두께·무게를 한 화면에서 보는 독립 탭 -->
+    <section class="panel" id="panelDesign" hidden>
+      <div class="card dsn-card">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="dsnTitle">🔬 렌즈 설계 시뮬레이터</h2>
+          <span class="dsn-index-badge" id="dsnIndexBadge">1.60 고굴절</span>
+        </div>
+        <p class="lens-hint" data-i18n="dsnSub">굴절률과 도수를 바꾸면 단면 두께가 바로 바뀝니다. 두께·무게는 추정치예요.</p>
+
+        <div class="dsn-layout">
+          <div class="dsn-visual">
+            <div class="dsn-stage" id="dsnStage">
+              <div class="dsn-indexbar" id="dsnIndexBar" role="radiogroup" data-i18n-aria="dsnIndexAria"></div>
+              <div class="dsn-canvas">
+                <svg id="dsnSvg" class="dsn-svg" viewBox="0 0 320 340" preserveAspectRatio="xMidYMid meet" role="img" aria-label="">
+                  <defs>
+                    <linearGradient id="dsnGlass" x1="0" y1="0" x2="1" y2="0.12">
+                      <stop offset="0" stop-color="#d5e8ff" stop-opacity="0.50"/>
+                      <stop offset="0.34" stop-color="#edf7ff" stop-opacity="0.22"/>
+                      <stop offset="0.64" stop-color="#9cc7f8" stop-opacity="0.30"/>
+                      <stop offset="1" stop-color="#6aa6ee" stop-opacity="0.46"/>
+                    </linearGradient>
+                    <linearGradient id="dsnSheenGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+                      <stop offset="0.38" stop-color="#ffffff" stop-opacity="0.30"/>
+                      <stop offset="0.52" stop-color="#ffffff" stop-opacity="0.07"/>
+                      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="dsnCapGrad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="#33415a"/>
+                      <stop offset="0.42" stop-color="#151e2c"/>
+                      <stop offset="0.72" stop-color="#1d2839"/>
+                      <stop offset="1" stop-color="#485772"/>
+                    </linearGradient>
+                    <filter id="dsnSoft" x="-60%" y="-12%" width="220%" height="124%">
+                      <feGaussianBlur stdDeviation="5"/>
+                    </filter>
+                    <clipPath id="dsnClip"><path id="dsnClipPath" d=""/></clipPath>
+                  </defs>
+                  <ellipse id="dsnHalo" cx="160" cy="148" rx="86" ry="126" fill="none"
+                           stroke="#5b9bf0" stroke-opacity="0.24" stroke-width="16" filter="url(#dsnSoft)"/>
+                  <path id="dsnGlow" fill="none" stroke="#8ec5ff" stroke-width="5" opacity="0.42"
+                        stroke-linejoin="round" stroke-linecap="round" filter="url(#dsnSoft)"/>
+                  <path id="dsnBody" fill="url(#dsnGlass)" stroke="none"/>
+                  <g clip-path="url(#dsnClip)" aria-hidden="true">
+                    <path id="dsnSheen" fill="url(#dsnSheenGrad)" d=""/>
+                  </g>
+                  <path id="dsnFrontLine" fill="none" stroke="#f2f9ff" stroke-width="1.15" opacity="0.92"
+                        stroke-linejoin="round" stroke-linecap="round"/>
+                  <path id="dsnBackLine" fill="none" stroke="#9dcafd" stroke-width="1.25" opacity="0.95"
+                        stroke-linejoin="round" stroke-linecap="round"/>
+                  <path id="dsnOutline" fill="none" stroke="#e8f3ff" stroke-width="1.45" opacity="0.9"
+                        stroke-linejoin="round" stroke-linecap="round"/>
+                  <rect id="dsnCapTop" x="132" y="22" width="46" height="12" rx="3.5" fill="url(#dsnCapGrad)"
+                        stroke="rgba(190,215,245,0.35)" stroke-width="0.6"/>
+                  <rect id="dsnCapBot" x="132" y="258" width="46" height="12" rx="3.5" fill="url(#dsnCapGrad)"
+                        stroke="rgba(190,215,245,0.35)" stroke-width="0.6"/>
+                  <g id="dsnDimG">
+                    <line id="dsnDimDrop" x1="160" y1="250" x2="160" y2="292" stroke="#7cb3ff" stroke-opacity="0.55"
+                          stroke-width="1" stroke-dasharray="3 3" stroke-linecap="round"/>
+                    <line id="dsnDimLine" x1="150" y1="292" x2="170" y2="292" stroke="#8ec5ff" stroke-width="1.3" stroke-linecap="round"/>
+                    <line id="dsnDimT1" x1="150" y1="287" x2="150" y2="297" stroke="#8ec5ff" stroke-width="1.3" stroke-linecap="round"/>
+                    <line id="dsnDimT2" x1="170" y1="287" x2="170" y2="297" stroke="#8ec5ff" stroke-width="1.3" stroke-linecap="round"/>
+                    <text id="dsnDimText" x="160" y="312" text-anchor="middle" fill="#d3e7ff"
+                          font-size="11.5" font-weight="800" style="font-variant-numeric:tabular-nums">1.0mm</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="dsn-float" id="dsnFloat">
+                <b id="dsnFloatMain">1.60 고굴절 · 중심 4.0mm</b>
+                <small id="dsnFloatSpec">아베수 41 · 비중 1.30 · 편심 4.0mm</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="dsn-side">
+            <div class="dsn-metrics" id="dsnMetrics"></div>
+            <div class="dsn-sliders" id="dsnSliders"></div>
+            <p class="dsn-note" data-i18n="dsnNote">사지타(sag) 근사 — 수평 경선 도수 Sph+Cyl·sin²Axis, 편심은 (직경+다리 18−PD)/2 로 잡았습니다.</p>
+            <p class="dsn-note" data-i18n="dsnEstNote">≈ 표시는 추정치예요. 실제 두께·무게는 테 모양·가공·렌즈 설계에 따라 달라집니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </div>
 
   <div class="viewer-modal" id="viewerModal" hidden role="dialog" aria-modal="true" aria-label="시야 변화 뷰어 크게 보기" data-i18n-aria="modalAria">
@@ -4550,9 +4780,9 @@
     let currentTab = (() => {
       const h = String(location.hash || "").replace("#", "");
       if (h === "guide") return "lens"; /* 상담 탭은 없어졌다 — 옛 링크는 렌즈 견적으로 */
-      if (h === "calc" || h === "lens" || h === "fx" || h === "try") return h;
+      if (h === "calc" || h === "lens" || h === "fx" || h === "try" || h === "design") return h;
       const saved = localStorage.getItem("fx_tab");
-      return (saved === "calc" || saved === "lens" || saved === "try") ? saved : "fx";
+      return (saved === "calc" || saved === "lens" || saved === "try" || saved === "design") ? saved : "fx";
     })();
     let calcExprRaw = "";
     let calcAns = null;
@@ -4584,16 +4814,18 @@
       fx: { title: "titleFx", doc: "docFx" },
       calc: { title: "titleCalc", doc: "docCalc" },
       lens: { title: "titleLens", doc: "docLens" },
-      try: { title: "titleTry", doc: "docTry" }
+      try: { title: "titleTry", doc: "docTry" },
+      design: { title: "titleDesign", doc: "docDesign" }
     };
 
     function switchTab(tab) {
-      currentTab = (tab === "calc" || tab === "lens" || tab === "try") ? tab : "fx";
+      currentTab = (tab === "calc" || tab === "lens" || tab === "try" || tab === "design") ? tab : "fx";
       try { localStorage.setItem("fx_tab", currentTab); } catch (e) {}
       const isFx = currentTab === "fx";
       const isCalc = currentTab === "calc";
       const isLens = currentTab === "lens";
       const isTry = currentTab === "try";
+      const isDesign = currentTab === "design";
       tabButtons.forEach(btn => {
         const on = btn.dataset.tab === currentTab;
         btn.classList.toggle("active", on);
@@ -4603,14 +4835,16 @@
       panelCalc.hidden = !isCalc;
       panelLens.hidden = !isLens;
       if (panelTry) panelTry.hidden = !isTry;
+      if (panelDesign) panelDesign.hidden = !isDesign;
       pageTitleEl.textContent = t(TAB_META[currentTab].title);
       document.title = t(TAB_META[currentTab].doc);
       updatedAtEl.hidden = !isFx;
       calcSubtitleEl.hidden = !isCalc;
       lensSubtitleEl.hidden = !isLens;
       if (trySubtitleEl) trySubtitleEl.hidden = !isTry;
+      if (dsnSubtitleEl) dsnSubtitleEl.hidden = !isDesign;
       refreshBtn.hidden = !isFx;
-      if (isFx) recalculate(); else if (isCalc) renderCalc(); else if (isLens) renderLens(); else if (isTry) tryRender();
+      if (isFx) recalculate(); else if (isCalc) renderCalc(); else if (isLens) renderLens(); else if (isTry) tryRender(); else if (isDesign) dsnRender();
       if (window.history && history.replaceState) {
         history.replaceState(null, "", location.pathname + location.search + (isFx ? "" : "#" + currentTab));
       }
@@ -6311,6 +6545,7 @@
       if (dlMode === "rx") { dlRxSyncInputs(); dlRxApply(false); }
       aspApplyLang();
       applyTryLang();
+      dsnApplyLang();
       myoApplyLang();
       renderFaq();
       renderCare();
@@ -7509,6 +7744,8 @@
 
     const panelTry = document.getElementById("panelTry");
     const trySubtitleEl = document.getElementById("trySubtitle");
+    const panelDesign = document.getElementById("panelDesign");
+    const dsnSubtitleEl = document.getElementById("dsnSubtitle");
     const tryStageEl = document.getElementById("tryStage");
     const tryAddInput = document.getElementById("tryAdd");
     const tryAddValEl = document.getElementById("tryAddVal");
@@ -9792,6 +10029,469 @@
       });
     }
     myoApply();
+
+    /* ───────── 🔬 렌즈 설계 (Lens Design) — 독립 탭 ─────────
+       계산·소재 데이터를 이 블록 하나에 모아 둔다. 나중에 소재·코팅·처방·렌즈 타입을
+       붙일 때는 LENS_DESIGN_MATERIALS 와 calcLensDesignMetrics() 만 넓히면 된다.
+       기존 두께 카드의 fx_thk_state 와는 저장 키를 섞지 않는다(fx_design_state). */
+    var DSN_STORE = "fx_design_state";
+    var DSN_DBL = 18;                                   /* 표준 다리 폭(mm) — 편심 계산용 상수 */
+    var DSN_VB = { y0: 30, y1: 262, dim: 292, txt: 312, budget: 118 };
+    var DSN_N = 30;                                     /* 단면 표본 31점 */
+
+    var LENS_DESIGN_MATERIALS = [
+      { key: "1.56", label: "1.56", n: 1.556, abbe: 37, sg: 1.28, grade: "dsnGrade156" },
+      { key: "1.60", label: "1.60", n: 1.597, abbe: 41, sg: 1.30, grade: "dsnGrade160" },
+      { key: "1.67", label: "1.67", n: 1.665, abbe: 32, sg: 1.36, grade: "dsnGrade167" },
+      { key: "1.74", label: "1.74", n: 1.738, abbe: 33, sg: 1.47, grade: "dsnGrade174" }
+    ];
+    var LENS_DESIGN_SLIDERS = [
+      { k: "sph", label: "dsnSph", aria: "dsnSphAria", min: -15, max: 8, step: 0.25, def: -4 },
+      { k: "cyl", label: "dsnCyl", aria: "dsnCylAria", min: -6, max: 0, step: 0.25, def: 0 },
+      { k: "axis", label: "dsnAxis", aria: "dsnAxisAria", min: 0, max: 180, step: 5, def: 0 },
+      { k: "add", label: "dsnAdd", aria: "dsnAddAria", min: 0, max: 3.5, step: 0.25, def: 0 },
+      { k: "bc", label: "dsnBc", aria: "dsnBcAria", min: 0.5, max: 10, step: 0.25, def: 4 },
+      { k: "dia", label: "dsnDia", aria: "dsnDiaAria", min: 44, max: 72, step: 1, def: 54 },
+      { k: "pd", label: "dsnPd", aria: "dsnPdAria", min: 50, max: 76, step: 0.5, def: 64 }
+    ];
+    var DSN_METRICS = ["dsnCenter", "dsnEdge", "dsnDiameter", "dsnBcK", "dsnPower", "dsnIndexK", "dsnWeight", "dsnAbbe"];
+
+    var dsnState = null, dsnCur = null, dsnTarget = null, dsnRaf = 0;
+
+    function dsnMat(key) {
+      for (var i = 0; i < LENS_DESIGN_MATERIALS.length; i++) {
+        if (LENS_DESIGN_MATERIALS[i].key === key) return LENS_DESIGN_MATERIALS[i];
+      }
+      return LENS_DESIGN_MATERIALS[1];
+    }
+    /* 권장 베이스 — 일반 구면 설계 참고표(구면환산 SE 기준). 슬라이더 기본값용 */
+    function dsnRecommendedBC(sph, cyl) {
+      var se = sph + cyl / 2;
+      if (se >= 4.75) return 10.00;
+      if (se >= 2.25) return 8.00;
+      if (se >= -2.00) return 6.00;
+      if (se >= -4.00) return 4.00;
+      if (se >= -7.00) return 2.50;
+      return 0.50;
+    }
+    /* 사지타(sag, mm) — 기존 두께 카드와 같은 식 */
+    function dsnSag(F, h, n) { return Math.abs(F) * h * h / (2000 * (n - 1)); }
+
+    /* 소재·처방 → 두께·무게·형상 수치. 모든 값은 mm·g 단위. */
+    function calcLensDesignMetrics(st, matOverride) {
+      var m = matOverride || dsnMat(st.index);
+      var n = m.n;
+      var rad = st.axis * Math.PI / 180;
+      var dHoriz = st.sph + st.cyl * Math.sin(rad) * Math.sin(rad);
+      var decent = (st.dia + DSN_DBL - st.pd) / 2;
+      var rN = Math.max(5, st.dia / 2 - decent);
+      var rT = Math.max(5, st.dia / 2 + decent);
+      var sagN = dsnSag(dHoriz, rN, n), sagT = dsnSag(dHoriz, rT, n);
+      var center, edge;
+      if (dHoriz <= 0) { center = 1.0; edge = center + Math.max(sagN, sagT); }
+      else { center = 1.2 + Math.max(sagN, sagT); edge = Math.max(0.5, center - Math.min(sagN, sagT)); }
+      /* 가입도(ADD) — 아래쪽 근거리부가 두꺼워지는 몫 */
+      var near = st.add > 0 ? 0.55 * dsnSag(st.add, rT, n) : 0;
+      var edgeBottom = edge + near;
+      var tAvg = (center + 2 * edge + near * 0.6) / 3;
+      var area = Math.PI / 4 * st.dia * st.dia * 0.80;     /* 테 모양 보정 계수 0.80 */
+      var weight = area * tAvg * m.sg / 1000;              /* mm³ · g/cm³ → g */
+      return {
+        mat: m, n: n, abbe: m.abbe, sg: m.sg,
+        dHoriz: dHoriz, decent: decent, rN: rN, rT: rT,
+        center: center, edge: edge, edgeBottom: edgeBottom, near: near,
+        maxThick: Math.max(center, edgeBottom), maxEdge: Math.max(edge, edgeBottom),
+        weight: weight, bc: st.bc, frontPower: st.bc * (n - 1) / 0.530
+      };
+    }
+
+    /* 단면 프로파일 — 세로는 렌즈 지름(코 rN ~ 귀 rT), 가로는 전면 사지타와 두께.
+       두 축의 배율을 따로 잡아 두께 차이가 보이게 하고, 숫자는 계산값 그대로 쓴다. */
+    function dsnProfile(st, met) {
+      var i, h, s1, t, pts = [];
+      var ky = (DSN_VB.y1 - DSN_VB.y0) / (met.rN + met.rT);
+      var yMid = DSN_VB.y0 + met.rN * ky;
+      for (i = 0; i <= DSN_N; i++) {
+        h = -met.rN + (met.rN + met.rT) * i / DSN_N;
+        s1 = dsnSag(met.frontPower, h, met.n);
+        if (met.dHoriz <= 0) t = met.center + dsnSag(met.dHoriz, h, met.n);
+        else t = Math.max(0.2, met.center - dsnSag(met.dHoriz, h, met.n));
+        if (met.near > 0 && h > 0) t += met.near * Math.pow(h / met.rT, 1.7);
+        pts.push({ h: h, y: yMid + h * ky, s1: s1, t: t });
+      }
+      var sMax = 0, tMax = 0;
+      for (i = 0; i < pts.length; i++) {
+        if (pts[i].s1 > sMax) sMax = pts[i].s1;
+        if (pts[i].t > tMax) tMax = pts[i].t;
+      }
+      var kt = 0.78 * DSN_VB.budget / Math.max(0.6, tMax);
+      var ks = Math.min(3 * kt, 0.22 * DSN_VB.budget / Math.max(0.05, sMax));
+      var total = tMax * kt + sMax * ks;
+      var x0 = (320 - total) / 2;
+      var front = [], back = [];
+      for (i = 0; i < pts.length; i++) {
+        var xf = x0 + pts[i].s1 * ks;
+        front.push({ x: xf, y: pts[i].y, t: pts[i].t, s1: pts[i].s1 });
+        back.push({ x: xf + pts[i].t * kt, y: pts[i].y });
+      }
+      return { front: front, back: back };
+    }
+
+    function dsnAttr(id, name, val) {
+      var el = document.getElementById(id);
+      if (el) el.setAttribute(name, val);
+    }
+    function dsnF1(v) { return (Math.round(v * 10) / 10).toFixed(1); }
+
+    function dsnDraw(st, met) {
+      var p = dsnProfile(st, met);
+      var f = p.front, b = p.back, i, d;
+      d = "M" + dsnF1(f[0].x) + " " + dsnF1(f[0].y);
+      for (i = 1; i < f.length; i++) d += "L" + dsnF1(f[i].x) + " " + dsnF1(f[i].y);
+      for (i = b.length - 1; i >= 0; i--) d += "L" + dsnF1(b[i].x) + " " + dsnF1(b[i].y);
+      d += "Z";
+      dsnAttr("dsnBody", "d", d);
+      dsnAttr("dsnClipPath", "d", d);
+      dsnAttr("dsnGlow", "d", d);
+      dsnAttr("dsnOutline", "d", d);
+      var fl = "M" + f.map(function (q) { return dsnF1(q.x) + " " + dsnF1(q.y); }).join("L");
+      var bl = "M" + b.map(function (q) { return dsnF1(q.x) + " " + dsnF1(q.y); }).join("L");
+      dsnAttr("dsnFrontLine", "d", fl);
+      dsnAttr("dsnBackLine", "d", bl);
+      /* 상·하단 테 캡 — 그 높이의 두께에 맞춰 폭이 바뀐다 */
+      var capT = Math.max(10, b[0].x - f[0].x + 8);
+      var capB = Math.max(10, b[DSN_N].x - f[DSN_N].x + 8);
+      dsnAttr("dsnCapTop", "x", dsnF1(f[0].x - 4));
+      dsnAttr("dsnCapTop", "y", dsnF1(DSN_VB.y0 - 7));
+      dsnAttr("dsnCapTop", "width", dsnF1(capT));
+      dsnAttr("dsnCapBot", "x", dsnF1(f[DSN_N].x - 4));
+      dsnAttr("dsnCapBot", "y", dsnF1(DSN_VB.y1 - 5));
+      dsnAttr("dsnCapBot", "width", dsnF1(capB));
+      /* 유리 반사 — 렌즈 안쪽에만 보이는 비스듬한 빛 띠 */
+      var minX = 320, maxX = 0;
+      for (i = 0; i < f.length; i++) {
+        if (f[i].x < minX) minX = f[i].x;
+        if (b[i].x > maxX) maxX = b[i].x;
+      }
+      var w = Math.max(6, maxX - minX);
+      var y0 = DSN_VB.y0, y1 = DSN_VB.y1;
+      dsnAttr("dsnSheen", "d", "M" + dsnF1(minX + w * 0.08) + " " + y0
+        + "L" + dsnF1(minX + w * 0.34) + " " + y0
+        + "L" + dsnF1(minX + w * 0.80) + " " + y1
+        + "L" + dsnF1(minX + w * 0.52) + " " + y1 + "Z");
+      dsnAttr("dsnHalo", "cx", dsnF1((minX + maxX) / 2));
+      dsnAttr("dsnHalo", "cy", dsnF1((y0 + y1) / 2));
+      /* 치수선 — 가장 두꺼운 높이에서 아래로 내려 |---| X.Xmm */
+      var mi = 0;
+      for (i = 1; i < f.length; i++) if (f[i].t > f[mi].t) mi = i;
+      var xf = f[mi].x, xb = b[mi].x, mid = (xf + xb) / 2;
+      dsnAttr("dsnDimDrop", "x1", dsnF1(mid));
+      dsnAttr("dsnDimDrop", "y1", dsnF1(f[mi].y));
+      dsnAttr("dsnDimDrop", "x2", dsnF1(mid));
+      dsnAttr("dsnDimDrop", "y2", dsnF1(DSN_VB.dim));
+      dsnAttr("dsnDimLine", "x1", dsnF1(xf));
+      dsnAttr("dsnDimLine", "x2", dsnF1(xb));
+      dsnAttr("dsnDimLine", "y1", DSN_VB.dim);
+      dsnAttr("dsnDimLine", "y2", DSN_VB.dim);
+      dsnAttr("dsnDimT1", "x1", dsnF1(xf));
+      dsnAttr("dsnDimT1", "x2", dsnF1(xf));
+      dsnAttr("dsnDimT2", "x1", dsnF1(xb));
+      dsnAttr("dsnDimT2", "x2", dsnF1(xb));
+      dsnAttr("dsnDimText", "x", dsnF1(Math.max(30, Math.min(290, mid))));
+      var tx = document.getElementById("dsnDimText");
+      if (tx) tx.textContent = dsnF1(met.maxThick) + "mm";
+    }
+
+    function dsnValText(k, v) {
+      if (k === "axis") return Math.round(v) + "°";
+      if (k === "sph" || k === "cyl") return thkSign(v, 2);
+      if (k === "add") return v === 0 ? "0.00" : "+" + Number(v).toFixed(2);
+      if (k === "bc") return Number(v).toFixed(2);
+      return Math.round(v * 10) % 10 === 0 ? String(Math.round(v)) : Number(v).toFixed(1);
+    }
+
+    function dsnLoad() {
+      var out = { index: "1.60", sph: -4, cyl: 0, axis: 0, add: 0, bc: null, dia: 54, pd: 64 };
+      try {
+        var raw = JSON.parse(localStorage.getItem(DSN_STORE) || "null");
+        if (raw && typeof raw === "object") {
+          var mm = dsnMat(raw.index);
+          if (mm && mm.key === raw.index) out.index = raw.index;
+          LENS_DESIGN_SLIDERS.forEach(function (s) {
+            var v = Number(raw[s.k]);
+            if (isFinite(v)) out[s.k] = Math.min(s.max, Math.max(s.min, v));
+          });
+        }
+      } catch (e) {}
+      if (out.bc == null || !isFinite(out.bc)) out.bc = dsnRecommendedBC(out.sph, out.cyl);
+      return out;
+    }
+    function dsnSave() {
+      try { localStorage.setItem(DSN_STORE, JSON.stringify(dsnState)); } catch (e) {}
+    }
+
+    function dsnBuildPills() {
+      var box = document.getElementById("dsnIndexBar");
+      if (!box || box.dataset.built === "1") return;
+      box.innerHTML = LENS_DESIGN_MATERIALS.map(function (m) {
+        return '<button class="dsn-pill" type="button" role="radio" aria-checked="false" tabindex="-1" data-index="'
+          + m.key + '"><i aria-hidden="true"></i>' + m.label + '</button>';
+      }).join("");
+      box.dataset.built = "1";
+      box.addEventListener("click", function (e) {
+        var b = e.target.closest ? e.target.closest(".dsn-pill") : null;
+        if (b) dsnPick(b.dataset.index, false);
+      });
+      box.addEventListener("keydown", function (e) {
+        if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].indexOf(e.key) < 0) return;
+        var pills = Array.prototype.slice.call(box.querySelectorAll(".dsn-pill"));
+        var i = pills.indexOf(document.activeElement);
+        if (i < 0) return;
+        e.preventDefault();
+        var back = e.key === "ArrowLeft" || e.key === "ArrowUp";
+        var nx = pills[(i + (back ? pills.length - 1 : 1)) % pills.length];
+        dsnPick(nx.dataset.index, true);
+      });
+    }
+    function dsnSyncPills() {
+      var box = document.getElementById("dsnIndexBar");
+      if (!box || !dsnState) return;
+      box.querySelectorAll(".dsn-pill").forEach(function (btn) {
+        var on = btn.dataset.index === dsnState.index;
+        btn.classList.toggle("on", on);
+        btn.setAttribute("aria-checked", on ? "true" : "false");
+        btn.setAttribute("tabindex", on ? "0" : "-1");
+      });
+    }
+    function dsnPick(key, focus) {
+      if (!dsnState) dsnState = dsnLoad();
+      var m = dsnMat(key);
+      if (!m || m.key === dsnState.index) { dsnSyncPills(); return; }
+      dsnState.index = m.key;
+      dsnSave();
+      dsnSyncPills();
+      dsnKick(true);
+      if (focus) {
+        var btn = document.querySelector('#dsnIndexBar .dsn-pill[data-index="' + m.key + '"]');
+        if (btn) btn.focus();
+      }
+    }
+
+    function dsnBuildSliders(force) {
+      var box = document.getElementById("dsnSliders");
+      if (!box) return;
+      if (box.dataset.built === "1" && !force) return;
+      box.innerHTML = LENS_DESIGN_SLIDERS.map(function (s) {
+        return '<label class="dsn-row">'
+          + '<span class="dsn-row-k" data-lab="' + s.k + '">' + escapeHtml(t(s.label)) + '</span>'
+          + '<input class="dsn-range" type="range" data-k="' + s.k + '" min="' + s.min + '" max="' + s.max
+          + '" step="' + s.step + '" aria-label="' + escapeHtml(t(s.aria)) + '">'
+          + '<b class="dsn-row-v" data-v="' + s.k + '"></b>'
+          + '</label>';
+      }).join("");
+      box.dataset.built = "1";
+      if (!box.dataset.bound) {
+        box.addEventListener("input", dsnOnSlider);
+        box.dataset.bound = "1";
+      }
+    }
+    function dsnBuildMetrics(force) {
+      var box = document.getElementById("dsnMetrics");
+      if (!box) return;
+      if (box.dataset.built === "1" && !force) return;
+      box.innerHTML = DSN_METRICS.map(function (k) {
+        return '<div class="dsn-metric"><span class="dsn-metric-k">' + escapeHtml(t(k)) + '</span>'
+          + '<b class="dsn-metric-v"><span data-v="' + k + '"></span><small data-u="' + k + '"></small></b>'
+          + '<span class="dsn-metric-sub" data-s="' + k + '"></span></div>';
+      }).join("");
+      box.dataset.built = "1";
+    }
+    function dsnSetSlider(s) {
+      var inp = document.querySelector('#dsnSliders input[data-k="' + s.k + '"]');
+      var v = dsnState[s.k];
+      if (!isFinite(v)) v = s.def;
+      if (inp) {
+        inp.value = String(v);
+        inp.style.setProperty("--p", (((v - s.min) / (s.max - s.min)) * 100).toFixed(2) + "%");
+      }
+      var b = document.querySelector('#dsnSliders [data-v="' + s.k + '"]');
+      if (b) b.textContent = dsnValText(s.k, v);
+    }
+    function dsnSyncSliders() {
+      if (!dsnState) return;
+      LENS_DESIGN_SLIDERS.forEach(dsnSetSlider);
+    }
+    function dsnOnSlider(e) {
+      var inp = e.target;
+      if (!inp || !inp.dataset || !inp.dataset.k) return;
+      var v = Number(inp.value);
+      if (!isFinite(v)) return;
+      if (!dsnState) dsnState = dsnLoad();
+      dsnState[inp.dataset.k] = v;
+      dsnSave();
+      var i, s = null;
+      for (i = 0; i < LENS_DESIGN_SLIDERS.length; i++) if (LENS_DESIGN_SLIDERS[i].k === inp.dataset.k) s = LENS_DESIGN_SLIDERS[i];
+      if (s) {
+        inp.style.setProperty("--p", (((v - s.min) / (s.max - s.min)) * 100).toFixed(2) + "%");
+        var b = document.querySelector('#dsnSliders [data-v="' + s.k + '"]');
+        if (b) b.textContent = dsnValText(s.k, v);
+      }
+      dsnKick(true);
+    }
+
+    function dsnReducedMotion() {
+      try { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; }
+    }
+    function dsnVec(st) {
+      return { sph: st.sph, cyl: st.cyl, axis: st.axis, add: st.add, bc: st.bc, dia: st.dia, pd: st.pd, n: dsnMat(st.index).n };
+    }
+    function dsnKick(animate) {
+      if (!dsnState) dsnState = dsnLoad();
+      dsnTarget = dsnVec(dsnState);
+      if (!dsnCur || !animate || dsnReducedMotion()) {
+        dsnCur = {};
+        for (var k in dsnTarget) if (Object.prototype.hasOwnProperty.call(dsnTarget, k)) dsnCur[k] = dsnTarget[k];
+        dsnPaint();
+        return;
+      }
+      if (!dsnRaf) dsnRaf = requestAnimationFrame(dsnStep);
+    }
+    function dsnStep() {
+      dsnRaf = 0;
+      var keys = ["sph", "cyl", "axis", "add", "bc", "dia", "pd", "n"], done = true, i, k, d;
+      for (i = 0; i < keys.length; i++) {
+        k = keys[i];
+        d = dsnTarget[k] - dsnCur[k];
+        if (Math.abs(d) > 0.0008) { dsnCur[k] += d * 0.24; done = false; }
+        else dsnCur[k] = dsnTarget[k];
+      }
+      dsnPaint();
+      if (!done) dsnRaf = requestAnimationFrame(dsnStep);
+    }
+    function dsnPaint() {
+      if (!dsnCur || !dsnState) return;
+      var c = dsnCur, m = dsnMat(dsnState.index);
+      var eff = { sph: c.sph, cyl: c.cyl, axis: c.axis, add: c.add, bc: c.bc, dia: c.dia, pd: c.pd, index: m.key };
+      var met = calcLensDesignMetrics(eff, { n: c.n, abbe: m.abbe, sg: m.sg, label: m.label, grade: m.grade });
+      dsnDraw(eff, met);
+      dsnPaintReadouts(eff, met, m);
+    }
+    function dsnSetMetric(k, v, u, sub) {
+      var box = document.getElementById("dsnMetrics");
+      if (!box) return;
+      var ve = box.querySelector('[data-v="' + k + '"]');
+      var ue = box.querySelector('[data-u="' + k + '"]');
+      var se = box.querySelector('[data-s="' + k + '"]');
+      if (ve) ve.textContent = v;
+      if (ue) ue.textContent = u || "";
+      if (se) se.textContent = sub || "";
+    }
+    function dsnPaintReadouts(st, met, m) {
+      var badge = document.getElementById("dsnIndexBadge");
+      if (badge) badge.textContent = m.label + " " + t(m.grade);
+      dsnSetMetric("dsnCenter", "≈" + Number(met.center).toFixed(1), "mm");
+      dsnSetMetric("dsnEdge", "≈" + Number(met.maxEdge).toFixed(1), "mm");
+      dsnSetMetric("dsnDiameter", dsnValText("dia", st.dia), "mm");
+      dsnSetMetric("dsnBcK", Number(st.bc).toFixed(2), "D");
+      var sub = st.cyl ? thkSign(st.cyl, 2) + " × " + Math.round(st.axis) + "°" : "DS";
+      dsnSetMetric("dsnPower", thkSign(st.sph, 2), "D", sub);
+      dsnSetMetric("dsnIndexK", m.label, "");
+      dsnSetMetric("dsnWeight", "≈" + Number(met.weight).toFixed(1), "g");
+      dsnSetMetric("dsnAbbe", String(m.abbe), "");
+      var fm = document.getElementById("dsnFloatMain");
+      var fs = document.getElementById("dsnFloatSpec");
+      var word = t(met.dHoriz <= 0 ? "dsnEdgeWord" : "dsnCenterWord");
+      if (fm) fm.textContent = t("dsnFloatMain", { grade: t(m.grade), word: word, mm: Number(met.maxThick).toFixed(1) });
+      if (fs) fs.textContent = t("dsnFloatSpec", { abbe: m.abbe, sg: Number(m.sg).toFixed(2), e: Math.abs(met.decent).toFixed(1) });
+      var svg = document.getElementById("dsnSvg");
+      if (svg) svg.setAttribute("aria-label", t("dsnSecAria", { grade: t(m.grade), word: word, mm: Number(met.maxThick).toFixed(1) }));
+    }
+
+    function dsnRender() {
+      if (!document.getElementById("panelDesign")) return;
+      if (!dsnState) dsnState = dsnLoad();
+      dsnBuildPills();
+      dsnBuildSliders(false);
+      dsnBuildMetrics(false);
+      dsnSyncPills();
+      dsnSyncSliders();
+      dsnKick(!!dsnCur);
+    }
+    function dsnApplyLang() {
+      if (!document.getElementById("panelDesign")) return;
+      if (!dsnState) dsnState = dsnLoad();
+      dsnBuildPills();
+      dsnBuildSliders(true);
+      dsnBuildMetrics(true);
+      dsnSyncPills();
+      dsnSyncSliders();
+      dsnPaint();
+    }
+
+    /* 문구 — 기존 I18N 팩은 그대로 두고 렌즈 설계 탭 키만 덧붙인다 */
+    Object.assign(I18N.ko, {
+      tabDesign: "🔬 렌즈 설계",
+      titleDesign: "🔬 렌즈 설계",
+      docDesign: "굴절률 · 도수 · 두께 설계 — 까비 계산기",
+      subDesign: "굴절률 · 도수 · 두께 · 무게 설계",
+      dsnTitle: "🔬 렌즈 설계 시뮬레이터",
+      dsnSub: "굴절률과 도수를 바꾸면 단면 두께가 바로 바뀝니다. 두께·무게는 추정치예요.",
+      dsnIndexAria: "굴절률 선택",
+      dsnGrade156: "중굴절", dsnGrade160: "고굴절", dsnGrade167: "초고굴절", dsnGrade174: "특고굴절",
+      dsnFloatMain: "{grade} · {word} {mm}mm",
+      dsnFloatSpec: "아베수 {abbe} · 비중 {sg} · 편심 {e}mm",
+      dsnEdgeWord: "가장자리", dsnCenterWord: "중심",
+      dsnCenter: "중심 두께", dsnEdge: "가장자리 두께", dsnDiameter: "직경", dsnBcK: "베이스 커브",
+      dsnPower: "도수", dsnIndexK: "굴절률", dsnWeight: "무게 (추정)", dsnAbbe: "아베수",
+      dsnSph: "Sph", dsnCyl: "Cyl", dsnAxis: "Axis", dsnAdd: "Add", dsnBc: "BC", dsnDia: "직경", dsnPd: "PD",
+      dsnSphAria: "구면 도수 (Sph)", dsnCylAria: "난시 도수 (Cyl)", dsnAxisAria: "축 (Axis)",
+      dsnAddAria: "가입도 (Add)", dsnBcAria: "베이스 커브 (BC)", dsnDiaAria: "렌즈 직경 (A)", dsnPdAria: "동공 거리 (PD)",
+      dsnNote: "사지타(sag) 근사 — 수평 경선 도수 Sph+Cyl·sin²Axis, 편심은 (직경+다리 18−PD)/2 로 잡았습니다.",
+      dsnEstNote: "≈ 표시는 추정치예요. 실제 두께·무게는 테 모양·가공·렌즈 설계에 따라 달라집니다.",
+      dsnSecAria: "렌즈 단면 — {grade}, {word} 두께 {mm}mm"
+    });
+    Object.assign(I18N.en, {
+      tabDesign: "🔬 Lens Design",
+      titleDesign: "🔬 Lens Design",
+      docDesign: "Index · power · thickness — Kkabi Calculator",
+      subDesign: "Index · power · thickness · weight",
+      dsnTitle: "🔬 Lens design simulator",
+      dsnSub: "Change the index or power and the section updates right away. Thickness and weight are estimates.",
+      dsnIndexAria: "Choose refractive index",
+      dsnGrade156: "Mid-index", dsnGrade160: "High-index", dsnGrade167: "Super-high-index", dsnGrade174: "Ultra-high-index",
+      dsnFloatMain: "{grade} · {word} {mm}mm",
+      dsnFloatSpec: "Abbe {abbe} · SG {sg} · decentre {e}mm",
+      dsnEdgeWord: "edge", dsnCenterWord: "centre",
+      dsnCenter: "Centre thickness", dsnEdge: "Edge thickness", dsnDiameter: "Diameter", dsnBcK: "Base curve",
+      dsnPower: "Power", dsnIndexK: "Index", dsnWeight: "Weight (est.)", dsnAbbe: "Abbe",
+      dsnSph: "Sph", dsnCyl: "Cyl", dsnAxis: "Axis", dsnAdd: "Add", dsnBc: "BC", dsnDia: "Dia", dsnPd: "PD",
+      dsnSphAria: "Sphere power (Sph)", dsnCylAria: "Cylinder power (Cyl)", dsnAxisAria: "Axis",
+      dsnAddAria: "Near addition (Add)", dsnBcAria: "Base curve (BC)", dsnDiaAria: "Lens diameter (A)", dsnPdAria: "Pupillary distance (PD)",
+      dsnNote: "Sagittal approximation — horizontal meridian power Sph+Cyl·sin²Axis, decentration (diameter + 18 bridge − PD)/2.",
+      dsnEstNote: "≈ marks an estimate. Real thickness and weight vary with frame shape, edging and lens design.",
+      dsnSecAria: "Lens section — {grade}, {word} thickness {mm}mm"
+    });
+    Object.assign(I18N.zh, {
+      tabDesign: "🔬 镜片设计",
+      titleDesign: "🔬 镜片设计",
+      docDesign: "折射率 · 度数 · 厚度 — Kkabi 计算器",
+      subDesign: "折射率 · 度数 · 厚度 · 重量",
+      dsnTitle: "🔬 镜片设计模拟器",
+      dsnSub: "改变折射率或度数，截面厚度立即变化。厚度与重量为估算值。",
+      dsnIndexAria: "选择折射率",
+      dsnGrade156: "中折射率", dsnGrade160: "高折射率", dsnGrade167: "超高折射率", dsnGrade174: "特高折射率",
+      dsnFloatMain: "{grade} · {word} {mm}mm",
+      dsnFloatSpec: "阿贝数 {abbe} · 比重 {sg} · 偏心 {e}mm",
+      dsnEdgeWord: "边缘", dsnCenterWord: "中心",
+      dsnCenter: "中心厚度", dsnEdge: "边缘厚度", dsnDiameter: "直径", dsnBcK: "基弧",
+      dsnPower: "度数", dsnIndexK: "折射率", dsnWeight: "重量 (估算)", dsnAbbe: "阿贝数",
+      dsnSph: "Sph", dsnCyl: "Cyl", dsnAxis: "Axis", dsnAdd: "Add", dsnBc: "BC", dsnDia: "直径", dsnPd: "PD",
+      dsnSphAria: "球镜度数 (Sph)", dsnCylAria: "柱镜度数 (Cyl)", dsnAxisAria: "轴位 (Axis)",
+      dsnAddAria: "加入度 (Add)", dsnBcAria: "基弧 (BC)", dsnDiaAria: "镜片直径 (A)", dsnPdAria: "瞳距 (PD)",
+      dsnNote: "矢高(sag)近似 — 水平子午线度数 Sph+Cyl·sin²Axis，偏心按 (直径+鼻梁 18−PD)/2 计算。",
+      dsnEstNote: "≈ 为估算值。实际厚度与重量会随镜框形状、加工与镜片设计变化。",
+      dsnSecAria: "镜片截面 — {grade}，{word}厚度 {mm}mm"
+    });
 
     // Init
     fromInput.value = fromAmountStr;
