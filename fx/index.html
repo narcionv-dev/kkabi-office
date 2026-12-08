@@ -2645,7 +2645,14 @@
     .dsn-note { font-size: 11px; color: var(--text-sub); line-height: 1.55; margin: 0; }
     .dsn-note + .dsn-note { margin-top: 3px; }
 
+    /* 좁은 화면에서는 무대 바로 아래에 슬라이더를 — 돌리는 즉시 단면이 바뀌는 것이 보이게 */
+    @media (max-width: 899px) {
+      .dsn-sliders { order: 1; }
+      .dsn-metrics { order: 2; }
+      .dsn-note { order: 3; }
+    }
     @media (max-width: 430px) {
+      .dsn-svg { height: clamp(222px, 58vw, 336px); }
       .dsn-row { grid-template-columns: 48px minmax(0, 1fr) 54px; gap: 6px; padding: 3px 8px; }
       .dsn-row-k { font-size: 10.5px; }
       .dsn-row-v { font-size: 12px; }
