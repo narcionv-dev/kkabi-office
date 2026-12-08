@@ -10119,14 +10119,16 @@
        두 축의 배율을 따로 잡아 두께 차이가 보이게 하고, 숫자는 계산값 그대로 쓴다. */
     function dsnProfile(st, met) {
       var i, h, s1, t, pts = [];
-      var ky = (DSN_VB.y1 - DSN_VB.y0) / (met.rN + met.rT);
-      var yMid = DSN_VB.y0 + met.rN * ky;
+      /* 그림은 가장 두꺼운 쪽 반지름을 양쪽에 쓴 대칭 단면 — 치수 글자와 그림 폭이 같은 값을 가리킨다 */
+      var rDraw = Math.max(met.rN, met.rT);
+      var ky = (DSN_VB.y1 - DSN_VB.y0) / (2 * rDraw);
+      var yMid = (DSN_VB.y0 + DSN_VB.y1) / 2;
       for (i = 0; i <= DSN_N; i++) {
-        h = -met.rN + (met.rN + met.rT) * i / DSN_N;
+        h = -rDraw + 2 * rDraw * i / DSN_N;
         s1 = dsnSag(met.frontPower, h, met.n);
         if (met.dHoriz <= 0) t = met.center + dsnSag(met.dHoriz, h, met.n);
         else t = Math.max(0.2, met.center - dsnSag(met.dHoriz, h, met.n));
-        if (met.near > 0 && h > 0) t += met.near * Math.pow(h / met.rT, 1.7);
+        if (met.near > 0 && h > 0) t += met.near * Math.pow(h / rDraw, 1.7);
         pts.push({ h: h, y: yMid + h * ky, s1: s1, t: t });
       }
       var sMax = 0, tMax = 0;
