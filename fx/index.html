@@ -1540,6 +1540,223 @@
       }
     }
 
+    /* ───────── 👓 좌·우 듀얼 원형 렌즈 비교 ─────────
+       스테이지는 16:10 이라 높이 = 62.5cqw. 원형 렌즈 안의 사진은
+       스테이지와 같은 크기(100cqw × 62.5cqw)로 깔고 원 위치만큼 음수로 밀어
+       배경 사진과 한 픽셀도 어긋나지 않게 맞춘다. (좌표는 모두 cqw) */
+    .dl-card .panel-title { word-break: keep-all; }
+    #dualLensCard .fold-meta { max-width: 56%; }
+    .dl-body { min-width: 0; }
+    .dl-side-switch {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      padding: 4px; background: var(--chip-bg); border-radius: 999px;
+    }
+    .dl-side-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+      min-width: 0; min-height: 46px; padding: 7px 6px;
+      border: none; border-radius: 999px; background: transparent; color: var(--text-sub);
+      font-family: inherit; font-size: clamp(12px, 3.2vw, 14.5px); font-weight: 800;
+      letter-spacing: -0.01em; line-height: 1.16; cursor: pointer; touch-action: manipulation;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .dl-side-btn small {
+      font-size: 0.74em; font-weight: 700; opacity: 0.88;
+      max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .dl-side-btn.on {
+      background: var(--accent); color: #fff;
+      box-shadow: 0 5px 16px rgba(37, 99, 235, 0.32);
+    }
+    .dl-side-btn.on small { opacity: 0.94; }
+    .dl-side-btn:active { transform: scale(0.988); }
+
+    .dl-row { margin-top: 10px; }
+    .dl-row-k {
+      display: block; margin: 0 0 5px 3px;
+      font-size: 11px; font-weight: 800; color: var(--text-sub); letter-spacing: 0.01em;
+    }
+    .dl-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .dl-pill {
+      flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 8px 12px;
+      border: 1.5px solid var(--border); border-radius: 999px;
+      background: var(--card-sub); color: var(--text-sub);
+      font-family: inherit; font-size: clamp(11px, 2.9vw, 13px); font-weight: 800;
+      letter-spacing: -0.01em; line-height: 1.2; cursor: pointer; touch-action: manipulation;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .dl-pill.on { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .dl-pill:active { transform: scale(0.985); }
+    .dl-pill--grade { flex: 0 1 auto; min-width: 92px; }
+
+    .dl-scene-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-top: 12px;
+    }
+    .dl-scenes { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
+    .dl-scene {
+      min-height: 38px; padding: 8px 11px; border: 1.5px solid var(--border); border-radius: 999px;
+      background: var(--card-sub); color: var(--text-sub); font-family: inherit;
+      font-size: clamp(11px, 2.9vw, 12.5px); font-weight: 800; white-space: nowrap;
+      cursor: pointer; touch-action: manipulation;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .dl-scene.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
+    #dlExpandBtn { margin-left: auto; }
+
+    .dl-stage {
+      --dl-d: 40;
+      --dl-gap: 3.5;
+      position: relative; width: 100%; max-width: 1080px; aspect-ratio: 16 / 10;
+      margin: 12px auto 0; border-radius: 18px; overflow: hidden;
+      background: #0b1220; container-type: inline-size; isolation: isolate;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    @media (max-width: 719px) {
+      /* 좁은 화면에서는 원을 키우고 간격을 좀혀 손님과 같이 보기 쉽게 한다 */
+      .dl-stage { --dl-d: 46; --dl-gap: 3; }
+    }
+    .dl-base {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+    .dl-stage::after {
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: radial-gradient(120% 96% at 50% 42%, rgba(4, 8, 16, 0) 42%, rgba(4, 8, 16, 0.52) 100%);
+    }
+    .dl-slot {
+      position: absolute; z-index: 2;
+      width: calc(var(--dl-d) * 1cqw); height: calc(var(--dl-d) * 1cqw);
+      top: calc((62.5cqw - var(--dl-d) * 1cqw) / 2);
+      --dl-lx: calc((100cqw - (var(--dl-d) * 2 + var(--dl-gap)) * 1cqw) / 2);
+      left: var(--dl-lx);
+    }
+    .dl-slot--r {
+      --dl-lx: calc((100cqw - (var(--dl-d) * 2 + var(--dl-gap)) * 1cqw) / 2 + (var(--dl-d) + var(--dl-gap)) * 1cqw);
+    }
+    .dl-lens {
+      position: relative; width: 100%; height: 100%; border-radius: 50%;
+      overflow: hidden; isolation: isolate; background: #0b1018;
+      cursor: pointer; touch-action: manipulation;
+      box-shadow:
+        0 0 0 2px rgba(255, 255, 255, 0.30),
+        0 0 0 3.5px rgba(6, 10, 18, 0.55),
+        0 14px 30px rgba(3, 6, 12, 0.42);
+    }
+    .dl-view { position: absolute; inset: 0; }
+    .dl-view img {
+      position: absolute; width: 100cqw; height: 62.5cqw;
+      left: calc(-1 * var(--dl-lx)); top: calc((var(--dl-d) * 1cqw - 62.5cqw) / 2);
+      object-fit: cover; display: block; max-width: none;
+      transition: filter 0.26s ease;
+    }
+    .dl-tint, .dl-glare, .dl-ar, .dl-halo { position: absolute; inset: 0; pointer-events: none; }
+    .dl-tint { background: var(--dl-tint, transparent); transition: background 0.26s ease; }
+    .dl-glare {
+      opacity: var(--dl-glare-o, 0.6); transition: opacity 0.24s ease;
+      background:
+        linear-gradient(118deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.16) 16%, rgba(255, 255, 255, 0) 33%),
+        linear-gradient(96deg, rgba(255, 255, 255, 0) 52%, rgba(255, 255, 255, 0.20) 63%, rgba(255, 255, 255, 0) 74%),
+        radial-gradient(44% 32% at 24% 14%, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0) 72%);
+    }
+    .dl-ar {
+      opacity: var(--dl-ar-o, 0); transition: opacity 0.24s ease;
+      background:
+        radial-gradient(38% 26% at 70% 78%, rgba(150, 235, 205, 0.16), rgba(150, 235, 205, 0) 76%),
+        radial-gradient(30% 22% at 32% 84%, rgba(190, 168, 255, 0.14), rgba(190, 168, 255, 0) 76%);
+    }
+    .dl-halo {
+      border-radius: 50%;
+      box-shadow:
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.34),
+        inset 0 -12px 22px rgba(6, 10, 18, 0.30),
+        inset 0 10px 18px rgba(255, 255, 255, 0.10);
+    }
+    .dl-lens[data-grade="basic"] { --dl-glare-o: 0.66; --dl-ar-o: 0; }
+    .dl-lens[data-grade="standard"] { --dl-glare-o: 0.24; --dl-ar-o: 0.4; }
+    .dl-lens[data-grade="premium"] { --dl-glare-o: 0.05; --dl-ar-o: 0.85; }
+    .dl-lens.act { box-shadow: 0 0 0 2px #cfe2ff, 0 0 0 4px rgba(6, 10, 18, 0.55), 0 16px 32px rgba(3, 6, 12, 0.46); }
+    .dl-lens:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+    .dl-tags {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      margin: 8px auto 0; width: 100%; max-width: 1080px;
+    }
+    .dl-tag {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      min-width: 0; padding: 5px 10px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent-text);
+      font-size: clamp(10.5px, 2.7vw, 12.5px); font-weight: 800; line-height: 1.2;
+      white-space: nowrap; overflow: hidden;
+    }
+    .dl-tag b { flex: none; font-size: 0.95em; letter-spacing: 0.02em; }
+    .dl-tag span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+    /* ── 크게 보기 ── */
+    .dl-modal {
+      position: fixed; inset: 0; z-index: 132;
+      display: flex; align-items: center; justify-content: center; padding: 12px;
+      background: rgba(8, 13, 24, 0.6);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    }
+    .dl-modal[hidden] { display: none; }
+    .dl-modal-card {
+      width: min(1180px, 100%); max-height: min(94dvh, 100%);
+      display: flex; flex-direction: column; gap: 10px;
+      padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+      background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 20px;
+      box-shadow: 0 24px 70px rgba(8, 14, 28, 0.45); overflow: hidden;
+    }
+    .dl-modal-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex: none; }
+    .dl-modal-title { font-size: 14.5px; font-weight: 800; }
+    .dl-modal-body {
+      flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain;
+      display: flex; flex-direction: column; justify-content: safe center;
+    }
+    .dl-modal-body .dl-body { width: 100%; }
+    /* 넓은 화면에서는 왼쪽에 조작부, 오른쪽에 큰 스테이지 — 매장 태블릿·모니터용 */
+    @media (min-width: 860px) {
+      .dl-modal-body .dl-body {
+        display: grid; grid-template-columns: 300px minmax(0, 1fr);
+        grid-template-areas:
+          "hint stage"
+          "side stage"
+          "opt stage"
+          "grade stage"
+          "scene stage"
+          "note tags";
+        align-content: center; gap: 10px 20px;
+      }
+      .dl-modal-body .dl-hint { grid-area: hint; margin: 0; }
+      .dl-modal-body #dlSideSwitch { grid-area: side; }
+      .dl-modal-body .dl-row--opt { grid-area: opt; margin: 0; }
+      .dl-modal-body .dl-row--grade { grid-area: grade; margin: 0; }
+      .dl-modal-body .dl-row--scene { grid-area: scene; margin: 0; }
+      .dl-modal-body .dl-stage { grid-area: stage; align-self: center; justify-self: stretch; margin: 0; }
+      .dl-modal-body .dl-tags { grid-area: tags; margin: 0; }
+      .dl-modal-body .try-note { grid-area: note; margin: 0; }
+      .dl-modal-body .dl-side-switch { grid-template-columns: 1fr; }
+      .dl-modal-body .dl-pills { flex-direction: column; }
+      .dl-modal-body .dl-pill, .dl-modal-body .dl-pill--grade { flex: 1 1 auto; min-width: 0; }
+      .dl-modal-body .dl-scenes { flex-direction: column; }
+      .dl-modal-body .dl-scene { width: 100%; text-align: left; }
+    }
+    .dl-modal-body #dlExpandBtn { display: none; }
+    .dl-modal-body .dl-stage { max-width: min(100%, calc((92dvh - 200px) * 1.6)); }
+    .dl-modal-body .dl-tags { max-width: min(100%, calc((92dvh - 200px) * 1.6)); }
+    @media (max-width: 719px) {
+      .dl-modal { padding: 0; background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .dl-modal-card {
+        width: 100%; height: 100dvh; max-height: 100dvh;
+        border: 0; border-radius: 0;
+        padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+      }
+      .dl-modal-body { justify-content: flex-start; }
+      .dl-modal-body .dl-stage { max-width: 100%; }
+      .dl-modal-body .dl-tags { max-width: 100%; }
+    }
+
     /* ───────── 🧪 렌즈 체험 (가입도 시야 · 변색 · 편광) ───────── */
     /* 탭이 네 칸 — 짧은 '체험' 탭은 폭을 덜 쓰게 해 긴 탭이 한 줄에 남게 한다 */
     .tab[data-tab="try"] { flex: 0.68; }
@@ -2627,6 +2844,87 @@
         </div>
 
 
+        <!-- 👓 좌·우 듀얼 원형 렌즈 비교 -->
+        <details class="card fold-card try-card--wide dl-card" id="dualLensCard" data-fold="dual-lens">
+          <summary class="fold-head">
+            <h2 class="panel-title fold-title" data-i18n="dlTitle">👓 좌·우 렌즈 비교</h2>
+            <span class="fold-meta" id="dlFoldMeta">일반 Basic ↔ 청광 Gray Premium</span>
+            <span class="fold-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="fold-body">
+            <div class="dl-body" id="dlBody">
+              <p class="lens-hint dl-hint" data-i18n="dlSub">한 장면 위에 원형 렌즈 두 개를 나란히 놓고, 왼쪽·오른쪽 렌즈의 옵션과 등급을 따로 바꿔 보세요. 원 바깥은 맨눈, 원 안은 렌즈를 통과한 모습이에요.</p>
+
+              <div class="dl-side-switch" id="dlSideSwitch" role="radiogroup" data-i18n-aria="dlSideAria">
+                <button class="dl-side-btn on" type="button" role="radio" aria-checked="true" data-side="l">
+                  <span data-i18n="dlSideL">왼쪽 렌즈</span>
+                  <small id="dlSideSubL">일반렌즈 · Basic</small>
+                </button>
+                <button class="dl-side-btn" type="button" role="radio" aria-checked="false" data-side="r">
+                  <span data-i18n="dlSideR">오른쪽 렌즈</span>
+                  <small id="dlSideSubR">청광 Gray · Premium</small>
+                </button>
+              </div>
+
+              <div class="dl-row dl-row--opt">
+                <span class="dl-row-k" data-i18n="dlOptTitle">렌즈 옵션</span>
+                <div class="dl-pills" id="dlOptPills" role="radiogroup" data-i18n-aria="dlOptAria">
+                  <button class="dl-pill on" type="button" role="radio" aria-checked="true" data-opt="clear" data-i18n="dlOptClear">일반렌즈</button>
+                  <button class="dl-pill" type="button" role="radio" aria-checked="false" data-opt="gray" data-i18n="dlOptGray">청광차단 Gray</button>
+                  <button class="dl-pill" type="button" role="radio" aria-checked="false" data-opt="brown" data-i18n="dlOptBrown">청광차단 Brown</button>
+                </div>
+              </div>
+
+              <div class="dl-row dl-row--grade">
+                <span class="dl-row-k" data-i18n="dlGradeTitle">렌즈 등급</span>
+                <div class="dl-pills" id="dlGradePills" role="radiogroup" data-i18n-aria="dlGradeAria">
+                  <button class="dl-pill dl-pill--grade on" type="button" role="radio" aria-checked="true" data-grade="basic">Basic</button>
+                  <button class="dl-pill dl-pill--grade" type="button" role="radio" aria-checked="false" data-grade="standard">Standard</button>
+                  <button class="dl-pill dl-pill--grade" type="button" role="radio" aria-checked="false" data-grade="premium">Premium</button>
+                </div>
+              </div>
+
+              <div class="dl-scene-row dl-row--scene">
+                <div class="dl-scenes" id="dlScenes" role="group" data-i18n-aria="dlSceneAria">
+                  <button class="dl-scene on" type="button" data-scene="street" aria-pressed="true" data-i18n="dlSceneStreet">🌇 야외 풍경</button>
+                  <button class="dl-scene" type="button" data-scene="daily" aria-pressed="false" data-i18n="dlSceneDaily">🏙️ 실내 · 모니터</button>
+                  <button class="dl-scene" type="button" data-scene="drive" aria-pressed="false" data-i18n="dlSceneDrive">🚗 운전</button>
+                </div>
+                <button class="expand-btn" id="dlExpandBtn" type="button" aria-haspopup="dialog" data-i18n="expand">⛶ 크게 보기</button>
+              </div>
+
+              <div class="dl-stage" id="dlStage" data-scene="street">
+                <img class="dl-base" id="dlBase" src="assets/scene-street.webp" alt="야외 거리 풍경" data-i18n-alt="dlAltStreet" decoding="async" />
+                <div class="dl-slot dl-slot--l">
+                  <div class="dl-lens act" id="dlLensL" data-side="l" data-opt="clear" data-grade="basic" role="button" tabindex="0" aria-label="왼쪽 렌즈 설정" data-i18n-aria="dlPickLAria">
+                    <span class="dl-view"><img class="dl-img" id="dlImgL" src="assets/scene-street.webp" alt="" aria-hidden="true" decoding="async" /></span>
+                    <span class="dl-tint" id="dlTintL" aria-hidden="true"></span>
+                    <span class="dl-glare" aria-hidden="true"></span>
+                    <span class="dl-ar" aria-hidden="true"></span>
+                    <span class="dl-halo" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <div class="dl-slot dl-slot--r">
+                  <div class="dl-lens" id="dlLensR" data-side="r" data-opt="gray" data-grade="premium" role="button" tabindex="0" aria-label="오른쪽 렌즈 설정" data-i18n-aria="dlPickRAria">
+                    <span class="dl-view"><img class="dl-img" id="dlImgR" src="assets/scene-street.webp" alt="" aria-hidden="true" decoding="async" /></span>
+                    <span class="dl-tint" id="dlTintR" aria-hidden="true"></span>
+                    <span class="dl-glare" aria-hidden="true"></span>
+                    <span class="dl-ar" aria-hidden="true"></span>
+                    <span class="dl-halo" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dl-tags">
+                <span class="dl-tag"><b data-i18n="dlBadgeL">L</b><span id="dlTagL">일반렌즈 · Basic</span></span>
+                <span class="dl-tag"><b data-i18n="dlBadgeR">R</b><span id="dlTagR">청광 Gray · Premium</span></span>
+              </div>
+
+              <p class="try-note" data-i18n="dlNote">청광차단은 푸른 빛을 덜어 눈이 편해 보이는 느낌이고, 등급이 올라갈수록 표면 반사광이 줄고 대비·선명도가 올라가요. 화면 표현은 실제 착용과 차이가 있을 수 있어요.</p>
+            </div>
+          </div>
+        </details>
+
         <!-- 🔎 렌즈 두께 비교 -->
         <details class="card fold-card try-card--wide thk-card" id="thickCard" data-fold="thick">
           <summary class="fold-head">
@@ -3050,6 +3348,16 @@
     </div>
   </div>
 
+  <div class="dl-modal" id="dlModal" hidden role="dialog" aria-modal="true" aria-label="좌·우 렌즈 비교 크게 보기" data-i18n-aria="dlModalAria">
+    <div class="dl-modal-card">
+      <div class="dl-modal-bar">
+        <div class="dl-modal-title" data-i18n="dlModalTitle">👓 좌·우 렌즈 비교</div>
+        <button class="modal-close-btn" id="dlModalClose" type="button" data-i18n="close">✕ 닫기</button>
+      </div>
+      <div class="dl-modal-body" id="dlModalBody"></div>
+    </div>
+  </div>
+
   <div class="tzoom" id="tryZoom" hidden role="dialog" aria-modal="true" aria-label="렌즈 체험 크게 보기" data-i18n-aria="tryZoomAria">
     <div class="tzoom-card">
       <div class="tzoom-bar">
@@ -3225,6 +3533,20 @@
         coatSpecNote: "일반 광학·코팅 표준 범위를 참고한 대표값이에요. 같은 이름의 코팅이라도 제품·제조사에 따라 수치가 달라집니다.",
         coatTapHint: "원을 누르면 크게 볼 수 있어요.",
         coatModalTitle: "🛡️ 렌즈 코팅 비교", coatModalAria: "코팅 비교 크게 보기",
+        dlTitle: "👓 좌·우 렌즈 비교",
+        dlSub: "한 장면 위에 원형 렌즈 두 개를 나란히 놓고, 왼쪽·오른쪽 렌즈의 옵션과 등급을 따로 바꿔 보세요. 원 바깥은 맨눈, 원 안은 렌즈를 통과한 모습이에요.",
+        dlSideAria: "설정할 렌즈 쪽", dlSideL: "왼쪽 렌즈", dlSideR: "오른쪽 렌즈",
+        dlPickLAria: "왼쪽 렌즈 설정", dlPickRAria: "오른쪽 렌즈 설정",
+        dlOptTitle: "렌즈 옵션", dlOptAria: "렌즈 옵션 선택",
+        dlOptClear: "일반렌즈", dlOptGray: "청광차단 Gray", dlOptBrown: "청광차단 Brown",
+        dlOptClearShort: "일반", dlOptGrayShort: "청광 Gray", dlOptBrownShort: "청광 Brown",
+        dlGradeTitle: "렌즈 등급", dlGradeAria: "렌즈 등급 선택",
+        dlSceneAria: "배경 장면 선택",
+        dlSceneStreet: "🌇 야외 풍경", dlSceneDaily: "🏙️ 실내 · 모니터", dlSceneDrive: "🚗 운전",
+        dlAltStreet: "야외 거리 풍경", dlAltDaily: "실내 일상 풍경", dlAltDrive: "운전 중 도로 풍경",
+        dlBadgeL: "L", dlBadgeR: "R",
+        dlNote: "청광차단은 푸른 빛을 덜어 눈이 편해 보이는 느낌이고, 등급이 올라갈수록 표면 반사광이 줄고 대비·선명도가 올라가요. 화면 표현은 실제 착용과 차이가 있을 수 있어요.",
+        dlModalAria: "좌·우 렌즈 비교 크게 보기", dlModalTitle: "👓 좌·우 렌즈 비교",
 
       },
       en: {
@@ -3333,6 +3655,20 @@
         coatSpecNote: "Typical figures based on general optical and coating standards. Actual values differ by product and manufacturer even under the same coating name.",
         coatTapHint: "Tap a circle to see it larger.",
         coatModalTitle: "🛡️ Lens coating comparison", coatModalAria: "Enlarged coating comparison",
+        dlTitle: "👓 Left · Right Lens Compare",
+        dlSub: "Two round lenses on one scene — set each side's option and grade separately. Outside the circles is the naked view; inside is through the lens.",
+        dlSideAria: "Lens side to adjust", dlSideL: "Left lens", dlSideR: "Right lens",
+        dlPickLAria: "Adjust the left lens", dlPickRAria: "Adjust the right lens",
+        dlOptTitle: "Lens option", dlOptAria: "Choose a lens option",
+        dlOptClear: "Clear lens", dlOptGray: "Blue-light Gray", dlOptBrown: "Blue-light Brown",
+        dlOptClearShort: "Clear", dlOptGrayShort: "BL Gray", dlOptBrownShort: "BL Brown",
+        dlGradeTitle: "Lens grade", dlGradeAria: "Choose a lens grade",
+        dlSceneAria: "Choose a background scene",
+        dlSceneStreet: "🌇 Outdoors", dlSceneDaily: "🏙️ Indoor · Monitor", dlSceneDrive: "🚗 Driving",
+        dlAltStreet: "Street scene", dlAltDaily: "Indoor everyday scene", dlAltDrive: "Road scene while driving",
+        dlBadgeL: "L", dlBadgeR: "R",
+        dlNote: "A blue-light tint softens cool light, and higher grades cut surface glare while lifting contrast and clarity. The on-screen look may differ from real wear.",
+        dlModalAria: "Left and right lens comparison, enlarged", dlModalTitle: "👓 Left · Right Lens Compare",
 
       },
       zh: {
@@ -3441,6 +3777,20 @@
         coatSpecNote: "以上为参考一般光学与镀膜标准的典型数值，实际会因产品、厂商不同而有差异。",
         coatTapHint: "点击圆形可以放大查看。",
         coatModalTitle: "🛡️ 镜片镀膜对比", coatModalAria: "放大查看镀膜对比",
+        dlTitle: "👓 左右镜片对比",
+        dlSub: "在同一画面中并列两片圆形镜片，可分别设置左右两侧的选项与等级。圆圈外为裸眼，圆圈内为透过镜片所见。",
+        dlSideAria: "选择要设置的镜片", dlSideL: "左眼镜片", dlSideR: "右眼镜片",
+        dlPickLAria: "设置左眼镜片", dlPickRAria: "设置右眼镜片",
+        dlOptTitle: "镜片选项", dlOptAria: "选择镜片选项",
+        dlOptClear: "普通镜片", dlOptGray: "防蓝光 灰", dlOptBrown: "防蓝光 棕",
+        dlOptClearShort: "普通", dlOptGrayShort: "防蓝光灰", dlOptBrownShort: "防蓝光棕",
+        dlGradeTitle: "镜片等级", dlGradeAria: "选择镜片等级",
+        dlSceneAria: "选择背景场景",
+        dlSceneStreet: "🌇 户外街景", dlSceneDaily: "🏙️ 室内 · 显示器", dlSceneDrive: "🚗 驾驶",
+        dlAltStreet: "户外街景", dlAltDaily: "室内日常场景", dlAltDrive: "驾驶道路场景",
+        dlBadgeL: "L", dlBadgeR: "R",
+        dlNote: "防蓝光会减弱冷色光，看起来更舒适；等级越高，表面反光越少、对比度与清晰度越高。画面效果可能与实际佩戴不同。",
+        dlModalAria: "左右镜片对比放大", dlModalTitle: "👓 左右镜片对比",
 
       }
     };
@@ -5574,6 +5924,7 @@
       renderCalc();
       renderCalcHistory();
       coatApplyScene();
+      dlApply();
       aspApplyLang();
       applyTryLang();
       myoApplyLang();
@@ -7304,6 +7655,189 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && coatModalEl && !coatModalEl.hidden) { e.preventDefault(); closeCoatModal(); }
     });
+
+    /* ───────── 👓 좌·우 듀얼 원형 렌즈 비교 ─────────
+       같은 장면 위에 원형 렌즈 두 개를 얹고, 렌즈 안쪽만 filter·틴트·반사광을 입힌다.
+       원 안의 사진은 스테이지와 같은 크기(100cqw × 62.5cqw)로 깔고 원 위치만큼
+       음수로 밀어 배경과 정확히 포개진다. blur 는 스테이지 폭에 비례해 다시 계산한다. */
+    const DL_SCENES = {
+      street: "assets/scene-street.webp",
+      daily: "assets/scene-daily.webp",
+      drive: "assets/scene-drive.webp"
+    };
+    const DL_OPT = {
+      clear: { f: "saturate(1.03)", tint: "transparent" },
+      gray: { f: "sepia(0.18) saturate(0.62) hue-rotate(-6deg)", tint: "linear-gradient(160deg, rgba(168,180,198,0.30), rgba(130,142,162,0.22))" },
+      brown: { f: "sepia(0.40) saturate(1.08) hue-rotate(-14deg)", tint: "linear-gradient(160deg, rgba(192,128,58,0.30), rgba(148,92,40,0.22))" }
+    };
+    const DL_GRADE = {
+      basic: { f: "contrast(0.94) brightness(0.99)", blur: 0.0016 },
+      standard: { f: "contrast(1.07) brightness(1.02)", blur: 0.0006 },
+      premium: { f: "contrast(1.16) brightness(1.05)", blur: 0 }
+    };
+    const DL_SIDE = {
+      l: { lens: "dlLensL", img: "dlImgL", tint: "dlTintL", tag: "dlTagL", sub: "dlSideSubL" },
+      r: { lens: "dlLensR", img: "dlImgR", tint: "dlTintR", tag: "dlTagR", sub: "dlSideSubR" }
+    };
+    let dlScene = "street";
+    let dlSide = "l";
+    const dlState = {
+      l: { opt: "clear", grade: "basic" },
+      r: { opt: "gray", grade: "premium" }
+    };
+    const dlBodyEl = document.getElementById("dlBody");
+    const dlStageEl = document.getElementById("dlStage");
+    const dlBaseEl = document.getElementById("dlBase");
+    const dlModalEl = document.getElementById("dlModal");
+    const dlModalBodyEl = document.getElementById("dlModalBody");
+    const dlModalCloseEl = document.getElementById("dlModalClose");
+    const dlExpandBtnEl = document.getElementById("dlExpandBtn");
+    const dlFoldMetaEl = document.getElementById("dlFoldMeta");
+
+    function dlGradeName(g) { return g === "premium" ? "Premium" : (g === "standard" ? "Standard" : "Basic"); }
+    function dlOptName(opt, short) {
+      if (opt === "gray") return t(short ? "dlOptGrayShort" : "dlOptGray");
+      if (opt === "brown") return t(short ? "dlOptBrownShort" : "dlOptBrown");
+      return t(short ? "dlOptClearShort" : "dlOptClear");
+    }
+    function dlPaint(side) {
+      const refs = DL_SIDE[side];
+      const st = dlState[side];
+      const lens = document.getElementById(refs.lens);
+      const img = document.getElementById(refs.img);
+      const tint = document.getElementById(refs.tint);
+      if (!lens || !img) return;
+      lens.dataset.opt = st.opt;
+      lens.dataset.grade = st.grade;
+      const w = (dlStageEl && dlStageEl.clientWidth) || 600;
+      const g = DL_GRADE[st.grade] || DL_GRADE.basic;
+      const blurPx = g.blur ? Math.max(0.22, Math.round(w * g.blur * 100) / 100) : 0;
+      const opt = DL_OPT[st.opt] || DL_OPT.clear;
+      img.style.filter = opt.f + " " + g.f + (blurPx ? " blur(" + blurPx + "px)" : "");
+      if (tint) tint.style.background = opt.tint;
+      const text = dlOptName(st.opt, false) + " · " + dlGradeName(st.grade);
+      const tagEl = document.getElementById(refs.tag);
+      const subEl = document.getElementById(refs.sub);
+      if (tagEl) tagEl.textContent = text;
+      if (subEl) subEl.textContent = dlOptName(st.opt, true) + " · " + dlGradeName(st.grade);
+    }
+    function dlApply() {
+      const src = DL_SCENES[dlScene] || DL_SCENES.street;
+      if (dlStageEl) dlStageEl.dataset.scene = dlScene;
+      if (dlBaseEl) {
+        dlBaseEl.alt = t("dlAlt" + dlScene.charAt(0).toUpperCase() + dlScene.slice(1));
+        if (dlBaseEl.getAttribute("src") !== src) { dlBaseEl.dataset.fb = ""; dlBaseEl.setAttribute("src", src); }
+      }
+      document.querySelectorAll("#dlScenes .dl-scene").forEach(btn => {
+        const on = btn.dataset.scene === dlScene;
+        btn.classList.toggle("on", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      document.querySelectorAll("#dlSideSwitch .dl-side-btn").forEach(btn => {
+        const on = btn.dataset.side === dlSide;
+        btn.classList.toggle("on", on);
+        btn.setAttribute("aria-checked", on ? "true" : "false");
+      });
+      document.querySelectorAll("#dlOptPills .dl-pill").forEach(btn => {
+        const on = btn.dataset.opt === dlState[dlSide].opt;
+        btn.classList.toggle("on", on);
+        btn.setAttribute("aria-checked", on ? "true" : "false");
+      });
+      document.querySelectorAll("#dlGradePills .dl-pill").forEach(btn => {
+        const on = btn.dataset.grade === dlState[dlSide].grade;
+        btn.classList.toggle("on", on);
+        btn.setAttribute("aria-checked", on ? "true" : "false");
+      });
+      document.querySelectorAll(".dl-lens").forEach(lens => {
+        const on = lens.dataset.side === dlSide;
+        lens.classList.toggle("act", on);
+        const img = document.getElementById(DL_SIDE[lens.dataset.side].img);
+        if (img && img.getAttribute("src") !== src) { img.dataset.fb = ""; img.setAttribute("src", src); }
+      });
+      dlPaint("l");
+      dlPaint("r");
+      if (dlFoldMetaEl) {
+        dlFoldMetaEl.textContent = dlOptName(dlState.l.opt, true) + " " + dlGradeName(dlState.l.grade)
+          + " ↔ " + dlOptName(dlState.r.opt, true) + " " + dlGradeName(dlState.r.grade);
+      }
+    }
+    function openDlModal() {
+      if (!dlModalEl || !dlModalEl.hidden) return;
+      dlModalBodyEl.appendChild(dlBodyEl);
+      dlModalEl.hidden = false;
+      document.body.classList.add("modal-open");
+      dlApply();
+      if (dlModalCloseEl) dlModalCloseEl.focus({ preventScroll: true });
+    }
+    function closeDlModal() {
+      if (!dlModalEl || dlModalEl.hidden) return;
+      const home = document.querySelector("#dualLensCard .fold-body");
+      if (home) home.appendChild(dlBodyEl);
+      dlModalEl.hidden = true;
+      const stillOpen = document.querySelector(".viewer-modal:not([hidden]), .ccp-modal:not([hidden]), .tzoom:not([hidden]), .dl-modal:not([hidden])");
+      if (!stillOpen) document.body.classList.remove("modal-open");
+      dlApply();
+      if (dlExpandBtnEl) dlExpandBtnEl.focus({ preventScroll: true });
+    }
+    document.querySelectorAll("#dlSideSwitch .dl-side-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        dlSide = btn.dataset.side === "r" ? "r" : "l";
+        dlApply();
+      });
+    });
+    document.querySelectorAll("#dlOptPills .dl-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const opt = btn.dataset.opt;
+        if (!DL_OPT[opt] || dlState[dlSide].opt === opt) return;
+        dlState[dlSide].opt = opt;
+        dlApply();
+      });
+    });
+    document.querySelectorAll("#dlGradePills .dl-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const grade = btn.dataset.grade;
+        if (!DL_GRADE[grade] || dlState[dlSide].grade === grade) return;
+        dlState[dlSide].grade = grade;
+        dlApply();
+      });
+    });
+    document.querySelectorAll("#dlScenes .dl-scene").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.scene === dlScene) return;
+        dlScene = btn.dataset.scene;
+        dlApply();
+      });
+    });
+    document.querySelectorAll(".dl-lens").forEach(lens => {
+      const pick = () => { dlSide = lens.dataset.side === "r" ? "r" : "l"; dlApply(); };
+      lens.addEventListener("click", pick);
+      lens.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); }
+      });
+    });
+    [dlBaseEl].concat(Array.prototype.slice.call(document.querySelectorAll(".dl-img"))).forEach(img => {
+      if (!img) return;
+      img.addEventListener("error", () => {
+        if (img.dataset.fb) return;
+        img.dataset.fb = "1";
+        img.src = img.src.replace(/\.webp$/, ".jpg");
+      });
+    });
+    if (dlExpandBtnEl) dlExpandBtnEl.addEventListener("click", openDlModal);
+    if (dlModalCloseEl) dlModalCloseEl.addEventListener("click", closeDlModal);
+    if (dlModalEl) dlModalEl.addEventListener("click", (e) => { if (e.target === dlModalEl) closeDlModal(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && dlModalEl && !dlModalEl.hidden) { e.preventDefault(); closeDlModal(); }
+    });
+    document.addEventListener("foldopen", (e) => {
+      if (e.detail && e.detail.id === "dual-lens") { dlPaint("l"); dlPaint("r"); }
+    });
+    var dlResizeTimer = 0;
+    window.addEventListener("resize", () => {
+      clearTimeout(dlResizeTimer);
+      dlResizeTimer = setTimeout(() => { dlPaint("l"); dlPaint("r"); }, 160);
+    });
+    dlApply();
 
     /* ───────── 🔍 변색·편광 크게 보기 ─────────
        카드의 사진을 누르면 전체 화면 모달이 열린다. 모달에서 환경·장면을 넘기면
