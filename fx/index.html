@@ -2645,6 +2645,8 @@
     .dsn-range:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 999px; }
     .dsn-note { font-size: 11px; color: var(--text-sub); line-height: 1.55; margin: 0; }
     .dsn-note + .dsn-note { margin-top: 3px; }
+    /* 편심 한 줄 — 수치 카드 아래에 전체 폭으로 둬 EN·中文에서도 잘리지 않는다 */
+    .dsn-decent { margin: 0; font-size: 11px; font-weight: 800; color: var(--text-sub); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
     /* 태블릿(한 칸 구성) — 무대가 화면 폭을 다 먹으면 좌우만 비어 단면이 작아 보인다.
        폭을 잡고 가운데 두고, 그만큼 높여 단면을 키운다. */
     @media (min-width: 520px) and (max-width: 899px) {
@@ -2656,6 +2658,7 @@
     @media (max-width: 899px) {
       .dsn-sliders { order: 1; }
       .dsn-metrics { order: 2; }
+      .dsn-decent { order: 2; }
       .dsn-note { order: 3; }
     }
     @media (max-width: 430px) {
@@ -2672,11 +2675,14 @@
     }
     /* 다섯 칸 탭 — 390px 에서도 한 줄에 들어가도록 폭·글자를 나눈다 */
     .tab[data-tab="design"] { flex: 1.04; }
-    /* 좁은 화면에서는 EN 탭 라벨만 짧은 이름으로 — 긴 라벨이 두 줄로 접혀 탭바가 높아지는 것을 막는다 */
+    /* 좁은 화면에서는 EN·中文 탭 라벨만 짧은 이름으로 — 긴 라벨이 두 줄로 접혀 탭바가 높아지는 것을 막는다
+       (中文는 431~449px 에서 '汇率计算器'·'普通计算器'가 두 줄로 접혔다) */
     .tab .tab-s { display: none; }
     @media (max-width: 719px) {
-      html[lang="en"] .tab .tab-l { display: none; }
-      html[lang="en"] .tab .tab-s { display: inline; }
+      html[lang="en"] .tab .tab-l,
+      html[lang^="zh"] .tab .tab-l { display: none; }
+      html[lang="en"] .tab .tab-s,
+      html[lang^="zh"] .tab .tab-s { display: inline; }
     }
     @media (max-width: 430px) {
       .tabbar { gap: 2px; padding: 3px; }
@@ -3889,8 +3895,9 @@
 
           <div class="dsn-side">
             <div class="dsn-metrics" id="dsnMetrics"></div>
+            <p class="dsn-decent" id="dsnDecentLine">편심 2.0mm</p>
             <div class="dsn-sliders" id="dsnSliders"></div>
-            <p class="dsn-note" data-i18n="dsnNote">사지타(sag) 근사 — 수평 경선 도수 Sph+Cyl·sin²Axis, 편심은 (직경+다리 18−PD)/2 로 잡았습니다.</p>
+            <p class="dsn-note" data-i18n="dsnNote">사지타(sag) 근사 — 수평 경선 도수 Sph+Cyl·sin²Axis, 편심은 (테(A)+DBL−PD)/2 로 잡았습니다.</p>
             <p class="dsn-note" data-i18n="dsnEstNote">≈ 표시는 추정치예요. 실제 두께·무게는 테 모양·가공·렌즈 설계에 따라 달라집니다.</p>
           </div>
         </div>
@@ -10064,7 +10071,7 @@
        붙일 때는 LENS_DESIGN_MATERIALS 와 calcLensDesignMetrics() 만 넓히면 된다.
        기존 두께 카드의 fx_thk_state 와는 저장 키를 섞지 않는다(fx_design_state). */
     var DSN_STORE = "fx_design_state";
-    var DSN_DBL = 18;                                   /* 표준 다리 폭(mm) — 편심 계산용 상수 */
+    var DSN_DBL = 18;                                   /* 기본 다리 폭(mm) — 저장값이 없거나 범위를 벗어났을 때 쓰는 기본값 */
     var DSN_VB = { y0: 30, y1: 262, dim: 292, txt: 312, budget: 118 };
     var DSN_N = 30;                                     /* 단면 표본 31점 */
 
@@ -10081,6 +10088,7 @@
       { k: "add", label: "dsnAdd", aria: "dsnAddAria", min: 0, max: 3.5, step: 0.25, def: 0 },
       { k: "bc", label: "dsnBc", aria: "dsnBcAria", min: 0.5, max: 10, step: 0.25, def: 4 },
       { k: "dia", label: "dsnDia", aria: "dsnDiaAria", min: 38, max: 64, step: 1, def: 50 },
+      { k: "dbl", label: "dsnDbl", aria: "dsnDblAria", min: 14, max: 26, step: 0.5, def: 18 },
       { k: "pd", label: "dsnPd", aria: "dsnPdAria", min: 50, max: 76, step: 0.5, def: 64 }
     ];
     var DSN_METRICS = ["dsnCenter", "dsnEdge", "dsnDiameter", "dsnBcK", "dsnPower", "dsnIndexK", "dsnWeight", "dsnAbbe"];
@@ -10112,7 +10120,9 @@
       var n = m.n;
       var rad = st.axis * Math.PI / 180;
       var dHoriz = st.sph + st.cyl * Math.sin(rad) * Math.sin(rad);
-      var decent = (st.dia + DSN_DBL - st.pd) / 2;
+      var dbl = Number(st.dbl);
+      if (!isFinite(dbl)) dbl = DSN_DBL;
+      var decent = (st.dia + dbl - st.pd) / 2;
       var rN = Math.max(5, st.dia / 2 - decent);
       var rT = Math.max(5, st.dia / 2 + decent);
       var sagN = dsnSag(dHoriz, rN, n), sagT = dsnSag(dHoriz, rT, n);
@@ -10245,7 +10255,7 @@
     }
 
     function dsnLoad() {
-      var out = { index: "1.60", sph: -4, cyl: 0, axis: 0, add: 0, bc: null, dia: 50, pd: 64 };
+      var out = { index: "1.60", sph: -4, cyl: 0, axis: 0, add: 0, bc: null, dia: 50, dbl: 18, pd: 64 };
       try {
         var raw = JSON.parse(localStorage.getItem(DSN_STORE) || "null");
         if (raw && typeof raw === "object") {
@@ -10254,9 +10264,9 @@
           LENS_DESIGN_SLIDERS.forEach(function (s) {
             var v = Number(raw[s.k]);
             if (!isFinite(v)) return;
-            /* 테(A)는 범위(38~64) 밖으로 저장된 이전 값을 기본값으로 되돌린다 */
-            if (s.k === "dia") {
-              out.dia = (v >= s.min && v <= s.max) ? v : s.def;
+            /* 테(A)·DBL은 범위 밖(또는 예전 저장값에 없던) 값을 기본값으로 되돌린다 */
+            if (s.k === "dia" || s.k === "dbl") {
+              out[s.k] = (v >= s.min && v <= s.max) ? v : s.def;
               return;
             }
             out[s.k] = Math.min(s.max, Math.max(s.min, v));
@@ -10383,7 +10393,7 @@
       try { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; }
     }
     function dsnVec(st) {
-      return { sph: st.sph, cyl: st.cyl, axis: st.axis, add: st.add, bc: st.bc, dia: st.dia, pd: st.pd, n: dsnMat(st.index).n };
+      return { sph: st.sph, cyl: st.cyl, axis: st.axis, add: st.add, bc: st.bc, dia: st.dia, dbl: st.dbl, pd: st.pd, n: dsnMat(st.index).n };
     }
     function dsnKick(animate) {
       if (!dsnState) dsnState = dsnLoad();
@@ -10398,7 +10408,7 @@
     }
     function dsnStep() {
       dsnRaf = 0;
-      var keys = ["sph", "cyl", "axis", "add", "bc", "dia", "pd", "n"], done = true, i, k, d;
+      var keys = ["sph", "cyl", "axis", "add", "bc", "dia", "dbl", "pd", "n"], done = true, i, k, d;
       for (i = 0; i < keys.length; i++) {
         k = keys[i];
         d = dsnTarget[k] - dsnCur[k];
@@ -10411,7 +10421,7 @@
     function dsnPaint() {
       if (!dsnCur || !dsnState) return;
       var c = dsnCur, m = dsnMat(dsnState.index);
-      var eff = { sph: c.sph, cyl: c.cyl, axis: c.axis, add: c.add, bc: c.bc, dia: c.dia, pd: c.pd, index: m.key };
+      var eff = { sph: c.sph, cyl: c.cyl, axis: c.axis, add: c.add, bc: c.bc, dia: c.dia, dbl: c.dbl, pd: c.pd, index: m.key };
       var met = calcLensDesignMetrics(eff, { n: c.n, abbe: m.abbe, sg: m.sg, label: m.label, grade: m.grade });
       dsnDraw(eff, met);
       dsnPaintReadouts(eff, met, m);
@@ -10433,6 +10443,8 @@
       dsnSetMetric("dsnEdge", "≈" + Number(met.maxEdge).toFixed(1), "mm");
       dsnSetMetric("dsnDiameter", dsnValText("dia", st.dia), "mm");
       dsnSetMetric("dsnBcK", Number(st.bc).toFixed(2), "D");
+      var decentEl = document.getElementById("dsnDecentLine");
+      if (decentEl) decentEl.textContent = t("dsnDecent") + " " + Math.abs(met.decent).toFixed(1) + "mm";
       var sub = st.cyl ? thkSign(st.cyl, 2) + " × " + Math.round(st.axis) + "°" : "DS";
       dsnSetMetric("dsnPower", thkSign(st.sph, 2), "D", sub);
       dsnSetMetric("dsnIndexK", m.label, "");
@@ -10486,9 +10498,11 @@
       dsnCenter: "중심 두께", dsnEdge: "가장자리 두께", dsnDiameter: "테(A)", dsnBcK: "베이스 커브",
       dsnPower: "도수", dsnIndexK: "굴절률", dsnWeight: "무게 (추정)", dsnAbbe: "아베수",
       dsnSph: "Sph", dsnCyl: "Cyl", dsnAxis: "Axis", dsnAdd: "Add", dsnBc: "BC", dsnDia: "테(A)", dsnPd: "PD",
+      dsnDbl: "DBL", dsnDblAria: "DBL (다리 폭)",
       dsnSphAria: "구면 도수 (Sph)", dsnCylAria: "난시 도수 (Cyl)", dsnAxisAria: "축 (Axis)",
       dsnAddAria: "가입도 (Add)", dsnBcAria: "베이스 커브 (BC)", dsnDiaAria: "테 폭 (A)", dsnPdAria: "동공 거리 (PD)",
-      dsnNote: "사지타(sag) 근사 — 수평 경선 도수 Sph+Cyl·sin²Axis, 편심은 (테(A)+다리 18−PD)/2 로 잡았습니다.",
+      dsnNote: "사지타(sag) 근사 — 수평 경선 도수 Sph+Cyl·sin²Axis, 편심은 (테(A)+DBL−PD)/2 로 잡았습니다.",
+      dsnDecent: "편심",
       dsnEstNote: "≈ 표시는 추정치예요. 실제 두께·무게는 테 모양·가공·렌즈 설계에 따라 달라집니다.",
       dsnSecAria: "렌즈 단면 — {grade}, {word} 두께 {mm}mm"
     });
@@ -10508,9 +10522,11 @@
       dsnCenter: "Centre thickness", dsnEdge: "Edge thickness", dsnDiameter: "A (frame)", dsnBcK: "Base curve",
       dsnPower: "Power", dsnIndexK: "Index", dsnWeight: "Weight (est.)", dsnAbbe: "Abbe",
       dsnSph: "Sph", dsnCyl: "Cyl", dsnAxis: "Axis", dsnAdd: "Add", dsnBc: "BC", dsnDia: "A (frame)", dsnPd: "PD",
+      dsnDbl: "DBL", dsnDblAria: "DBL (bridge width)",
       dsnSphAria: "Sphere power (Sph)", dsnCylAria: "Cylinder power (Cyl)", dsnAxisAria: "Axis",
       dsnAddAria: "Near addition (Add)", dsnBcAria: "Base curve (BC)", dsnDiaAria: "Eye size (A)", dsnPdAria: "Pupillary distance (PD)",
-      dsnNote: "Sagittal approximation — horizontal meridian power Sph+Cyl·sin²Axis, decentration (frame A + 18 bridge − PD)/2.",
+      dsnNote: "Sagittal approximation — horizontal meridian power Sph+Cyl·sin²Axis, decentration (frame A + DBL − PD)/2.",
+      dsnDecent: "Decentre",
       dsnEstNote: "≈ marks an estimate. Real thickness and weight vary with frame shape, edging and lens design.",
       dsnSecAria: "Lens section — {grade}, {word} thickness {mm}mm"
     });
@@ -10530,9 +10546,11 @@
       dsnCenter: "中心厚度", dsnEdge: "边缘厚度", dsnDiameter: "框宽(A)", dsnBcK: "基弧",
       dsnPower: "度数", dsnIndexK: "折射率", dsnWeight: "重量 (估算)", dsnAbbe: "阿贝数",
       dsnSph: "Sph", dsnCyl: "Cyl", dsnAxis: "Axis", dsnAdd: "Add", dsnBc: "BC", dsnDia: "框宽(A)", dsnPd: "PD",
+      dsnDbl: "DBL", dsnDblAria: "DBL (鼻梁宽度)",
       dsnSphAria: "球镜度数 (Sph)", dsnCylAria: "柱镜度数 (Cyl)", dsnAxisAria: "轴位 (Axis)",
       dsnAddAria: "加入度 (Add)", dsnBcAria: "基弧 (BC)", dsnDiaAria: "镜框宽度 (A)", dsnPdAria: "瞳距 (PD)",
-      dsnNote: "矢高(sag)近似 — 水平子午线度数 Sph+Cyl·sin²Axis，偏心按 (框宽 A+鼻梁 18−PD)/2 计算。",
+      dsnNote: "矢高(sag)近似 — 水平子午线度数 Sph+Cyl·sin²Axis，偏心按 (框宽 A+DBL−PD)/2 计算。",
+      dsnDecent: "偏心",
       dsnEstNote: "≈ 为估算值。实际厚度与重量会随镜框形状、加工与镜片设计变化。",
       dsnSecAria: "镜片截面 — {grade}，{word}厚度 {mm}mm"
     });
