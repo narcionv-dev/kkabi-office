@@ -1,0 +1,1294 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>까비 비서실 · 소설</title>
+<meta name="description" content="까비의 작은 책장. 작품을 고르면 원문으로 이어 줍니다. 본문은 저장하지 않고 링크로만 안내해요.">
+<meta name="theme-color" content="#E4402F">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="까비 소설">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+  :root{
+    --bg:#FFF6E9;
+    --bg2:#FFEDD8;
+    --card:#FFFDF8;
+    --ink:#33261F;
+    --ink-soft:#7E6A5A;
+    --line:#EAD7BF;
+    --line-2:#E0C9AC;
+    --red:#E4402F;
+    --red-deep:#B92A1D;
+    --green:#4F9D5D;
+    --paper:#FFFDF8;
+    --soft:#F6EADA;
+    --shadow:rgba(176,140,104,.13);
+    --shadow-strong:rgba(176,140,104,.28);
+    --ac:#8C6BD8;
+    --ac-soft:#F1EAFF;
+    --pix:'Galmuri11','Galmuri14',ui-monospace,SFMono-Regular,'Noto Sans KR',sans-serif;
+    --sans:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#161211;
+      --bg2:#1E1815;
+      --card:#221B17;
+      --ink:#F4E8D9;
+      --ink-soft:#B3A08E;
+      --line:#3B2F26;
+      --line-2:#4A3A2D;
+      --red:#F1553F;
+      --red-deep:#FFB6A8;
+      --green:#7CC48A;
+      --paper:#2A221C;
+      --soft:#2C231D;
+      --shadow:rgba(0,0,0,.42);
+      --shadow-strong:rgba(0,0,0,.55);
+      --ac-soft:#2E2540;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{background:var(--bg)}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:
+      radial-gradient(900px 500px at 88% -8%, rgba(255,226,201,.9) 0%, rgba(255,226,201,0) 62%),
+      radial-gradient(700px 460px at -6% 8%, rgba(255,233,210,.9) 0%, rgba(255,233,210,0) 60%),
+      radial-gradient(rgba(180,140,100,.13) 1px, transparent 1px) 0 0/16px 16px,
+      var(--bg);
+    min-height:100vh;
+    -webkit-text-size-adjust:100%;
+    padding-bottom:env(safe-area-inset-bottom);
+    -webkit-tap-highlight-color:transparent;
+  }
+  @media (prefers-color-scheme: dark){
+    body{
+      background:
+        radial-gradient(900px 520px at 88% -10%, rgba(120,70,45,.38) 0%, rgba(120,70,45,0) 62%),
+        radial-gradient(700px 460px at -6% 6%, rgba(90,60,45,.35) 0%, rgba(90,60,45,0) 60%),
+        radial-gradient(rgba(255,220,180,.06) 1px, transparent 1px) 0 0/16px 16px,
+        var(--bg);
+    }
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;color:inherit}
+  :focus-visible{outline:3px solid rgba(228,64,47,.5);outline-offset:2px;border-radius:8px}
+
+  /* ---------- header ---------- */
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .mark{
+    width:46px;height:46px;flex:0 0 auto;border-radius:14px;background:linear-gradient(180deg,#FFFDF8,#FFEFDD);
+    border:2px solid var(--line-2);box-shadow:0 4px 0 var(--shadow);
+    display:grid;place-items:center;overflow:hidden;
+  }
+  .mark svg{width:32px;height:32px;display:block}
+  .brand h1{
+    font-family:var(--pix);font-size:22px;line-height:1.15;margin:0;letter-spacing:.02em;
+    display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+  }
+  .brand h1 .dotred{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(228,64,47,.16);display:inline-block}
+  .brand h1 small{font-family:var(--pix);font-size:13px;color:var(--ink-soft);font-weight:400}
+  .brand p{margin:3px 0 0;font-size:12.5px;color:var(--ink-soft)}
+  .top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+  /* ---------- office nav ---------- */
+  .onav{display:flex;gap:6px;margin:0 0 14px;padding:5px;background:rgba(255,253,248,.72);border:2px solid var(--line);border-radius:14px;box-shadow:0 3px 0 var(--shadow);overflow-x:auto;scrollbar-width:none}
+  .onav::-webkit-scrollbar{display:none}
+  .onav a{
+    display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:0 0 auto;
+    font-family:var(--pix);font-size:12.5px;line-height:1;padding:9px 12px;border-radius:10px;color:var(--ink-soft);
+    border:2px solid transparent;transition:background .16s,color .16s,border-color .16s;
+  }
+  .onav a .ico{font-size:14px;line-height:1}
+  .onav a:hover{background:var(--soft);color:var(--ink)}
+  .onav a.on{background:linear-gradient(180deg,#FFFDF8,#FFEFDD);color:var(--ink);border-color:var(--line-2);box-shadow:0 2px 0 var(--shadow)}
+  @media (prefers-color-scheme: dark){ .onav{background:rgba(34,27,23,.8)} .onav a.on{background:linear-gradient(180deg,#2C231D,#241C17)} }
+
+  /* ---------- shared bits ---------- */
+  .card{background:var(--card);border:2px solid var(--line);border-radius:18px;box-shadow:0 5px 0 var(--shadow);padding:13px}
+  .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 10px;flex-wrap:wrap}
+  .card-head h2{font-family:var(--pix);font-size:14.5px;margin:0;letter-spacing:.02em;font-weight:400;display:flex;align-items:center;gap:7px}
+  .card-head .hint{font-size:11px;color:var(--ink-soft)}
+  .chip{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:#EFE6DA;color:#7A6656;flex:0 0 auto;line-height:1.3;white-space:nowrap}
+  @media (prefers-color-scheme: dark){ .chip{background:#3A2E25;color:#D8C4AE} }
+  .chip.done{background:#E3F3E6;color:#3B7A45}
+  .chip.soon{background:#FFF1D4;color:#96690F}
+  .chip.now{background:var(--ac);color:#fff}
+  @media (prefers-color-scheme: dark){ .chip.done{background:#26402C;color:#9BD8A6} .chip.soon{background:#3E3220;color:#F0CF8A} }
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    font-family:var(--pix);font-size:12.5px;line-height:1;padding:10px 14px;border-radius:11px;cursor:pointer;
+    border:2px solid var(--line-2);background:var(--paper);color:var(--ink);box-shadow:0 3px 0 var(--shadow);
+    transition:transform .12s ease,box-shadow .12s ease,background .16s,border-color .16s;
+  }
+  .btn:hover{border-color:var(--red);color:var(--red-deep)}
+  .btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shadow)}
+  .btn.primary{background:linear-gradient(180deg,#F1553F,#D8341F);border-color:var(--red-deep);color:#fff;box-shadow:0 3px 0 rgba(185,42,29,.3)}
+  .btn.primary:hover{color:#fff;filter:brightness(1.04)}
+  .btn.ghost{background:transparent;border-color:var(--line-2);box-shadow:none}
+  .btn.small{font-size:11.5px;padding:8px 10px;border-radius:9px}
+  .btn[disabled],.btn.is-off{opacity:.45;pointer-events:none}
+
+  .mini{font-family:var(--pix);font-size:11.5px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+
+  /* ---------- view / transitions ---------- */
+  main{min-height:50vh}
+  .view{animation:fadeUp .24s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){ .view{animation:none} }
+
+  /* ---------- list ---------- */
+  .listbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .seg{display:inline-flex;background:var(--card);border:2px solid var(--line);border-radius:11px;padding:3px;box-shadow:0 3px 0 var(--shadow)}
+  .seg button{border:2px solid transparent;background:transparent;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:700;color:var(--ink-soft);cursor:pointer}
+  .seg button.on{background:var(--ac-soft);border-color:var(--ac);color:var(--ink)}
+  .search{flex:1;min-width:150px;display:flex;align-items:center;gap:7px;background:var(--card);border:2px solid var(--line);border-radius:11px;padding:8px 11px;box-shadow:0 3px 0 var(--shadow)}
+  .search input{flex:1;min-width:0;border:none;background:transparent;font-family:var(--sans);font-size:13px;color:var(--ink);outline:none}
+  .search input::placeholder{color:#B6A392}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;align-items:start}
+  .ncard{
+    --ac:#8C6BD8;--ac-soft:#F1EAFF;
+    display:flex;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:18px;
+    box-shadow:0 5px 0 var(--shadow);padding:12px;transition:transform .16s ease,box-shadow .16s ease,border-color .16s;
+  }
+  .ncard:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--shadow-strong);border-color:var(--line-2)}
+  .ncover{
+    width:62px;flex:0 0 auto;align-self:stretch;min-height:86px;border-radius:12px;
+    background:var(--ac);
+    background:linear-gradient(160deg,var(--ac),color-mix(in srgb,var(--ac) 62%,#000 8%));
+    border:2px solid color-mix(in srgb,var(--ac) 70%,#000 22%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.16);
+  }
+  .ncover b{font-family:var(--pix);font-size:20px;font-weight:400;line-height:1}
+  .ncover i{font-style:normal;font-size:10px;opacity:.9;letter-spacing:.06em}
+  .nbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+  .nrow{display:flex;align-items:flex-start;gap:6px}
+  .nrow h3{font-family:var(--pix);font-size:14.5px;line-height:1.35;font-weight:400;margin:0;flex:1;min-width:0}
+  .star{border:none;background:transparent;font-size:17px;line-height:1;padding:2px 3px;cursor:pointer;color:#C9B7A4;transition:transform .12s,color .16s}
+  .star:hover{transform:scale(1.14)}
+  .star[aria-pressed="true"]{color:#E8A21C}
+  .nauth{font-size:11.5px;color:var(--ink-soft);margin:0}
+  .ndesc{font-size:12px;line-height:1.5;color:var(--ink-soft);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .nmeta{display:flex;gap:5px;flex-wrap:wrap;margin-top:1px}
+  .nacts{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+  .nacts .btn{flex:1 1 auto}
+
+  /* skeleton */
+  .skel{background:var(--card);border:2px solid var(--line);border-radius:18px;box-shadow:0 5px 0 var(--shadow);padding:12px;display:flex;gap:12px}
+  .skel .b{background:linear-gradient(90deg,var(--soft) 25%,var(--bg2) 37%,var(--soft) 63%);background-size:400% 100%;animation:shimmer 1.3s ease infinite;border-radius:8px}
+  @keyframes shimmer{0%{background-position:100% 0}100%{background-position:0 0}}
+  @media (prefers-reduced-motion: reduce){ .skel .b{animation:none} }
+  .skel .cov{width:62px;min-height:86px;flex:0 0 auto;border-radius:12px}
+  .skel .lines{flex:1;display:flex;flex-direction:column;gap:8px}
+  .skel .l{height:12px}
+
+  /* empty / error */
+  .blank{text-align:center;padding:34px 16px 30px;background:var(--card);border:2px dashed var(--line-2);border-radius:18px}
+  .blank .emo{font-size:32px;line-height:1}
+  .blank h3{font-family:var(--pix);font-size:15px;font-weight:400;margin:10px 0 6px}
+  .blank p{font-size:12.5px;line-height:1.6;color:var(--ink-soft);margin:0 auto 14px;max-width:340px}
+  .blank .acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+  /* ---------- detail ---------- */
+  .backline{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+  .backline a{display:inline-flex;align-items:center;gap:5px;font-family:var(--pix);font-size:12px;color:var(--ink-soft);padding:7px 10px;border-radius:10px;border:2px solid transparent}
+  .backline a:hover{background:var(--soft);border-color:var(--line);color:var(--ink)}
+  .hero{display:flex;gap:14px;align-items:flex-start}
+  .hero .ncover{width:76px;min-height:104px}
+  .hero-main{flex:1;min-width:0}
+  .hero h1{font-family:var(--pix);font-size:19px;line-height:1.35;margin:0 0 4px;font-weight:400;word-break:keep-all}
+  .hero .who{font-size:12.5px;color:var(--ink-soft);margin:0 0 8px}
+  .hero .desc{font-size:12.8px;line-height:1.62;color:#4A3A30;margin:0 0 10px}
+  @media (prefers-color-scheme: dark){ .hero .desc{color:#DCC9B6} }
+  .hero .tagrow{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+  .progline{display:flex;align-items:center;gap:9px;font-size:11.5px;color:var(--ink-soft);margin-bottom:12px}
+  .progline .bar{flex:1;height:7px;border-radius:99px;background:#F0E3D1;overflow:hidden}
+  @media (prefers-color-scheme: dark){ .progline .bar{background:#3A2E25} }
+  .progline .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F59A5E,var(--red));transition:width .5s ease}
+  .heroacts{display:flex;gap:7px;flex-wrap:wrap}
+
+  .pinned{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 12px}
+  .pin{display:flex;flex-direction:column;gap:2px;background:var(--soft);border:1.5px solid var(--line-2);border-radius:12px;padding:8px 10px;transition:border-color .16s,transform .12s}
+  .pin:hover{border-color:var(--ac);transform:translateY(-1px)}
+  .pin .k{font-size:10px;font-weight:700;color:var(--ink-soft);letter-spacing:.02em}
+  .pin .v{font-family:var(--pix);font-size:12.5px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  .epbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:9px}
+  .jump{display:flex;gap:4px;flex-wrap:wrap}
+  .jump button{
+    font-family:var(--pix);font-size:11.5px;padding:6px 9px;border-radius:9px;cursor:pointer;
+    border:1.5px solid var(--line-2);background:var(--paper);color:var(--ink-soft);
+  }
+  .jump button:hover,.jump button.on{border-color:var(--ac);color:var(--ink);background:var(--ac-soft)}
+  .epfilter{flex:1;min-width:130px;display:flex;align-items:center;gap:6px;background:var(--paper);border:1.5px solid var(--line-2);border-radius:9px;padding:7px 10px}
+  .epfilter input{flex:1;min-width:0;border:none;background:transparent;font-family:var(--sans);font-size:12.5px;color:var(--ink);outline:none}
+
+  .eplist{list-style:none;margin:0;padding:0;max-height:none;overflow:visible;display:flex;flex-direction:column;gap:5px}
+  .ep{
+    display:flex;align-items:center;gap:4px;background:var(--paper);border:1.5px solid rgba(120,90,60,.14);
+    border-radius:11px;padding:2px 6px 2px 0;transition:border-color .15s,background .15s,transform .12s;
+  }
+  .ep:hover{border-color:var(--ac);background:var(--ac-soft)}
+  @media (prefers-color-scheme: dark){ .ep{border-color:rgba(255,220,180,.12)} }
+  .epmain{display:flex;align-items:center;gap:9px;flex:1;min-width:0;padding:8px 4px 8px 10px;border-radius:10px}
+  .ep .no{font-family:var(--pix);font-size:12px;min-width:52px;color:var(--ac);font-variant-numeric:tabular-nums}
+  .ep .ttl{flex:1;min-width:0;font-size:12.8px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ep .tags{display:flex;gap:4px;flex:0 0 auto}
+  .ep.read .no{color:var(--ink-soft)}
+  .ep.read .ttl{color:var(--ink-soft)}
+  .ep.cur{border-color:var(--ac);background:var(--ac-soft);box-shadow:0 0 0 2px rgba(140,107,216,.22)}
+  .ep .bmk{border:none;background:transparent;font-size:14px;line-height:1;padding:8px 6px;cursor:pointer;color:#C9B7A4;flex:0 0 auto}
+  .ep .bmk[aria-pressed="true"]{color:#E8A21C}
+  .ep.hide{display:none}
+
+  .epfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .epfoot .mini{font-size:10.5px}
+
+  /* ---------- reader ---------- */
+  .reader{padding-bottom:74px}
+  .rbar{
+    position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;
+    background:var(--bg);
+    background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);
+    border-bottom:2px solid var(--line);margin:-20px -16px 12px;padding:10px 12px;
+  }
+  .rbar .rback{display:inline-flex;align-items:center;gap:4px;font-family:var(--pix);font-size:12px;color:var(--ink-soft);padding:8px 9px;border-radius:10px;border:2px solid transparent;flex:0 0 auto}
+  .rbar .rback:hover{background:var(--soft);border-color:var(--line);color:var(--ink)}
+  .rbar .rtitle{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .rbar .rtitle b{font-family:var(--pix);font-size:13px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rbar .rtitle span{font-size:10.5px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rstage{
+    position:relative;background:var(--card);border:2px solid var(--line);border-radius:16px;box-shadow:0 5px 0 var(--shadow);
+    overflow:hidden;min-height:220px;
+  }
+  .rstage .embed{display:block;width:100%;height:min(72vh,760px);border:0;background:#fff}
+  @media (prefers-color-scheme: dark){ .rstage .embed{background:#0d0b0a} }
+  .loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:40px 18px;text-align:center}
+  .stage-cover{position:absolute;inset:0;z-index:2;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:40px 18px;text-align:center}
+  .stage-cover p{margin:0;font-size:12px;color:var(--ink-soft);line-height:1.6}
+  .spinner{width:26px;height:26px;border-radius:50%;border:3px solid var(--line-2);border-top-color:var(--ac);animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion: reduce){ .spinner{animation:none;border-top-color:var(--line-2)} }
+  .loading p{margin:0;font-size:12px;color:var(--ink-soft);line-height:1.6}
+
+  .fallback{padding:26px 18px 24px;text-align:center}
+  .fallback .emo{font-size:30px;line-height:1}
+  .fallback h3{font-family:var(--pix);font-size:15px;font-weight:400;margin:10px 0 8px;line-height:1.4}
+  .fallback p{font-size:12.5px;line-height:1.65;color:var(--ink-soft);margin:0 auto 14px;max-width:380px}
+  .fallback .fbacts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+  .fallback .fbnote{font-size:10.5px;color:var(--ink-soft);margin:0 auto;max-width:380px;opacity:.85}
+  .fallback code{font-family:var(--pix);font-size:10.5px;background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:1px 4px}
+
+  .rnavedge{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:12px 0 0}
+  .rnavedge .btn{flex:0 0 auto}
+  .rnavedge .mid{font-family:var(--pix);font-size:11.5px;color:var(--ink-soft);text-align:center;flex:1;min-width:0}
+  .rlist{margin-top:16px}
+  .rlist summary{cursor:pointer;font-family:var(--pix);font-size:12.5px;padding:9px 2px;color:var(--ink-soft)}
+  .rlist summary:hover{color:var(--ink)}
+  .rnote{font-size:10.5px;color:var(--ink-soft);line-height:1.6;margin:10px 2px 0;opacity:.9}
+
+  /* ---------- dialog ---------- */
+  dialog{
+    width:min(460px,calc(100vw - 24px));border:2px solid var(--line-2);border-radius:18px;padding:0;
+    background:var(--card);color:var(--ink);box-shadow:0 12px 0 var(--shadow-strong);
+  }
+  dialog::backdrop{background:rgba(40,25,15,.42);backdrop-filter:blur(2px)}
+  .dlg-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px 0}
+  .dlg-head h2{font-family:var(--pix);font-size:14.5px;font-weight:400;margin:0}
+  .dlg-head .x{border:none;background:transparent;font-size:18px;line-height:1;color:var(--ink-soft);cursor:pointer;padding:4px 6px;border-radius:8px}
+  .dlg-head .x:hover{background:var(--soft);color:var(--ink)}
+  form.dlg-body{padding:10px 14px 14px;display:flex;flex-direction:column;gap:9px}
+  .field{display:flex;flex-direction:column;gap:4px}
+  .field label{font-size:11px;font-weight:700;color:var(--ink-soft)}
+  .field input,.field textarea,.field select{
+    font-family:var(--sans);font-size:13px;color:var(--ink);background:var(--paper);
+    border:2px solid var(--line-2);border-radius:10px;padding:9px 11px;outline:none;transition:border-color .15s,box-shadow .15s;
+  }
+  .field textarea{resize:vertical;min-height:62px;line-height:1.5}
+  .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(228,64,47,.12)}
+  .field .help{font-size:10.5px;color:var(--ink-soft);line-height:1.5}
+  .swatches{display:flex;gap:7px}
+  .swatches button{width:26px;height:26px;border-radius:8px;border:2px solid transparent;cursor:pointer;padding:0}
+  .swatches button[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--card) inset}
+  .dlg-foot{display:flex;gap:8px;justify-content:flex-end;margin-top:3px;flex-wrap:wrap}
+  .formerr{font-size:11px;color:var(--red-deep);min-height:0}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+    max-width:min(440px,calc(100vw - 24px));background:var(--ink);color:var(--card);
+    font-size:12.5px;line-height:1.5;padding:10px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);
+    opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;z-index:90;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-color-scheme: dark){ .toast{background:#F4E8D9;color:#231B16} }
+
+  footer{max-width:1080px;margin:22px auto 0;padding:0 18px;text-align:center;font-size:11px;line-height:1.7;color:#A08D7C}
+  footer b{color:var(--ink-soft)}
+  footer .pix{font-family:var(--pix);color:#8A6A22}
+  @media (prefers-color-scheme: dark){ footer{color:#8E7C6C} }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 860px){
+    .grid{grid-template-columns:minmax(0,1fr)}
+    .hero h1{font-size:17.5px}
+  }
+  @media (max-width: 520px){
+    .wrap{padding:14px 11px 30px}
+    .brand h1{font-size:19px}
+    .brand p{font-size:11px}
+    .mark{width:40px;height:40px;border-radius:12px}
+    .mark svg{width:28px;height:28px}
+    .card{padding:11px;border-radius:16px}
+    .ncard{padding:11px}
+    .ncover{width:54px;min-height:78px}
+    .nacts .btn{padding:9px 10px}
+    .hero{flex-direction:column;gap:10px}
+    .hero .ncover{width:100%;min-height:0;height:52px;flex-direction:row;justify-content:flex-start;padding:0 14px;gap:8px}
+    .hero .ncover b{font-size:16px}
+    .onav a{font-size:11.5px;padding:8px 9px;gap:4px}
+    .onav a .ico{font-size:12px}
+    .onav a .n2{display:none}
+    .rbar{margin:-14px -11px 10px;padding:8px 10px}
+    .ep .no{min-width:46px;font-size:11.5px}
+    .ep .ttl{font-size:12.2px}
+    .ep .tags .chip{font-size:9.5px;padding:2px 6px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#F2604C"/><stop offset=".6" stop-color="#E4402F"/><stop offset="1" stop-color="#C22C1D"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 16h40v36h-9V25H12z" fill="url(#g)" stroke="#8E1B14" stroke-width="2.6" stroke-linejoin="round"/>
+          <ellipse cx="24" cy="20.5" rx="3.4" ry="3.7" fill="#fff"/>
+          <ellipse cx="33.5" cy="20.5" rx="3.4" ry="3.7" fill="#fff"/>
+          <circle cx="24.4" cy="21" r="1.6" fill="#33261F"/>
+          <circle cx="33.9" cy="21" r="1.6" fill="#33261F"/>
+          <path d="M40 13.5c3.6-4.4 9-4 10.6-1.4-3.6 4.2-8.4 4.3-10.6 1.4z" fill="#63A85B" stroke="#3F7A3B" stroke-width="1.4"/>
+        </svg>
+      </div>
+      <div>
+        <h1><span class="dotred"></span>까비 비서실 <small>· 소설</small></h1>
+        <p>작품을 고르면 원문으로 이어 주는 작은 책장</p>
+      </div>
+    </div>
+    <div class="top-right">
+      <button class="btn small" id="btnAddWork" type="button" data-act="add-work"><span aria-hidden="true">＋</span> 작품 추가</button>
+    </div>
+  </header>
+
+  <nav class="onav" aria-label="까비 오피스 메뉴">
+    <a href="../"><span class="ico" aria-hidden="true">🏠</span>비서실</a>
+    <a href="../novel/" class="on" aria-current="page"><span class="ico" aria-hidden="true">📖</span>소설</a>
+    <a href="../fx/"><span class="ico" aria-hidden="true">🧮</span>계산기</a>
+    <a href="../lens/"><span class="ico" aria-hidden="true">👓</span>렌즈 <span class="n2">가이드</span></a>
+  </nav>
+
+  <main id="app" aria-live="polite"></main>
+
+  <footer>
+    작품 목록과 회차 링크만 담는 책장이에요 · 본문은 복제·저장하지 않고 <b>원문 링크로만</b> 이어 줍니다<br>
+    즐겨찾기·읽던 회차는 이 브라우저에만 저장돼요 · <span class="pix">까비 비서실</span>
+  </footer>
+</div>
+
+<!-- 작품 추가 -->
+<dialog id="dlgWork" aria-labelledby="dlgWorkTitle">
+  <div class="dlg-head">
+    <h2 id="dlgWorkTitle">작품 추가</h2>
+    <button class="x" type="button" data-close aria-label="닫기">✕</button>
+  </div>
+  <form class="dlg-body" id="formWork" autocomplete="off">
+    <div class="field">
+      <label for="wTitle">작품 제목 *</label>
+      <input id="wTitle" name="title" maxlength="80" required placeholder="예: 버그로 각성 첫날 세계 최강 헌터">
+    </div>
+    <div class="field">
+      <label for="wAuthor">작가</label>
+      <input id="wAuthor" name="author" maxlength="40" placeholder="예: 도파민쉐프">
+    </div>
+    <div class="field">
+      <label for="wUrl">작품 원문 주소</label>
+      <input id="wUrl" name="url" type="url" inputmode="url" placeholder="https://…">
+      <span class="help">회차 주소는 작품 상세에서 「회차 추가」로 넣어요.</span>
+    </div>
+    <div class="field">
+      <label for="wTotal">총 회차</label>
+      <input id="wTotal" name="total" type="number" min="0" max="9999" inputmode="numeric" placeholder="200">
+    </div>
+    <div class="field">
+      <label for="wStatus">상태</label>
+      <select id="wStatus" name="status">
+        <option value="연재중">연재중</option>
+        <option value="완결">완결</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="wDesc">소개 (1~2문장)</label>
+      <textarea id="wDesc" name="desc" maxlength="240" placeholder="작품 소개를 짧게 적어 두세요."></textarea>
+    </div>
+    <div class="field">
+      <label>카드 색</label>
+      <div class="swatches" id="wSwatches" role="group" aria-label="카드 색">
+        <button type="button" data-ac="#8C6BD8" style="background:#8C6BD8" aria-label="보라" aria-pressed="true"></button>
+        <button type="button" data-ac="#D9922B" style="background:#D9922B" aria-label="주황" aria-pressed="false"></button>
+        <button type="button" data-ac="#E4638C" style="background:#E4638C" aria-label="분홍" aria-pressed="false"></button>
+        <button type="button" data-ac="#3E93C7" style="background:#3E93C7" aria-label="파랑" aria-pressed="false"></button>
+      </div>
+    </div>
+    <p class="formerr" id="wError" role="alert"></p>
+    <div class="dlg-foot">
+      <button class="btn ghost" type="button" data-close>취소</button>
+      <button class="btn primary" type="submit">추가</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- 회차 추가 -->
+<dialog id="dlgEp" aria-labelledby="dlgEpTitle">
+  <div class="dlg-head">
+    <h2 id="dlgEpTitle">회차 추가</h2>
+    <button class="x" type="button" data-close aria-label="닫기">✕</button>
+  </div>
+  <form class="dlg-body" id="formEp" autocomplete="off">
+    <div class="field">
+      <label for="eNo">회차 번호 *</label>
+      <input id="eNo" name="no" type="number" min="1" max="9999" inputmode="numeric" required placeholder="201">
+    </div>
+    <div class="field">
+      <label for="eTitle">회차 제목</label>
+      <input id="eTitle" name="title" maxlength="80" placeholder="비우면 「201화」">
+    </div>
+    <div class="field">
+      <label for="eUrl">원문 회차 주소 *</label>
+      <input id="eUrl" name="url" type="url" inputmode="url" required placeholder="https://…/novel/48744/2383247">
+      <span class="help">붙여넣은 주소를 그대로 저장해요. 같은 회차 번호로 다시 넣으면 덮어써요.</span>
+    </div>
+    <p class="formerr" id="eError" role="alert"></p>
+    <div class="dlg-foot">
+      <button class="btn ghost" type="button" data-close>취소</button>
+      <button class="btn primary" type="submit">추가</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var LS_KEY = 'kkabi-novel.v2';
+  var KNOWN_BLOCKED = { 'marumaru114.com':1, 'marumaru115.com':1, 'api.storagewebtoon.store':1 };
+  var EMBED_TIMEOUT = 2600;
+  var ACCENTS = { '#8C6BD8':'#F1EAFF', '#D9922B':'#FDF1DA', '#E4638C':'#FFE9F0', '#3E93C7':'#E3F1FA' };
+
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var esc = function(s){
+    return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  };
+  var app = $('#app');
+  var toastEl = $('#toast');
+  var toastTimer = null;
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 3600);
+  }
+
+  /* ---------------- 저장소 ---------------- */
+  function blank(){
+    return { version:2, fav:{}, bm:{}, userWorks:{}, addEp:{}, delEp:{}, delWork:{}, progress:{}, blockedHosts:{}, rlistOpen:false };
+  }
+  function loadStore(){
+    var s = blank();
+    try{
+      var raw = localStorage.getItem(LS_KEY);
+      if(!raw) return s;
+      var o = JSON.parse(raw);
+      if(!o || typeof o !== 'object') return s;
+      ['fav','bm','userWorks','addEp','delEp','delWork','progress','blockedHosts'].forEach(function(k){
+        if(o[k] && typeof o[k] === 'object') s[k] = o[k];
+      });
+      s.rlistOpen = !!o.rlistOpen;
+      return s;
+    }catch(e){ return s; }
+  }
+  var store = loadStore();
+  function save(){
+    try{ localStorage.setItem(LS_KEY, JSON.stringify(store)); }
+    catch(e){ toast('브라우저 저장 공간이 가득 찼어요. 오래된 작품을 지워 주세요.'); }
+  }
+
+  /* ---------------- 시드 데이터 ---------------- */
+  var seed = null, seedErr = null;
+  function loadSeed(){
+    var t0 = Date.now();
+    return fetch('novels.json', { cache:'no-cache' })
+      .then(function(r){
+        if(!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function(d){
+        if(!d || !Array.isArray(d.novels)) throw new Error('형식 오류');
+        seed = d; seedErr = null;
+      })
+      .catch(function(e){ seedErr = e; })
+      .then(function(){
+        // 스켈레톤이 깜빡이지 않도록 최소 320ms는 보여 준다
+        var wait = Math.max(0, 320 - (Date.now() - t0));
+        return wait ? new Promise(function(res){ setTimeout(res, wait); }) : null;
+      });
+  }
+
+  /* ---------------- 모델 ---------------- */
+  function episodesOf(w){
+    var removed = {};
+    (store.delEp[w.id] || []).forEach(function(u){ removed[u] = 1; });
+    var map = {};
+    var order = [];
+    function push(e){
+      if(!e || !e.url || removed[e.url]) return;
+      if(!map[e.no]) order.push(e.no);
+      map[e.no] = e;
+    }
+    (w.episodes || []).forEach(push);
+    (store.addEp[w.id] || []).forEach(push);
+    return order.sort(function(a,b){ return a-b; }).map(function(n){ return map[n]; });
+  }
+  function workList(){
+    var base = ((seed && seed.novels) || []).filter(function(w){ return !store.delWork[w.id]; });
+    var mine = Object.keys(store.userWorks).map(function(k){ return store.userWorks[k]; })
+      .filter(function(w){ return w && !store.delWork[w.id]; });
+    return base.concat(mine).map(function(w){
+      var eps = episodesOf(w);
+      return {
+        id:w.id, title:w.title, author:w.author, desc:w.desc, url:w.url, status:w.status,
+        totalEpisodes:w.totalEpisodes || 0, accent:ACCENTS[w.accent] ? w.accent : '#8C6BD8',
+        episodes:eps, latestNo: eps.length ? eps[eps.length-1].no : (w.latestNo || 0)
+      };
+    });
+  }
+  function findWork(id){
+    var list = workList();
+    for(var i=0;i<list.length;i++) if(list[i].id === id) return list[i];
+    return null;
+  }
+  function progOf(id){ return store.progress[id] || (store.progress[id] = { lastNo:0, ep:{} }); }
+  function lastReadOf(id){
+    var p = store.progress[id];
+    return (p && p.lastNo) ? p.lastNo : 0;
+  }
+  function epState(w, no){
+    var p = store.progress[w.id];
+    var rec = p && p.ep ? p.ep[no] : null;
+    return {
+      read: !!(rec && rec.read),
+      scroll: rec && rec.scroll ? rec.scroll : 0,
+      isLast: lastReadOf(w.id) === no
+    };
+  }
+  function workProgress(w){
+    var total = w.totalEpisodes || w.episodes.length || 0;
+    var last = lastReadOf(w.id);
+    return total ? Math.min(100, Math.round(last / total * 100)) : 0;
+  }
+  function readTarget(w){
+    var last = lastReadOf(w.id);
+    if(last && w.episodes.some(function(e){ return e.no === last; })) return last;
+    if(last && w.episodes.length){ // 저장된 회차가 목록에서 빠졌으면 가장 가까운 회차
+      var close = w.episodes[0].no;
+      w.episodes.forEach(function(e){ if(Math.abs(e.no-last) < Math.abs(close-last)) close = e.no; });
+      return close;
+    }
+    if(w.episodes.length) return w.episodes[0].no;
+    return 0;
+  }
+  function epLabel(e){
+    var t = String((e && (e.title || e)) || '');
+    var m = t.match(/^\s*\d+\s*화[\s:.,·\-–]*/);
+    if(m) t = t.slice(m[0].length);
+    return t || ((e && e.no ? e.no + '화' : ''));
+  }
+  function hostOf(url){
+    try{ return new URL(url).hostname; }catch(e){ return ''; }
+  }
+  function isBlockedHost(url){
+    var h = hostOf(url);
+    return !!(KNOWN_BLOCKED[h] || store.blockedHosts[h]);
+  }
+
+  /* ---------------- 라우팅 ---------------- */
+  var readerTab = null;
+  var readerSave = null;
+
+  function parseRoute(){
+    var h = (location.hash || '').replace(/^#\/?/, '');
+    if(!h) return { name:'list' };
+    var parts = h.split('/').filter(Boolean);
+    if(parts[0] === 'n' && parts[1]){
+      if(parts[2] === 'e' && parts[3]) return { name:'reader', id:parts[1], no:parseInt(parts[3],10) };
+      return { name:'detail', id:parts[1] };
+    }
+    return { name:'list' };
+  }
+  function go(hash){ location.hash = hash; }
+
+  function route(){
+    if(readerSave){ readerSave(); readerSave = null; }
+    var r = parseRoute();
+    if(!seed && !seedErr){ renderSkeleton(); return; }
+    if(seedErr && !seed){
+      if(r.name === 'list' || r.name === 'detail'){ return renderError(); }
+      return renderError();
+    }
+    if(r.name === 'reader'){
+      var w = findWork(r.id);
+      if(!w){ go('#/'); return; }
+      var ep = null;
+      w.episodes.forEach(function(e){ if(e.no === r.no) ep = e; });
+      if(!ep){ go('#/n/' + w.id); return; }
+      renderReader(w, ep);
+      return;
+    }
+    if(r.name === 'detail'){
+      var w2 = findWork(r.id);
+      if(!w2){ go('#/'); return; }
+      renderDetail(w2);
+      return;
+    }
+    renderList();
+  }
+
+  function mount(html, cls){
+    app.innerHTML = '<div class="view ' + (cls||'') + '">' + html + '</div>';
+  }
+
+  /* ---------------- 로딩/빈/오류 상태 ---------------- */
+  function renderSkeleton(){
+    var one = '<div class="skel"><div class="b cov"></div><div class="lines">' +
+      '<div class="b l" style="width:72%"></div><div class="b l" style="width:38%;height:10px"></div>' +
+      '<div class="b l" style="width:92%;height:10px"></div><div class="b l" style="width:64%;height:22px;margin-top:4px"></div>' +
+      '</div></div>';
+    mount(
+      '<div class="card" style="margin-bottom:12px"><div class="card-head"><h2>📖 내 책장</h2><span class="hint">불러오는 중…</span></div>' +
+      '<div class="grid">' + one + one + '</div></div>',
+      'is-loading'
+    );
+  }
+  function renderError(){
+    mount(
+      '<div class="blank">' +
+        '<div class="emo" aria-hidden="true">📕</div>' +
+        '<h3>책장을 불러오지 못했어요</h3>' +
+        '<p>목록 파일(novel/novels.json)을 받지 못했어요. 잠깐 뒤 다시 시도해 주세요.</p>' +
+        '<div class="acts"><button class="btn primary" type="button" data-act="retry">다시 시도</button>' +
+        '<a class="btn ghost" href="../">비서실로</a></div>' +
+      '</div>'
+    );
+  }
+  function renderEmpty(msg){
+    mount(
+      '<div class="blank">' +
+        '<div class="emo" aria-hidden="true">🗂️</div>' +
+        '<h3>' + esc(msg || '아직 책장이 비어 있어요') + '</h3>' +
+        '<p>작품을 추가하면 카드가 생기고, 상세 화면에서 회차를 하나씩 붙여 넣어 채울 수 있어요.</p>' +
+        '<div class="acts"><button class="btn primary" type="button" data-act="add-work">＋ 작품 추가</button>' +
+        '<button class="btn ghost" type="button" data-act="retry">새로고침</button></div>' +
+      '</div>'
+    );
+  }
+
+  /* ---------------- 목록 ---------------- */
+  var listFilter = 'all';
+  var listQuery = '';
+
+  function renderList(){
+    var all = workList();
+    var works = all.filter(function(w){
+      if(listFilter === 'fav' && !store.fav[w.id]) return false;
+      if(listQuery){
+        var q = listQuery.toLowerCase();
+        return (w.title + ' ' + (w.author||'')).toLowerCase().indexOf(q) >= 0;
+      }
+      return true;
+    });
+    var epCount = all.reduce(function(n,w){ return n + w.episodes.length; }, 0);
+
+    var head = '<div class="card" style="margin-bottom:12px">' +
+      '<div class="card-head"><h2>📖 내 책장</h2>' +
+      '<span class="hint">작품 ' + all.length + '개 · 회차 ' + epCount + '개</span></div>' +
+      '<div class="listbar">' +
+        '<div class="seg" role="tablist" aria-label="보기">' +
+          '<button type="button" role="tab" data-filter="all" class="' + (listFilter==='all'?'on':'') + '" aria-selected="' + (listFilter==='all') + '">전체</button>' +
+          '<button type="button" role="tab" data-filter="fav" class="' + (listFilter==='fav'?'on':'') + '" aria-selected="' + (listFilter==='fav') + '">★ 즐겨찾기</button>' +
+        '</div>' +
+        '<label class="search"><span aria-hidden="true">🔎</span>' +
+          '<input id="q" type="search" placeholder="작품·작가 검색" aria-label="작품 검색" value="' + esc(listQuery) + '">' +
+        '</label>' +
+      '</div>' +
+    '</div>';
+
+    var body;
+    if(!all.length){
+      body = '<div class="blank"><div class="emo" aria-hidden="true">📚</div><h3>아직 책장이 비어 있어요</h3>' +
+        '<p>작품을 추가하고 회차 주소를 붙여 넣으면, 이 책장에서 바로 원문으로 이어 드려요.</p>' +
+        '<div class="acts"><button class="btn primary" type="button" data-act="add-work">＋ 작품 추가</button></div></div>';
+    }else if(!works.length){
+      body = '<div class="blank"><div class="emo" aria-hidden="true">🔍</div><h3>조건에 맞는 작품이 없어요</h3>' +
+        '<p>' + (listFilter==='fav' ? '즐겨찾기한 작품이 아직 없어요. 카드의 별을 눌러 담아 두세요.' : '다른 검색어로 찾아보세요.') + '</p>' +
+        '<div class="acts"><button class="btn ghost" type="button" data-act="reset-filter">전체 보기</button></div></div>';
+    }else{
+      body = '<div class="grid">' + works.map(cardHTML).join('') + '</div>';
+    }
+    mount(head + body);
+  }
+
+  function cardHTML(w){
+    var last = lastReadOf(w.id);
+    var target = readTarget(w);
+    var pct = workProgress(w);
+    var initial = (w.title || '?').trim().charAt(0);
+    var latestLabel = w.latestNo ? (w.latestNo + '화') : (w.episodes.length ? w.episodes[w.episodes.length-1].no + '화' : '회차 없음');
+    var lastChip = last
+      ? '<span class="chip soon">읽던 ' + last + '화' + (pct ? ' · ' + pct + '%' : '') + '</span>'
+      : '<span class="chip">아직 안 봄</span>';
+    var readBtn = target
+      ? '<a class="btn primary" href="#/n/' + esc(w.id) + '/e/' + target + '" data-ep="' + target + '">' + (last ? '이어보기' : '읽기') + '</a>'
+      : '<a class="btn primary" href="#/n/' + esc(w.id) + '">회차 넣기</a>';
+    return '<article class="ncard" style="--ac:' + w.accent + ';--ac-soft:' + ACCENTS[w.accent] + '">' +
+      '<div class="ncover" aria-hidden="true"><b>' + esc(initial) + '</b><i>' + esc(w.status === '완결' ? '완결' : '연재') + '</i></div>' +
+      '<div class="nbody">' +
+        '<div class="nrow"><h3><a href="#/n/' + esc(w.id) + '">' + esc(w.title) + '</a></h3>' +
+          '<button class="star" type="button" data-act="fav" data-id="' + esc(w.id) + '" aria-pressed="' + (!!store.fav[w.id]) + '" aria-label="즐겨찾기">★</button></div>' +
+        '<p class="nauth">' + esc(w.author || '작가 미상') + (w.totalEpisodes ? ' · 총 ' + w.totalEpisodes + '화' : '') + '</p>' +
+        '<p class="ndesc">' + esc(w.desc || '') + '</p>' +
+        '<div class="nmeta"><span class="chip">최근 ' + esc(latestLabel) + '</span>' + lastChip + '</div>' +
+        '<div class="nacts">' + readBtn + '<a class="btn ghost" href="#/n/' + esc(w.id) + '">상세</a></div>' +
+      '</div></article>';
+  }
+
+  /* ---------------- 상세 ---------------- */
+
+  function renderDetail(w, keepScroll){
+    var y = keepScroll ? (window.scrollY || 0) : 0;
+    var last = lastReadOf(w.id);
+    var target = readTarget(w);
+    var pct = workProgress(w);
+    var total = w.totalEpisodes || w.episodes.length;
+    var initial = (w.title || '?').trim().charAt(0);
+    var epsDesc = w.episodes.slice().reverse();
+    var bookmarks = [];
+    var bm = store.bm[w.id] || {};
+    Object.keys(bm).forEach(function(k){
+      if(bm[k]) w.episodes.forEach(function(e){ if(String(e.no) === k) bookmarks.push(e); });
+    });
+    bookmarks.sort(function(a,b){ return a.no - b.no; });
+
+    var pins = [];
+    if(last){
+      pins.push('<a class="pin" href="#/n/' + esc(w.id) + '/e/' + last + '" data-ep="' + last + '"><span class="k">지금 읽던 회차</span><span class="v">' + last + '화 · 이어보기</span></a>');
+    }
+    if(w.latestNo){
+      pins.push('<a class="pin" href="#/n/' + esc(w.id) + '/e/' + w.latestNo + '" data-ep="' + w.latestNo + '"><span class="k">최근 회차</span><span class="v">' + w.latestNo + '화 · ' + esc(epTitle(w, w.latestNo)) + '</span></a>');
+    }
+    bookmarks.slice(0,2).forEach(function(e){
+      pins.push('<a class="pin" href="#/n/' + esc(w.id) + '/e/' + e.no + '" data-ep="' + e.no + '"><span class="k">★ 즐겨찾기 회차</span><span class="v">' + e.no + '화 · ' + esc(e.title) + '</span></a>');
+    });
+
+    var jumps = jumpPoints(total || w.episodes.length);
+
+    var rows = epsDesc.map(function(e){
+      return epRowHTML(w, e);
+    }).join('');
+
+    var html =
+      '<div class="backline"><a href="#/">‹ 책장</a>' +
+        '<button class="btn ghost small" type="button" data-act="del-work" data-id="' + esc(w.id) + '" style="margin-left:auto">작품 삭제</button></div>' +
+
+      '<section class="card" style="margin-bottom:12px">' +
+        '<div class="hero" style="--ac:' + w.accent + '">' +
+          '<div class="ncover" aria-hidden="true"><b>' + esc(initial) + '</b><i>' + esc(w.status === '완결' ? '완결' : '연재') + '</i></div>' +
+          '<div class="hero-main">' +
+            '<h1>' + esc(w.title) + '</h1>' +
+            '<p class="who">' + esc(w.author || '작가 미상') + '</p>' +
+            '<div class="tagrow">' +
+              '<span class="chip ' + (w.status === '완결' ? 'done' : 'soon') + '">' + esc(w.status || '연재중') + '</span>' +
+              '<span class="chip">총 ' + (total || '?') + '화</span>' +
+              '<span class="chip">등록된 회차 ' + w.episodes.length + '개</span>' +
+              (last ? '<span class="chip now">읽던 ' + last + '화</span>' : '') +
+            '</div>' +
+            '<p class="desc">' + esc(w.desc || '') + '</p>' +
+            '<div class="progline"><span class="bar"><i style="width:' + pct + '%"></i></span><span class="mini">' + pct + '%</span></div>' +
+            '<div class="heroacts">' +
+              (target ? '<a class="btn primary" href="#/n/' + esc(w.id) + '/e/' + target + '" data-ep="' + target + '">' + (last ? '이어보기 · ' + target + '화' : '읽기 · ' + target + '화') + '</a>' : '') +
+              '<button class="btn" type="button" data-act="add-ep" data-id="' + esc(w.id) + '">＋ 회차 추가</button>' +
+              (w.url ? '<a class="btn ghost" href="' + esc(w.url) + '" target="_blank" rel="noopener noreferrer">원문 작품 페이지 ↗</a>' : '') +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</section>' +
+
+      '<section class="card">' +
+        '<div class="card-head"><h2>회차 목록</h2><span class="hint">최근 회차부터 · ' + w.episodes.length + '개</span></div>' +
+        (pins.length ? '<div class="pinned">' + pins.join('') + '</div>' : '') +
+        (w.episodes.length ? '' :
+          '<div class="blank" style="padding:24px 14px 22px;margin-bottom:10px"><div class="emo" aria-hidden="true">🧩</div>' +
+          '<h3>회차가 아직 없어요</h3><p>원문 회차 주소를 하나씩 붙여 넣으면 목록이 채워지고, 새로고침해도 남아 있어요.</p>' +
+          '<div class="acts"><button class="btn primary" type="button" data-act="add-ep" data-id="' + esc(w.id) + '">＋ 회차 추가</button></div></div>') +
+        '<div class="epbar">' +
+          '<div class="jump" role="group" aria-label="회차 구간 이동">' +
+            jumps.map(function(n){ return '<button type="button" data-jump="' + n + '">' + n + '화</button>'; }).join('') +
+          '</div>' +
+          '<label class="epfilter"><span aria-hidden="true">🔎</span>' +
+            '<input id="epq" type="search" placeholder="회차 번호·제목" aria-label="회차 검색"></label>' +
+        '</div>' +
+        '<ul class="eplist" id="eplist">' + rows + '</ul>' +
+        '<div class="epfoot"><span class="mini" id="epcount">' + w.episodes.length + '개 회차</span>' +
+          '<span class="mini">★로 즐겨찾기 · 누르면 원문으로</span></div>' +
+      '</section>';
+
+    mount(html);
+    if(keepScroll){ window.scrollTo(0, y); } else { window.scrollTo(0,0); }
+  }
+
+  function epTitle(w, no){
+    var t = null;
+    w.episodes.forEach(function(e){ if(e.no === no) t = epLabel(e) || (no + '화'); });
+    return t || (no + '화');
+  }
+
+  function jumpPoints(total){
+    if(!total || total < 12) return [1];
+    var pts = [1], step = 50;
+    for(var n = step; n < total; n += step) pts.push(n);
+    if(pts[pts.length-1] !== total) pts.push(total);
+    return pts.filter(function(v,i,a){ return a.indexOf(v) === i; });
+  }
+
+  function epRowHTML(w, e){
+    var st = epState(w, e.no);
+    var isLatest = e.no === w.latestNo;
+    var tags = '';
+    if(e.no === lastReadOf(w.id)) tags += '<span class="chip now">지금</span>';
+    if(isLatest) tags += '<span class="chip soon">최근</span>';
+    if(st.read) tags += '<span class="chip done" aria-label="읽음">✓</span>';
+    var bmOn = !!(store.bm[w.id] && store.bm[w.id][e.no]);
+    return '<li class="ep' + (st.read ? ' read' : '') + (st.isLast ? ' cur' : '') + '" data-no="' + e.no + '" data-title="' + esc(e.title || '') + '">' +
+      '<a class="epmain" href="#/n/' + esc(w.id) + '/e/' + e.no + '" data-ep="' + e.no + '" data-url="' + esc(e.url) + '">' +
+        '<span class="no">' + e.no + '화</span>' +
+        '<span class="ttl">' + esc(epLabel(e) || (e.no + '화')) + '</span>' +
+        '<span class="tags">' + tags + '</span>' +
+      '</a>' +
+      '<button class="bmk" type="button" data-act="bm" data-id="' + esc(w.id) + '" data-no="' + e.no + '" aria-pressed="' + bmOn + '" aria-label="' + e.no + '화 즐겨찾기">★</button>' +
+    '</li>';
+  }
+
+  /* ---------------- 뷰어 ---------------- */
+  function renderReader(w, ep){
+    var sorted = w.episodes;
+    var idx = -1;
+    sorted.forEach(function(e,i){ if(e.no === ep.no) idx = i; });
+    var prev = idx > 0 ? sorted[idx-1] : null;
+    var next = idx >= 0 && idx < sorted.length-1 ? sorted[idx+1] : null;
+    var blocked = isBlockedHost(ep.url);
+    var bmOn = !!(store.bm[w.id] && store.bm[w.id][ep.no]);
+
+    var html =
+      '<div class="reader" style="--ac:' + w.accent + ';--ac-soft:' + ACCENTS[w.accent] + '">' +
+        '<div class="rbar">' +
+          '<a class="rback" href="#/n/' + esc(w.id) + '">‹ ' + esc(shortTitle(w.title)) + '</a>' +
+          '<div class="rtitle"><b>' + ep.no + '화 · ' + esc(epLabel(ep) || '') + '</b><span>' + esc(w.title) + '</span></div>' +
+          '<button class="star" type="button" data-act="bm" data-id="' + esc(w.id) + '" data-no="' + ep.no + '" aria-pressed="' + bmOn + '" aria-label="즐겨찾기">★</button>' +
+        '</div>' +
+        '<div class="rstage" id="stage">' +
+          (blocked ? fallbackHTML(w, ep) : loadingHTML()) +
+        '</div>' +
+        '<div class="rnavedge">' +
+          (prev
+            ? '<a class="btn" href="#/n/' + esc(w.id) + '/e/' + prev.no + '" data-ep="' + prev.no + '" data-url="' + esc(prev.url) + '">‹ 이전 화</a>'
+            : '<span class="btn is-off" aria-disabled="true">‹ 이전 화</span>') +
+          '<span class="mid">' + ep.no + '화 / ' + (w.totalEpisodes || sorted.length) + '화</span>' +
+          (next
+            ? '<a class="btn" href="#/n/' + esc(w.id) + '/e/' + next.no + '" data-ep="' + next.no + '" data-url="' + esc(next.url) + '">다음 화 ›</a>'
+            : '<span class="btn is-off" aria-disabled="true">다음 화 ›</span>') +
+        '</div>' +
+        '<details class="rlist" id="rlist"' + (store.rlistOpen ? ' open' : '') + '><summary>회차 목록 펼치기 (' + sorted.length + '개)</summary>' +
+          '<ul class="eplist" style="margin-top:8px">' + sorted.slice().reverse().map(function(e){ return epRowHTML(w, e); }).join('') + '</ul>' +
+        '</details>' +
+        '<p class="rnote">본문은 이 앱에 저장하지 않아요. 회차를 열면 원문 페이지로만 이어 집니다.<br>' +
+          '읽던 위치는 회차별로 이 브라우저에 저장돼요.</p>' +
+      '</div>';
+
+    mount(html);
+    markRead(w.id, ep.no);
+    restoreScroll(w.id, ep.no);
+    readerSave = function(){ saveScroll(w.id, ep.no); };
+
+    if(!blocked){
+      attemptEmbed(ep.url, w, ep);
+    }
+  }
+
+  function shortTitle(t){ return t && t.length > 14 ? t.slice(0,13) + '…' : (t || '작품'); }
+
+  function loadingHTML(){
+    return '<div class="loading"><div class="spinner" aria-hidden="true"></div>' +
+      '<p>원문 화면을 불러오는 중이에요<br>화면 안에 못 띄우면 새 탭으로 넘어가요</p></div>';
+  }
+
+  function fallbackHTML(w, ep){
+    var host = hostOf(ep.url) || '원문 사이트';
+    return '<div class="fallback">' +
+      '<div class="emo" aria-hidden="true">🪟</div>' +
+      '<h3>이 사이트는 화면 안에 띄울 수 없어요</h3>' +
+      '<p><b>' + esc(host) + '</b>가 화면 안에 넣는 걸 막아 두었어요 <code>X-Frame-Options: SAMEORIGIN</code>.<br>' +
+        '이 회차는 새 탭(외부 브라우저)으로 열었어요. 안 열렸다면 아래 버튼을 눌러 주세요.</p>' +
+      '<div class="fbacts">' +
+        '<a class="btn primary" href="' + esc(ep.url) + '" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>' +
+        '<a class="btn ghost" href="#/n/' + esc(w.id) + '">회차 목록</a>' +
+      '</div>' +
+      '<p class="fbnote">본문은 복제하거나 저장하지 않아요. 링크로만 이어 줍니다.</p>' +
+      '</div>';
+  }
+
+  function openOriginal(url, fromGesture){
+    try{ window.open(url, '_blank', 'noopener,noreferrer'); }catch(e){}
+    toast(fromGesture
+      ? '이 사이트는 화면 안에 띄울 수 없어 새 탭으로 열었어요'
+      : '이 사이트는 화면 안에 띄울 수 없어요 · 「새 탭에서 열기」를 눌러 주세요');
+  }
+
+  function attemptEmbed(url, w, ep){
+    var stage = $('#stage');
+    if(!stage) return;
+    var t0 = performance.now();
+    var f = document.createElement('iframe');
+    f.className = 'embed';
+    f.title = w.title + ' ' + ep.no + '화 원문';
+    f.setAttribute('referrerpolicy','no-referrer');
+    f.setAttribute('loading','eager');
+    var done = false;
+    var timer = setTimeout(function(){ finish(false, 'timeout'); }, EMBED_TIMEOUT);
+
+    function finish(ok, reason){
+      if(done) return;
+      done = true;
+      clearTimeout(timer);
+      if(ok) return;
+      if(f.parentNode) f.parentNode.removeChild(f);
+      var cv = document.querySelector('.stage-cover');
+      if(cv && cv.parentNode) cv.parentNode.removeChild(cv);
+      var h = hostOf(url);
+      if(h){ store.blockedHosts[h] = 1; save(); }
+      var stage2 = $('#stage');
+      if(stage2) stage2.innerHTML = fallbackHTML(w, ep);
+      openOriginal(url, false);
+    }
+
+    f.addEventListener('load', function(){
+      var ms = performance.now() - t0;
+      var sameOrigin = false, empty = true;
+      try{
+        var d = f.contentDocument;
+        if(d && f.contentWindow && f.contentWindow.location.href === 'about:blank'){ return; } // 빈 초기 문서는 무시
+        if(d){ sameOrigin = true; empty = !d.body || (!d.body.textContent.trim() && !d.body.querySelector('img,video,canvas')); }
+      }catch(e){ /* 교차 출처 */ }
+      if(sameOrigin && empty) return finish(false, 'blank');
+      // 화면에 그대로 보여 주되, 비어 있을 때를 대비해 안내와 버튼을 붙인다
+      setTimeout(function(){
+        if(done) return;
+        var st = $('#stage');
+        if(!st) return;
+        var bar = document.createElement('div');
+        bar.className = 'rnavedge';
+        bar.style.margin = '10px 0 0';
+        bar.innerHTML = '<span class="mid">원문이 비어 보이면 새 탭으로 열어 주세요</span>' +
+          '<a class="btn ghost small" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>';
+        st.insertAdjacentElement('afterend', bar);
+      }, 700);
+    });
+
+    stage.innerHTML = '';
+    f.src = url;
+    stage.appendChild(f);
+    var cover = document.createElement('div');
+    cover.className = 'stage-cover';
+    cover.innerHTML = '<div class="spinner" aria-hidden="true"></div><p>원문 화면을 불러오는 중이에요<br>화면 안에 못 띄우면 새 탭으로 넘어가요</p>';
+    stage.appendChild(cover);
+    var hideCoverTimer = null;
+    f.addEventListener('load', function(){ if(cover.parentNode) cover.parentNode.removeChild(cover); }, { once:true });
+  }
+
+  /* ---------------- 읽기 상태 ---------------- */
+  function markRead(id, no){
+    var p = progOf(id);
+    p.lastNo = no;
+    if(!p.ep) p.ep = {};
+    if(!p.ep[no]) p.ep[no] = {};
+    p.ep[no].read = true;
+    p.ep[no].at = Date.now();
+    save();
+  }
+  document.addEventListener('toggle', function(ev){
+    if(ev.target && ev.target.id === 'rlist'){
+      store.rlistOpen = ev.target.open;
+      save();
+    }
+  }, true);
+
+  var scrollTimer = null;
+  function onReaderScroll(){
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(function(){ if(readerSave) readerSave(); }, 260);
+  }
+  function saveScroll(id, no){
+    var r = parseRoute();
+    if(r.name !== 'reader') return;
+    var p = progOf(id);
+    if(!p.ep) p.ep = {};
+    if(!p.ep[no]) p.ep[no] = {};
+    p.ep[no].scroll = Math.max(0, Math.round(window.scrollY || 0));
+    save();
+  }
+  function restoreScroll(id, no){
+    var p = store.progress[id];
+    var y = p && p.ep && p.ep[no] ? p.ep[no].scroll : 0;
+    if(!y) { window.scrollTo(0,0); return; }
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ window.scrollTo(0, y); });
+    });
+  }
+
+  /* ---------------- 다이얼로그 ---------------- */
+  var dlgWork = $('#dlgWork'), dlgEp = $('#dlgEp');
+  var workAccent = '#8C6BD8';
+  var epWorkId = null;
+
+  function openWorkDialog(){
+    $('#formWork').reset();
+    $('#wError').textContent = '';
+    workAccent = '#8C6BD8';
+    $$('#wSwatches button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.ac === workAccent)); });
+    dlgWork.showModal();
+    setTimeout(function(){ $('#wTitle').focus(); }, 40);
+  }
+  function openEpDialog(id, prefillNo){
+    var w = findWork(id);
+    if(!w) return;
+    epWorkId = id;
+    $('#formEp').reset();
+    $('#eError').textContent = '';
+    var maxNo = w.episodes.length ? w.episodes[w.episodes.length-1].no : 0;
+    $('#eNo').value = prefillNo || (maxNo ? maxNo + 1 : 1);
+    $('#dlgEpTitle').textContent = '회차 추가 · ' + w.title;
+    dlgEp.showModal();
+    setTimeout(function(){ $('#eUrl').focus(); }, 40);
+  }
+  $$('[data-close]').forEach(function(b){
+    b.addEventListener('click', function(){ var d = b.closest('dialog'); if(d) d.close(); });
+  });
+  $$('#wSwatches button').forEach(function(b){
+    b.addEventListener('click', function(){
+      workAccent = b.dataset.ac;
+      $$('#wSwatches button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+    });
+  });
+
+  $('#formWork').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var title = $('#wTitle').value.trim();
+    if(!title){ $('#wError').textContent = '작품 제목을 적어 주세요.'; return; }
+    var url = $('#wUrl').value.trim();
+    if(url && !/^https?:\/\//i.test(url)){ $('#wError').textContent = '원문 주소는 http(s)://로 시작해야 해요.'; return; }
+    var id = 'u' + Date.now().toString(36);
+    store.userWorks[id] = {
+      id:id, title:title, author:$('#wAuthor').value.trim(), url:url,
+      totalEpisodes:parseInt($('#wTotal').value,10) || 0,
+      status:$('#wStatus').value, desc:$('#wDesc').value.trim(),
+      accent:workAccent, episodes:[]
+    };
+    save();
+    dlgWork.close();
+    toast('작품을 책장에 담았어요');
+    go('#/n/' + id);
+  });
+
+  $('#formEp').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if(!epWorkId) return;
+    var no = parseInt($('#eNo').value,10);
+    var url = $('#eUrl').value.trim();
+    if(!no || no < 1){ $('#eError').textContent = '회차 번호를 1 이상으로 적어 주세요.'; return; }
+    if(!/^https?:\/\//i.test(url)){ $('#eError').textContent = '원문 회차 주소를 http(s)://로 붙여 넣어 주세요.'; return; }
+    if(!store.addEp[epWorkId]) store.addEp[epWorkId] = [];
+    store.addEp[epWorkId].push({ no:no, title:$('#eTitle').value.trim() || (no + '화'), url:url });
+    store.delEp[epWorkId] = (store.delEp[epWorkId] || []).filter(function(u){ return u !== url; });
+    save();
+    dlgEp.close();
+    toast(no + '화를 넣었어요');
+    var r = parseRoute();
+    if(r.name === 'detail') renderDetail(findWork(epWorkId));
+    else route();
+  });
+
+  /* ---------------- 이벤트 ---------------- */
+  document.addEventListener('click', function(ev){
+    var jump = ev.target.closest('[data-jump]');
+    if(jump){
+      var n = parseInt(jump.dataset.jump, 10);
+      var row = $('.ep[data-no="' + n + '"]');
+      if(row){
+        row.scrollIntoView({ block:'center', behavior:'smooth' });
+        var link = row.querySelector('.epmain');
+        if(link) link.focus({ preventScroll:true });
+        $$('.jump button').forEach(function(b){ b.classList.toggle('on', b === jump); });
+      }
+      return;
+    }
+
+    var filter = ev.target.closest('[data-filter]');
+    if(filter){ listFilter = filter.dataset.filter; renderList(); return; }
+
+    var act = ev.target.closest('[data-act]');
+    if(act){
+      var a = act.dataset.act;
+      if(a === 'fav'){
+        ev.preventDefault();
+        var id = act.dataset.id;
+        if(store.fav[id]) delete store.fav[id]; else store.fav[id] = 1;
+        save();
+        act.setAttribute('aria-pressed', String(!!store.fav[id]));
+        if(listFilter === 'fav') renderList();
+        return;
+      }
+      if(a === 'bm'){
+        ev.preventDefault();
+        ev.stopPropagation();
+        var wid = act.dataset.id, no = act.dataset.no;
+        if(!store.bm[wid]) store.bm[wid] = {};
+        if(store.bm[wid][no]) delete store.bm[wid][no]; else store.bm[wid][no] = 1;
+        save();
+        act.setAttribute('aria-pressed', String(!!store.bm[wid][no]));
+        var rr = parseRoute();
+        if(rr.name === 'detail') renderDetail(findWork(wid), true);
+        return;
+      }
+      if(a === 'add-work'){ openWorkDialog(); return; }
+      if(a === 'add-ep'){ openEpDialog(act.dataset.id); return; }
+      if(a === 'retry'){ reloadSeed(); return; }
+      if(a === 'reset-filter'){ listFilter = 'all'; listQuery = ''; renderList(); return; }
+      if(a === 'del-work'){
+        var dw = act.dataset.id;
+        var work = findWork(dw);
+        if(!work) return;
+        if(window.confirm('「' + work.title + '」을(를) 책장에서 지울까요?\n저장해 둔 읽던 회차도 함께 사라져요.')){
+          if(store.userWorks[dw]) delete store.userWorks[dw];
+          store.delWork[dw] = 1;
+          delete store.progress[dw];
+          delete store.fav[dw];
+          save();
+          toast('책장에서 지웠어요');
+          go('#/');
+          renderList();
+        }
+        return;
+      }
+      /* 「새 탭에서 열기」 같은 일반 링크는 기본 동작에 맡김 */
+    }
+
+    /* 회차 열기: 임베딩이 막힌 사이트는 클릭 순간(사용자 동작 안에서) 새 탭을 연다 */
+    var epLink = ev.target.closest('a[data-ep]');
+    if(epLink){
+      var url = epLink.dataset.url || '';
+      if(!url){
+        var href = epLink.getAttribute('href') || '';
+        var m = href.match(/^#\/n\/([^/]+)\/e\/(\d+)$/);
+        if(m){
+          var w2 = findWork(m[1]), num = parseInt(m[2],10);
+          if(w2) w2.episodes.forEach(function(e){ if(e.no === num) url = e.url; });
+        }
+      }
+      if(url && isBlockedHost(url)) openOriginal(url, true);
+    }
+  });
+
+  document.addEventListener('input', function(ev){
+    if(ev.target.id === 'q'){
+      listQuery = ev.target.value;
+      var pos = ev.target.selectionStart;
+      renderList();
+      var q = $('#q');
+      if(q){ q.focus(); try{ q.setSelectionRange(pos,pos); }catch(e){} }
+    }
+    if(ev.target.id === 'epq'){
+      var term = ev.target.value.trim().toLowerCase();
+      var n = 0;
+      $$('#eplist .ep').forEach(function(row){
+        var hay = (row.dataset.no + ' ' + (row.dataset.title||'')).toLowerCase();
+        var show = !term || hay.indexOf(term) >= 0;
+        row.closest('li').classList.toggle('hide', !show);
+        if(show) n++;
+      });
+      var c = $('#epcount');
+      if(c) c.textContent = term ? (n + '개 검색됨') : ($$('#eplist li').length + '개 회차');
+    }
+  });
+
+  function reloadSeed(){
+    renderSkeleton();
+    seed = null; seedErr = null;
+    loadSeed().then(route);
+  }
+
+  window.addEventListener('hashchange', route);
+  window.addEventListener('scroll', onReaderScroll, { passive:true });
+  window.addEventListener('beforeunload', function(){ if(readerSave) readerSave(); });
+
+  // 시작
+  renderSkeleton();
+  loadSeed().then(function(){
+    if(parseRoute().name === 'list') app.setAttribute('data-boot','1');
+    route();
+  });
+
+  if('serviceWorker' in navigator && location.protocol === 'https:'){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('../sw.js').catch(function(){});
+    });
+  }
+})();
+</script>
+</body>
+</html>
