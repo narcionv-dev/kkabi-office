@@ -824,7 +824,7 @@
       pins.push('<a class="pin" href="#/n/' + esc(w.id) + '/e/' + w.latestNo + '" data-ep="' + w.latestNo + '"><span class="k">최근 회차</span><span class="v">' + w.latestNo + '화 · ' + esc(epTitle(w, w.latestNo)) + '</span></a>');
     }
     bookmarks.slice(0,2).forEach(function(e){
-      pins.push('<a class="pin" href="#/n/' + esc(w.id) + '/e/' + e.no + '" data-ep="' + e.no + '"><span class="k">★ 즐겨찾기 회차</span><span class="v">' + e.no + '화 · ' + esc(e.title) + '</span></a>');
+      pins.push('<a class="pin" href="#/n/' + esc(w.id) + '/e/' + e.no + '" data-ep="' + e.no + '"><span class="k">★ 즐겨찾기 회차</span><span class="v">' + e.no + '화 · ' + esc(epLabel(e)) + '</span></a>');
     });
 
     var jumps = jumpPoints(total || w.episodes.length);
