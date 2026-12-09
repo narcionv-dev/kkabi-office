@@ -204,20 +204,6 @@
   footer b{color:#7E6A5A}
   footer .pix{font-family:var(--pix);color:#8A6A22}
 
-
-  /* ---------- office nav ---------- */
-  .onav{display:flex;gap:6px;margin:0 0 14px;padding:5px;background:rgba(255,253,248,.72);border:2px solid var(--line);border-radius:14px;box-shadow:0 3px 0 rgba(176,140,104,.12);overflow-x:auto;scrollbar-width:none}
-  .onav::-webkit-scrollbar{display:none}
-  .onav a{
-    display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:0 0 auto;
-    font-family:var(--pix);font-size:12.5px;line-height:1;padding:9px 12px;border-radius:10px;color:var(--ink-soft);
-    border:2px solid transparent;text-decoration:none;transition:background .16s,color .16s,border-color .16s;
-  }
-  .onav a .ico{font-size:14px;line-height:1}
-  .onav a:hover{background:#FFF3E3;color:var(--ink)}
-  .onav a.on{background:linear-gradient(180deg,#FFFDF8,#FFEFDD);color:var(--ink);border-color:var(--line-2);box-shadow:0 2px 0 rgba(176,140,104,.18)}
-  @media (max-width:520px){ .onav a{font-size:11.5px;padding:8px 9px;gap:4px} .onav a .ico{font-size:12px} .onav a .n2{display:none} }
-
   /* ---------- responsive ---------- */
   @media (max-width: 860px){
     .cols{grid-template-columns:minmax(0,1fr)}
@@ -279,13 +265,6 @@
       <div class="badge" id="statusBadge">열일 중 <span>🥒</span></div>
     </div>
   </header>
-
-  <nav class="onav" aria-label="까비 오피스 메뉴">
-    <a href="./" class="on" aria-current="page"><span class="ico" aria-hidden="true">🏠</span>비서실</a>
-    <a href="./novel/"><span class="ico" aria-hidden="true">📖</span>소설 <span class="n2">· NEW</span></a>
-    <a href="./fx/"><span class="ico" aria-hidden="true">🧮</span>계산기</a>
-    <a href="./lens/"><span class="ico" aria-hidden="true">👓</span>렌즈 <span class="n2">가이드</span></a>
-  </nav>
 
   <div class="stats">
     <div class="stat">
