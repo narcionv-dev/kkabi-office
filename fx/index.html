@@ -8864,13 +8864,13 @@
       { key: "mid", m: 0.6, label: "evZoneMid" },
       { key: "near", m: 0.4, label: "evZoneNear" }
     ];
-    /* mul: ADD 에 곱하는 존별 계수, fixedAdd: ADD 와 무관한 고정 가입도(돋보기) */
+    /* mul: ADD 에 곱하는 존별 계수, fixedAdd: ADD 와 무관한 고정 가입도(돋보기=근용 단초점) */
     const EV_LENS_META = {
       none: { nameKey: "evLensNone", correctSph: false },
-      mag: { nameKey: "evLensMag", correctSph: false, fixedAdd: 2.0 },
+      mag: { nameKey: "evLensMag", correctSph: true, fixedAdd: 2.2 },
       single: { nameKey: "evLensSingle", correctSph: true },
       prog: { nameKey: "evLensProg", correctSph: true, mul: { far: 0, mid: 0.7, near: 1.2 } },
-      office: { nameKey: "evLensOffice", correctSph: true, mul: { far: 0.5, mid: 0.85, near: 0.95 } }
+      office: { nameKey: "evLensOffice", correctSph: true, mul: { far: 0.5, mid: 0.9, near: 1.15 } }
     };
     const EV_BLUR_GAIN = 0.26;   /* |def| 1D → 무대 폭의 0.26% 흐림 */
     let evLens = "single";
