@@ -8966,7 +8966,7 @@
       const spot = '<line x1="' + retinaX + '" y1="' + yTop.toFixed(1) + '" x2="' + retinaX + '" y2="' + yBot.toFixed(1) + '" stroke="' + col + '" stroke-width="3" stroke-linecap="round" opacity="0.85" />';
       return '<svg class="ev-svg" viewBox="0 0 560 252" role="img" aria-label="' + escapeHtml(t("evEyeTitle")) + '">'
         + '<ellipse class="es-lens" cx="100" cy="122" rx="7" ry="58" />'
-        + '<path class="es-eye" d="M219.7 65.8 Q170 122 219.7 178.2 A98 98 0 1 1 219.7 65.8 Z" />'
+        + '<circle class="es-eye" cx="300" cy="122" r="98" />'
         + '<ellipse class="es-lens" cx="246" cy="122" rx="13" ry="38" />'
         + '<path class="es-retina" d="M336 34 A95 95 0 0 1 336 210" />'
         + '<polyline class="es-ray" stroke="#60a5fa" points="24,88 100,100 168,110 236,116 ' + endTop[0].toFixed(1) + ',' + endTop[1].toFixed(1) + '" />'
