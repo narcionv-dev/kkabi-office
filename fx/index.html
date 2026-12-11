@@ -2752,6 +2752,238 @@
       .tab[data-tab="try"] { flex: 0.62; }
       .tab[data-tab="design"] { flex: 1.06; }
     }
+
+    /* ───────── 🧿 안경 안팎 시야 체험 (v61) ─────────
+       실사 3존(원거리 창밖 · 중간 노트북 · 근거리 폰) 위에서 안경테를 끌어
+       테 안쪽(렌즈 통과)과 바깥쪽(맨눈)을 한 화면에서 비교한다.
+       흐림은 존별 레이어 3장을 마스크로 나눠 얹고, 테 안쪽은 같은 사진을
+       무대 좌표에 맞춰 복사한 뒤 렌즈 모양으로 잘라 쓴다. */
+    #eyeVisionCard > .fold-body, #blueLightCard > .fold-body { padding-top: 12px; }
+    .ev-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 10px; }
+    .ev-shape { display: inline-flex; gap: 2px; padding: 3px; background: var(--chip-bg); border-radius: 11px; }
+    .ev-shape-btn {
+      border: none; background: transparent; color: var(--text-sub); font-family: inherit;
+      font-size: 11.5px; font-weight: 800; padding: 7px 11px; border-radius: 8px;
+      cursor: pointer; white-space: nowrap; touch-action: manipulation;
+    }
+    .ev-shape-btn.on { background: var(--card); color: var(--accent-text); box-shadow: var(--shadow); }
+    .ev-zone-now {
+      margin-left: auto; font-size: 11px; font-weight: 800; color: var(--accent-text);
+      background: var(--accent-soft); border-radius: 999px; padding: 4px 10px; white-space: nowrap;
+    }
+    .ev-stage {
+      position: relative; width: 100%; aspect-ratio: 1280 / 960;
+      border-radius: 16px; overflow: hidden; background: #0b1220;
+      container-type: inline-size; isolation: isolate;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.26), inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+      touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+      --ev-out-far: 0px; --ev-out-mid: 0px; --ev-out-near: 0px;
+      --ev-in-far: 0px; --ev-in-mid: 0px; --ev-in-near: 0px;
+      --ev-x: 50%; --ev-y: 16%;
+    }
+    .ev-stage.dragging { cursor: grabbing; }
+    /* 사진 레이어 — 같은 사진을 세 장 겹치고 존마다 흐림을 달리한다 */
+    .ev-base { position: absolute; inset: 0; transform: scale(1.04); }
+    .ev-band {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: url("assets/scene-near-far.webp");
+      background-size: cover; background-position: 50% 50%;
+      transition: filter 0.3s ease;
+    }
+    .ev-b-far {
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 26%, rgba(0, 0, 0, 0) 34%);
+      mask-image: linear-gradient(180deg, #000 0%, #000 26%, rgba(0, 0, 0, 0) 34%);
+    }
+    .ev-b-mid {
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 26%, #000 34%, #000 56%, rgba(0, 0, 0, 0) 64%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 26%, #000 34%, #000 56%, rgba(0, 0, 0, 0) 64%);
+    }
+    .ev-b-near {
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 56%, #000 64%, #000 100%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 56%, #000 64%, #000 100%);
+    }
+    .ev-out.ev-b-far { filter: blur(var(--ev-out-far)); }
+    .ev-out.ev-b-mid { filter: blur(var(--ev-out-mid)); }
+    .ev-out.ev-b-near { filter: blur(var(--ev-out-near)); }
+    .ev-in.ev-b-far { filter: blur(var(--ev-in-far)); }
+    .ev-in.ev-b-mid { filter: blur(var(--ev-in-mid)); }
+    .ev-in.ev-b-near { filter: blur(var(--ev-in-near)); }
+    /* 존 라벨 */
+    .ev-zones {
+      position: absolute; left: 8px; top: 6%; bottom: 6%; z-index: 3;
+      display: flex; flex-direction: column; justify-content: space-between; pointer-events: none;
+    }
+    .ev-zone-tag {
+      font-size: 9.5px; font-weight: 800; color: #fff; white-space: nowrap;
+      background: rgba(10, 16, 28, 0.58); border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 3px 8px; border-radius: 999px; transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .ev-zone-tag.on { background: rgba(37, 99, 235, 0.88); border-color: rgba(255, 255, 255, 0.5); }
+    /* 안경테 */
+    .ev-frame {
+      position: absolute; left: var(--ev-x); top: var(--ev-y); z-index: 4;
+      width: 64%; transform: translate(-50%, -50%);
+      display: flex; align-items: center; gap: 4%;
+      cursor: grab; touch-action: none; outline: none;
+    }
+    .ev-stage.dragging .ev-frame { cursor: grabbing; }
+    .ev-lens {
+      position: relative; flex: 1 1 0; aspect-ratio: 1 / 1;
+      border-radius: 50%; overflow: hidden; background: rgba(8, 12, 22, 0.12);
+    }
+    .ev-stage[data-shape="square"] .ev-lens { aspect-ratio: 1 / 0.92; border-radius: 15%; }
+    .ev-lens::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.92), inset 0 0 0 5px rgba(15, 23, 42, 0.4),
+        inset 0 -18px 26px rgba(255, 255, 255, 0.06);
+    }
+    .ev-frame:focus-visible .ev-lens::after {
+      box-shadow: inset 0 0 0 3px #93c5fd, 0 0 0 3px rgba(37, 99, 235, 0.9), 0 0 0 6px rgba(15, 23, 42, 0.4);
+    }
+    .ev-copy {
+      position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+      transform: scale(1.04); pointer-events: none;
+    }
+    .ev-glare {
+      position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+      background:
+        linear-gradient(118deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 26%, rgba(255, 255, 255, 0) 44%),
+        radial-gradient(60% 30% at 26% 4%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 72%);
+    }
+    .ev-bridge {
+      position: absolute; left: 50%; top: 46%; transform: translateX(-50%);
+      width: 7%; height: 4px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+    }
+    .ev-drag {
+      position: absolute; left: 50%; bottom: 9px; transform: translateX(-50%); z-index: 5;
+      margin: 0; font-size: 10.5px; font-weight: 700; color: rgba(255, 255, 255, 0.94);
+      background: rgba(10, 16, 28, 0.5); border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap; pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .ev-stage.moved .ev-drag { opacity: 0; }
+    /* 존별 맨눈/렌즈 선명도 표 */
+    .ev-zstat {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px;
+      margin-top: 12px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    }
+    .ev-zstat > div {
+      padding: 6px 8px; font-size: 10.5px; font-weight: 800; text-align: center;
+      color: var(--text-sub); background: var(--card-sub);
+    }
+    .ev-zstat > div:nth-child(n+4) { border-top: 1px solid var(--border); }
+    .ev-zstat > div:nth-child(3n+2), .ev-zstat > div:nth-child(3n) { border-left: 1px solid var(--border); }
+    .ev-zstat .ev-z-k { text-align: left; padding-left: 10px; }
+    .ev-zstat .ev-z-c b { display: block; font-size: 11.5px; font-weight: 800; }
+    .ev-zstat .ev-z-c small { display: block; font-size: 9.5px; font-weight: 700; color: var(--text-sub); margin-top: 1px; }
+    .ev-z-c[data-lv="0"] b { color: var(--good); }
+    .ev-z-c[data-lv="1"] b { color: #d97706; }
+    .ev-z-c[data-lv="2"] b { color: #dc2626; }
+    /* 렌즈 5종 */
+    .ev-lenses { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .ev-lens-btn {
+      border: 1.5px solid var(--border); background: var(--card-sub); color: var(--text-sub);
+      font-family: inherit; font-size: 11.5px; font-weight: 800; padding: 8px 10px;
+      border-radius: 999px; cursor: pointer; white-space: nowrap; touch-action: manipulation;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .ev-lens-btn.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
+    .ev-sliders { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .ev-sliders .try-add-row { padding: 6px 12px; }
+    .ev-sliders .try-add-k { min-width: 34px; }
+    /* 안구 단면 */
+    .ev-eye {
+      margin-top: 14px; border: 1px solid var(--border); background: var(--card-sub);
+      border-radius: 14px; padding: 10px 12px 9px;
+    }
+    .ev-eye-head { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+    .ev-eye-title { font-size: 11.5px; font-weight: 800; }
+    .ev-eye-zone {
+      font-size: 10.5px; font-weight: 800; color: var(--accent-text);
+      background: var(--accent-soft); border-radius: 999px; padding: 3px 8px; white-space: nowrap;
+    }
+    .ev-eye-svg { margin-top: 2px; }
+    .ev-eye-svg svg, .bl-eye svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .ev-eye-cap { margin: 4px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--text-sub); word-break: keep-all; }
+    .ev-eye-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; font-size: 10.5px; font-weight: 700; color: var(--text-sub); }
+    .ev-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: 0; }
+    .ev-svg .es-eye { fill: rgba(59, 130, 246, 0.1); stroke: #64748b; stroke-width: 1.2; }
+    .ev-svg .es-part { fill: none; stroke: #94a3b8; stroke-width: 1.2; }
+    .ev-svg .es-lens { fill: rgba(148, 163, 184, 0.28); stroke: #cbd5e1; stroke-width: 1; }
+    .ev-svg .es-retina { fill: none; stroke: #f472b6; stroke-width: 2.4; stroke-linecap: round; }
+    .ev-svg .es-ray { fill: none; stroke-width: 1.5; stroke-linecap: round; }
+    .ev-svg .es-ray-dash { fill: none; stroke-width: 1.2; stroke-dasharray: 3 4; stroke-linecap: round; }
+    .ev-svg text { font-size: 9.5px; font-weight: 700; fill: var(--text-sub); }
+    .ev-svg .es-foc-label { font-size: 10px; font-weight: 800; }
+    @media (max-width: 719px) {
+      #eyeVisionCard > .fold-head, #blueLightCard > .fold-head { flex-wrap: wrap; row-gap: 6px; }
+      #eyeVisionCard .fold-chev, #blueLightCard .fold-chev { order: 2; }
+      #eyeVisionCard .fold-meta, #blueLightCard .fold-meta {
+        order: 3; flex: 1 1 100%; max-width: 100%;
+        text-align: center; white-space: normal; overflow: visible; text-overflow: clip;
+      }
+    }
+    @media (max-width: 430px) {
+      .ev-zone-tag { font-size: 8.5px; padding: 2px 6px; }
+      .ev-zstat > div { font-size: 9.5px; padding: 5px 4px; }
+      .ev-zstat .ev-z-c b { font-size: 10.5px; }
+      .ev-zstat .ev-z-c small { display: none; }
+      .ev-lens-btn { font-size: 10.5px; padding: 7px 8px; }
+    }
+
+    /* ───────── 🌈 유해광선(UV·청광) 파장 카드 (v61) ───────── */
+    .bl-spectrum {
+      position: relative; display: flex; height: 42px; margin-top: 12px;
+      border-radius: 12px; overflow: hidden;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+    }
+    .bl-seg {
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-width: 0; color: #fff; font-size: 9.5px; font-weight: 800; line-height: 1.15;
+      white-space: nowrap; overflow: hidden;
+      transition: opacity 0.25s ease, filter 0.25s ease;
+    }
+    .bl-seg small { font-size: 8.5px; font-weight: 700; opacity: 0.85; }
+    .bl-spectrum.dim .bl-seg { opacity: 0.28; filter: saturate(0.5); }
+    .bl-spectrum.dim .bl-seg.on { opacity: 1; filter: none; }
+    .bl-uvb { flex: 35 1 0; background: #5b21b6; }
+    .bl-uva { flex: 85 1 0; background: #7c3aed; }
+    .bl-hev { flex: 40 1 0; background: #1d4ed8; }
+    .bl-cyan { flex: 70 1 0; background: #0e7490; }
+    .bl-vis { flex: 280 1 0; background: linear-gradient(90deg, #059669 0%, #65a30d 34%, #ca8a04 64%, #dc2626 100%); }
+    .bl-marker {
+      position: absolute; left: 24%; top: 0; bottom: 0; width: 2px; background: #fbbf24;
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.35); pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .bl-marker.hide { opacity: 0; }
+    .bl-scale { display: flex; justify-content: space-between; margin-top: 4px; font-size: 9px; font-weight: 700; color: var(--text-sub); }
+    .bl-cut { margin: 6px 0 0; font-size: 11px; font-weight: 800; color: var(--accent-text); }
+    .bl-facts { display: grid; gap: 8px; margin-top: 12px; }
+    .bl-fact {
+      display: flex; gap: 10px; align-items: flex-start; background: var(--card-sub);
+      border: 1px solid var(--border); border-radius: 12px; padding: 9px 11px;
+    }
+    .bl-fact i {
+      flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
+      font-size: 13px; font-style: normal; background: var(--accent-soft);
+    }
+    .bl-fact b { display: block; font-size: 12px; font-weight: 800; }
+    .bl-fact p { margin: 2px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--text-sub); word-break: keep-all; }
+    .bl-eyes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .bl-eye { margin: 0; background: var(--card-sub); border: 1px solid var(--border); border-radius: 12px; padding: 8px; }
+    .bl-eye figcaption { font-size: 11.5px; font-weight: 800; text-align: center; margin-bottom: 2px; }
+    .bl-eye p { margin: 4px 0 0; font-size: 10.5px; line-height: 1.5; color: var(--text-sub); text-align: center; word-break: keep-all; }
+    .bl-svg .bs-eye { fill: rgba(59, 130, 246, 0.1); stroke: #64748b; stroke-width: 1.1; }
+    .bl-svg .bs-part { fill: none; stroke: #94a3b8; stroke-width: 1.1; }
+    .bl-svg .bs-lens { fill: rgba(148, 163, 184, 0.28); stroke: #cbd5e1; stroke-width: 1; }
+    .bl-svg .bs-retina { fill: none; stroke: #f472b6; stroke-width: 2; stroke-linecap: round; }
+    .bl-svg text { font-size: 8.5px; font-weight: 700; fill: var(--text-sub); }
+    @media (max-width: 520px) {
+      .bl-eyes { grid-template-columns: 1fr; }
+      .bl-seg small { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -3155,7 +3387,7 @@
         <details class="card fold-card care-card" id="careCard" data-fold="care">
           <summary class="fold-head">
             <h2 class="panel-title fold-title" data-i18n="careTitle">📖 착용 가이드 · 렌즈 관리</h2>
-            <span class="fold-meta" data-i18n="careFoldMeta">누진 5 · 관리 5</span>
+            <span class="fold-meta" data-i18n="careFoldMeta">누진 5 · 관리 6</span>
             <span class="fold-chev" aria-hidden="true"></span>
           </summary>
           <div class="fold-body">
@@ -3169,7 +3401,7 @@
               </details>
               <details class="care-det" data-care="clean">
                 <summary>
-                  <span data-i18n="careCleanTitle">렌즈 관리 5수칙</span>
+                  <span data-i18n="careCleanTitle">렌즈 관리 6수칙</span>
                   <i class="care-chev" aria-hidden="true">▾</i>
                 </summary>
                 <ol class="care-list" id="careCleanList"></ol>
@@ -3184,6 +3416,173 @@
 
     <section class="panel" id="panelTry" hidden>
       <div class="layout try-layout">
+
+        <!-- 🧿 안경 안팎 시야 — 실사 3존 위에서 안경테를 끌어 테 안(렌즈)/밖(맨눈)을 비교,
+             아래 안구 단면이 지금 렌즈가 향한 거리의 초점을 그린다 -->
+        <details class="card fold-card try-card--wide ev-card" id="eyeVisionCard" data-fold="eye-vision">
+          <summary class="fold-head">
+            <h2 class="panel-title fold-title" data-i18n="evTitle">🧿 안경 안팎 시야 체험</h2>
+            <span class="fold-meta" id="evFoldMeta">원용 단초점 · −2.00</span>
+            <span class="fold-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="fold-body">
+            <p class="lens-hint" data-i18n="evSub">사진 위에서 안경테를 끌어 옮겨 보세요. 테 안쪽은 렌즈를 통과한 시야, 바깥은 맨눈 시야예요.</p>
+
+            <div class="ev-tools">
+              <div class="ev-shape" role="group" data-i18n-aria="evShapeAria">
+                <button class="ev-shape-btn on" type="button" data-shape="round" aria-pressed="true" data-i18n="evShapeRound">원형 테</button>
+                <button class="ev-shape-btn" type="button" data-shape="square" aria-pressed="false" data-i18n="evShapeSquare">사각 테</button>
+              </div>
+              <span class="ev-zone-now" id="evZoneNow">원거리 · 5m</span>
+            </div>
+
+            <div class="ev-stage" id="evStage" data-shape="round">
+              <div class="ev-base" aria-hidden="true">
+                <div class="ev-band ev-out ev-b-far"></div>
+                <div class="ev-band ev-out ev-b-mid"></div>
+                <div class="ev-band ev-out ev-b-near"></div>
+              </div>
+              <div class="ev-zones" aria-hidden="true">
+                <span class="ev-zone-tag on" data-zone="far" data-i18n="evZoneFar">원거리 5m</span>
+                <span class="ev-zone-tag" data-zone="mid" data-i18n="evZoneMid">중간 60cm</span>
+                <span class="ev-zone-tag" data-zone="near" data-i18n="evZoneNear">근거리 40cm</span>
+              </div>
+              <div class="ev-frame" id="evFrame" tabindex="0" role="slider"
+                   aria-valuemin="8" aria-valuemax="80" aria-valuenow="16"
+                   aria-label="안경테 위치" data-i18n-aria="evFrameAria">
+                <div class="ev-lens">
+                  <div class="ev-copy" id="evCopyL">
+                    <div class="ev-band ev-in ev-b-far"></div>
+                    <div class="ev-band ev-in ev-b-mid"></div>
+                    <div class="ev-band ev-in ev-b-near"></div>
+                  </div>
+                  <span class="ev-glare" aria-hidden="true"></span>
+                </div>
+                <div class="ev-lens">
+                  <div class="ev-copy" id="evCopyR">
+                    <div class="ev-band ev-in ev-b-far"></div>
+                    <div class="ev-band ev-in ev-b-mid"></div>
+                    <div class="ev-band ev-in ev-b-near"></div>
+                  </div>
+                  <span class="ev-glare" aria-hidden="true"></span>
+                </div>
+                <span class="ev-bridge" aria-hidden="true"></span>
+              </div>
+              <p class="ev-drag" data-i18n="evDragHint">✋ 안경테를 끌거나 사진을 눌러 보세요</p>
+            </div>
+
+            <div class="ev-lenses" id="evLensBtns" role="radiogroup" data-i18n-aria="evLensAria">
+              <button class="ev-lens-btn" type="button" role="radio" aria-checked="false" data-lens="none" data-i18n="evLensNone">안경 미착용</button>
+              <button class="ev-lens-btn" type="button" role="radio" aria-checked="false" data-lens="mag" data-i18n="evLensMag">돋보기</button>
+              <button class="ev-lens-btn on" type="button" role="radio" aria-checked="true" data-lens="single" data-i18n="evLensSingle">원용 단초점</button>
+              <button class="ev-lens-btn" type="button" role="radio" aria-checked="false" data-lens="prog" data-i18n="evLensProg">개인맞춤 누진</button>
+              <button class="ev-lens-btn" type="button" role="radio" aria-checked="false" data-lens="office" data-i18n="evLensOffice">홈피스 오피스</button>
+            </div>
+
+            <div class="ev-sliders">
+              <div class="try-add-row">
+                <span class="try-add-k">SPH</span>
+                <input type="range" id="evSph" min="-6" max="4" step="0.25" value="-2" aria-label="SPH" />
+                <b id="evSphVal">−2.00</b>
+              </div>
+              <div class="try-add-row">
+                <span class="try-add-k">CYL</span>
+                <input type="range" id="evCyl" min="-3" max="0" step="0.25" value="-0.75" aria-label="CYL" />
+                <b id="evCylVal">−0.75</b>
+              </div>
+              <div class="try-add-row">
+                <span class="try-add-k">ADD</span>
+                <input type="range" id="evAdd" min="0" max="2.5" step="0.25" value="1.5" aria-label="ADD" />
+                <b id="evAddVal">+1.50</b>
+              </div>
+            </div>
+
+            <div class="ev-zstat" id="evZstat"></div>
+
+            <div class="ev-eye">
+              <div class="ev-eye-head">
+                <span class="ev-eye-title" data-i18n="evEyeTitle">안구 단면으로 보는 초점</span>
+                <span class="ev-eye-zone" id="evEyeZone">근거리 40cm</span>
+              </div>
+              <div class="ev-eye-svg" id="evEyeSvg"></div>
+              <p class="ev-eye-cap" id="evEyeCap"></p>
+              <div class="ev-eye-legend">
+                <span><i class="ev-dot" style="background:#059669"></i><span data-i18n="evLegendSharp">정초점 · 망막에 맺힘</span></span>
+                <span><i class="ev-dot" style="background:#dc2626"></i><span data-i18n="evLegendBlur">초점이 어긋남</span></span>
+              </div>
+            </div>
+
+            <p class="try-note" data-i18n="evNote">설명을 돕기 위한 단순화 모델이에요. 실제 초점 위치는 눈의 조절력·동공 크기·렌즈 설계에 따라 달라집니다.</p>
+          </div>
+        </details>
+
+        <!-- 🌈 유해광선(UV·청광) 파장 — 스펙트럼 · 3모드 · 일반/차단 렌즈 안구 도달 비교 -->
+        <details class="card fold-card try-card--wide bl-card" id="blueLightCard" data-fold="bluelight">
+          <summary class="fold-head">
+            <h2 class="panel-title fold-title" data-i18n="blTitle">🌈 유해광선(UV·청광) 파장</h2>
+            <span class="fold-meta" id="blFoldMeta">자외선 UV400</span>
+            <span class="fold-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="fold-body">
+            <p class="lens-hint" data-i18n="blSub">어떤 파장이 눈 어디까지 닿는지, 렌즈가 어디서 막는지 봅니다.</p>
+
+            <div class="bl-spectrum" id="blSpectrum">
+              <div class="bl-seg bl-uvb" data-seg="uvb"><span>UV-B</span><small>280–315</small></div>
+              <div class="bl-seg bl-uva" data-seg="uva"><span>UV-A</span><small>315–400</small></div>
+              <div class="bl-seg bl-hev" data-seg="hev"><span>HEV</span><small>380–420</small></div>
+              <div class="bl-seg bl-cyan" data-seg="cyan"><span data-i18n="blCyanShort">청록광</span><small>430–500</small></div>
+              <div class="bl-seg bl-vis" data-seg="vis"><span data-i18n="blVisShort">가시광</span><small>~780</small></div>
+              <div class="bl-marker" id="blMarker"></div>
+            </div>
+            <div class="bl-scale"><span>280nm</span><span data-i18n="blScaleUvEnd">자외선 끝 400</span><span>780nm</span></div>
+            <p class="bl-cut" id="blCut"></p>
+
+            <div class="try-env bl-modes" id="blModes" role="tablist" data-i18n-aria="blModesAria">
+              <button class="try-env-btn on" type="button" role="tab" aria-selected="true" data-mode="uv" data-i18n="blModeUv">자외선 UV400</button>
+              <button class="try-env-btn" type="button" role="tab" aria-selected="false" data-mode="hev" data-i18n="blModeHev">블루라이트</button>
+              <button class="try-env-btn" type="button" role="tab" aria-selected="false" data-mode="eye" data-i18n="blModeEye">안구 도달 비교</button>
+            </div>
+
+            <div class="bl-pane" id="blPaneUv">
+              <div class="bl-facts">
+                <div class="bl-fact"><i aria-hidden="true">🟣</i><div><b data-i18n="blUvbTitle">UV-B 280–315nm · 각막</b><p data-i18n="blUvbBody">대부분 각막에서 흡수됩니다. 강하게 오래 쬐면 광각막염처럼 각막이 붓고 따가울 수 있어요.</p></div></div>
+                <div class="bl-fact"><i aria-hidden="true">🟪</i><div><b data-i18n="blUvaTitle">UV-A 315–400nm · 수정체</b><p data-i18n="blUvaBody">각막을 지나 수정체까지 닿습니다. 평생 누적된 노출은 백내장 위험과 관련이 있습니다.</p></div></div>
+                <div class="bl-fact"><i aria-hidden="true">🛡️</i><div><b data-i18n="blUv400Title">UV400 표기</b><p data-i18n="blUv400Body">400nm 이하 자외선을 거의 막는다는 뜻이에요. 야외 활동이 많다면 제품 표기를 확인하세요. 렌즈 소재·코팅에 따라 차이가 납니다.</p></div></div>
+              </div>
+            </div>
+
+            <div class="bl-pane" id="blPaneHev" hidden>
+              <div class="bl-facts">
+                <div class="bl-fact"><i aria-hidden="true">🔵</i><div><b data-i18n="blHevTitle">HEV 청색광 380–420nm</b><p data-i18n="blHevBody">가시광 중 파장이 짧은 쪽으로, 눈에 들어오면 망막까지 닿습니다. 화면·LED 조명이 이 구간을 많이 냅니다.</p></div></div>
+                <div class="bl-fact"><i aria-hidden="true">🟡</i><div><b data-i18n="blFilterTitle">차단 렌즈는 일부만 덜어 냅니다</b><p data-i18n="blFilterBody">청광 차단 렌즈는 400nm 안팎의 일부 파장을 줄입니다. 렌즈가 노랗게 보이는 이유이고, 정도는 제품마다 다릅니다.</p></div></div>
+                <div class="bl-fact"><i aria-hidden="true">🟢</i><div><b data-i18n="blCyanTitle">청록광 430–500nm는 필요합니다</b><p data-i18n="blCyanBody">생체 리듬과 색 구분에 쓰이는 빛이에요. 너무 넓게 막으면 색이 노랗게 치우쳐 보일 수 있습니다.</p></div></div>
+              </div>
+            </div>
+
+            <div class="bl-pane" id="blPaneEye" hidden>
+              <div class="bl-eyes">
+                <figure class="bl-eye">
+                  <figcaption data-i18n="blEyePlain">일반 렌즈</figcaption>
+                  <div id="blEyePlainSvg"></div>
+                  <p data-i18n="blEyePlainCap">자외선은 각막·수정체에서 나뉘어 흡수되고, 청색광은 망막까지 닿습니다.</p>
+                </figure>
+                <figure class="bl-eye">
+                  <figcaption data-i18n="blEyeBlock">UV·청광 차단 렌즈</figcaption>
+                  <div id="blEyeBlockSvg"></div>
+                  <p data-i18n="blEyeBlockCap">렌즈에서 자외선을 먼저 막고, 청색광은 일부만 통과시킵니다.</p>
+                </figure>
+              </div>
+              <div class="ev-eye-legend">
+                <span><i class="ev-dot" style="background:#5b21b6"></i>UV-B</span>
+                <span><i class="ev-dot" style="background:#7c3aed"></i>UV-A</span>
+                <span><i class="ev-dot" style="background:#1d4ed8"></i>HEV 380–420nm</span>
+                <span><i class="ev-dot" style="background:#10b981"></i><span data-i18n="blVisShort">가시광</span></span>
+              </div>
+            </div>
+
+            <p class="try-note" data-i18n="blHonest">청광 차단만으로 눈 피로가 100% 예방된다고 단정할 수는 없어요. 20분마다 20초 먼 곳 보기, 화면 밝기·거리 조절을 함께 하는 편이 좋습니다.</p>
+          </div>
+        </details>
 
         <!-- 🔎 가입도 시야 -->
         <details class="card fold-card" id="tryAddCard" data-fold="try-add">
@@ -6833,9 +7232,17 @@
         {
           t: { ko: "알코올 · 강알칼리 주의", en: "Avoid alcohol and strong alkali", zh: "避开酒精与强碱" },
           b: {
-            ko: "소독용 알코올·아세톤·강알칼리 세제는 코팅을 상하게 해요. 6개월에 한 번 매장에서 초음파 세척과 나사 점검을 받으세요.",
-            en: "Rubbing alcohol, acetone and strong alkaline cleaners damage the coating. Have an ultrasonic clean and screw check every six months.",
-            zh: "消毒酒精、丙酮、强碱性清洁剂会损伤镀膜。每六个月到店做超声波清洗并检查螺丝。"
+            ko: "소독용 알코올·아세톤·강알칼리 세제는 코팅을 상하게 해요. 안경닦이에 묻혀 테까지 닦지 마세요.",
+            en: "Rubbing alcohol, acetone and strong alkaline cleaners damage the coating. Do not wipe the frame with them either.",
+            zh: "消毒酒精、丙酮、强碱性清洁剂会损伤镀膜，也不要蘸着擦拭镜架。"
+          }
+        },
+        {
+          t: { ko: "6개월마다 매장 점검", en: "Store check every 6 months", zh: "每六个月到店检查" },
+          b: {
+            ko: "6개월에 한 번 안경원에서 초음파 세척·나사 조임·피팅을 함께 점검받으세요. 테가 틀어지거나 흘러내리면 초점이 어긋나고, 풀린 나사는 렌즈 흠집의 원인이 됩니다.",
+            en: "Every six months, have your optician do ultrasonic cleaning, screw tightening and a fitting check together. A twisted or slipping frame shifts the optical centre, and a loose screw scratches the lens.",
+            zh: "每六个月到眼镜店一起做超声波清洗、螺丝紧固和配适检查。镜架变形或下滑会让光学中心偏移，松动的螺丝则会划伤镜片。"
           }
         }
       ]
@@ -7672,9 +8079,9 @@
        목록 본문은 CARE_GUIDE, 코팅 FAQ 본문은 coatFaqQ1~4 · coatFaqA1~4. */
     Object.assign(I18N.ko, {
       careTitle: "📖 착용 가이드 · 렌즈 관리",
-      careFoldMeta: "누진 5 · 관리 5",
+      careFoldMeta: "누진 5 · 관리 6",
       careWearTitle: "누진 적응 5원칙",
-      careCleanTitle: "렌즈 관리 5수칙",
+      careCleanTitle: "렌즈 관리 6수칙",
       coatFaqTitle: "코팅 FAQ",
       coatFaqPanelTitle: "코팅 자주 묻는 질문",
       coatFaqQ1: "일반 · 초발수 · 고강도 코팅은 무엇이 다른가요?",
@@ -7688,9 +8095,9 @@
     });
     Object.assign(I18N.en, {
       careTitle: "📖 Wearing guide · lens care",
-      careFoldMeta: "5 adapting · 5 care",
+      careFoldMeta: "5 adapting · 6 care",
       careWearTitle: "5 rules for adapting to progressives",
-      careCleanTitle: "5 lens care rules",
+      careCleanTitle: "6 lens care rules",
       coatFaqTitle: "Coating FAQ",
       coatFaqPanelTitle: "Coating questions",
       coatFaqQ1: "What is the difference between standard, hydrophobic and hard coatings?",
@@ -7704,9 +8111,9 @@
     });
     Object.assign(I18N.zh, {
       careTitle: "📖 佩戴指南 · 镜片保养",
-      careFoldMeta: "渐进 5 · 保养 5",
+      careFoldMeta: "渐进 5 · 保养 6",
       careWearTitle: "渐进适应 5 原则",
-      careCleanTitle: "镜片保养 5 守则",
+      careCleanTitle: "镜片保养 6 守则",
       coatFaqTitle: "镀膜常见问题",
       coatFaqPanelTitle: "镀膜常见问题",
       coatFaqQ1: "普通、疏水、高硬度镀膜有什么区别？",
@@ -8192,7 +8599,600 @@
       tryZoomPaintPolarImgs();
       tryZoomSync();
       thkRender();
+      evApplyLang();
+      blApplyLang();
     }
+
+    /* 문구 — v61 에서 붙는 안팎 시야·유해광선 카드 키 (KO/EN/中文 동일 키) */
+    Object.assign(I18N.ko, {
+      evTitle: "🧿 안경 안팎 시야 체험",
+      evSub: "사진 위에서 안경테를 끌어 옮겨 보세요. 테 안쪽은 렌즈를 통과한 시야, 바깥은 맨눈 시야예요.",
+      evShapeAria: "안경테 모양",
+      evShapeRound: "원형 테",
+      evShapeSquare: "사각 테",
+      evZoneFar: "원거리 5m",
+      evZoneMid: "중간 60cm",
+      evZoneNear: "근거리 40cm",
+      evFrameAria: "안경테를 끌어 옮기기, 방향키로도 움직여요",
+      evDragHint: "✋ 안경테를 끌거나 사진을 눌러 보세요",
+      evLensAria: "렌즈 선택",
+      evLensNone: "안경 미착용",
+      evLensMag: "돋보기",
+      evLensSingle: "원용 단초점",
+      evLensProg: "개인맞춤 누진",
+      evLensOffice: "홈피스 오피스",
+      evEyeTitle: "안구 단면으로 보는 초점",
+      evLegendSharp: "정초점 · 망막에 맺힘",
+      evLegendBlur: "초점이 어긋남",
+      evNote: "설명을 돕기 위한 단순화 모델이에요. 실제 초점 위치는 눈의 조절력·동공 크기·렌즈 설계에 따라 달라집니다.",
+      evNaked: "맨눈",
+      evLensIn: "렌즈 안",
+      evLvSharp: "선명",
+      evLvSlight: "약간 흐림",
+      evLvBlur: "흐림",
+      evCapSharp: "지금 {zone} — 초점이 망막에 맺혀 선명해요.",
+      evCapFront: "{zone}의 빛이 망막 앞에서 만나 흐려요. 교정이 지나친 상태예요.",
+      evCapBehind: "{zone}의 빛이 망막 뒤에서 만나 흐려요. 이 거리를 보려면 도수가 더 필요해요.",
+      evCapSingleNear: "원용 단초점은 먼 곳에 초점을 맞춘 렌즈예요. 가까운 폰의 빛은 망막 뒤에서 만나 상이 번져요. 그래서 누진·오피스 렌즈에 가입도(ADD)를 더합니다.",
+      evCapProgNoAdd: "누진이라도 ADD가 0이면 근용 도수가 없어요. ADD를 올리면 가까운 초점이 망막으로 돌아옵니다.",
+      evFocSharp: "정초점",
+      evFocFront: "망막 앞",
+      evFocBehind: "망막 뒤",
+      evMgLens: "안경렌즈",
+      evMgCornea: "각막",
+      evMgCrystalline: "수정체",
+      evMgRetina: "망막",
+      blTitle: "🌈 유해광선(UV·청광) 파장",
+      blSub: "어떤 파장이 눈 어디까지 닿는지, 렌즈가 어디서 막는지 봅니다.",
+      blCyanShort: "청록광",
+      blVisShort: "가시광",
+      blScaleUvEnd: "자외선 끝 400",
+      blModesAria: "유해광선 보기 모드",
+      blModeUv: "자외선 UV400",
+      blModeHev: "블루라이트",
+      blModeEye: "안구 도달 비교",
+      blUvbTitle: "UV-B 280–315nm · 각막",
+      blUvbBody: "대부분 각막에서 흡수됩니다. 강하게 오래 쬐면 광각막염처럼 각막이 붓고 따가울 수 있어요.",
+      blUvaTitle: "UV-A 315–400nm · 수정체",
+      blUvaBody: "각막을 지나 수정체까지 닿습니다. 평생 누적된 노출은 백내장 위험과 관련이 있습니다.",
+      blUv400Title: "UV400 표기",
+      blUv400Body: "400nm 이하 자외선을 거의 막는다는 뜻이에요. 야외 활동이 많다면 제품 표기를 확인하세요. 렌즈 소재·코팅에 따라 차이가 납니다.",
+      blHevTitle: "HEV 청색광 380–420nm",
+      blHevBody: "가시광 중 파장이 짧은 쪽으로, 눈에 들어오면 망막까지 닿습니다. 화면과 LED 조명이 이 구간을 많이 냅니다.",
+      blFilterTitle: "차단 렌즈는 일부만 덜어 냅니다",
+      blFilterBody: "청광 차단 렌즈는 400nm 안팎의 일부 파장을 줄입니다. 렌즈가 노랗게 보이는 이유이고, 정도는 제품마다 다릅니다.",
+      blCyanTitle: "청록광 430–500nm는 필요합니다",
+      blCyanBody: "생체 리듬과 색 구분에 쓰이는 빛이에요. 너무 넓게 막으면 색이 노랗게 치우쳐 보일 수 있습니다.",
+      blEyePlain: "일반 렌즈",
+      blEyePlainCap: "자외선은 각막·수정체에서 나뉘어 흡수되고, 청색광은 망막까지 닿습니다.",
+      blEyeBlock: "UV·청광 차단 렌즈",
+      blEyeBlockCap: "렌즈에서 자외선을 먼저 막고, 청색광은 일부만 통과시킵니다.",
+      blHonest: "청광 차단만으로 눈 피로가 100% 예방된다고 단정할 수는 없어요. 20분마다 20초 먼 곳 보기, 화면 밝기·거리 조절을 함께 하는 편이 좋습니다.",
+      blCutUv: "400nm 이하 차단 · UV400",
+      blCutHev: "청색광 380–420nm 구간",
+      blCutEye: "일반 렌즈 vs 차단 렌즈",
+      blFoldUv: "자외선 UV400",
+      blFoldHev: "청광 380–420nm",
+      blFoldEye: "일반 vs 차단",
+      blMgGlasses: "렌즈",
+      blMgCornea: "각막",
+      blMgLens: "수정체",
+      blMgRetina: "망막"
+    });
+    Object.assign(I18N.en, {
+      evTitle: "🧿 Outside vs through the lens",
+      evSub: "Drag the frame over the photo. Inside the rims you see through the lens; outside is the naked eye.",
+      evShapeAria: "Frame shape",
+      evShapeRound: "Round",
+      evShapeSquare: "Square",
+      evZoneFar: "Far 5m",
+      evZoneMid: "Mid 60cm",
+      evZoneNear: "Near 40cm",
+      evFrameAria: "Drag the glasses frame; arrow keys also move it",
+      evDragHint: "✋ Drag the frame or tap the photo",
+      evLensAria: "Choose a lens",
+      evLensNone: "No glasses",
+      evLensMag: "Reading magnifier",
+      evLensSingle: "Distance single vision",
+      evLensProg: "Personalised progressive",
+      evLensOffice: "Office lens",
+      evEyeTitle: "Focus inside the eye",
+      evLegendSharp: "On the retina",
+      evLegendBlur: "Off the retina",
+      evNote: "A simplified model for explanation. Real focus depends on accommodation, pupil size and lens design.",
+      evNaked: "Naked eye",
+      evLensIn: "Through lens",
+      evLvSharp: "Sharp",
+      evLvSlight: "Slightly blurred",
+      evLvBlur: "Blurred",
+      evCapSharp: "{zone} — the focus lands on the retina, so it is sharp.",
+      evCapFront: "Light from {zone} meets in front of the retina, so it is blurred — over-corrected.",
+      evCapBehind: "Light from {zone} meets behind the retina, so it is blurred — this distance needs more power.",
+      evCapSingleNear: "A distance single-vision lens focuses far away. Light from a phone at arm's length meets behind the retina and the image spreads. That is why progressive and office lenses add a near power (ADD).",
+      evCapProgNoAdd: "Even a progressive has no near power when ADD is 0. Raise ADD and the near focus returns to the retina.",
+      evFocSharp: "On retina",
+      evFocFront: "In front",
+      evFocBehind: "Behind",
+      evMgLens: "Glasses",
+      evMgCornea: "Cornea",
+      evMgCrystalline: "Lens",
+      evMgRetina: "Retina",
+      blTitle: "🌈 UV and blue light",
+      blSub: "See how far each wavelength reaches and where a lens blocks it.",
+      blCyanShort: "Cyan",
+      blVisShort: "Visible",
+      blScaleUvEnd: "UV ends 400",
+      blModesAria: "Wavelength view mode",
+      blModeUv: "UV400",
+      blModeHev: "Blue light",
+      blModeEye: "Reach comparison",
+      blUvbTitle: "UV-B 280–315nm · cornea",
+      blUvbBody: "Mostly absorbed by the cornea. Long, intense exposure can make the cornea swell and sting (photokeratitis).",
+      blUvaTitle: "UV-A 315–400nm · crystalline lens",
+      blUvaBody: "Passes the cornea and reaches the crystalline lens. Lifetime cumulative exposure is linked to cataract risk.",
+      blUv400Title: "What UV400 means",
+      blUv400Body: "It means the lens blocks almost all UV below 400nm. Check the marking if you spend time outdoors; it differs by lens material and coating.",
+      blHevTitle: "HEV blue light 380–420nm",
+      blHevBody: "The short-wavelength end of visible light; it reaches the retina. Screens and LED lighting emit a lot of it.",
+      blFilterTitle: "Blocking lenses remove only part",
+      blFilterBody: "Blue-light lenses cut some wavelengths around 400nm. That is why the lens looks yellow, and how much varies by product.",
+      blCyanTitle: "Cyan 430–500nm is useful",
+      blCyanBody: "This light supports circadian rhythm and colour discrimination. Blocking too wide a band can tint everything yellow.",
+      blEyePlain: "Ordinary lens",
+      blEyePlainCap: "UV is absorbed in the cornea and crystalline lens; blue light reaches the retina.",
+      blEyeBlock: "UV & blue-light lens",
+      blEyeBlockCap: "The lens blocks UV first and lets only part of the blue light through.",
+      blHonest: "Blue-light filtering alone is not proven to prevent all eye strain. Looking 6m away for 20 seconds every 20 minutes and adjusting screen brightness and distance help too.",
+      blCutUv: "Blocks below 400nm · UV400",
+      blCutHev: "Blue light 380–420nm",
+      blCutEye: "Ordinary vs blocking lens",
+      blFoldUv: "UV400",
+      blFoldHev: "Blue 380–420nm",
+      blFoldEye: "Ordinary vs block",
+      blMgGlasses: "Glasses",
+      blMgCornea: "Cornea",
+      blMgLens: "Lens",
+      blMgRetina: "Retina"
+    });
+    Object.assign(I18N.zh, {
+      evTitle: "🧿 镜片内外视野体验",
+      evSub: "把镜框拖到照片上。镜框内是透过镜片的视野，镜框外是裸眼视野。",
+      evShapeAria: "镜框形状",
+      evShapeRound: "圆形框",
+      evShapeSquare: "方形框",
+      evZoneFar: "远距 5m",
+      evZoneMid: "中距 60cm",
+      evZoneNear: "近距 40cm",
+      evFrameAria: "拖动镜框，也可用方向键移动",
+      evDragHint: "✋ 拖动镜框或点击照片",
+      evLensAria: "选择镜片",
+      evLensNone: "不戴眼镜",
+      evLensMag: "老花镜",
+      evLensSingle: "单光远用",
+      evLensProg: "个人定制渐进",
+      evLensOffice: "办公型镜片",
+      evEyeTitle: "眼球剖面看焦点",
+      evLegendSharp: "焦点落在视网膜",
+      evLegendBlur: "焦点偏离",
+      evNote: "为便于说明的简化模型。实际焦点位置取决于调节力、瞳孔大小和镜片设计。",
+      evNaked: "裸眼",
+      evLensIn: "镜片内",
+      evLvSharp: "清晰",
+      evLvSlight: "略模糊",
+      evLvBlur: "模糊",
+      evCapSharp: "现在看{zone} — 焦点落在视网膜上，很清晰。",
+      evCapFront: "{zone}的光在视网膜前交汇，所以模糊——度数过矫。",
+      evCapBehind: "{zone}的光在视网膜后交汇，所以模糊——看这个距离还需要更多度数。",
+      evCapSingleNear: "单光远用镜片只把焦点对准远处。手臂距离的手机光在视网膜后会合，影像就散开。所以渐进、办公型镜片要加近用度数（ADD）。",
+      evCapProgNoAdd: "即使是渐进镜片，ADD 为 0 也没有近用度数。把 ADD 调高，近处焦点就会回到视网膜。",
+      evFocSharp: "正焦点",
+      evFocFront: "视网膜前",
+      evFocBehind: "视网膜后",
+      evMgLens: "镜片",
+      evMgCornea: "角膜",
+      evMgCrystalline: "晶状体",
+      evMgRetina: "视网膜",
+      blTitle: "🌈 有害光线（UV·蓝光）波长",
+      blSub: "看看各波长能到眼睛哪里，镜片在哪里阻挡。",
+      blCyanShort: "青光",
+      blVisShort: "可见光",
+      blScaleUvEnd: "紫外线止于 400",
+      blModesAria: "光线查看模式",
+      blModeUv: "紫外线 UV400",
+      blModeHev: "蓝光",
+      blModeEye: "到达眼部对比",
+      blUvbTitle: "UV-B 280–315nm · 角膜",
+      blUvbBody: "大部分被角膜吸收。长时间强照射可能使角膜水肿、刺痛（电光性眼炎）。",
+      blUvaTitle: "UV-A 315–400nm · 晶状体",
+      blUvaBody: "穿过角膜到达晶状体。一生累积的暴露与白内障风险相关。",
+      blUv400Title: "UV400 标识",
+      blUv400Body: "表示几乎阻挡 400nm 以下的紫外线。常在户外时请确认产品标识，不同镜片材质与镀膜效果不同。",
+      blHevTitle: "HEV 蓝光 380–420nm",
+      blHevBody: "可见光中波长较短的一段，进入眼内可到达视网膜。屏幕与 LED 照明大量发出这一段。",
+      blFilterTitle: "防蓝光镜片只挡一部分",
+      blFilterBody: "防蓝光镜片会减少 400nm 附近的一部分波长。这也是镜片看起来发黄的原因，程度因产品而异。",
+      blCyanTitle: "青光 430–500nm 是有益的",
+      blCyanBody: "这段光参与生物节律和颜色分辨。阻挡过宽会让颜色偏黄。",
+      blEyePlain: "普通镜片",
+      blEyePlainCap: "紫外线分别在角膜和晶状体被吸收，蓝光则到达视网膜。",
+      blEyeBlock: "防UV·蓝光镜片",
+      blEyeBlockCap: "镜片先挡住紫外线，蓝光只放过一部分。",
+      blHonest: "单靠防蓝光不能断定100%预防眼疲劳。每20分钟看20秒远处，并调节屏幕亮度与距离，一起做更好。",
+      blCutUv: "阻挡 400nm 以下 · UV400",
+      blCutHev: "蓝光 380–420nm 区间",
+      blCutEye: "普通镜片 vs 防蓝光镜片",
+      blFoldUv: "紫外线 UV400",
+      blFoldHev: "蓝光 380–420nm",
+      blFoldEye: "普通 vs 防蓝光",
+      blMgGlasses: "镜片",
+      blMgCornea: "角膜",
+      blMgLens: "晶状体",
+      blMgRetina: "视网膜"
+    });
+
+    /* ───────── 🧿 안경 안팎 시야 — 테 안/밖 + 안구 단면 (v61) ─────────
+       모델: 존별 물체거리 L(D) · 조절력 A · 렌즈의 존별 가입도.
+         def = L + (렌즈가 근시를 보정하지 않으면 SPH) − 가입도 − A
+       def < 0 이면 망막 앞(과교정·근시), def > 0 이면 망막 뒤(조절 부족)
+       에 초점이 맺혀 흐려진다. 흐림은 |def| 에 비례하고, ADD 를 쓰는 사람은
+       조절력이 거의 없다고 본다(A = 0.5). 매장 설명을 위한 단순화 모델이다. */
+    const EV_ZONES = [
+      { key: "far", m: 5, label: "evZoneFar" },
+      { key: "mid", m: 0.6, label: "evZoneMid" },
+      { key: "near", m: 0.4, label: "evZoneNear" }
+    ];
+    /* mul: ADD 에 곱하는 존별 계수, fixedAdd: ADD 와 무관한 고정 가입도(돋보기) */
+    const EV_LENS_META = {
+      none: { nameKey: "evLensNone", correctSph: false },
+      mag: { nameKey: "evLensMag", correctSph: false, fixedAdd: 2.0 },
+      single: { nameKey: "evLensSingle", correctSph: true },
+      prog: { nameKey: "evLensProg", correctSph: true, mul: { far: 0, mid: 0.7, near: 1.2 } },
+      office: { nameKey: "evLensOffice", correctSph: true, mul: { far: 0.5, mid: 0.85, near: 0.95 } }
+    };
+    const EV_BLUR_GAIN = 0.26;   /* |def| 1D → 무대 폭의 0.26% 흐림 */
+    let evLens = "single";
+    let evSph = -2, evCyl = -0.75, evAdd = 1.5;
+    let evZone = "far";
+    let evX = 50, evY = 21;
+    let evCopyRaf = 0;
+    const evStageEl = document.getElementById("evStage");
+    const evFrameEl = document.getElementById("evFrame");
+    const evLensBtnsEl = document.getElementById("evLensBtns");
+    const evSphEl = document.getElementById("evSph");
+    const evCylEl = document.getElementById("evCyl");
+    const evAddEl = document.getElementById("evAdd");
+    const evSphValEl = document.getElementById("evSphVal");
+    const evCylValEl = document.getElementById("evCylVal");
+    const evAddValEl = document.getElementById("evAddVal");
+    const evZstatEl = document.getElementById("evZstat");
+    const evFoldMetaEl = document.getElementById("evFoldMeta");
+    const evZoneNowEl = document.getElementById("evZoneNow");
+    const evEyeSvgEl = document.getElementById("evEyeSvg");
+    const evEyeCapEl = document.getElementById("evEyeCap");
+    const evEyeZoneEl = document.getElementById("evEyeZone");
+
+    function evSigned(v, digits) {
+      if (Math.abs(v) < 0.001) return (0).toFixed(digits);
+      return (v < 0 ? "−" : "+") + Math.abs(v).toFixed(digits);
+    }
+    function evLensAdd(zoneKey, meta) {
+      if (meta.fixedAdd != null) return meta.fixedAdd;
+      if (meta.mul) return evAdd * meta.mul[zoneKey];
+      return 0;
+    }
+    function evDefD(zoneKey, lensKey) {
+      const z = EV_ZONES.find(function (z) { return z.key === zoneKey; });
+      const meta = EV_LENS_META[lensKey] || EV_LENS_META.none;
+      const L = 1 / z.m;
+      const base = L + (meta.correctSph ? 0 : evSph) - evLensAdd(zoneKey, meta);
+      const A = evAdd > 0 ? 0.5 : 2.5;
+      return base > 0 ? Math.max(0, base - A) : base;
+    }
+    /* 흐림 세기 — 난시는 초점 이동 없이 번짐만 더한다(도수 보정 렌즈는 난시도 보정) */
+    function evBlurD(zoneKey, lensKey) {
+      const meta = EV_LENS_META[lensKey] || EV_LENS_META.none;
+      const ast = meta.correctSph ? 0 : Math.abs(evCyl) * 0.5;
+      return Math.abs(evDefD(zoneKey, lensKey)) + ast;
+    }
+    function evBlurCqw(d) { return Math.min(1.5, d * EV_BLUR_GAIN); }
+    function evLevel(defD) {
+      const d = Math.abs(defD);
+      if (d < 0.45) return { lv: 0, key: "evLvSharp" };
+      if (d < 1.3) return { lv: 1, key: "evLvSlight" };
+      return { lv: 2, key: "evLvBlur" };
+    }
+    function evZoneAt(yPct) {
+      return yPct < 30 ? "far" : (yPct < 60 ? "mid" : "near");
+    }
+    function evPaintLayers() {
+      if (!evStageEl) return;
+      EV_ZONES.forEach(function (z) {
+        evStageEl.style.setProperty("--ev-out-" + z.key, evBlurCqw(evBlurD(z.key, "none")).toFixed(3) + "cqw");
+        evStageEl.style.setProperty("--ev-in-" + z.key, evBlurCqw(evBlurD(z.key, evLens)).toFixed(3) + "cqw");
+      });
+    }
+    function evRenderStats() {
+      if (!evZstatEl) return;
+      let html = '<div class="ev-z-k"></div><div>' + escapeHtml(t("evNaked")) + '</div><div>' + escapeHtml(t("evLensIn")) + '</div>';
+      EV_ZONES.forEach(function (z) {
+        const o = evLevel(evDefD(z.key, "none"));
+        const i = evLevel(evDefD(z.key, evLens));
+        html += '<div class="ev-z-k">' + escapeHtml(t(z.label)) + '</div>'
+          + '<div class="ev-z-c" data-lv="' + o.lv + '"><b>' + escapeHtml(t(o.key)) + '</b><small>' + evSigned(evDefD(z.key, "none"), 2) + 'D</small></div>'
+          + '<div class="ev-z-c" data-lv="' + i.lv + '"><b>' + escapeHtml(t(i.key)) + '</b><small>' + evSigned(evDefD(z.key, evLens), 2) + 'D</small></div>';
+      });
+      evZstatEl.innerHTML = html;
+    }
+    /* 안구 단면 — 각막·수정체·망막과 빛 두 다발, 초점 위치를 그린다.
+       망막 x=392, 1D 당 22px 어긋난 곳에 초점을 찍는다(def>0 → 망막 뒤). */
+    function evEyeMarkup(zoneKey, defD) {
+      const cy = 122, retinaX = 392;
+      const fx = Math.max(250, Math.min(536, retinaX + defD * 22));
+      const sharp = Math.abs(defD) < 0.45;
+      const col = sharp ? "#059669" : "#dc2626";
+      const tRay = (retinaX - 236) / (fx - 236);
+      const yTop = 116 + 6 * tRay;
+      const yBot = 128 - 6 * tRay;
+      const endTop = fx <= retinaX ? [fx, cy] : [retinaX, yTop];
+      const endBot = fx <= retinaX ? [fx, cy] : [retinaX, yBot];
+      const dashTop = fx <= retinaX ? "M" + fx + " " + cy + "L" + retinaX + " " + yTop.toFixed(1) : "M" + retinaX + " " + yTop.toFixed(1) + "L" + fx + " " + cy;
+      const dashBot = fx <= retinaX ? "M" + fx + " " + cy + "L" + retinaX + " " + yBot.toFixed(1) : "M" + retinaX + " " + yBot.toFixed(1) + "L" + fx + " " + cy;
+      const focLabel = sharp ? t("evFocSharp") : (defD < 0 ? t("evFocFront") : t("evFocBehind"));
+      const spot = '<line x1="' + retinaX + '" y1="' + yTop.toFixed(1) + '" x2="' + retinaX + '" y2="' + yBot.toFixed(1) + '" stroke="' + col + '" stroke-width="3" stroke-linecap="round" opacity="0.85" />';
+      return '<svg class="ev-svg" viewBox="0 0 560 252" role="img" aria-label="' + escapeHtml(t("evEyeTitle")) + '">'
+        + '<ellipse class="es-lens" cx="100" cy="122" rx="7" ry="58" />'
+        + '<circle class="es-eye" cx="300" cy="122" r="98" />'
+        + '<ellipse class="es-eye" cx="206" cy="122" rx="20" ry="44" />'
+        + '<ellipse class="es-lens" cx="246" cy="122" rx="13" ry="38" />'
+        + '<path class="es-retina" d="M336 34 A95 95 0 0 1 336 210" />'
+        + '<polyline class="es-ray" stroke="#60a5fa" points="24,88 100,100 168,110 236,116 ' + endTop[0].toFixed(1) + ',' + endTop[1].toFixed(1) + '" />'
+        + '<polyline class="es-ray" stroke="#60a5fa" points="24,156 100,144 168,134 236,128 ' + endBot[0].toFixed(1) + ',' + endBot[1].toFixed(1) + '" />'
+        + '<path class="es-ray-dash" stroke="#60a5fa" d="' + dashTop + '" />'
+        + '<path class="es-ray-dash" stroke="#60a5fa" d="' + dashBot + '" />'
+        + spot
+        + '<circle cx="' + fx.toFixed(1) + '" cy="122" r="4.5" fill="' + col + '" />'
+        + '<line x1="' + fx.toFixed(1) + '" y1="74" x2="' + fx.toFixed(1) + '" y2="112" stroke="' + col + '" stroke-width="1" stroke-dasharray="2 3" />'
+        + '<text class="es-foc-label" x="' + fx.toFixed(1) + '" y="68" text-anchor="middle" style="fill:' + col + '">' + escapeHtml(focLabel) + '</text>'
+        + '<text x="100" y="242" text-anchor="middle">' + escapeHtml(t("evMgLens")) + '</text>'
+        + '<text x="198" y="242" text-anchor="middle">' + escapeHtml(t("evMgCornea")) + '</text>'
+        + '<text x="256" y="232" text-anchor="middle">' + escapeHtml(t("evMgCrystalline")) + '</text>'
+        + '<text x="392" y="242" text-anchor="middle">' + escapeHtml(t("evMgRetina")) + '</text>'
+        + '</svg>';
+    }
+    function evEyeCaption(zoneKey, defD) {
+      const z = EV_ZONES.find(function (z) { return z.key === zoneKey; });
+      const zoneLabel = t(z.label);
+      if (evLens === "single" && zoneKey === "near" && defD > 0.6) return t("evCapSingleNear");
+      if (evLens === "prog" && zoneKey === "near" && evAdd <= 0) return t("evCapProgNoAdd");
+      if (Math.abs(defD) < 0.45) return t("evCapSharp", { zone: zoneLabel });
+      if (defD < 0) return t("evCapFront", { zone: zoneLabel });
+      return t("evCapBehind", { zone: zoneLabel });
+    }
+    function evRenderEye() {
+      if (!evEyeSvgEl) return;
+      const def = evDefD(evZone, evLens);
+      evEyeSvgEl.innerHTML = evEyeMarkup(evZone, def);
+      if (evEyeCapEl) evEyeCapEl.textContent = evEyeCaption(evZone, def);
+      if (evEyeZoneEl) evEyeZoneEl.textContent = t(EV_ZONES.find(function (z) { return z.key === evZone; }).label);
+    }
+    function evRenderMeta() {
+      if (evFoldMetaEl) {
+        const meta = EV_LENS_META[evLens] || EV_LENS_META.none;
+        evFoldMetaEl.textContent = t(meta.nameKey) + " · " + evSigned(evSph, 2)
+          + (evAdd > 0 ? " · ADD " + evSigned(evAdd, 2) : "");
+      }
+      if (evZoneNowEl) evZoneNowEl.textContent = t(EV_ZONES.find(function (z) { return z.key === evZone; }).label);
+      if (evFrameEl) evFrameEl.setAttribute("aria-valuenow", Math.round(evY));
+      document.querySelectorAll("#evStage .ev-zone-tag").forEach(function (tag) {
+        tag.classList.toggle("on", tag.dataset.zone === evZone);
+      });
+    }
+    /* 테 안쪽 사진을 무대 좌표에 맞춘다 — 렌즈마다 화면상 위치를 재서 복사본을 반대로 민다 */
+    function evSyncCopy() {
+      if (!evStageEl || !evFrameEl) return;
+      const sr = evStageEl.getBoundingClientRect();
+      if (!sr.width) return;
+      evFrameEl.querySelectorAll(".ev-lens").forEach(function (lensEl) {
+        const copy = lensEl.querySelector(".ev-copy");
+        if (!copy) return;
+        const lr = lensEl.getBoundingClientRect();
+        copy.style.width = sr.width + "px";
+        copy.style.height = sr.height + "px";
+        copy.style.left = (-(lr.left - sr.left)) + "px";
+        copy.style.top = (-(lr.top - sr.top)) + "px";
+      });
+    }
+    function evQueueCopy() {
+      if (evCopyRaf) return;
+      evCopyRaf = requestAnimationFrame(function () { evCopyRaf = 0; evSyncCopy(); });
+    }
+    function evSetPos(xPct, yPct) {
+      if (!evStageEl) return;
+      evX = Math.max(33, Math.min(67, xPct));
+      evY = Math.max(21, Math.min(79, yPct));
+      evStageEl.style.setProperty("--ev-x", evX.toFixed(2) + "%");
+      evStageEl.style.setProperty("--ev-y", evY.toFixed(2) + "%");
+      evStageEl.classList.add("moved");
+      const zone = evZoneAt(evY);
+      const changed = zone !== evZone;
+      evZone = zone;
+      evRenderMeta();
+      if (changed) evRenderEye();
+      evQueueCopy();
+    }
+    function evApply() {
+      evPaintLayers();
+      evRenderStats();
+      evRenderEye();
+      evRenderMeta();
+      evSyncCopy();
+    }
+    function evSetLens(key) {
+      evLens = EV_LENS_META[key] ? key : "single";
+      if (evLensBtnsEl) {
+        evLensBtnsEl.querySelectorAll("[data-lens]").forEach(function (btn) {
+          const on = btn.dataset.lens === evLens;
+          btn.classList.toggle("on", on);
+          btn.setAttribute("aria-checked", on ? "true" : "false");
+        });
+      }
+      evApply();
+    }
+    function evSyncInputs() {
+      if (evSphValEl) evSphValEl.textContent = evSigned(evSph, 2);
+      if (evCylValEl) evCylValEl.textContent = evSigned(evCyl, 2);
+      if (evAddValEl) evAddValEl.textContent = evAdd > 0 ? evSigned(evAdd, 2) : "0";
+    }
+    function evApplyLang() {
+      evSyncInputs();
+      evApply();
+    }
+    if (evLensBtnsEl) {
+      evLensBtnsEl.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-lens]");
+        if (btn) evSetLens(btn.dataset.lens);
+      });
+    }
+    document.querySelectorAll("#eyeVisionCard .ev-shape-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const shape = btn.dataset.shape === "square" ? "square" : "round";
+        if (evStageEl) evStageEl.dataset.shape = shape;
+        document.querySelectorAll("#eyeVisionCard .ev-shape-btn").forEach(function (b) {
+          const on = b.dataset.shape === shape;
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        evQueueCopy();
+      });
+    });
+    if (evSphEl) evSphEl.addEventListener("input", function () { evSph = parseFloat(evSphEl.value) || 0; evSyncInputs(); evApply(); });
+    if (evCylEl) evCylEl.addEventListener("input", function () { evCyl = parseFloat(evCylEl.value) || 0; evSyncInputs(); evApply(); });
+    if (evAddEl) evAddEl.addEventListener("input", function () { evAdd = parseFloat(evAddEl.value) || 0; evSyncInputs(); evApply(); });
+    if (evStageEl) {
+      evStageEl.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        e.preventDefault();
+        try { evStageEl.setPointerCapture(e.pointerId); } catch (err) {}
+        evStageEl.classList.add("dragging");
+        const r = evStageEl.getBoundingClientRect();
+        evSetPos((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100);
+      });
+      evStageEl.addEventListener("pointermove", function (e) {
+        if (!evStageEl.classList.contains("dragging")) return;
+        const r = evStageEl.getBoundingClientRect();
+        evSetPos((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100);
+      });
+      ["pointerup", "pointercancel", "pointerleave"].forEach(function (type) {
+        evStageEl.addEventListener(type, function () { evStageEl.classList.remove("dragging"); });
+      });
+    }
+    if (evFrameEl) {
+      evFrameEl.addEventListener("keydown", function (e) {
+        const dx = e.key === "ArrowLeft" ? -2 : (e.key === "ArrowRight" ? 2 : 0);
+        const dy = e.key === "ArrowUp" ? -2 : (e.key === "ArrowDown" ? 2 : 0);
+        if (!dx && !dy) return;
+        e.preventDefault();
+        evSetPos(evX + dx, evY + dy);
+      });
+    }
+    document.addEventListener("foldopen", function (e) {
+      if (e.detail && (e.detail.id === "eye-vision" || e.detail.id === "bluelight")) {
+        evSyncCopy();
+        if (e.detail.id === "eye-vision") evApply();
+      }
+    });
+    if (window.ResizeObserver && evStageEl) {
+      new ResizeObserver(function () { evQueueCopy(); }).observe(evStageEl);
+    }
+
+    /* ───────── 🌈 유해광선(UV·청광) 파장 카드 (v61) ───────── */
+    let blMode = "uv";
+    const BL_MODE_SEGS = { uv: ["uvb", "uva"], hev: ["hev"], eye: ["uvb", "uva", "hev"] };
+    const blSpectrumEl = document.getElementById("blSpectrum");
+    const blMarkerEl = document.getElementById("blMarker");
+    const blModesEl = document.getElementById("blModes");
+    const blCutEl = document.getElementById("blCut");
+    const blFoldMetaEl = document.getElementById("blFoldMeta");
+    const blPanes = {
+      uv: document.getElementById("blPaneUv"),
+      hev: document.getElementById("blPaneHev"),
+      eye: document.getElementById("blPaneEye")
+    };
+    const blEyePlainEl = document.getElementById("blEyePlainSvg");
+    const blEyeBlockEl = document.getElementById("blEyeBlockSvg");
+
+    /* 광선이 눈 어디까지 닿는지 — 일반 렌즈는 각막·수정체에서 나뉘어 흡수,
+       차단 렌즈는 렌즈 앞면에서 UV를 먼저 막고 HEV는 일부만 통과시킨다. */
+    function blEyeSvg(blocking) {
+      const rays = [
+        { y: 46, c: "#5b21b6", plain: 132, block: 52, hev: false },
+        { y: 70, c: "#7c3aed", plain: 158, block: 52, hev: false },
+        { y: 94, c: "#1d4ed8", plain: 240, block: 150, hev: true },
+        { y: 118, c: "#10b981", plain: 240, block: 240, hev: false }
+      ];
+      let art = "";
+      rays.forEach(function (r) {
+        const end = blocking ? r.block : r.plain;
+        const blocked = blocking && end < 240;
+        art += '<line x1="8" y1="' + r.y + '" x2="' + end + '" y2="' + r.y + '" stroke="' + r.c + '" stroke-width="1.8" stroke-linecap="round"' + (r.hev && blocking ? ' stroke-dasharray="4 3"' : '') + ' />';
+        if (blocked) {
+          art += '<circle cx="' + end + '" cy="' + r.y + '" r="4.2" fill="' + r.c + '" />'
+            + '<path d="M' + (end - 2.3) + ' ' + (r.y - 2.3) + 'L' + (end + 2.3) + ' ' + (r.y + 2.3)
+            + 'M' + (end + 2.3) + ' ' + (r.y - 2.3) + 'L' + (end - 2.3) + ' ' + (r.y + 2.3) + '" stroke="#fff" stroke-width="1.3" stroke-linecap="round" />';
+        }
+      });
+      return '<svg class="bl-svg" viewBox="0 0 300 176" role="img" aria-label="' + escapeHtml(t(blocking ? "blEyeBlock" : "blEyePlain")) + '">'
+        + '<ellipse class="bs-lens" cx="52" cy="86" rx="6" ry="44" />'
+        + '<circle class="bs-eye" cx="188" cy="86" r="62" />'
+        + '<ellipse class="bs-eye" cx="132" cy="86" rx="14" ry="30" />'
+        + '<ellipse class="bs-lens" cx="158" cy="86" rx="8" ry="24" />'
+        + '<path class="bs-retina" d="M218 34 A60 60 0 0 1 218 138" />'
+        + art
+        + '<text x="52" y="162" text-anchor="middle">' + escapeHtml(t("blMgGlasses")) + '</text>'
+        + '<text x="126" y="162" text-anchor="middle">' + escapeHtml(t("blMgCornea")) + '</text>'
+        + '<text x="184" y="162" text-anchor="middle">' + escapeHtml(t("blMgLens")) + '</text>'
+        + '<text x="246" y="162" text-anchor="middle">' + escapeHtml(t("blMgRetina")) + '</text>'
+        + '</svg>';
+    }
+    function blRenderEyes() {
+      if (blEyePlainEl) blEyePlainEl.innerHTML = blEyeSvg(false);
+      if (blEyeBlockEl) blEyeBlockEl.innerHTML = blEyeSvg(true);
+    }
+    function blSetMode(mode) {
+      blMode = BL_MODE_SEGS[mode] ? mode : "uv";
+      Object.keys(blPanes).forEach(function (k) {
+        if (blPanes[k]) blPanes[k].hidden = k !== blMode;
+      });
+      if (blModesEl) {
+        blModesEl.querySelectorAll("[data-mode]").forEach(function (btn) {
+          const on = btn.dataset.mode === blMode;
+          btn.classList.toggle("on", on);
+          btn.setAttribute("aria-selected", on ? "true" : "false");
+        });
+      }
+      if (blSpectrumEl) {
+        blSpectrumEl.classList.add("dim");
+        const on = BL_MODE_SEGS[blMode];
+        blSpectrumEl.querySelectorAll(".bl-seg").forEach(function (seg) {
+          seg.classList.toggle("on", on.indexOf(seg.dataset.seg) >= 0);
+        });
+      }
+      if (blMarkerEl) blMarkerEl.classList.toggle("hide", blMode !== "uv");
+      if (blCutEl) blCutEl.textContent = t(blMode === "uv" ? "blCutUv" : (blMode === "hev" ? "blCutHev" : "blCutEye"));
+      if (blFoldMetaEl) blFoldMetaEl.textContent = t(blMode === "uv" ? "blFoldUv" : (blMode === "hev" ? "blFoldHev" : "blFoldEye"));
+      blRenderEyes();
+    }
+    function blApplyLang() { blSetMode(blMode); }
+    if (blModesEl) {
+      blModesEl.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-mode]");
+        if (btn) blSetMode(btn.dataset.mode);
+      });
+    }
+    evSyncInputs();
+    evSetLens(evLens);
+    evSetPos(evX, evY);
+    blSetMode(blMode);
 
     renderCalc();
     renderCalcHistory();
