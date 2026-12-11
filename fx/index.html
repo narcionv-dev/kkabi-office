@@ -2968,6 +2968,7 @@
     .bl-legend { display: none; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; font-size: 10px; font-weight: 700; color: var(--text-sub); max-width: 900px; margin-inline: auto; }
     .bl-legend span { display: inline-flex; align-items: center; white-space: nowrap; }
     .bl-legend i { width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; }
+    .bl-legend .bl-num { margin-left: 3px; }
     .bl-cut { margin: 6px 0 0; font-size: 11px; font-weight: 800; color: var(--accent-text); max-width: 900px; margin-inline: auto; }
     .bl-facts { display: grid; gap: 8px; margin-top: 12px; max-width: 900px; margin-inline: auto; }
     .bl-fact {
@@ -3007,7 +3008,7 @@
         <div class="updated-at" id="updatedAt" data-i18n="loadingRates">실시간 환율 불러오는 중...</div>
         <div class="updated-at" id="calcSubtitle" hidden data-i18n="subCalc">사칙연산 · 괄호 · % · 환율 연동</div>
         <div class="updated-at" id="lensSubtitle" hidden data-i18n="subLens">누진다초점 · 옵션 · 안경테 견적</div>
-        <div class="updated-at" id="trySubtitle" hidden data-i18n="subTry">가입도 시야 · 변색 농도 · 편광 반사</div>
+        <div class="updated-at" id="trySubtitle" hidden data-i18n="subTry">안팎 시야 · 유해광선 · 변색 · 편광</div>
         <div class="updated-at" id="dsnSubtitle" hidden data-i18n="subDesign">굴절률 · 도수 · 두께 · 무게 설계</div>
       </div>
       <div class="header-tools">
@@ -3553,8 +3554,8 @@
               <span><i style="background:#5b21b6"></i>UV-B 280–315</span>
               <span><i style="background:#7c3aed"></i>UV-A 315–400</span>
               <span><i style="background:#1d4ed8"></i>HEV 380–420</span>
-              <span><i style="background:#0e7490"></i><span data-i18n="blCyanShort">청록광</span> 430–500</span>
-              <span><i style="background:#059669"></i><span data-i18n="blVisShort">가시광</span> ~780</span>
+              <span><i style="background:#0e7490"></i><span data-i18n="blCyanShort">청록광</span><span class="bl-num">430–500</span></span>
+              <span><i style="background:#059669"></i><span data-i18n="blVisShort">가시광</span><span class="bl-num">~780</span></span>
             </div>
             <p class="bl-cut" id="blCut"></p>
 
@@ -7310,7 +7311,7 @@
       tabTryShort: "🧪 체험",
       titleTry: "🧪 렌즈 체험",
       docTry: "변색 · 편광 · 가입도 체험 — 까비 계산기",
-      subTry: "가입도 시야 · 변색 농도 · 편광 반사",
+      subTry: "안팎 시야 · 유해광선 · 변색 · 편광",
       tryAddTitle: "🔎 가입도별 시야 체험",
       tryAddSub: "Add를 올리면 선명한 중심 시야가 좁아지고 주변부 흐림이 짙어져요. 사진을 드래그하거나 시선 흔들기를 켜 보세요.",
       tryAddAria: "가입도 시야 체험 — 사진을 드래그하면 시선이 움직입니다",
@@ -7352,7 +7353,7 @@
       tabTryShort: "🧪 Try",
       titleTry: "🧪 Lens lab",
       docTry: "Photochromic · polarized · Add — Kkabi Calculator",
-      subTry: "Add vision · tint density · polarized glare",
+      subTry: "Outside vs lens · UV and blue light · tint · polarized",
       tryAddTitle: "🔎 Vision by Add power",
       tryAddSub: "Raise Add and the clear centre narrows while the edges blur more. Drag the photo or turn on gaze shake.",
       tryAddAria: "Add-power vision demo — drag the photo to move your gaze",
@@ -7394,7 +7395,7 @@
       tabTryShort: "🧪 体验",
       titleTry: "🧪 镜片体验",
       docTry: "变色 · 偏光 · 加入度体验 — Kkabi 计算器",
-      subTry: "加入度视野 · 变色浓度 · 偏光反射",
+      subTry: "镜片内外 · 有害光线 · 变色 · 偏光",
       tryAddTitle: "🔎 按加入度的视野",
       tryAddSub: "加入度越高，清晰中心越窄、周边越模糊。可拖动照片或开启视线晃动。",
       tryAddAria: "加入度视野体验 — 拖动照片可移动视线",
