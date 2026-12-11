@@ -2939,7 +2939,7 @@
     /* ───────── 🌈 유해광선(UV·청광) 파장 카드 (v61) ───────── */
     .bl-spectrum {
       position: relative; display: flex; height: 42px; margin-top: 12px;
-      border-radius: 12px; overflow: hidden;
+      border-radius: 12px; overflow: hidden; max-width: 900px; margin-inline: auto;
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
     }
     .bl-seg {
@@ -2949,7 +2949,7 @@
       transition: opacity 0.25s ease, filter 0.25s ease;
     }
     .bl-seg small { font-size: 8.5px; font-weight: 700; opacity: 0.85; }
-    .bl-spectrum.dim .bl-seg { opacity: 0.28; filter: saturate(0.5); }
+    .bl-spectrum.dim .bl-seg { opacity: 0.5; filter: saturate(0.55) brightness(1.06); }
     .bl-spectrum.dim .bl-seg.on { opacity: 1; filter: none; }
     .bl-uvb { flex: 35 1 0; background: #5b21b6; }
     .bl-uva { flex: 85 1 0; background: #7c3aed; }
@@ -2962,12 +2962,13 @@
       transition: opacity 0.25s ease;
     }
     .bl-marker.hide { opacity: 0; }
-    .bl-scale { position: relative; display: flex; justify-content: space-between; margin-top: 4px; font-size: 9px; font-weight: 700; color: var(--text-sub); }
+    .bl-scale { position: relative; display: flex; justify-content: space-between; margin-top: 4px; font-size: 9px; font-weight: 700; color: var(--text-sub); max-width: 900px; margin-inline: auto; }
     .bl-scale .bl-scale-cut { position: absolute; left: 24%; transform: translateX(-50%); color: #b45309; }
-    .bl-legend { display: none; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; font-size: 10px; font-weight: 700; color: var(--text-sub); }
+    .bl-modes { max-width: 900px; margin-inline: auto; }
+    .bl-legend { display: none; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; font-size: 10px; font-weight: 700; color: var(--text-sub); max-width: 900px; margin-inline: auto; }
     .bl-legend span { display: inline-flex; align-items: center; white-space: nowrap; }
     .bl-legend i { width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; }
-    .bl-cut { margin: 6px 0 0; font-size: 11px; font-weight: 800; color: var(--accent-text); }
+    .bl-cut { margin: 6px 0 0; font-size: 11px; font-weight: 800; color: var(--accent-text); max-width: 900px; margin-inline: auto; }
     .bl-facts { display: grid; gap: 8px; margin-top: 12px; max-width: 900px; margin-inline: auto; }
     .bl-fact {
       display: flex; gap: 10px; align-items: flex-start; background: var(--card-sub);
