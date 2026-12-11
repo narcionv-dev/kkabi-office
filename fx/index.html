@@ -2772,7 +2772,8 @@
       background: var(--accent-soft); border-radius: 999px; padding: 4px 10px; white-space: nowrap;
     }
     .ev-stage {
-      position: relative; width: 100%; aspect-ratio: 1280 / 960;
+      position: relative; width: 100%; max-width: 780px; margin-inline: auto;
+      aspect-ratio: 1280 / 960;
       border-radius: 16px; overflow: hidden; background: #0b1220;
       container-type: inline-size; isolation: isolate;
       box-shadow: 0 10px 26px rgba(15, 23, 42, 0.26), inset 0 0 0 1px rgba(255, 255, 255, 0.09);
@@ -2903,7 +2904,8 @@
       font-size: 10.5px; font-weight: 800; color: var(--accent-text);
       background: var(--accent-soft); border-radius: 999px; padding: 3px 8px; white-space: nowrap;
     }
-    .ev-eye-svg { margin-top: 2px; }
+    .ev-eye-svg { margin-top: 2px; max-width: 560px; margin-inline: auto; }
+    .bl-eye svg { max-width: 340px; margin-inline: auto; }
     .ev-eye-svg svg, .bl-eye svg { display: block; width: 100%; height: auto; overflow: visible; }
     .ev-eye-cap { margin: 4px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--text-sub); word-break: keep-all; }
     .ev-eye-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; font-size: 10.5px; font-weight: 700; color: var(--text-sub); }
