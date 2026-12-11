@@ -2914,7 +2914,7 @@
     .ev-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: 0; }
     .ev-svg .es-eye { fill: rgba(59, 130, 246, 0.1); stroke: #64748b; stroke-width: 1.2; }
     .ev-svg .es-part { fill: none; stroke: #94a3b8; stroke-width: 1.2; }
-    .ev-svg .es-lens { fill: rgba(148, 163, 184, 0.28); stroke: #cbd5e1; stroke-width: 1; }
+    .ev-svg .es-lens { fill: rgba(148, 163, 184, 0.42); stroke: #cbd5e1; stroke-width: 1; }
     .ev-svg .es-retina { fill: none; stroke: #f472b6; stroke-width: 2.4; stroke-linecap: round; }
     .ev-svg .es-ray { fill: none; stroke-width: 1.5; stroke-linecap: round; }
     .ev-svg .es-ray-dash { fill: none; stroke-width: 1.2; stroke-dasharray: 3 4; stroke-linecap: round; }
@@ -8966,8 +8966,7 @@
       const spot = '<line x1="' + retinaX + '" y1="' + yTop.toFixed(1) + '" x2="' + retinaX + '" y2="' + yBot.toFixed(1) + '" stroke="' + col + '" stroke-width="3" stroke-linecap="round" opacity="0.85" />';
       return '<svg class="ev-svg" viewBox="0 0 560 252" role="img" aria-label="' + escapeHtml(t("evEyeTitle")) + '">'
         + '<ellipse class="es-lens" cx="100" cy="122" rx="7" ry="58" />'
-        + '<circle class="es-eye" cx="300" cy="122" r="98" />'
-        + '<ellipse class="es-eye" cx="206" cy="122" rx="20" ry="44" />'
+        + '<path class="es-eye" d="M219.7 65.8 Q170 122 219.7 178.2 A98 98 0 1 1 219.7 65.8 Z" />'
         + '<ellipse class="es-lens" cx="246" cy="122" rx="13" ry="38" />'
         + '<path class="es-retina" d="M336 34 A95 95 0 0 1 336 210" />'
         + '<polyline class="es-ray" stroke="#60a5fa" points="24,88 100,100 168,110 236,116 ' + endTop[0].toFixed(1) + ',' + endTop[1].toFixed(1) + '" />'
