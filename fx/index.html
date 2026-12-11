@@ -1187,7 +1187,8 @@
       border-radius: 999px; padding: 3px 9px; font-variant-numeric: tabular-nums; white-space: nowrap;
     }
     .asp-eye-note { margin: 8px 0 0; font-size: 11px; line-height: 1.55; color: var(--text-sub); word-break: keep-all; }
-    .asp-eye-lens img { transform: scale(var(--asp-eye-zoom, 1.05)); }
+    /* 아래 .asp-lens img 규칙(--asp-zoom)보다 우선해야 눈 크기 배율이 적용된다 — 선택자를 한 단계 더 특정 */
+    .asp-lens.asp-eye-lens img { transform: scale(var(--asp-eye-zoom, 1.05)); }
     .asp-eye-lens .asp-soft img { filter: blur(var(--asp-blur, 1.1px)) saturate(0.97); }
     /* 넓은 화면에서 원이 지나치게 커지지 않게 — 편광 무대와 같은 폭으로 묶고 가운데 둔다 */
     @media (min-width: 820px) {
