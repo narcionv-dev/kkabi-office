@@ -2759,7 +2759,7 @@
        흐림은 존별 레이어 3장을 마스크로 나눠 얹고, 테 안쪽은 같은 사진을
        무대 좌표에 맞춰 복사한 뒤 렌즈 모양으로 잘라 쓴다. */
     #eyeVisionCard > .fold-body, #blueLightCard > .fold-body { padding-top: 12px; }
-    .ev-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 10px; }
+    .ev-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 10px; max-width: 780px; margin-inline: auto; }
     .ev-shape { display: inline-flex; gap: 2px; padding: 3px; background: var(--chip-bg); border-radius: 11px; }
     .ev-shape-btn {
       border: none; background: transparent; color: var(--text-sub); font-family: inherit;
@@ -2830,7 +2830,7 @@
     .ev-stage.dragging .ev-frame { cursor: grabbing; }
     .ev-lens {
       position: relative; flex: 1 1 0; aspect-ratio: 1 / 1;
-      border-radius: 50%; overflow: hidden; background: rgba(8, 12, 22, 0.12);
+      border-radius: 50%; overflow: hidden; background: #0b1220;
     }
     .ev-stage[data-shape="square"] .ev-lens { aspect-ratio: 1 / 0.92; border-radius: 15%; }
     .ev-lens::after {
@@ -2868,6 +2868,7 @@
     .ev-zstat {
       display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px;
       margin-top: 12px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      max-width: 780px; margin-inline: auto;
     }
     .ev-zstat > div {
       padding: 6px 8px; font-size: 10.5px; font-weight: 800; text-align: center;
@@ -2882,7 +2883,7 @@
     .ev-z-c[data-lv="1"] b { color: #d97706; }
     .ev-z-c[data-lv="2"] b { color: #dc2626; }
     /* 렌즈 5종 */
-    .ev-lenses { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .ev-lenses { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; max-width: 780px; margin-inline: auto; }
     .ev-lens-btn {
       border: 1.5px solid var(--border); background: var(--card-sub); color: var(--text-sub);
       font-family: inherit; font-size: 11.5px; font-weight: 800; padding: 8px 10px;
@@ -2890,13 +2891,13 @@
       transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
     .ev-lens-btn.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
-    .ev-sliders { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .ev-sliders { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; max-width: 780px; margin-inline: auto; }
     .ev-sliders .try-add-row { padding: 6px 12px; }
     .ev-sliders .try-add-k { min-width: 34px; }
     /* 안구 단면 */
     .ev-eye {
       margin-top: 14px; border: 1px solid var(--border); background: var(--card-sub);
-      border-radius: 14px; padding: 10px 12px 9px;
+      border-radius: 14px; padding: 10px 12px 9px; max-width: 780px; margin-inline: auto;
     }
     .ev-eye-head { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
     .ev-eye-title { font-size: 11.5px; font-weight: 800; }
@@ -2960,9 +2961,10 @@
       transition: opacity 0.25s ease;
     }
     .bl-marker.hide { opacity: 0; }
-    .bl-scale { display: flex; justify-content: space-between; margin-top: 4px; font-size: 9px; font-weight: 700; color: var(--text-sub); }
+    .bl-scale { position: relative; display: flex; justify-content: space-between; margin-top: 4px; font-size: 9px; font-weight: 700; color: var(--text-sub); }
+    .bl-scale .bl-scale-cut { position: absolute; left: 24%; transform: translateX(-50%); color: #b45309; }
     .bl-cut { margin: 6px 0 0; font-size: 11px; font-weight: 800; color: var(--accent-text); }
-    .bl-facts { display: grid; gap: 8px; margin-top: 12px; }
+    .bl-facts { display: grid; gap: 8px; margin-top: 12px; max-width: 900px; margin-inline: auto; }
     .bl-fact {
       display: flex; gap: 10px; align-items: flex-start; background: var(--card-sub);
       border: 1px solid var(--border); border-radius: 12px; padding: 9px 11px;
@@ -2973,7 +2975,7 @@
     }
     .bl-fact b { display: block; font-size: 12px; font-weight: 800; }
     .bl-fact p { margin: 2px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--text-sub); word-break: keep-all; }
-    .bl-eyes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .bl-eyes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; max-width: 900px; margin-inline: auto; }
     .bl-eye { margin: 0; background: var(--card-sub); border: 1px solid var(--border); border-radius: 12px; padding: 8px; }
     .bl-eye figcaption { font-size: 11.5px; font-weight: 800; text-align: center; margin-bottom: 2px; }
     .bl-eye p { margin: 4px 0 0; font-size: 10.5px; line-height: 1.5; color: var(--text-sub); text-align: center; word-break: keep-all; }
@@ -3536,7 +3538,7 @@
               <div class="bl-seg bl-vis" data-seg="vis"><span data-i18n="blVisShort">가시광</span><small>~780</small></div>
               <div class="bl-marker" id="blMarker"></div>
             </div>
-            <div class="bl-scale"><span>280nm</span><span data-i18n="blScaleUvEnd">자외선 끝 400</span><span>780nm</span></div>
+            <div class="bl-scale"><span>280nm</span><span class="bl-scale-cut" data-i18n="blScaleUvEnd">자외선 끝 400</span><span>780nm</span></div>
             <p class="bl-cut" id="blCut"></p>
 
             <div class="try-env bl-modes" id="blModes" role="tablist" data-i18n-aria="blModesAria">
@@ -9141,6 +9143,9 @@
           art += '<circle cx="' + end + '" cy="' + r.y + '" r="4.2" fill="' + r.c + '" />'
             + '<path d="M' + (end - 2.3) + ' ' + (r.y - 2.3) + 'L' + (end + 2.3) + ' ' + (r.y + 2.3)
             + 'M' + (end + 2.3) + ' ' + (r.y - 2.3) + 'L' + (end - 2.3) + ' ' + (r.y + 2.3) + '" stroke="#fff" stroke-width="1.3" stroke-linecap="round" />';
+        } else if (!blocking && end < 240) {
+          /* 일반 렌즈 — 각막·수정체에서 멈추는 지점을 빈 점으로 */
+          art += '<circle cx="' + end + '" cy="' + r.y + '" r="3.2" fill="#fff" stroke="' + r.c + '" stroke-width="1.6" />';
         }
       });
       return '<svg class="bl-svg" viewBox="0 0 300 176" role="img" aria-label="' + escapeHtml(t(blocking ? "blEyeBlock" : "blEyePlain")) + '">'
