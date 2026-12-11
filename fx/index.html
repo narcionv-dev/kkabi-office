@@ -2909,6 +2909,7 @@
     .bl-eye svg { max-width: 340px; margin-inline: auto; }
     .ev-eye-svg svg, .bl-eye svg { display: block; width: 100%; height: auto; overflow: visible; }
     .ev-eye-cap { margin: 4px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--text-sub); word-break: keep-all; }
+    .ev-eye-parts { display: none; margin: 2px 0 0; font-size: 10px; font-weight: 700; color: var(--text-sub); text-align: center; }
     .ev-eye-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; font-size: 10.5px; font-weight: 700; color: var(--text-sub); }
     .ev-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: 0; }
     .ev-svg .es-eye { fill: rgba(59, 130, 246, 0.1); stroke: #64748b; stroke-width: 1.2; }
@@ -2963,6 +2964,9 @@
     .bl-marker.hide { opacity: 0; }
     .bl-scale { position: relative; display: flex; justify-content: space-between; margin-top: 4px; font-size: 9px; font-weight: 700; color: var(--text-sub); }
     .bl-scale .bl-scale-cut { position: absolute; left: 24%; transform: translateX(-50%); color: #b45309; }
+    .bl-legend { display: none; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; font-size: 10px; font-weight: 700; color: var(--text-sub); }
+    .bl-legend span { display: inline-flex; align-items: center; white-space: nowrap; }
+    .bl-legend i { width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; }
     .bl-cut { margin: 6px 0 0; font-size: 11px; font-weight: 800; color: var(--accent-text); }
     .bl-facts { display: grid; gap: 8px; margin-top: 12px; max-width: 900px; margin-inline: auto; }
     .bl-fact {
@@ -2986,7 +2990,11 @@
     .bl-svg text { font-size: 8.5px; font-weight: 700; fill: var(--text-sub); }
     @media (max-width: 520px) {
       .bl-eyes { grid-template-columns: 1fr; }
-      .bl-seg small { display: none; }
+      /* 무대가 좁아 구간 안 글자가 잘리니 바깥 범례를 쓴다 */
+      .bl-seg span, .bl-seg small { display: none; }
+      .bl-legend { display: flex; }
+      .ev-eye-svg .ev-part { display: none; }
+      .ev-eye-parts { display: block; }
     }
   </style>
 </head>
@@ -3509,6 +3517,7 @@
                 <span class="ev-eye-zone" id="evEyeZone">근거리 40cm</span>
               </div>
               <div class="ev-eye-svg" id="evEyeSvg"></div>
+              <p class="ev-eye-parts" data-i18n="evEyeParts">안경렌즈 · 각막 · 수정체 · 망막</p>
               <p class="ev-eye-cap" id="evEyeCap"></p>
               <div class="ev-eye-legend">
                 <span><i class="ev-dot" style="background:#059669"></i><span data-i18n="evLegendSharp">정초점 · 망막에 맺힘</span></span>
@@ -3539,6 +3548,13 @@
               <div class="bl-marker" id="blMarker"></div>
             </div>
             <div class="bl-scale"><span>280nm</span><span class="bl-scale-cut" data-i18n="blScaleUvEnd">자외선 끝 400</span><span>780nm</span></div>
+            <div class="bl-legend" aria-hidden="true">
+              <span><i style="background:#5b21b6"></i>UV-B 280–315</span>
+              <span><i style="background:#7c3aed"></i>UV-A 315–400</span>
+              <span><i style="background:#1d4ed8"></i>HEV 380–420</span>
+              <span><i style="background:#0e7490"></i><span data-i18n="blCyanShort">청록광</span> 430–500</span>
+              <span><i style="background:#059669"></i><span data-i18n="blVisShort">가시광</span> ~780</span>
+            </div>
             <p class="bl-cut" id="blCut"></p>
 
             <div class="try-env bl-modes" id="blModes" role="tablist" data-i18n-aria="blModesAria">
@@ -8626,6 +8642,7 @@
       evLensProg: "개인맞춤 누진",
       evLensOffice: "홈피스 오피스",
       evEyeTitle: "안구 단면으로 보는 초점",
+      evEyeParts: "안경렌즈 · 각막 · 수정체 · 망막",
       evLegendSharp: "정초점 · 망막에 맺힘",
       evLegendBlur: "초점이 어긋남",
       evNote: "설명을 돕기 위한 단순화 모델이에요. 실제 초점 위치는 눈의 조절력·동공 크기·렌즈 설계에 따라 달라집니다.",
@@ -8701,6 +8718,7 @@
       evLensProg: "Personalised progressive",
       evLensOffice: "Office lens",
       evEyeTitle: "Focus inside the eye",
+      evEyeParts: "Glasses · Cornea · Lens · Retina",
       evLegendSharp: "On the retina",
       evLegendBlur: "Off the retina",
       evNote: "A simplified model for explanation. Real focus depends on accommodation, pupil size and lens design.",
@@ -8776,6 +8794,7 @@
       evLensProg: "个人定制渐进",
       evLensOffice: "办公型镜片",
       evEyeTitle: "眼球剖面看焦点",
+      evEyeParts: "镜片 · 角膜 · 晶状体 · 视网膜",
       evLegendSharp: "焦点落在视网膜",
       evLegendBlur: "焦点偏离",
       evNote: "为便于说明的简化模型。实际焦点位置取决于调节力、瞳孔大小和镜片设计。",
@@ -8957,10 +8976,10 @@
         + '<circle cx="' + fx.toFixed(1) + '" cy="122" r="4.5" fill="' + col + '" />'
         + '<line x1="' + fx.toFixed(1) + '" y1="74" x2="' + fx.toFixed(1) + '" y2="112" stroke="' + col + '" stroke-width="1" stroke-dasharray="2 3" />'
         + '<text class="es-foc-label" x="' + fx.toFixed(1) + '" y="68" text-anchor="middle" style="fill:' + col + '">' + escapeHtml(focLabel) + '</text>'
-        + '<text x="100" y="242" text-anchor="middle">' + escapeHtml(t("evMgLens")) + '</text>'
-        + '<text x="198" y="242" text-anchor="middle">' + escapeHtml(t("evMgCornea")) + '</text>'
-        + '<text x="256" y="232" text-anchor="middle">' + escapeHtml(t("evMgCrystalline")) + '</text>'
-        + '<text x="392" y="242" text-anchor="middle">' + escapeHtml(t("evMgRetina")) + '</text>'
+        + '<text class="ev-part" x="100" y="242" text-anchor="middle">' + escapeHtml(t("evMgLens")) + '</text>'
+        + '<text class="ev-part" x="198" y="242" text-anchor="middle">' + escapeHtml(t("evMgCornea")) + '</text>'
+        + '<text class="ev-part" x="256" y="232" text-anchor="middle">' + escapeHtml(t("evMgCrystalline")) + '</text>'
+        + '<text class="ev-part" x="392" y="242" text-anchor="middle">' + escapeHtml(t("evMgRetina")) + '</text>'
         + '</svg>';
     }
     function evEyeCaption(zoneKey, defD) {
