@@ -2048,6 +2048,18 @@
       .tab[data-tab="try"] { flex: 0.72; }
     }
     .try-card--wide { grid-column: 1 / -1; }
+    /* 좁은 화면 — 가입도·변색 카드의 요약(Add·착색)이 잘리지 않게 제목 아래 한 줄을 다 쓴다 */
+    @media (max-width: 719px) {
+      #tryAddCard > summary.fold-head,
+      #tryTintCard > summary.fold-head { flex-wrap: wrap; row-gap: 6px; }
+      #tryAddCard .fold-chev,
+      #tryTintCard .fold-chev { order: 2; }
+      #tryAddCard .fold-meta,
+      #tryTintCard .fold-meta {
+        order: 3; flex: 1 1 100%; max-width: 100%;
+        text-align: center; white-space: normal; overflow: visible; text-overflow: clip;
+      }
+    }
 
     /* 🔎 가입도 시야 스테이지 — 같은 사진 두 장(흐린 주변부 + 선명한 중심)을 겹쳐 그린다 */
     .try-stage {
@@ -3174,86 +3186,93 @@
       <div class="layout try-layout">
 
         <!-- 🔎 가입도 시야 -->
-        <div class="card">
-          <div class="panel-head">
-            <h2 class="panel-title" data-i18n="tryAddTitle">🔎 가입도별 시야 체험</h2>
-            <span class="viewer-grade-badge" id="tryAddBadge">Add +1.50</span>
-          </div>
-          <p class="lens-hint" data-i18n="tryAddSub">Add를 올리면 선명한 중심 시야가 좁아지고 주변부 흐림이 짙어져요. 사진을 드래그하거나 시선 흔들기를 켜 보세요.</p>
+        <details class="card fold-card" id="tryAddCard" data-fold="try-add">
+          <summary class="fold-head">
+            <h2 class="panel-title fold-title" data-i18n="tryAddTitle">🔎 가입도별 시야 체험</h2>
+            <span class="fold-meta" id="tryAddBadge">Add +1.50 · 시야 59%</span>
+            <span class="fold-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="fold-body">
+            <p class="lens-hint" data-i18n="tryAddSub">Add를 올리면 선명한 중심 시야가 좁아지고 주변부 흐림이 짙어져요. 사진을 드래그하거나 시선 흔들기를 켜 보세요.</p>
 
-          <div class="try-stage" id="tryStage" role="group" data-i18n-aria="tryAddAria">
-            <div class="try-layer try-layer--fog" aria-hidden="true"></div>
-            <div class="try-layer try-layer--sharp" aria-hidden="true"></div>
-            <div class="try-ring" id="tryRing" aria-hidden="true">
-              <span class="try-ring-tag" data-i18n="tryZoneTag">시야 영역</span>
+            <div class="try-stage" id="tryStage" role="group" data-i18n-aria="tryAddAria">
+              <div class="try-layer try-layer--fog" aria-hidden="true"></div>
+              <div class="try-layer try-layer--sharp" aria-hidden="true"></div>
+              <div class="try-ring" id="tryRing" aria-hidden="true">
+                <span class="try-ring-tag" data-i18n="tryZoneTag">시야 영역</span>
+              </div>
+              <p class="try-drag" data-i18n="tryDragHint">드래그해 시선을 옮겨 보세요</p>
             </div>
-            <p class="try-drag" data-i18n="tryDragHint">드래그해 시선을 옮겨 보세요</p>
-          </div>
 
-          <div class="try-ctl">
-            <div class="try-add-row">
-              <span class="try-add-k">Add</span>
-              <input type="range" id="tryAdd" min="0.75" max="3" step="0.25" value="1.5" aria-label="Add" />
-              <b id="tryAddVal">+1.50</b>
+            <div class="try-ctl">
+              <div class="try-add-row">
+                <span class="try-add-k">Add</span>
+                <input type="range" id="tryAdd" min="0.75" max="3" step="0.25" value="1.5" aria-label="Add" />
+                <b id="tryAddVal">+1.50</b>
+              </div>
+              <div class="try-btns">
+                <button class="try-toggle" id="tryShakeBtn" type="button" aria-pressed="false" data-i18n="tryShake">시선 흔들기</button>
+                <button class="try-toggle" id="tryZoneBtn" type="button" aria-pressed="false" data-i18n="tryZone">시야 영역</button>
+              </div>
             </div>
-            <div class="try-btns">
-              <button class="try-toggle" id="tryShakeBtn" type="button" aria-pressed="false" data-i18n="tryShake">시선 흔들기</button>
-              <button class="try-toggle" id="tryZoneBtn" type="button" aria-pressed="false" data-i18n="tryZone">시야 영역</button>
-            </div>
-          </div>
 
-          <div class="range-stats">
-            <div class="range-stat">
-              <span class="rs-k" data-i18n="clearField">유효 시야 폭</span>
-              <span class="rs-v" id="tryClearVal">59%</span>
-              <span class="rs-sub">Add +0.75 → +3.00</span>
+            <div class="range-stats">
+              <div class="range-stat">
+                <span class="rs-k" data-i18n="clearField">유효 시야 폭</span>
+                <span class="rs-v" id="tryClearVal">59%</span>
+                <span class="rs-sub">Add +0.75 → +3.00</span>
+              </div>
+              <div class="range-stat">
+                <span class="rs-k" data-i18n="peripheral">주변부 왜곡</span>
+                <span class="rs-v" id="tryDistortVal">보통</span>
+                <span class="rs-sub" data-i18n="tryDistortSub">Add ↑ 높아짐</span>
+              </div>
             </div>
-            <div class="range-stat">
-              <span class="rs-k" data-i18n="peripheral">주변부 왜곡</span>
-              <span class="rs-v" id="tryDistortVal">보통</span>
-              <span class="rs-sub" data-i18n="tryDistortSub">Add ↑ 높아짐</span>
-            </div>
+            <p class="try-note" data-i18n="tryAddNote">가입도(Add)는 가까운 곳을 보는 힘이에요. 높일수록 가까운 글씨는 편해지지만, 선명한 영역이 좁아지고 가장자리 울렁임이 커집니다.</p>
           </div>
-          <p class="try-note" data-i18n="tryAddNote">가입도(Add)는 가까운 곳을 보는 힘이에요. 높일수록 가까운 글씨는 편해지지만, 선명한 영역이 좁아지고 가장자리 울렁임이 커집니다.</p>
-        </div>
+        </details>
 
         <!-- 🌤️ 변색 -->
-        <div class="card">
-          <div class="panel-head">
-            <h2 class="panel-title" data-i18n="tryPhotoTitle">🌤️ 변색 렌즈 체험</h2>
-          </div>
-          <p class="lens-hint" data-i18n="tryPhotoSub">같은 장면을 브라운·그레이로 나란히 비교해요. 환경을 고르면 착색 농도가 부드럽게 바뀝니다.</p>
+        <details class="card fold-card" id="tryTintCard" data-fold="try-tint">
+          <summary class="fold-head">
+            <h2 class="panel-title fold-title" data-i18n="tryPhotoTitle">🌤️ 변색 렌즈 체험</h2>
+            <span class="fold-meta" id="tryTintFoldMeta">실내 · 0% 착색</span>
+            <span class="fold-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="fold-body">
+            <p class="lens-hint" data-i18n="tryPhotoSub">같은 장면을 브라운·그레이로 나란히 비교해요. 환경을 고르면 착색 농도가 부드럽게 바뀝니다.</p>
 
-          <div class="try-env" id="tryEnv" role="group" data-i18n-aria="tryEnvAria">
-            <button class="try-env-btn on" type="button" data-env="0" aria-pressed="true" data-i18n="tryEnvIndoor">🏠 실내 0%</button>
-            <button class="try-env-btn" type="button" data-env="100" aria-pressed="false" data-i18n="tryEnvSun">☀️ 야외 맑음 100%</button>
-            <button class="try-env-btn" type="button" data-env="55" aria-pressed="false" data-i18n="tryEnvCloud">☁️ 흐린 날 55%</button>
-            <button class="try-env-btn" type="button" data-env="18" aria-pressed="false" data-i18n="tryEnvCar">🚘 차량 내부 18%</button>
-            <button class="try-env-btn" type="button" data-env="65" aria-pressed="false" data-i18n="tryEnvHot">🌡️ 여름 고온 65%</button>
-          </div>
+            <div class="try-env" id="tryEnv" role="group" data-i18n-aria="tryEnvAria">
+              <button class="try-env-btn on" type="button" data-env="0" aria-pressed="true" data-i18n="tryEnvIndoor">🏠 실내 0%</button>
+              <button class="try-env-btn" type="button" data-env="100" aria-pressed="false" data-i18n="tryEnvSun">☀️ 야외 맑음 100%</button>
+              <button class="try-env-btn" type="button" data-env="55" aria-pressed="false" data-i18n="tryEnvCloud">☁️ 흐린 날 55%</button>
+              <button class="try-env-btn" type="button" data-env="18" aria-pressed="false" data-i18n="tryEnvCar">🚘 차량 내부 18%</button>
+              <button class="try-env-btn" type="button" data-env="65" aria-pressed="false" data-i18n="tryEnvHot">🌡️ 여름 고온 65%</button>
+            </div>
 
-          <div class="tp-pair">
-            <div class="tp-lens" data-tint="brown">
-              <button class="tp-glass" type="button" aria-haspopup="dialog" aria-label="브라운 렌즈 크게 보기" data-i18n-aria="tryZoomBrownAria">
-                <img class="tp-scene tp-photo" src="assets/scene-street.webp" alt="브라운 변색 렌즈로 본 거리 풍경" data-i18n-alt="tryAltBrown" decoding="async" />
-                <span class="tp-dye"></span>
-                <span class="tp-gloss"></span>
-                <span class="tp-zoom" aria-hidden="true">⛶</span>
-              </button>
-              <div class="tp-cap"><b data-i18n="tryBrown">브라운</b><span class="tp-pct" id="tryBrownPct">0%</span></div>
+            <div class="tp-pair">
+              <div class="tp-lens" data-tint="brown">
+                <button class="tp-glass" type="button" aria-haspopup="dialog" aria-label="브라운 렌즈 크게 보기" data-i18n-aria="tryZoomBrownAria">
+                  <img class="tp-scene tp-photo" src="assets/scene-street.webp" alt="브라운 변색 렌즈로 본 거리 풍경" data-i18n-alt="tryAltBrown" decoding="async" />
+                  <span class="tp-dye"></span>
+                  <span class="tp-gloss"></span>
+                  <span class="tp-zoom" aria-hidden="true">⛶</span>
+                </button>
+                <div class="tp-cap"><b data-i18n="tryBrown">브라운</b><span class="tp-pct" id="tryBrownPct">0%</span></div>
+              </div>
+              <div class="tp-lens" data-tint="gray">
+                <button class="tp-glass" type="button" aria-haspopup="dialog" aria-label="그레이 렌즈 크게 보기" data-i18n-aria="tryZoomGrayAria">
+                  <img class="tp-scene tp-photo" src="assets/scene-street.webp" alt="그레이 변색 렌즈로 본 거리 풍경" data-i18n-alt="tryAltGray" decoding="async" />
+                  <span class="tp-dye"></span>
+                  <span class="tp-gloss"></span>
+                  <span class="tp-zoom" aria-hidden="true">⛶</span>
+                </button>
+                <div class="tp-cap"><b data-i18n="tryGray">그레이</b><span class="tp-pct" id="tryGrayPct">0%</span></div>
+              </div>
             </div>
-            <div class="tp-lens" data-tint="gray">
-              <button class="tp-glass" type="button" aria-haspopup="dialog" aria-label="그레이 렌즈 크게 보기" data-i18n-aria="tryZoomGrayAria">
-                <img class="tp-scene tp-photo" src="assets/scene-street.webp" alt="그레이 변색 렌즈로 본 거리 풍경" data-i18n-alt="tryAltGray" decoding="async" />
-                <span class="tp-dye"></span>
-                <span class="tp-gloss"></span>
-                <span class="tp-zoom" aria-hidden="true">⛶</span>
-              </button>
-              <div class="tp-cap"><b data-i18n="tryGray">그레이</b><span class="tp-pct" id="tryGrayPct">0%</span></div>
-            </div>
+            <p class="try-note" data-i18n="tryPhotoNote">자외선을 받으면 진해지고 자외선이 줄면 다시 투명해져요. 차 안은 유리가 자외선을 막아 18% 안팎만 착색되고, 여름처럼 뜨거울 때는 열 때문에 조금 옅어집니다.</p>
           </div>
-          <p class="try-note" data-i18n="tryPhotoNote">자외선을 받으면 진해지고 자외선이 줄면 다시 투명해져요. 차 안은 유리가 자외선을 막아 18% 안팎만 착색되고, 여름처럼 뜨거울 때는 열 때문에 조금 옅어집니다.</p>
-        </div>
+        </details>
 
         <!-- 🕶️ 편광 -->
         <div class="card try-card--wide">
@@ -6885,6 +6904,8 @@
       tryBrown: "브라운",
       tryGray: "그레이",
       tryTintPct: "{p}% 착색",
+      tryAddFoldMeta: "Add {add} · 시야 {clear}%",
+      tryTintFoldMeta: "{name} · {p}% 착색",
       tryPhotoNote: "자외선을 받으면 진해지고 자외선이 줄면 다시 투명해져요. 차 안은 유리가 자외선을 막아 18% 안팎만 착색되고, 여름처럼 뜨거울 때는 열 때문에 조금 옅어집니다.",
       tryPolarTitle: "🕶️ 편광 렌즈 체험",
       tryPolarSub: "수면·도로·자동차 유리의 수평 반사광이 편광으로 어떻게 사라지는지 비교해요.",
@@ -6925,6 +6946,8 @@
       tryBrown: "Brown",
       tryGray: "Gray",
       tryTintPct: "{p}% tint",
+      tryAddFoldMeta: "Add {add} · clear {clear}%",
+      tryTintFoldMeta: "{name} · {p}% tint",
       tryPhotoNote: "The lenses darken in UV and clear again without it. Car glass blocks most UV, so they tint only about 18% inside a car, and summer heat makes them a little lighter.",
       tryPolarTitle: "🕶️ Polarized lenses",
       tryPolarSub: "See how horizontal glare from water, road and car glass disappears through a polarizing filter.",
@@ -6965,6 +6988,8 @@
       tryBrown: "棕色",
       tryGray: "灰色",
       tryTintPct: "染色 {p}%",
+      tryAddFoldMeta: "Add {add} · 清晰视野 {clear}%",
+      tryTintFoldMeta: "{name} · 染色 {p}%",
       tryPhotoNote: "遇紫外线变深，紫外线减少后恢复透明。车窗玻璃阻挡紫外线，车内仅约18%染色；夏季高温会因热量而略浅。",
       tryPolarTitle: "🕶️ 偏光镜片体验",
       tryPolarSub: "对比水面、路面、车窗的水平反光如何被偏光消除。",
@@ -7945,7 +7970,8 @@
       }
       const label = "+" + Number(add).toFixed(2);
       if (tryAddValEl) tryAddValEl.textContent = label;
-      if (tryAddBadgeEl) tryAddBadgeEl.textContent = "Add " + label;
+      /* 접힌 채로도 현재 값이 보이게 — 요약 배지에 Add와 유효 시야 폭을 같이 적는다 */
+      if (tryAddBadgeEl) tryAddBadgeEl.textContent = t("tryAddFoldMeta", { add: label, clear: Math.round(v.clear) });
     }
 
     /* 슬라이더를 움직이면 마스크 크기와 흐림이 스르륵 이어진다 */
@@ -8063,6 +8089,12 @@
       gray: { max: 0.62, bri: 0.24, sat: 0.44, sep: 0 }
     };
     let tryEnvPct = 0;
+    const tryTintFoldMetaEl = document.getElementById("tryTintFoldMeta");
+    /* 접힌 카드 요약의 환경 이름 — 크게 보기와 같은 문구(tryZoomEnv…)를 그대로 쓴다 */
+    const TRY_ENV_META_KEY = {
+      0: "tryZoomEnvIndoor", 100: "tryZoomEnvSun", 55: "tryZoomEnvCloud",
+      18: "tryZoomEnvCar", 65: "tryZoomEnvHot"
+    };
 
     function tryApplyEnv(pct) {
       tryEnvPct = pct;
@@ -8076,6 +8108,11 @@
       });
       const label = t("tryTintPct", { p: pct });
       document.querySelectorAll(".tp-pct").forEach(el => { el.textContent = label; });
+      if (tryTintFoldMetaEl) {
+        tryTintFoldMetaEl.textContent = t("tryTintFoldMeta", {
+          name: t(TRY_ENV_META_KEY[pct] || TRY_ENV_META_KEY[0]), p: pct
+        });
+      }
       if (tryEnvEl) {
         tryEnvEl.querySelectorAll("[data-env]").forEach(btn => {
           const on = Number(btn.dataset.env) === pct;
