@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#EA580C">
 <title>명동점 저녁식사 체크</title>
+<!-- 매장 내부용(직원 이름·휴무표) — 검색엔진 수집 차단 (D5-1) -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta name="description" content="명동점 매장 내부용 저녁식사 인원 체크">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="저녁식사">
 <style>
   :root {
     --bg: #FAF7F2;
@@ -128,6 +136,44 @@
   }
   .notice.show { display: block; }
   .notice b { color: var(--text); }
+
+  .btn[disabled] { opacity: 0.42; cursor: not-allowed; }
+  .btn[disabled]:hover { border-color: var(--line); }
+  .btn.primary[disabled]:hover { border-color: var(--accent); }
+
+  .save-warn {
+    position: fixed; left: 0; right: 0; top: 0; z-index: 95;
+    display: none;
+    background: var(--danger); color: #fff;
+    font-size: 12.5px; font-weight: 800; line-height: 1.45;
+    padding: 9px 14px; text-align: center;
+  }
+  .save-warn.show { display: block; }
+
+  .empty-state {
+    grid-column: 1 / -1;
+    background: var(--card); border: 1.5px dashed var(--accent-border);
+    border-radius: 14px; padding: 20px 14px; text-align: center;
+    font-size: 13px; color: var(--muted); line-height: 1.65;
+  }
+  .empty-state b { color: var(--text); font-size: 14px; }
+  .empty-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 13px; }
+  .empty-actions .btn { padding: 10px 14px; font-size: 13px; }
+
+  .pv-warn {
+    background: #FEF2F2; border: 1px solid #FCA5A5; color: #7F1D1D;
+    border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.6;
+  }
+  .pv-warn .add-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .pv-warn button {
+    border: 1px solid #B91C1C; background: #fff; color: #B91C1C;
+    border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  @media (prefers-color-scheme: dark) {
+    .pv-warn { background: #450A0A; border-color: #7F1D1D; color: #FEE2E2; }
+    .pv-warn button { background: #1C1010; color: #FCA5A5; border-color: #B91C1C; }
+  }
 
   .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 18px 2px 9px; }
   .section-title { font-size: 14px; font-weight: 800; }
@@ -300,6 +346,7 @@
 </style>
 </head>
 <body>
+<div class="save-warn" id="saveWarn" role="alert">⚠️ 이 브라우저에 저장되지 않고 있어요 — 새로고침하면 바뀐 내용이 사라집니다</div>
 <div class="wrap">
   <div class="header">
     <div class="title-box">
@@ -331,7 +378,7 @@
   </div>
 
   <div class="notice" id="noDataNotice">
-    <b>이 날짜의 근무표 정보가 없어요.</b> 전원 출근으로 보여 주고 있으니, <b>⚙️ 근무표 관리</b>에서 월간 근무표를 붙여넣거나 그날 휴무자를 직접 고쳐 주세요.
+    <b>이 날짜의 근무표 정보가 없어요.</b> 인원을 추측해 계산하지 않았습니다. <b>⚙️ 근무표 관리 → ② 근무표 붙여넣기</b>로 등록하거나, 전원 출근이 확실하면 출근 명단 영역의 <b>전원 출근으로 확정</b>을 눌러 주세요.
   </div>
 
   <div class="section-head">
@@ -509,9 +556,19 @@
       return v == null ? fallback : v;
     } catch (e) { return fallback; }
   }
+  function showSaveWarn() {
+    var el = $("saveWarn");
+    if (el) el.classList.add("show");
+  }
   function writeJSON(key, value) {
     try { localStorage.setItem(key, JSON.stringify(value)); return true; }
-    catch (e) { return false; }
+    catch (e) { showSaveWarn(); return false; }
+  }
+  /* 저장이 실패했으면 화면 상단 배너(D4)와 함께 사용자에게 바로 알린다 */
+  function saveNow(key, value) {
+    var ok = writeJSON(key, value);
+    if (!ok) showToast("저장 실패 — 이 브라우저에 저장되지 않아요");
+    return ok;
   }
 
   var overrides = readJSON(K_SCHED, {});      /* 날짜 -> {off, early, memo} (기본본을 덮어쓴 날) */
@@ -545,8 +602,19 @@
     return p[0] + ". " + p[1] + "." + p[2] + " (" + WEEKDAYS[new Date(p[0], p[1] - 1, p[2]).getDay()] + ")";
   }
 
+  /* 날짜는 새로고침·재방문에도 남도록 localStorage에 둔다 (D13).
+     기존 sessionStorage 값은 한 번 옮겨 온다. */
   var savedDate = null;
-  try { savedDate = sessionStorage.getItem(K_DATE); } catch (e) { savedDate = null; }
+  try { savedDate = localStorage.getItem(K_DATE); } catch (e) { savedDate = null; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(savedDate || "")) {
+    try {
+      var legacyDate = sessionStorage.getItem(K_DATE);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(legacyDate || "")) {
+        savedDate = legacyDate;
+        try { localStorage.setItem(K_DATE, legacyDate); } catch (e2) {}
+      }
+    } catch (e3) {}
+  }
   var currentDate = /^\d{4}-\d{2}-\d{2}$/.test(savedDate || "") ? savedDate : todayStr();
 
   function dayInfo(date) {
@@ -575,7 +643,7 @@
       if (!EAT[date]) EAT[date] = {};
       EAT[date][name] = 0;
     }
-    writeJSON(K_EAT, EAT);
+    saveNow(K_EAT, EAT);
   }
 
   /* ---------------- 화면 ---------------- */
@@ -593,7 +661,7 @@
     var info = dayInfo(date);
     var working = [], resting = [], early = {};
     if (!info) {
-      members.forEach(function (n) { working.push(n); });
+      /* 근무표가 없는 날은 "모르는 상태"로 둔다 — 전원 출근으로 추측하지 않는다 (D1) */
       return { working: working, resting: resting, early: early, memo: "", known: false };
     }
     members.forEach(function (n) {
@@ -603,73 +671,114 @@
     return { working: working, resting: resting, early: early, memo: info.memo, known: true };
   }
 
+  /* 근무표가 없는 날을 "전원 근무"로 확정하는 버튼 (D1) */
+  function confirmAllWorking() {
+    overrides[currentDate] = { off: {}, early: {}, memo: "" };
+    var ok = saveNow(K_SCHED, overrides);
+    render();
+    showToast(ok ? formatDateKo(currentDate) + " 전원 출근(" + members.length + "명)으로 확정했어요" : "저장 실패 — 새로고침하면 사라져요");
+  }
+
   function render() {
     var nowToday = todayStr();
     var info = computeDay(currentDate);
+    var known = info.known;
 
     $("dateLabel").textContent = formatDateKo(currentDate);
     $("todayBadge").style.display = (currentDate === nowToday) ? "" : "none";
     $("dateMemo").textContent = info.memo ? "📌 " + info.memo : "";
     var picker = $("datePicker");
     if (picker.value !== currentDate) picker.value = currentDate;
-    $("noDataNotice").classList.toggle("show", !info.known);
+    $("noDataNotice").classList.toggle("show", !known);
 
     var wg = $("workGrid");
     wg.innerHTML = "";
     var eaters = [];
-    info.working.forEach(function (name) {
-      var checked = isEating(currentDate, name);
-      if (checked) eaters.push(name);
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "member" + (checked ? " checked" : "");
-      btn.setAttribute("aria-pressed", checked ? "true" : "false");
-      btn.setAttribute("data-name", name);
-      btn.setAttribute("data-state", checked ? "eat" : "skip");
-      btn.setAttribute("aria-label", name + (checked ? " 식사 함" : " 식사 안 함") + (info.early[name] ? " (" + info.early[name] + ")" : ""));
-      var tag = info.early[name] ? '<span class="tag">' + esc(info.early[name]) + "</span>" : "";
-      btn.innerHTML = '<div class="member-name">' + (checked ? "<span aria-hidden=\"true\">🍽️</span>" : "") + esc(name) + "</div>" + tag;
-      btn.addEventListener("click", function () {
-        setEating(currentDate, name, !isEating(currentDate, name));
-        render();
+    if (known) {
+      info.working.forEach(function (name) {
+        var checked = isEating(currentDate, name);
+        if (checked) eaters.push(name);
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "member" + (checked ? " checked" : "");
+        btn.setAttribute("aria-pressed", checked ? "true" : "false");
+        btn.setAttribute("data-name", name);
+        btn.setAttribute("data-state", checked ? "eat" : "skip");
+        btn.setAttribute("aria-label", name + (checked ? " 식사 함" : " 식사 안 함") + (info.early[name] ? " (" + info.early[name] + ")" : ""));
+        var tag = info.early[name] ? '<span class="tag">' + esc(info.early[name]) + "</span>" : "";
+        btn.innerHTML = '<div class="member-name">' + (checked ? "<span aria-hidden=\"true\">🍽️</span>" : "") + esc(name) + "</div>" + tag;
+        btn.addEventListener("click", function () {
+          setEating(currentDate, name, !isEating(currentDate, name));
+          render();
+        });
+        wg.appendChild(btn);
       });
-      wg.appendChild(btn);
-    });
+    } else {
+      /* 근무표 없는 날: 21명 명단을 채우지 않고 빈 상태 + 등록 유도 (D1) */
+      var empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.innerHTML = "<b>근무표 정보가 없는 날이에요</b><br>" +
+        "인원을 추측해 계산하지 않았습니다.<br>이 날 근무표를 붙여넣거나, 전원 출근이 확실하면 아래를 눌러 주세요." +
+        '<div class="empty-actions">' +
+        '<button class="btn" type="button" data-act="paste">📋 근무표 붙여넣기</button>' +
+        '<button class="btn primary" type="button" data-act="allwork">전원 출근(' + members.length + '명)으로 확정</button>' +
+        "</div>";
+      empty.querySelector('[data-act="paste"]').addEventListener("click", function () { openModal("paste"); });
+      empty.querySelector('[data-act="allwork"]').addEventListener("click", confirmAllWorking);
+      wg.appendChild(empty);
+    }
 
     var og = $("offGrid");
     og.innerHTML = "";
-    info.resting.forEach(function (r) {
-      var el = document.createElement("div");
-      el.className = "off-card";
-      el.setAttribute("aria-disabled", "true");
-      el.innerHTML = '<div class="off-name">' + esc(r.name) + '</div><div class="off-reason">' + esc(r.reason) + "</div>";
-      og.appendChild(el);
-    });
-    if (!info.resting.length) {
-      var none = document.createElement("div");
-      none.className = "off-card";
-      none.style.gridColumn = "1 / -1";
-      none.textContent = "쉬는 사람 없음 — 전원 출근";
-      og.appendChild(none);
+    if (!known) {
+      var noInfo = document.createElement("div");
+      noInfo.className = "off-card";
+      noInfo.style.gridColumn = "1 / -1";
+      noInfo.textContent = "근무표 정보 없음 — 누가 쉬는지 알 수 없어요";
+      og.appendChild(noInfo);
+    } else {
+      info.resting.forEach(function (r) {
+        var el = document.createElement("div");
+        el.className = "off-card";
+        el.setAttribute("aria-disabled", "true");
+        el.innerHTML = '<div class="off-name">' + esc(r.name) + '</div><div class="off-reason">' + esc(r.reason) + "</div>";
+        og.appendChild(el);
+      });
+      if (!info.resting.length) {
+        var none = document.createElement("div");
+        none.className = "off-card";
+        none.style.gridColumn = "1 / -1";
+        none.textContent = "쉬는 사람 없음 — 전원 출근";
+        og.appendChild(none);
+      }
     }
 
-    $("workCount").textContent = info.working.length;
-    $("eatCount").textContent = eaters.length;
-    $("offCount").textContent = info.resting.length;
-    $("workSub").textContent = "(" + info.working.length + "명 · 전체 " + members.length + "명)";
-    $("offSub").textContent = "(" + info.resting.length + "명)";
+    $("workCount").textContent = known ? info.working.length : "?";
+    $("eatCount").textContent = known ? eaters.length : "–";
+    $("offCount").textContent = known ? info.resting.length : "–";
+    $("workSub").textContent = known
+      ? "(" + info.working.length + "명 · 전체 " + members.length + "명)"
+      : "(근무표 미등록 · 전체 " + members.length + "명)";
+    $("offSub").textContent = known ? "(" + info.resting.length + "명)" : "";
 
     var sum = $("summaryBox");
-    if (eaters.length) {
+    if (!known) {
+      sum.innerHTML = "<strong>" + esc(formatDateKo(currentDate)) + " 근무표가 없어요</strong><br>인원을 계산하지 않았습니다. 근무표를 붙여넣거나 전원 출근으로 확정한 뒤 확인해 주세요.";
+    } else if (eaters.length) {
       sum.innerHTML = "<strong>" + esc(formatDateKo(currentDate)) + " 저녁 식사 " + eaters.length + "명</strong><br>" + esc(eaters.join(", "));
     } else if (info.working.length === 0) {
       sum.innerHTML = "이 날은 출근 인원이 없어요.";
     } else {
       sum.innerHTML = "저녁 식사 인원이 모두 빠졌어요.";
     }
-    $("copyArea").value = eaters.length
+    $("copyArea").value = (known && eaters.length)
       ? formatDateKo(currentDate) + " 저녁식사 (" + eaters.length + "명): " + eaters.join(", ")
       : "";
+
+    /* 모르는 날·빈 명단은 복사·파괴 버튼을 잠근다 */
+    $("copyBtn").disabled = !known || !eaters.length;
+    $("clearBtn").disabled = !known || !info.working.length;
+    $("resetBtn").disabled = !known || !EAT[currentDate];
 
     /* 편집 탭이 열려 있으면 그날 값 새로 채움 */
     if ($("modal").classList.contains("open") && document.querySelector('.tab.active[data-tab="edit"]')) fillEditPane();
@@ -682,7 +791,8 @@
   }
 
   function saveDate(date) {
-    try { sessionStorage.setItem(K_DATE, date); } catch (e) {}
+    try { localStorage.setItem(K_DATE, date); } catch (e) {}
+    try { sessionStorage.removeItem(K_DATE); } catch (e2) {}
   }
 
   /* ---------------- 날짜 이동 ---------------- */
@@ -711,17 +821,19 @@
   });
 
   $("resetBtn").addEventListener("click", function () {
-    if (EAT[currentDate]) { delete EAT[currentDate]; writeJSON(K_EAT, EAT); }
+    if (!computeDay(currentDate).known) { showToast("근무표 정보가 없는 날이에요"); return; }
+    if (EAT[currentDate]) { delete EAT[currentDate]; saveNow(K_EAT, EAT); }
     render();
     showToast("전원 식사로 되돌렸어요");
   });
 
   $("clearBtn").addEventListener("click", function () {
     var info = computeDay(currentDate);
+    if (!info.known) { showToast("근무표 정보가 없는 날이에요"); return; }
     if (!info.working.length) { showToast("출근 인원이 없어요"); return; }
     if (!EAT[currentDate]) EAT[currentDate] = {};
     info.working.forEach(function (n) { EAT[currentDate][n] = 0; });
-    writeJSON(K_EAT, EAT);
+    saveNow(K_EAT, EAT);
     render();
     showToast(info.working.length + "명을 모두 뺐어요");
   });
@@ -756,17 +868,30 @@
   });
 
   /* ---------------- ① 날짜별 수정 ---------------- */
-  var EDIT_OPTIONS = ["출근", "휴무", "연차", "결혼연차", "오전반차", "오후반차", "반차", "조퇴", "7:30"];
+  /* 근무 상태 값 분류 — 목록에 없는 사유도 덮어쓰지 않고 그 자리에 보존한다 (D3) */
+  function isEarlyValue(v) { return /반차|조퇴/.test(v) || /(07|7)\s*[:：]\s*30/.test(v); }
+
+  var EDIT_OPTIONS = ["출근", "휴무", "연차", "결혼연차", "병가", "공가", "오전반차", "오후반차", "반차", "조퇴", "7:30"];
   function fillEditPane() {
     var info = dayInfo(currentDate);
     $("editDateLabel").textContent = formatDateKo(currentDate);
     var list = $("editList");
     list.innerHTML = "";
+    if (!info) {
+      var w = document.createElement("div");
+      w.className = "pv-warn";
+      w.style.marginBottom = "8px";
+      w.innerHTML = "<b>이 날짜는 등록된 근무표가 없어요.</b> 여기서 저장하면 전원 출근(" + members.length + "명)으로 확정됩니다.";
+      list.appendChild(w);
+    }
     members.forEach(function (name) {
       var cur = "출근";
       if (info && info.off[name]) cur = info.off[name];
       else if (info && info.early[name]) cur = info.early[name];
-      if (EDIT_OPTIONS.indexOf(cur) < 0) cur = info && info.off[name] ? "휴무" : "출근";
+
+      /* 목록에 없는 기존 값(예: 병가·공가·출장)은 지우지 않고 선택지 맨 앞에 살려 둔다 */
+      var opts = EDIT_OPTIONS.slice();
+      if (opts.indexOf(cur) < 0) opts.splice(1, 0, cur);
 
       var row = document.createElement("div");
       row.className = "edit-row" + (cur !== "출근" ? " is-off" : "");
@@ -776,7 +901,7 @@
       var sel = document.createElement("select");
       sel.setAttribute("data-name", name);
       sel.setAttribute("aria-label", name + " 근무 상태");
-      EDIT_OPTIONS.forEach(function (opt) {
+      opts.forEach(function (opt) {
         var o = document.createElement("option");
         o.value = opt; o.textContent = opt;
         if (opt === cur) o.selected = true;
@@ -798,11 +923,11 @@
       var name = sel.getAttribute("data-name");
       var v = sel.value;
       if (v === "출근") return;
-      if (v === "휴무" || v === "연차" || v === "결혼연차") off[name] = v;
-      else early[name] = v;
+      if (isEarlyValue(v)) early[name] = v;
+      else off[name] = v;
     });
     overrides[currentDate] = { off: off, early: early, memo: $("editMemo").value.trim() };
-    var ok = writeJSON(K_SCHED, overrides);
+    var ok = saveNow(K_SCHED, overrides);
     render();
     showToast(ok ? formatDateKo(currentDate) + " 근무표를 저장했어요" : "저장에 실패했어요 (브라우저 저장 공간 확인)");
   });
@@ -840,14 +965,20 @@
   function stripMarks(t) { return t.replace(/[★☆▲△●○■□◆◇※]/g, "").replace(/\s+/g, " ").trim(); }
 
   function parseOffToken(tok) {
-    var t = stripMarks(tok).replace(/[0-9]+/g, " ").replace(/\s+/g, " ").trim();
+    var raw = stripMarks(tok);
+    var t = raw.replace(/[0-9]+/g, " ").replace(/\s+/g, " ").trim();
     if (!t) return null;
     var name = findMember(t);
-    if (!name) return { type: "memo", text: stripMarks(tok) };
-    var rest = t.replace(name, "").trim();
-    if (/반차|조퇴|(07|7)\s*[:：]\s*30/.test(rest) || /(07|7)\s*[:：]\s*30/.test(t)) {
-      return { type: "early", name: name, label: labelFrom(rest || t) };
+    if (!name) {
+      /* 명단에 없는 이름은 메모로 조용히 흡수하지 않고 따로 모아 경고한다 (D2) */
+      var mm = t.match(REASON_TAIL_RE);
+      var base = (mm ? mm[1] : t).replace(/[^0-9A-Za-z\uAC00-\uD7A3]/g, "").trim();
+      if (!base) return { type: "memo", text: raw };
+      return { type: "unknown", name: base, reason: (mm && reasonKey(mm[2])) || "휴무" };
     }
+    var rest = t.replace(name, "").trim();
+    if (/(07|7)\s*[:：]\s*30/.test(raw)) return { type: "early", name: name, label: "7:30" };
+    if (/반차|조퇴/.test(rest)) return { type: "early", name: name, label: labelFrom(rest) };
     var reason = "휴무";
     if (/결혼/.test(rest)) reason = "결혼연차";
     else if (/연차|휴가/.test(rest)) reason = "연차";
@@ -863,18 +994,21 @@
     if (/^결혼연차$/.test(t)) return "결혼연차";
     if (/^오전반차$/.test(t)) return "오전반차";
     if (/^오후반차$/.test(t)) return "오후반차";
+    if (/^생일반차$/.test(t)) return "생일반차";
     if (/^반차$/.test(t)) return "반차";
     if (/^조퇴$/.test(t)) return "조퇴";
     if (/^연차$/.test(t)) return "연차";
+    if (/^(병가|공가)$/.test(t)) return t;
     if (/^(휴무|휴가)$/.test(t)) return "휴무";
     return null;
   }
+  var REASON_TAIL_RE = /^(.*?)(결혼\s*연차|오전\s*반차|오후\s*반차|생일\s*반차|반차|조퇴|연차|휴무|휴가|병가|공가)$/;
   function isHour(t) { return HOUR_RE.test(t); }
 
   /* 메모 문장 안의 낱말들을 차례로 보며 이름과 사유를 이어 붙인다.
      예) "조퇴 지은", "☆백동희 오전반차", "민주·가빈 7:30", "☆연차 이도용", "★도용결혼연차3" */
   function parseNoteSegment(seg) {
-    var out = { off: {}, early: {}, memo: [] };
+    var out = { off: {}, early: {}, memo: [], unknown: [] };
     var s0 = stripMarks(seg);
     if (!s0) return out;
 
@@ -883,8 +1017,8 @@
     var ctx = null;
 
     function assign(name2, reason) {
-      if (reason === "연차" || reason === "결혼연차" || reason === "휴무" || reason === "휴가") out.off[name2] = reason;
-      else out.early[name2] = reason;
+      if (isEarlyValue(reason)) out.early[name2] = reason;
+      else out.off[name2] = reason;
     }
 
     /* 쉼표로 끊은 덩어리 안에서만 이름과 사유를 짝짓는다 (백동희 오전반차 / 민주·가빈 7:30) */
@@ -903,7 +1037,22 @@
         if (rk) { ctx = rk; continue; }
 
         var name = findMember(clean);
-        if (!name) { leftover.push(clean); continue; }
+        if (!name) {
+          /* "이름 + 사유" 모양인데 명단에 없으면 미등록 이름으로 모은다 (D2) */
+          var mm2 = clean.match(REASON_TAIL_RE);
+          var b2 = mm2 ? mm2[1].replace(/[^0-9A-Za-z\uAC00-\uD7A3]/g, "").trim() : "";
+          if (b2) { out.unknown.push({ name: b2, reason: reasonKey(mm2[2]) || "휴무" }); continue; }
+          var aheadRk = null;
+          for (var k2 = i + 1; k2 < parts.length; k2++) {
+            var t3 = parts[k2];
+            if (isHour(t3)) { aheadRk = "7:30"; break; }
+            var rk3 = reasonKey(t3.replace(/[0-9]+/g, "").trim());
+            if (rk3) { aheadRk = rk3; break; }
+            if (!findMember(t3.replace(/[0-9]+/g, "").trim())) break;
+          }
+          if (aheadRk) { out.unknown.push({ name: clean.replace(/[^0-9A-Za-z\uAC00-\uD7A3]/g, ""), reason: aheadRk }); continue; }
+          leftover.push(clean); continue;
+        }
         used = true;
 
         var rest = clean.replace(name, "").replace(/\s+/g, "").trim();
@@ -963,7 +1112,7 @@
         .replace(/^[\s:：\-–]+/, "")
         .trim();
 
-      var body = { off: {}, early: {}, memo: "" };
+      var body = { off: {}, early: {}, memo: "", unknown: [] };
       var memos = parenMemo ? [parenMemo] : [];
       var segs = rest.split(/\s*[\/|]\s*/);
       segs.forEach(function (seg, idx) {
@@ -975,31 +1124,56 @@
             if (!r) return;
             if (r.type === "off") body.off[r.name] = r.reason;
             else if (r.type === "early") body.early[r.name] = r.label;
+            else if (r.type === "unknown") {
+              body.unknown.push({ name: r.name, reason: r.reason });
+              memos.push("미등록 " + r.name + (r.reason ? " " + r.reason : ""));
+            }
             else if (r.type === "memo") memos.push(r.text);
           });
         } else {
           var segOut = parseNoteSegment(s);
           Object.keys(segOut.off).forEach(function (n) { if (!body.early[n]) body.off[n] = segOut.off[n]; });
           Object.keys(segOut.early).forEach(function (n) { if (!body.off[n]) body.early[n] = segOut.early[n]; });
+          (segOut.unknown || []).forEach(function (u) {
+            body.unknown.push(u);
+            memos.push("미등록 " + u.name + (u.reason ? " " + u.reason : ""));
+          });
           segOut.memo.forEach(function (t) { if (t) memos.push(t); });
         }
       });
 
       /* 조퇴/반차로 잡힌 사람은 휴무에서 빼기 */
       Object.keys(body.early).forEach(function (n) { delete body.off[n]; });
+      var seenU = {};
+      body.unknown = body.unknown.filter(function (u) {
+        if (!u || !u.name || seenU[u.name]) return false;
+        seenU[u.name] = 1; return true;
+      });
       body.memo = memos.filter(function (t, i, a) { return t && a.indexOf(t) === i; }).join(" · ");
 
       if (seen[dateKey] !== undefined) {
-        result[seen[dateKey]] = { date: dateKey, off: body.off, early: body.early, memo: body.memo };
+        result[seen[dateKey]] = { date: dateKey, off: body.off, early: body.early, memo: body.memo, unknown: body.unknown };
       } else {
         seen[dateKey] = result.length;
-        result.push({ date: dateKey, off: body.off, early: body.early, memo: body.memo });
+        result.push({ date: dateKey, off: body.off, early: body.early, memo: body.memo, unknown: body.unknown });
       }
     });
     return result;
   }
 
   var pendingParsed = null;
+
+  /* 미리보기의 [명단에 추가] — 추가 후 같은 텍스트를 다시 읽어 휴무로 바르게 잡히게 한다 (D2) */
+  function addMemberQuickly(name) {
+    if (members.indexOf(name) >= 0) { showToast(name + " 님은 이미 명단에 있어요"); return; }
+    members.push(name);
+    members.sort(function (a, b) { return a.localeCompare(b, "ko"); });
+    saveNow(K_MEMBERS, members);
+    renderMembers();
+    render();
+    showToast(name + " 님을 명단에 추가했어요 — 미리보기를 다시 읽었습니다");
+    $("parseBtn").click();
+  }
 
   $("parseBtn").addEventListener("click", function () {
     var text = $("pasteText").value;
@@ -1015,15 +1189,37 @@
       return;
     }
     pendingParsed = parsed;
+    var unkNames = [];
+    parsed.forEach(function (p) {
+      (p.unknown || []).forEach(function (u) { if (u.name && unkNames.indexOf(u.name) < 0) unkNames.push(u.name); });
+    });
+    if (unkNames.length) {
+      var warn = document.createElement("div");
+      warn.className = "pv-warn";
+      warn.innerHTML = "<b>명단에 없는 이름 " + unkNames.length + "개: " + esc(unkNames.join(", ")) + "</b><br>" +
+        "이대로 적용하면 이 이름은 휴무 명단에 들어가지 못하고 <b>메모로만</b> 남아 식사 인원에 계속 포함돼요. 신입·개명이라면 명단에 추가해 주세요." +
+        '<div class="add-list"></div>';
+      var addList = warn.querySelector(".add-list");
+      unkNames.forEach(function (nm) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = "＋ " + nm + " 명단에 추가";
+        b.addEventListener("click", function () { addMemberQuickly(nm); });
+        addList.appendChild(b);
+      });
+      box.appendChild(warn);
+    }
     parsed.forEach(function (p) {
       var offs = Object.keys(p.off).map(function (n) { return n + " " + p.off[n]; });
       var earlies = Object.keys(p.early).map(function (n) { return n + " " + p.early[n]; });
+      var unks = (p.unknown || []).map(function (u) { return u.name + (u.reason ? " " + u.reason : ""); });
       var row = document.createElement("div");
       row.className = "pv-row";
       row.innerHTML =
         '<div class="pv-date">' + esc(formatDateShort(p.date)) + "</div>" +
         '<div class="pv-line"><b>휴무·연차 ' + offs.length + "명</b> " + esc(offs.join(", ") || "없음") + "</div>" +
         '<div class="pv-line"><b>조퇴·반차 ' + earlies.length + "명</b> " + esc(earlies.join(", ") || "없음") + "</div>" +
+        (unks.length ? '<div class="pv-line"><b>미등록 ' + unks.length + "명</b> " + esc(unks.join(", ")) + "</div>" : "") +
         (p.memo ? '<div class="pv-line"><b>메모</b> ' + esc(p.memo) + "</div>" : "");
       box.appendChild(row);
     });
@@ -1033,10 +1229,19 @@
 
   $("applyBtn").addEventListener("click", function () {
     if (!pendingParsed || !pendingParsed.length) return;
+    var unkLeft = [];
+    pendingParsed.forEach(function (p) {
+      (p.unknown || []).forEach(function (u) { if (u.name && unkLeft.indexOf(u.name) < 0) unkLeft.push(u.name); });
+    });
+    if (unkLeft.length) {
+      var go = window.confirm("명단에 없는 이름이 있어요: " + unkLeft.join(", ") +
+        "\n\n이대로 적용하면 이 이름은 메모로만 남고 식사 인원에서 빠지지 않아요.\n그래도 적용할까요? (명단에 추가하려면 [취소])");
+      if (!go) { showToast("미리보기 위의 [명단에 추가] 버튼을 눌러 주세요"); return; }
+    }
     pendingParsed.forEach(function (p) {
       overrides[p.date] = { off: p.off, early: p.early, memo: p.memo };
     });
-    var ok = writeJSON(K_SCHED, overrides);
+    var ok = saveNow(K_SCHED, overrides);
     pendingParsed = null;
     $("preview").innerHTML = "";
     $("applyRow").style.display = "none";
@@ -1091,7 +1296,7 @@
     if (members.indexOf(v) >= 0) { showToast("이미 있는 이름이에요"); return; }
     members.push(v);
     members.sort(function (a, b) { return a.localeCompare(b, "ko"); });
-    writeJSON(K_MEMBERS, members);
+    saveNow(K_MEMBERS, members);
     $("newMember").value = "";
     renderMembers();
     render();
@@ -1101,7 +1306,7 @@
 
   $("membersReset").addEventListener("click", function () {
     members = DEFAULT_MEMBERS.slice();
-    writeJSON(K_MEMBERS, members);
+    saveNow(K_MEMBERS, members);
     renderMembers();
     render();
     showToast("기본 명단 21명으로 되돌렸어요");
@@ -1126,7 +1331,7 @@
 
   $("resetChecksOnly").addEventListener("click", function () {
     EAT = {};
-    writeJSON(K_EAT, EAT);
+    saveNow(K_EAT, EAT);
     render();
     showToast("식사 체크를 모두 초기화했어요");
   });
@@ -1135,6 +1340,14 @@
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("../sw.js").catch(function () {});
   }
+
+  /* 저장소가 막혀 있으면(생활 보호 모드·용량 초과) 시작할 때 바로 알린다 (D4) */
+  (function probeStorage() {
+    try {
+      localStorage.setItem("__dinner_probe__", "1");
+      localStorage.removeItem("__dinner_probe__");
+    } catch (e) { showSaveWarn(); }
+  })();
 
   render();
 })();

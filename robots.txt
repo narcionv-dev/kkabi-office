@@ -1,0 +1,5 @@
+# 까비 비서실 — 검색엔진 수집 차단
+# /dinner/ 는 직원 실명·휴무표가 담긴 매장 내부용 화면이라 색인하지 않습니다.
+User-agent: *
+Disallow: /kkabi-office/dinner/
+Disallow: /dinner/

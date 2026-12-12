@@ -1,0 +1,17 @@
+{
+  "name": "명동점 저녁식사 체크",
+  "short_name": "저녁식사",
+  "description": "명동점 매장 내부용 저녁식사 인원 체크 · 근무표 관리",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF7F2",
+  "theme_color": "#EA580C",
+  "lang": "ko",
+  "icons": [
+    { "src": "../icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "../icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "../icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
