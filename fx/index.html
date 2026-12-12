@@ -64,8 +64,21 @@
     .refresh-btn.loading .spin { display: inline-block; animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
+    /* ── 👓 단초점 렌즈 가이드 숏컷 ── */
+    .shortcut-btn {
+      display: inline-flex; align-items: center;
+      border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-text);
+      font-family: inherit; font-size: 13px; font-weight: 700; line-height: 1.2;
+      padding: 8px 12px; border-radius: 12px; cursor: pointer; white-space: nowrap;
+      text-decoration: none; flex: none; box-shadow: var(--shadow);
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .shortcut-btn:hover, .shortcut-btn:focus-visible { background: var(--accent); color: #fff; }
+    .shortcut-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
     /* ── 🌐 언어 전환 (KO / EN / ZH) ── */
-    .header-tools { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    /* 도구가 한 줄에 다 들어가지 않는 폭에서는 줄바꿈으로 내려 가로 넘침을 막는다 */
+    .header-tools { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 8px; flex-shrink: 0; min-width: 0; }
     .lang-switch { display: inline-flex; gap: 2px; padding: 3px; background: var(--chip-bg); border-radius: 11px; }
     .lang-btn {
       border: none; background: transparent; color: var(--text-sub); font-family: inherit;
@@ -78,10 +91,11 @@
       /* 언어 버튼이 KO/EN/中文 세 개가 되어, 좁은 화면에서는 도구 줄을 아랫줄로 내려 제목이 여러 줄로 뭉개지지 않게 한다 */
       .header { flex-wrap: wrap; gap: 8px; }
       .title-wrap { flex: 1 1 100%; min-width: 0; }
-      .header-tools { gap: 6px; margin-left: auto; }
+      .header-tools { gap: 6px; margin-left: auto; max-width: 100%; }
       .lang-switch { padding: 2px; border-radius: 9px; }
       .lang-btn { font-size: 10.5px; padding: 5px 6px; }
       .refresh-btn { font-size: 12px; padding: 7px 9px; }
+      .shortcut-btn { font-size: 12px; padding: 7px 9px; border-radius: 10px; }
     }
     .lens-section-title .lst-main { font-size: inherit; font-weight: inherit; color: inherit; letter-spacing: normal; }
 
@@ -3061,6 +3075,7 @@
           <button class="lang-btn" data-lang="en" type="button" aria-pressed="false">🇺🇸 EN</button>
           <button class="lang-btn" data-lang="zh" type="button" aria-pressed="false">🇨🇳 中文</button>
         </div>
+        <a class="shortcut-btn" id="svShortcut" href="https://narcion-spec.github.io/option-pro/single-vision/" target="_blank" rel="noopener noreferrer" data-i18n="shortcutSv">👓 단초점 렌즈</a>
         <button class="refresh-btn" id="refreshBtn" type="button">
           <span class="spin">↻</span> <span data-i18n="refresh">새로고침</span>
         </button>
@@ -4581,6 +4596,7 @@
     const I18N = {
       ko: {
         refresh: "새로고침", tabAria: "계산기 선택",
+        shortcutSv: "👓 단초점 렌즈",
         tabFx: "💱 환율 계산기", tabCalc: "🧮 일반 계산기", tabLens: "👓 렌즈 견적",
         tabFxShort: "💱 환율", tabCalcShort: "🧮 계산", tabLensShort: "👓 견적",
         titleFx: "💱 실시간 환율 계산기", titleCalc: "🧮 일반 계산기", titleLens: "👓 렌즈 견적",
@@ -4725,6 +4741,7 @@
       },
       en: {
         refresh: "Refresh", tabAria: "Choose a tab",
+        shortcutSv: "👓 Single Vision",
         tabFx: "💱 FX Converter", tabCalc: "🧮 Calculator", tabLens: "👓 Lens Quote",
         tabFxShort: "💱 FX", tabCalcShort: "🧮 Calc", tabLensShort: "👓 Lens",
         titleFx: "💱 Live FX Converter", titleCalc: "🧮 Calculator", titleLens: "👓 Lens Quote",
@@ -4869,6 +4886,7 @@
       },
       zh: {
         refresh: "刷新", tabAria: "选择计算器",
+        shortcutSv: "👓 单焦点镜片",
         tabFx: "💱 汇率计算器", tabCalc: "🧮 普通计算器", tabLens: "👓 镜片报价",
         tabFxShort: "💱 汇率", tabCalcShort: "🧮 计算", tabLensShort: "👓 报价",
         titleFx: "💱 实时汇率计算器", titleCalc: "🧮 普通计算器", titleLens: "👓 镜片报价",
