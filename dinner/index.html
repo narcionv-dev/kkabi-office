@@ -24,7 +24,8 @@
     --accent-soft: #FFF1E6;
     --accent-border: #FDBA74;
     --off-bg: #F3EFE9;
-    --off-text: #A8A29E;
+    /* 휴무 카드 텍스트 대비 4.5:1 이상 (D10 · #F3EFE9 위 6.66:1) */
+    --off-text: #57534E;
     --badge-bg: #FEF3C7;
     --badge-text: #92400E;
     --soft: #F7F3ED;
@@ -41,7 +42,8 @@
       --accent-soft: #3A2214;
       --accent-border: #9A3412;
       --off-bg: #1C1917;
-      --off-text: #57534E;
+      /* 다크 모드 휴무 텍스트 대비 (D10 · #1C1917 위 6.93:1) */
+      --off-text: #A8A29E;
       --badge-bg: #451A03;
       --badge-text: #FDE68A;
       --soft: #1C1917;
@@ -67,6 +69,10 @@
     background: var(--card);
     color: var(--text);
     border-radius: 999px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     padding: 8px 14px;
     font-size: 12.5px;
     font-weight: 700;
@@ -89,7 +95,7 @@
     margin-bottom: 12px;
   }
   .nav-arrow {
-    width: 42px; height: 42px;
+    width: 44px; height: 44px;
     border-radius: 12px;
     border: 1px solid var(--line);
     background: var(--soft);
@@ -110,19 +116,34 @@
     background: var(--soft);
     color: var(--muted);
     border-radius: 9px;
-    padding: 3px 7px;
-    font-size: 11.5px;
+    padding: 6px 9px;
+    min-height: 44px;
+    font-size: 12px;
     font-family: inherit;
     color-scheme: light dark;
   }
   .date-memo { font-size: 12px; color: var(--accent); font-weight: 700; }
 
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 14px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 12px; }
   .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 11px 8px; text-align: center; }
   .stat.eat { background: var(--accent-soft); border-color: var(--accent-border); }
   .stat-num { font-size: 24px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
   .stat.eat .stat-num { color: var(--accent); }
   .stat-label { margin-top: 3px; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+
+  /* 조퇴·반차 한 번에 빼기 (D6) */
+  .early-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap;
+    background: var(--badge-bg); border: 1px solid var(--accent-border);
+    border-radius: 12px; padding: 8px 11px; margin: 0 0 12px;
+    font-size: 12.5px; font-weight: 700; color: var(--badge-text); line-height: 1.45;
+  }
+  .early-bar[hidden] { display: none; }
+  .early-bar .btn {
+    background: var(--card); border-color: currentColor; color: inherit;
+    min-height: 44px; padding: 8px 13px; font-size: 12.5px; border-radius: 10px;
+  }
 
   .notice {
     display: none;
@@ -167,7 +188,7 @@
   .pv-warn .add-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .pv-warn button {
     border: 1px solid #B91C1C; background: #fff; color: #B91C1C;
-    border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800;
+    border-radius: 999px; padding: 6px 12px; min-height: 44px; font-size: 12px; font-weight: 800;
     cursor: pointer; font-family: inherit;
   }
   @media (prefers-color-scheme: dark) {
@@ -182,7 +203,8 @@
   .grid, .off-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
   @media (max-width: 560px) {
     .grid, .off-grid { grid-template-columns: repeat(3, 1fr); }
-    body { padding: 16px 12px 40px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    body { padding: 16px 12px 100px; }
     .header { flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 13px; }
     .title-box h1 { font-size: 21px; }
     .title-box p { font-size: 12px; }
@@ -217,8 +239,10 @@
   }
   .member:hover { border-color: var(--accent-border); }
   .member.checked { background: var(--accent-soft); border-color: var(--accent); }
-  .member-name { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 4px; }
+  .member-name { font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 4px; }
   .member.checked .member-name { color: var(--accent); }
+  /* 🍽️ 표식은 이름 위에 따로 두어 취소선처럼 읽히지 않게 (D10) */
+  .member-ico { display: block; height: 14px; font-size: 13px; line-height: 14px; opacity: .95; pointer-events: none; }
   .member .tag { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
   .member:not(.checked) .member-name { color: var(--off-text); text-decoration: line-through; }
 
@@ -251,10 +275,28 @@
     resize: vertical;
     line-height: 1.45;
   }
-  .actions { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; margin-top: 12px; }
-  @media (max-width: 560px) { .actions { grid-template-columns: 1fr 1fr; } .actions .primary { grid-column: 1 / -1; } }
+  /* 요약 박스와 같은 문장을 두 번 보여 주지 않도록 textarea는 접기로 감춘다 (D8) */
+  .copy-details { margin-top: 10px; }
+  .copy-details > summary {
+    list-style: none; cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    min-height: 44px; padding: 4px 2px;
+    font-size: 12.5px; font-weight: 700; color: var(--muted);
+  }
+  .copy-details > summary::-webkit-details-marker { display: none; }
+  .copy-details > summary::before { content: "▸"; font-size: 11px; }
+  .copy-details[open] > summary::before { content: "▾"; }
+  .copy-details > summary:hover { color: var(--text); }
+  .actions { display: grid; grid-template-columns: 1.2fr .85fr 1fr 1fr; gap: 8px; margin-top: 12px; }
+  @media (max-width: 560px) {
+    .actions { grid-template-columns: 1fr 1fr; }
+    .actions .primary { grid-column: 1 / -1; }
+    /* 모바일에서는 하단 고정 바의 [공유]를 쓴다 */
+    .actions #shareBtn { display: none; }
+  }
   .btn {
     border-radius: 14px;
+    min-height: 44px;
     padding: 12px 10px;
     font-size: 13.5px;
     font-weight: 800;
@@ -269,7 +311,7 @@
   .btn.danger { color: var(--danger); }
 
   .toast {
-    position: fixed; left: 50%; bottom: 22px;
+    position: fixed; left: 50%; bottom: 78px;
     transform: translateX(-50%) translateY(14px);
     background: rgba(24,24,27,0.94); color: #fff;
     padding: 10px 18px; border-radius: 999px;
@@ -281,6 +323,52 @@
     z-index: 80;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* 파괴 동작 되돌리기 (D7) — 5초 동안 누를 수 있는 토스트 */
+  .undo-toast {
+    position: fixed; left: 50%; bottom: 22px;
+    transform: translateX(-50%) translateY(14px);
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(24,24,27,0.96); color: #fff;
+    padding: 8px 10px 8px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; line-height: 1.35;
+    opacity: 0; pointer-events: none; visibility: hidden;
+    transition: opacity .2s, transform .2s;
+    max-width: calc(100% - 24px); z-index: 90;
+  }
+  .undo-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; visibility: visible; }
+  .undo-toast button {
+    flex: 0 0 auto; min-height: 44px; padding: 0 14px;
+    border: 1px solid rgba(255,255,255,0.45); background: transparent; color: #fff;
+    border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .undo-toast button:hover { background: rgba(255,255,255,0.14); }
+
+  /* 모바일 하단 고정 바 — 첫 화면에서 복사·공유까지 스크롤 0 (D8) */
+  .mobile-bar { display: none; }
+  body.modal-open .mobile-bar { display: none; }
+  @media (max-width: 560px) {
+    .mobile-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      background: var(--card); border-top: 1px solid var(--line);
+      box-shadow: 0 -6px 20px rgba(20,18,16,0.10);
+    }
+    .mobile-bar .mb-info { font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .mobile-bar .mb-info b { font-size: 17px; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .mobile-bar .mb-btns { display: flex; gap: 8px; }
+    .mb-btn {
+      min-height: 44px; min-width: 74px; padding: 0 16px;
+      border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--text);
+      font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+    }
+    .mb-btn.solid { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .mb-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    /* 되돌리기 토스트는 고정 바 위로, 일반 토스트는 그 위로 */
+    .undo-toast { bottom: calc(76px + env(safe-area-inset-bottom)); }
+    .toast { bottom: calc(132px + env(safe-area-inset-bottom)); }
+  }
 
   /* ---------- 근무표 관리 모달 ---------- */
   .modal { position: fixed; inset: 0; background: rgba(20,18,16,0.55); display: none; z-index: 60; padding: 14px; }
@@ -298,12 +386,13 @@
   }
   .sheet-head { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 15px 16px 10px; border-bottom: 1px solid var(--line); }
   .sheet-head h2 { margin: 0; font-size: 16px; font-weight: 800; }
-  .close-btn { border: 1px solid var(--line); background: var(--card); color: var(--text); width: 32px; height: 32px; border-radius: 9px; cursor: pointer; font-size: 15px; font-family: inherit; }
+  .close-btn { border: 1px solid var(--line); background: var(--card); color: var(--text); width: 44px; height: 44px; border-radius: 11px; cursor: pointer; font-size: 16px; font-family: inherit; }
   .tabs { flex: 0 0 auto; display: flex; gap: 6px; padding: 10px 12px 0; overflow-x: auto; }
   .tab {
     border: 1px solid var(--line); background: var(--card); color: var(--muted);
     border-radius: 10px 10px 0 0; border-bottom: none;
-    padding: 8px 11px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; font-family: inherit;
+    min-height: 44px; display: inline-flex; align-items: center;
+    padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; font-family: inherit;
   }
   .tab.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
   .sheet-body { flex: 1 1 auto; min-height: 0; padding: 14px 16px 22px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
@@ -315,7 +404,7 @@
   .edit-row .nm { font-size: 13.5px; font-weight: 700; }
   .edit-row select {
     width: 100%; border: 1px solid var(--line); background: var(--soft); color: var(--text);
-    border-radius: 8px; padding: 7px 8px; font-size: 12.5px; font-family: inherit;
+    border-radius: 8px; padding: 7px 8px; min-height: 44px; font-size: 12.5px; font-family: inherit;
   }
   .edit-row.is-off { background: var(--off-bg); }
   .edit-row.is-off .nm { color: var(--off-text); }
@@ -335,10 +424,10 @@
   .pv-line b { color: var(--text); font-weight: 700; }
   .member-list { display: grid; gap: 6px; margin-bottom: 12px; }
   .member-item { display: flex; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; font-size: 13.5px; font-weight: 700; }
-  .member-item button { border: none; background: transparent; color: var(--danger); font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; padding: 2px 6px; }
+  .member-item button { border: none; background: transparent; color: var(--danger); font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; min-height: 44px; padding: 4px 8px; }
   .add-row { display: flex; gap: 8px; }
   .add-row input { flex: 1; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); padding: 9px 11px; font-size: 13px; font-family: inherit; }
-  .add-row button { border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 10px; padding: 9px 14px; font-weight: 800; font-size: 13px; cursor: pointer; font-family: inherit; }
+  .add-row button { border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 10px; padding: 9px 14px; min-height: 44px; font-weight: 800; font-size: 13px; cursor: pointer; font-family: inherit; }
   .danger-box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 13px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
   .danger-box .btn { margin-top: 10px; width: 100%; }
   .kv { font-size: 11.5px; color: var(--muted); }
@@ -373,8 +462,14 @@
 
   <div class="stats">
     <div class="stat"><div class="stat-num" id="workCount">0</div><div class="stat-label">출근 인원</div></div>
-    <div class="stat eat"><div class="stat-num" id="eatCount">0</div><div class="stat-label">저녁 식사</div></div>
+    <div class="stat eat"><div class="stat-num" id="eatCount" aria-live="polite">0</div><div class="stat-label">저녁 식사</div></div>
     <div class="stat"><div class="stat-num" id="offCount">0</div><div class="stat-label">휴무 · 연차</div></div>
+    <div class="stat"><div class="stat-num" id="earlyCount">0</div><div class="stat-label">조퇴 · 반차</div></div>
+  </div>
+
+  <div class="early-bar" id="earlyBar" hidden>
+    <span>조퇴·반차 <b id="earlyBarCount">0</b>명이 아직 식사에 들어 있어요</span>
+    <button class="btn" id="earlyClearBtn" type="button">조퇴자 한 번에 빼기</button>
   </div>
 
   <div class="notice" id="noDataNotice">
@@ -387,11 +482,15 @@
   </div>
   <div class="grid" id="workGrid"></div>
 
-  <div class="summary-box" id="summaryBox"></div>
-  <textarea class="copy-area" id="copyArea" readonly rows="2" aria-label="복사용 식사 명단"></textarea>
+  <div class="summary-box" id="summaryBox" aria-live="polite"></div>
+  <details class="copy-details">
+    <summary>직접 복사</summary>
+    <textarea class="copy-area" id="copyArea" readonly rows="3" aria-label="복사용 식사 명단"></textarea>
+  </details>
 
   <div class="actions">
     <button class="btn primary" id="copyBtn" type="button">📋 식사 명단 복사</button>
+    <button class="btn" id="shareBtn" type="button">📤 공유</button>
     <button class="btn" id="resetBtn" type="button">전원 식사로 되돌리기</button>
     <button class="btn danger" id="clearBtn" type="button">전원 빼기</button>
   </div>
@@ -401,6 +500,15 @@
     <div class="section-sub">휴무 · 연차 (체크 제외)</div>
   </div>
   <div class="off-grid" id="offGrid"></div>
+</div>
+
+<!-- 모바일 하단 고정 바 (D8) -->
+<div class="mobile-bar" id="mobileBar">
+  <div class="mb-info">저녁 <b id="barEatCount">0</b>명</div>
+  <div class="mb-btns">
+    <button class="mb-btn solid" id="barShareBtn" type="button">공유</button>
+    <button class="mb-btn" id="barCopyBtn" type="button">복사</button>
+  </div>
 </div>
 
 <!-- 근무표 관리 -->
@@ -486,6 +594,10 @@
 </div>
 
 <div class="toast" id="toast"></div>
+<div class="undo-toast" id="undoToast" role="status" aria-live="polite">
+  <span id="undoMsg"></span>
+  <button type="button" id="undoBtn">되돌리기</button>
+</div>
 
 <script>
 (function () {
@@ -657,6 +769,88 @@
     toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2000);
   }
 
+  /* ---------- 파괴 동작 되돌리기 (D7) ---------- */
+  var undoTimer = null;
+  var undoState = null;
+  function hideUndo() {
+    $("undoToast").classList.remove("show");
+    undoState = null;
+  }
+  function cancelUndo() {
+    clearTimeout(undoTimer);
+    $("undoToast").classList.remove("show");
+    undoState = null;
+  }
+  function startUndo(date, snap, msg, focusSel) {
+    undoState = { date: date, snap: snap, focusSel: focusSel || null };
+    $("undoMsg").textContent = msg;
+    $("undoToast").classList.add("show");
+    clearTimeout(undoTimer);
+    undoTimer = setTimeout(hideUndo, 5000);
+  }
+  function snapshotEat(date) {
+    return EAT[date] ? JSON.parse(JSON.stringify(EAT[date])) : null;
+  }
+  function applySnapshot(date, snap) {
+    if (snap === null || typeof snap !== "object") delete EAT[date];
+    else EAT[date] = snap;
+  }
+  $("undoBtn").addEventListener("click", function () {
+    if (!undoState) { hideUndo(); return; }
+    var s = undoState;
+    clearTimeout(undoTimer);
+    $("undoToast").classList.remove("show");
+    undoState = null;
+    applySnapshot(s.date, s.snap);
+    if (s.focusSel) focusSelectors = [s.focusSel, "#workGrid .member"];
+    saveNow(K_EAT, EAT);
+    render();
+    showToast("방금 전 상태로 되돌렸어요");
+  });
+
+  /* ---------- 토글 후 같은 카드로 포커스 복원 (D10) ---------- */
+  var focusSelectors = [];
+  function restoreFocus() {
+    if (!focusSelectors.length) return;
+    var sels = focusSelectors; focusSelectors = [];
+    for (var i = 0; i < sels.length; i++) {
+      var el = document.querySelector(sels[i]);
+      if (el && !el.disabled) {
+        try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) {} }
+        return;
+      }
+    }
+  }
+
+  /* ---------- 클립보드 복사 (D9 폴백 공용) ---------- */
+  function legacyCopyText(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    var ok = false;
+    try { ta.focus(); ta.select(); ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyToClipboard(text, okMsg, failMsg) {
+    function fallback() {
+      var ok = legacyCopyText(text);
+      showToast(ok ? okMsg : (failMsg || "직접 선택해 복사해 주세요"));
+      if (!ok) { var det = document.querySelector(".copy-details"); if (det) det.open = true; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }, fallback);
+    } else { fallback(); }
+  }
+
+  /* 조기 출근(7:30)은 조퇴가 아니라서 조퇴자 일괄 빼기에서 제외한다 (D6) */
+  function earlyLabelOf(v) { return v === "7:30" ? "조기출근" : v; }
+  function isEarlyOut(v) { return !!v && v !== "7:30"; }
+
   function computeDay(date) {
     var info = dayInfo(date);
     var working = [], resting = [], early = {};
@@ -683,6 +877,10 @@
     var nowToday = todayStr();
     var info = computeDay(currentDate);
     var known = info.known;
+    var earlyOut = [];
+    if (known) {
+      info.working.forEach(function (n) { if (isEarlyOut(info.early[n])) earlyOut.push(n); });
+    }
 
     $("dateLabel").textContent = formatDateKo(currentDate);
     $("todayBadge").style.display = (currentDate === nowToday) ? "" : "none";
@@ -704,10 +902,14 @@
         btn.setAttribute("aria-pressed", checked ? "true" : "false");
         btn.setAttribute("data-name", name);
         btn.setAttribute("data-state", checked ? "eat" : "skip");
-        btn.setAttribute("aria-label", name + (checked ? " 식사 함" : " 식사 안 함") + (info.early[name] ? " (" + info.early[name] + ")" : ""));
-        var tag = info.early[name] ? '<span class="tag">' + esc(info.early[name]) + "</span>" : "";
-        btn.innerHTML = '<div class="member-name">' + (checked ? "<span aria-hidden=\"true\">🍽️</span>" : "") + esc(name) + "</div>" + tag;
+        var earlyLabel = info.early[name] ? earlyLabelOf(info.early[name]) : "";
+        btn.setAttribute("aria-label", name + (checked ? " 식사 함" : " 식사 안 함") + (earlyLabel ? " (" + earlyLabel + ")" : ""));
+        var tag = earlyLabel ? '<span class="tag">' + esc(earlyLabel) + "</span>" : "";
+        btn.innerHTML = '<span class="member-ico" aria-hidden="true">' + (checked ? "🍽️" : "") + '</span>' +
+          '<div class="member-name">' + esc(name) + "</div>" + tag;
         btn.addEventListener("click", function () {
+          cancelUndo();
+          focusSelectors = ['#workGrid .member[data-name="' + name + '"]'];
           setEating(currentDate, name, !isEating(currentDate, name));
           render();
         });
@@ -756,6 +958,14 @@
     $("workCount").textContent = known ? info.working.length : "?";
     $("eatCount").textContent = known ? eaters.length : "–";
     $("offCount").textContent = known ? info.resting.length : "–";
+    $("earlyCount").textContent = known ? earlyOut.length : "–";
+
+    /* 조퇴·반차 안내 + 한 번에 빼기 (D6) */
+    var earlyEating = earlyOut.filter(function (n) { return isEating(currentDate, n); });
+    $("earlyBarCount").textContent = earlyOut.length;
+    $("earlyBar").hidden = !known || !earlyOut.length;
+    $("earlyClearBtn").disabled = !earlyEating.length;
+    $("earlyClearBtn").textContent = earlyEating.length ? "조퇴자 한 번에 빼기" : "조퇴자 모두 뺐어요";
     $("workSub").textContent = known
       ? "(" + info.working.length + "명 · 전체 " + members.length + "명)"
       : "(근무표 미등록 · 전체 " + members.length + "명)";
@@ -775,13 +985,19 @@
       ? formatDateKo(currentDate) + " 저녁식사 (" + eaters.length + "명): " + eaters.join(", ")
       : "";
 
-    /* 모르는 날·빈 명단은 복사·파괴 버튼을 잠근다 */
+    /* 모르는 날·빈 명단은 복사·공유·파괴 버튼을 잠근다 (1단계 조건 유지 + 하단 바 동일 적용) */
     $("copyBtn").disabled = !known || !eaters.length;
+    $("barCopyBtn").disabled = $("copyBtn").disabled;
+    $("shareBtn").disabled = $("copyBtn").disabled;
+    $("barShareBtn").disabled = $("copyBtn").disabled;
+    $("barEatCount").textContent = known ? eaters.length : "–";
     $("clearBtn").disabled = !known || !info.working.length;
     $("resetBtn").disabled = !known || !EAT[currentDate];
 
     /* 편집 탭이 열려 있으면 그날 값 새로 채움 */
     if ($("modal").classList.contains("open") && document.querySelector('.tab.active[data-tab="edit"]')) fillEditPane();
+
+    restoreFocus();
   }
 
   function esc(s) {
@@ -796,58 +1012,122 @@
   }
 
   /* ---------------- 날짜 이동 ---------------- */
-  $("prevBtn").addEventListener("click", function () { currentDate = shift(currentDate, -1); saveDate(currentDate); render(); });
-  $("nextBtn").addEventListener("click", function () { currentDate = shift(currentDate, 1); saveDate(currentDate); render(); });
-  $("todayBtn").addEventListener("click", function () { currentDate = todayStr(); saveDate(currentDate); render(); });
+  $("prevBtn").addEventListener("click", function () { cancelUndo(); currentDate = shift(currentDate, -1); saveDate(currentDate); render(); });
+  $("nextBtn").addEventListener("click", function () { cancelUndo(); currentDate = shift(currentDate, 1); saveDate(currentDate); render(); });
+  $("todayBtn").addEventListener("click", function () { cancelUndo(); currentDate = todayStr(); saveDate(currentDate); render(); });
   $("datePicker").addEventListener("change", function (e) {
     var v = e.target.value;
-    if (/^\d{4}-\d{2}-\d{2}$/.test(v)) { currentDate = v; saveDate(currentDate); render(); }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(v)) { cancelUndo(); currentDate = v; saveDate(currentDate); render(); }
   });
 
-  /* ---------------- 복사·초기화 ---------------- */
-  $("copyBtn").addEventListener("click", function () {
+  /* ---------------- 복사·공유 ---------------- */
+  function doCopy() {
     var text = $("copyArea").value;
     if (!text) { showToast("식사 인원이 없어요"); return; }
-    function fallback() {
-      var ta = $("copyArea");
-      ta.focus(); ta.select();
-      var ok = false;
-      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-      showToast(ok ? "식사 명단을 복사했어요!" : "아래 명단을 길게 눌러 복사해 주세요");
+    copyToClipboard(text, "식사 명단을 복사했어요!", "아래 명단을 길게 눌러 복사해 주세요");
+  }
+  $("copyBtn").addEventListener("click", doCopy);
+  $("barCopyBtn").addEventListener("click", doCopy);
+
+  /* 카톡 공유 문구 — 받는 사람이 "왜 N명?" 다시 묻지 않게 제외·휴무 인원까지 (D9) */
+  function buildShareText() {
+    var info = computeDay(currentDate);
+    if (!info.known) return "";
+    var eaters = info.working.filter(function (n) { return isEating(currentDate, n); });
+    if (!eaters.length) return "";
+    var p = currentDate.split("-").map(Number);
+    var dt = new Date(p[0], p[1] - 1, p[2]);
+    var head = "[명동점] " + p[1] + "/" + p[2] + "(" + WEEKDAYS[dt.getDay()] + ") 저녁 " + eaters.length + "명";
+    var excluded = info.working.length - eaters.length;
+    return head + "\n식사: " + eaters.join(", ") + "\n제외 " + excluded + "명 · 휴무 " + info.resting.length + "명";
+  }
+  function doShare() {
+    var text = buildShareText();
+    if (!text) { showToast("식사 인원이 없어요"); return; }
+    var copyMsg = "공유 문구를 복사했어요 — 카톡에 붙여넣기";
+    if (navigator.share) {
+      try {
+        navigator.share({ title: "명동점 저녁식사", text: text }).catch(function (err) {
+          /* 사용자가 공유를 취소한 경우는 그대로 둔다 */
+          if (err && (err.name === "AbortError" || err.name === "NotAllowedError")) return;
+          copyToClipboard(text, copyMsg, "공유를 지원하지 않아요");
+        });
+        return;
+      } catch (e) { /* 미지원 환경은 복사로 */ }
     }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { showToast("식사 명단을 복사했어요!"); }, fallback);
-    } else { fallback(); }
-  });
+    copyToClipboard(text, copyMsg, "공유를 지원하지 않아요");
+  }
+  $("shareBtn").addEventListener("click", doShare);
+  $("barShareBtn").addEventListener("click", doShare);
 
   $("resetBtn").addEventListener("click", function () {
     if (!computeDay(currentDate).known) { showToast("근무표 정보가 없는 날이에요"); return; }
-    if (EAT[currentDate]) { delete EAT[currentDate]; saveNow(K_EAT, EAT); }
+    if (!EAT[currentDate]) return;
+    var snap = snapshotEat(currentDate);
+    delete EAT[currentDate];
+    saveNow(K_EAT, EAT);
     render();
-    showToast("전원 식사로 되돌렸어요");
+    startUndo(currentDate, snap, "전원 식사로 되돌렸어요", "#resetBtn");
   });
 
   $("clearBtn").addEventListener("click", function () {
     var info = computeDay(currentDate);
     if (!info.known) { showToast("근무표 정보가 없는 날이에요"); return; }
     if (!info.working.length) { showToast("출근 인원이 없어요"); return; }
+    var snap = snapshotEat(currentDate);
     if (!EAT[currentDate]) EAT[currentDate] = {};
     info.working.forEach(function (n) { EAT[currentDate][n] = 0; });
     saveNow(K_EAT, EAT);
     render();
-    showToast(info.working.length + "명을 모두 뺐어요");
+    startUndo(currentDate, snap, info.working.length + "명을 모두 뺐어요", "#clearBtn");
+  });
+
+  /* 조퇴·반차만 한 번에 빼기 — 7:30 조기출근은 건드리지 않는다 (D6) */
+  $("earlyClearBtn").addEventListener("click", function () {
+    var info = computeDay(currentDate);
+    if (!info.known) { showToast("근무표 정보가 없는 날이에요"); return; }
+    var targets = info.working.filter(function (n) {
+      return isEarlyOut(info.early[n]) && isEating(currentDate, n);
+    });
+    if (!targets.length) { showToast("뺄 조퇴·반차 인원이 없어요"); return; }
+    var snap = snapshotEat(currentDate);
+    if (!EAT[currentDate]) EAT[currentDate] = {};
+    targets.forEach(function (n) { EAT[currentDate][n] = 0; });
+    saveNow(K_EAT, EAT);
+    focusSelectors = ["#earlyClearBtn", "#workGrid .member"];
+    render();
+    startUndo(currentDate, snap, "조퇴·반차 " + targets.length + "명을 뺐어요", "#earlyClearBtn");
   });
 
   /* ---------------- 모달 ---------------- */
   var modal = $("modal");
+  var modalReturnFocus = null;
+  function focusInsideModal() {
+    var first = modal.querySelector(".tabs .tab.active") || modal.querySelector(".close-btn");
+    if (!first) return;
+    try { first.focus({ preventScroll: true }); } catch (e) { try { first.focus(); } catch (e2) {} }
+  }
   function openModal(tab) {
+    cancelUndo();
+    if (!modal.classList.contains("open")) modalReturnFocus = document.activeElement;
     modal.classList.add("open");
+    document.body.classList.add("modal-open");
     if (tab) switchTab(tab);
     fillEditPane();
     renderMembers();
     $("pasteYear").value = String(Number(currentDate.slice(0, 4)));
+    focusInsideModal();
   }
-  function closeModal() { modal.classList.remove("open"); }
+  function closeModal() {
+    if (!modal.classList.contains("open")) return;
+    modal.classList.remove("open");
+    document.body.classList.remove("modal-open");
+    var back = modalReturnFocus;
+    modalReturnFocus = null;
+    if (back && document.contains(back) && !back.disabled) {
+      try { back.focus({ preventScroll: true }); } catch (e) { try { back.focus(); } catch (e2) {} }
+    }
+  }
   $("manageBtn").addEventListener("click", function () { openModal("edit"); });
   $("modalClose").addEventListener("click", closeModal);
   modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
