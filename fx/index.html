@@ -4085,11 +4085,13 @@
         </details>
 
         <!-- 🕶️ 편광 -->
-        <div class="card try-card--wide">
-          <div class="panel-head">
-            <h2 class="panel-title" data-i18n="tryPolarTitle">🕶️ 편광 렌즈 체험</h2>
+        <details class="card fold-card try-card--wide" id="tryPolarCard" data-fold="try-polar">
+          <summary class="fold-head">
+            <h2 class="panel-title fold-title" data-i18n="tryPolarTitle">🕶️ 편광 렌즈 체험</h2>
             <span class="try-badge on" id="tryPolarBadge">편광 ON</span>
-          </div>
+            <span class="fold-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="fold-body">
           <p class="lens-hint" data-i18n="tryPolarSub">수면·도로·자동차 유리의 수평 반사광이 편광으로 어떻게 사라지는지 비교해요.</p>
 
           <div class="tpl-stage polarized" id="tryPolarStage" role="button" tabindex="0" aria-haspopup="dialog" aria-label="편광 장면 크게 보기" data-i18n-aria="tryPolarZoomAria">
@@ -4118,7 +4120,8 @@
           <button class="try-polar-btn on" id="tryPolarToggle" type="button" aria-pressed="true" data-i18n="tryPolarOn">편광 ON · 반사 차단</button>
           <p class="try-note" data-i18n="tryPolarNote">실제로 촬영한 수면·노면·앞유리 사진 위에 반사광을 얹어 비교한 화면이에요. 편광은 빛이 들어오는 각도에 따라 반사가 거의 사라지기도 하고, 일부만 줄기도 합니다.</p>
           <p class="tpl-warn" data-i18n="tryLcdNote">⚠️ 액정 화면은 편광 렌즈와 각도가 어긋나면 검게 보일 수 있어요. 내비게이션·스마트폰을 자주 본다면 화면 각도를 확인하세요.</p>
-        </div>
+          </div>
+        </details>
 
 
         <!-- 👓 좌·우 듀얼 원형 렌즈 비교 -->
