@@ -45,6 +45,12 @@
 ### Sprint 4 — 정리
 - **P1-2** 해시 딥링크·뒤로가기 · **P1-9** 이미지 1.06MB 즉시 로드·`user-scalable=no` · P2 8건
 
+### Sprint 5 — 호야 One Consulting 상담 기능 4종 (✅ 2026-12-14 완료, `main` 병합 `934a4f1`, `sw.js` v72 — 까바 PR #27)
+- **원·중·근 한 장면 실사 시뮬레이터** (`#sceneCmpCard`): `scene-near-far.webp` 기반 좌(`G4`)·우(`G7`) 등급 비교, 블러 ↔ 등고선 토글
+- **두께 시뮬레이터 고도화**: `단면` | `정면 모눈` 토글(근시 바렐·원시 핀쿠션·난시 `axis` 타원 변형) 및 `effD = max(|Sph|, |Sph+Cyl|)` 기준 추천 굴절률 배지(`1.56`~`1.74`)
+- **상담용 `✏️ 펜 메모(주석)` 모드**: 전체 화면 투명 캔버스(`PointerEvent`), 색상 3종·굵기 2종·되돌리기·전체 지우기·✕ 닫기
+- **5축 시야 막대 그래프**: `#rangeScores`와 `#gradeDetail`에 5번째 축 `적응 속도`(`scoreAdapt`) 추가 (기존 1~4축은 `LENS_CATALOG` 및 3개 언어 문구와 일관 유지)
+
 ## Do Not
 - 가격표·렌즈 스펙·두께/설계 수치(`cap`·`formula`·`BLUR_GAIN`·`VIS_GAIN`·`sag`) 변경 금지 — 수치 모델 변경은 사용자 확인 후
 - 기존 `localStorage` 키 이름·스키마(`fx_amount`, `fx_from`, `fx_to`, `fx_rates_cache`, `fx_tab`, `lens_sel` 등) 변경 금지 — 추가 키만 허용(`fx_to_foreign`)
