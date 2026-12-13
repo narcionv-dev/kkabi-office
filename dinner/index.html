@@ -346,6 +346,7 @@
 
   /* 모바일 하단 고정 바 — 첫 화면에서 복사·공유까지 스크롤 0 (D8) */
   .mobile-bar { display: none; }
+  body.modal-open .mobile-bar { display: none; }
   @media (max-width: 560px) {
     .mobile-bar {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
@@ -1107,8 +1108,10 @@
     try { first.focus({ preventScroll: true }); } catch (e) { try { first.focus(); } catch (e2) {} }
   }
   function openModal(tab) {
+    cancelUndo();
     if (!modal.classList.contains("open")) modalReturnFocus = document.activeElement;
     modal.classList.add("open");
+    document.body.classList.add("modal-open");
     if (tab) switchTab(tab);
     fillEditPane();
     renderMembers();
@@ -1118,6 +1121,7 @@
   function closeModal() {
     if (!modal.classList.contains("open")) return;
     modal.classList.remove("open");
+    document.body.classList.remove("modal-open");
     var back = modalReturnFocus;
     modalReturnFocus = null;
     if (back && document.contains(back) && !back.disabled) {
