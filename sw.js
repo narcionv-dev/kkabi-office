@@ -1,5 +1,5 @@
 /* 까비 비서실 - 오프라인 캐시 */
-const CACHE = 'kkabi-office-v70';
+const CACHE = 'kkabi-office-v71';
 const ASSETS = [
   './',
   './index.html',
@@ -49,6 +49,10 @@ const ASSETS = [
   './fx/assets/scene-indoor.webp',
   './fx/assets/scene-monitor.webp',
   './fx/assets/scene-drive-night.webp',
+  './fx/assets/coat-water.webp',
+  './fx/assets/coat-water-spread.webp',
+  './fx/assets/coat-water-bead.webp',
+  './fx/assets/coat-water-mid.webp',
   './fx/assets/eye-lens.webp',
   './fx/assets/glare-water.webp',
   './fx/assets/glare-road.webp',

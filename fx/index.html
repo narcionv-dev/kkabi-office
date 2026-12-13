@@ -1404,14 +1404,15 @@
     .ccp-stage[data-cscene="water"] {
       background: radial-gradient(126% 100% at 50% 0%, #2c4a66 0%, #182a3c 48%, #0b141d 100%);
     }
-    .ccp-stage[data-cscene="water"] .ccp-bgs img { opacity: 0; }
-    .ccp-stage[data-cscene="water"] .ccp-scene img { opacity: 0; }
+    /* 물방울 장면은 실사 사진(coat-water*.webp)이 맡는다 — 사진이 아직 없을 때만 아래 그라데이션이 보인다. */
     .ccp-stage[data-cscene="water"] .ccp-lens {
       background:
         radial-gradient(118% 118% at 30% 12%, rgba(190, 226, 255, 0.24), rgba(120, 170, 210, 0.06) 46%, rgba(9, 19, 29, 0.92) 100%),
         linear-gradient(160deg, #2b4a63 0%, #16283a 58%, #0d1a26 100%);
     }
-    .ccp-stage[data-cscene="water"] .ccp-marks[data-mk="water"] { opacity: 1; }
+    /* 사진 안에 이미 물방울이 맺혀 있으므로 SVG 물방울 레이어는 끈다. */
+    .ccp-stage[data-cscene="water"] .ccp-marks[data-mk="water"] { opacity: 0; }
+    .ccp-stage[data-cscene="water"] .ccp-scene img { filter: brightness(1.04) saturate(1.02); }
     @keyframes ccpRun {
       0% { transform: translateY(0); opacity: 0.9; }
       55% { transform: translateY(9px); opacity: 0.5; }
@@ -4315,6 +4316,7 @@
                 <img data-bg="night" src="assets/coat-night.webp" alt="" decoding="async" />
                 <img data-bg="scratch" src="assets/coat-scratch.webp" alt="" decoding="async" />
                 <img data-bg="print" src="assets/coat-fingerprint.webp" alt="" decoding="async" />
+                <img data-bg="water" src="assets/coat-water.webp" alt="" decoding="async" />
               </div>
               <div class="ccp-row" id="coatRow" role="group" aria-label="코팅별 비교" data-i18n-aria="ccpRowAria">
                 <button class="ccp-item" type="button" data-tier="0" aria-pressed="true" aria-label="일반렌즈" data-i18n-aria="coatStd">
@@ -9721,8 +9723,22 @@
     const COAT_IMGS = {
       night: "assets/coat-night.webp",
       scratch: "assets/coat-scratch.webp",
-      print: "assets/coat-fingerprint.webp"
+      print: "assets/coat-fingerprint.webp",
+      water: "assets/coat-water.webp"
     };
+    /* 💧 물방울은 코팅 단계마다 맺히는 모양이 달라 실사 사진도 단계별로 쓴다.
+       0 일반 = 넓게 퍼져 자국 · 1 초발수 = 작고 둥근 비드 · 2 고강도 = 그 중간 */
+    const COAT_WATER_IMGS = [
+      "assets/coat-water-spread.webp",
+      "assets/coat-water-bead.webp",
+      "assets/coat-water-mid.webp"
+    ];
+    let coatWaterPreloaded = false;
+    function coatPreloadWater() {
+      if (coatWaterPreloaded) return;
+      coatWaterPreloaded = true;
+      COAT_WATER_IMGS.forEach(src => { const im = new Image(); im.src = src; });
+    }
     const COAT_TRAITS = {
       night: ["coatTraitNight0", "coatTraitNight1", "coatTraitNight2"],
       scratch: ["coatTraitScratch0", "coatTraitScratch1", "coatTraitScratch2"],
@@ -9909,8 +9925,12 @@
       });
       const src = COAT_IMGS[coatScene];
       if (src) {
-        document.querySelectorAll(".ccp-scene img").forEach(img => {
-          if (img.getAttribute("src") !== src) { img.dataset.fb = ""; img.setAttribute("src", src); }
+        document.querySelectorAll(".ccp-item").forEach(item => {
+          const img = item.querySelector(".ccp-scene img");
+          if (!img) return;
+          const tier = Number(item.dataset.tier) || 0;
+          const want = (coatScene === "water" && COAT_WATER_IMGS[tier]) ? COAT_WATER_IMGS[tier] : src;
+          if (img.getAttribute("src") !== want) { img.dataset.fb = ""; img.setAttribute("src", want); }
         });
       }
       document.querySelectorAll(".ccp-switch .ccp-sbtn").forEach(btn => {
@@ -9953,11 +9973,14 @@
     if (coatStageEl) {
       /* 웹폰트가 늦게 와도 원 크기가 흔들리지 않도록 첫 장면 이미지만 미리 받아 둔다. */
       Object.keys(COAT_IMGS).forEach(k => { const im = new Image(); im.src = COAT_IMGS[k]; });
+      /* 단계별 물방울 사진은 무거워서 카드를 처음 열거나 물방울 장면을 고를 때 받는다. */
+      if (coatCardEl) coatCardEl.addEventListener("toggle", () => { if (coatCardEl.open) coatPreloadWater(); });
     }
     document.querySelectorAll(".ccp-switch .ccp-sbtn").forEach(btn => {
       btn.addEventListener("click", () => {
         if (btn.dataset.cscene === coatScene) return;
         coatScene = btn.dataset.cscene;
+        if (coatScene === "water") coatPreloadWater();
         coatApplyScene();
       });
     });

@@ -12,6 +12,22 @@
 
 ---
 
+## 2026-12-13 (/fx/ 실사화 — 코팅 물방울 장면·설계 눈 사진, sw v71)
+- **날짜**: 2026-12-13
+- **작업 내용** (까비, 요청 "안경렌즈 상담가이드의 그림들 보고 우리꺼에서 적용해서 실사화" · 옵션프로 `narcion-spec/option-pro/single-vision/` 대조):
+  - **코팅 비교 💧 물방울 탭**: 전용 사진이 없어 남색 그라데이션 원 + SVG 물방울만 보이던 장면을 **실사 사진 4장**으로 교체. 장면 배경 `fx/assets/coat-water.webp`(16:9) + 단계별 원 안 사진 `coat-water-spread.webp`(일반 · 넓게 퍼짐·자국) / `coat-water-bead.webp`(초발수 · 둥글게 맺힘) / `coat-water-mid.webp`(고강도 · 보통 맺힘)
+  - CSS: 물방울 장면에서 `.ccp-bgs`·`.ccp-scene` 사진을 숨기던 규칙 삭제, SVG 물방울 레이어 `opacity 0`, 장면 필터 `brightness(1.04) saturate(1.02)`. 그라데이션은 사진 로딩 전 폴백으로만 유지
+  - JS: `COAT_IMGS.water` 추가, `COAT_WATER_IMGS`·`coatPreloadWater()`(코팅 카드를 열거나 물방울 탭을 처음 고를 때만 3장 선로드), `coatApplyScene()`이 `data-tier`별 `src` 교체·다른 장면 복귀 시 원복
+  - **설계 비교 '눈 크기'**: `fx/assets/eye-lens.webp`를 640×640 늘린 크롭 → **860×860 정면 실사 인물**(무안경 유지)로 교체 — 원 안에서 눈이 중앙, 피부 질감 유지
+  - 프롬프트 설계서 `work/fx-realization/kling-prompts.md`(원인 분석·대상 선정·영문 프롬프트·기각 사유) 작성
+  - `sw.js` 캐시 `v70 → v71`, 새 자산 4종 프리캐시 추가
+- **변경 파일**: `fx/index.html`, `fx/assets/coat-water.webp`·`coat-water-spread.webp`·`coat-water-bead.webp`·`coat-water-mid.webp`(신규), `fx/assets/eye-lens.webp`(교체), `sw.js`(v71), `AI/CHANGELOG.md`, `AI/MASTER.md`
+- **변경 이유**: 코팅 비교 카드에서 야간·스크래치·지문은 실사 장면인데 물방울만 CG 도형이라 손님께 "실제 렌즈 표면"으로 읽히지 않았다. 코팅 단계별로 물이 맺히는 모양이 다른데 사진 한 장으로는 표현할 수 없어 단계별 3장으로 나눴다
+- **테스트 결과** (로컬 Playwright): 1280×800·390×844 × KO/EN/中文 **콘솔·페이지 오류 0, 가로 넘침 0px**, 5탭 정상. 물방울 탭에서 3원이 `coat-water-spread/bead/mid`(`naturalWidth 1100`)로 뜨고 야간·스크래치로 돌아가면 `coat-night/scratch`로 복원, 배경 `coat-water.webp`(1536) 로드, **크게 보기 모달 열림/닫힘 정상**, 설계 눈 원 3개 `eye-lens.webp`(860) 로드. 검증 스크립트 `work/fx-realization/verify.py`
+- **주의사항**: 물방울 단계별 사진은 3원이 모두 같은 렌즈를 찍은 것처럼 보이게 같은 문장 구조로 생성했다(수조·광원 동일). SVG 물방울 레이어(`coatWaterMarks`)는 다른 장면용 코드로 남아 있고 물방울 장면에서만 `opacity 0`이다 — 지우지 말고 사진 교체 시에만 다시 켠다
+
+---
+
 ## 2026-12-13 (/fx/ Task D — 설계·수치 일관성: 공통 처방·두께 라벨 분리·768 두 칸, PR #25)
 - **날짜**: 2026-12-13
 - **작업 내용** (까바 PR #25 `5f71f52` → `main` 병합 `653986a`, 까비 검수·문서·배포):
