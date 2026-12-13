@@ -962,8 +962,9 @@
 
     /* 조퇴·반차 안내 + 한 번에 빼기 (D6) */
     var earlyEating = earlyOut.filter(function (n) { return isEating(currentDate, n); });
-    $("earlyBarCount").textContent = earlyOut.length;
-    $("earlyBar").hidden = !known || !earlyOut.length;
+    $("earlyBarCount").textContent = earlyEating.length;
+    /* 조퇴자가 모두 빠지면 안내 바·버튼을 숨긴다 (남은 인원이 0명일 때 문구가 남지 않도록) */
+    $("earlyBar").hidden = !known || !earlyEating.length;
     $("earlyClearBtn").disabled = !earlyEating.length;
     $("earlyClearBtn").textContent = earlyEating.length ? "조퇴자 한 번에 빼기" : "조퇴자 모두 뺐어요";
     $("workSub").textContent = known
