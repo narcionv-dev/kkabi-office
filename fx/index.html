@@ -50,7 +50,8 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
-      padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+      /* 아래 64px 여유 — 우하단 펜 메모 버튼(.pen-fab)이 마지막 내용을 가리지 않게 */
+      padding: 16px 16px calc(64px + env(safe-area-inset-bottom));
     }
     .container { max-width: 1360px; margin: 0 auto; }
     .header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
@@ -508,6 +509,8 @@
     .grade-card.selectable .grade-tag { color: var(--accent-text); background: var(--accent-soft); }
     .grade-card.selected .grade-tag { background: var(--accent); color: #fff; }
     .scores { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 12px; margin: 10px 0 8px; }
+    /* 5번째 축(적응 속도)은 한 줄을 다 쓴다 */
+    .scores .score-wide { grid-column: 1 / -1; }
     .score-label { display: flex; justify-content: space-between; gap: 6px; font-size: 10.5px; font-weight: 700; color: var(--text-sub); margin-bottom: 3px; }
     .score-label b { color: var(--text); font-weight: 800; }
     .score-bar { height: 5px; border-radius: 3px; background: var(--chip-bg); overflow: hidden; }
@@ -892,7 +895,7 @@
     /* ── 거리별 시야 평점 4줄 (막대) ── */
     .range-scores { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; }
     .rsight-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 700; }
-    .rsight-l { flex: none; width: 66px; color: var(--text-sub); word-break: keep-all; }
+    .rsight-l { flex: none; width: 76px; color: var(--text-sub); word-break: keep-all; }
     .rsight-bar {
       flex: 1; min-width: 0; height: 7px; border-radius: 999px; background: var(--chip-bg); overflow: hidden;
     }
@@ -3151,6 +3154,167 @@
       .ev-eye-svg .ev-part { display: none; }
       .ev-eye-parts { display: block; }
     }
+
+    /* ───────── 👁️ 원·중·근 한 장면 등급 비교 (체험 탭) ─────────
+       실사 사진 한 장을 좌·우 두 등급으로 나눠 놓는다. 배경은 흐린 사본,
+       위에 선명한 사본을 모래시계 윤곽(clip-path)으로 잘라 얹어 '선명 구역'만 또렷하게 남긴다.
+       등고선 모드는 같은 사진 위에 왜곡 등고선(SVG)을 얹는다 — 등급이 낮을수록 촘촘하다. */
+    .nfr-card > .fold-body { padding-top: 12px; }
+    .nfr-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; min-width: 0; }
+    .nfr-sel-wrap { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .nfr-side-tag {
+      flex: none; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent-text);
+    }
+    .nfr-sel {
+      min-width: 0; max-width: 100%; font-family: inherit; font-size: 12.5px; font-weight: 800;
+      color: var(--text); background: var(--card-sub); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 9px; cursor: pointer; touch-action: manipulation;
+    }
+    .nfr-sel:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .nfr-modes { display: flex; gap: 3px; margin-left: auto; background: var(--chip-bg); border-radius: 999px; padding: 3px; }
+    .nfr-mode {
+      border: none; background: transparent; font-family: inherit; font-size: 11.5px; font-weight: 800;
+      color: var(--text-sub); padding: 7px 12px; border-radius: 999px; cursor: pointer;
+      touch-action: manipulation; white-space: nowrap; min-height: 32px;
+    }
+    .nfr-mode.on { background: var(--card); color: var(--accent-text); box-shadow: var(--shadow); }
+    .nfr-panes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .nfr-pane { min-width: 0; }
+    .nfr-stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden;
+      background: #0b1220; isolation: isolate;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09), 0 6px 16px rgba(15, 23, 42, 0.18);
+    }
+    .nfr-shot {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: url("assets/scene-near-far.webp");
+      background-size: cover; background-position: 50% 50%;
+    }
+    .nfr-shot.blur { filter: blur(var(--nfr-blur, 4px)) saturate(0.96); transform: scale(1.09); }
+    .nfr-shot.sharp { transition: clip-path 0.2s ease; }
+    .nfr-shade {
+      position: absolute; inset: 0; pointer-events: none; opacity: var(--nfr-tint, 0.2);
+      background: linear-gradient(90deg, rgba(2, 6, 23, 0.72) 0%, rgba(2, 6, 23, 0) 24%, rgba(2, 6, 23, 0) 76%, rgba(2, 6, 23, 0.72) 100%);
+    }
+    .nfr-contour { position: absolute; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; }
+    .nfr-stage.contour .nfr-contour { display: block; }
+    .nfr-stage.contour .nfr-shot.blur { filter: blur(calc(var(--nfr-blur, 4px) * 0.22)) saturate(0.96); }
+    .nfr-stage.contour .nfr-shade { opacity: calc(var(--nfr-tint, 0.2) * 0.5); }
+    .nfr-contour path, .nfr-contour circle, .nfr-contour ellipse { fill: none; stroke: rgba(186, 230, 253, 0.9); }
+    .nfr-contour .nfr-edge { stroke: #7dd3fc; stroke-dasharray: 7 6; }
+    .nfr-side-num {
+      position: absolute; left: 7px; top: 7px; font-size: 10px; font-weight: 900; letter-spacing: 0.04em;
+      color: #e0f2fe; background: rgba(2, 6, 23, 0.62); border-radius: 7px; padding: 2px 6px;
+    }
+    .nfr-cap {
+      position: absolute; left: 7px; bottom: 7px; max-width: calc(100% - 14px);
+      font-size: 10.5px; font-weight: 800; font-variant-numeric: tabular-nums;
+      color: #eaf4ff; background: rgba(2, 6, 23, 0.66); border-radius: 999px; padding: 3px 9px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .nfr-legend { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .nfr-chip {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800;
+      color: var(--text-sub); background: var(--card-sub); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px 9px; white-space: nowrap;
+    }
+    .nfr-chip b { color: var(--text); font-variant-numeric: tabular-nums; }
+    @media (max-width: 430px) {
+      /* 좁은 화면에서는 잘리지 않게 위아래로 — 좌(위)·우(아래) 순서는 그대로 */
+      .nfr-panes { grid-template-columns: 1fr; }
+      .nfr-modes { margin-left: 0; }
+      .nfr-mode { padding: 7px 10px; }
+    }
+    /* 좁은 화면 — 제목이 …으로 잘리지 않게 두 줄까지, 요약(G4 ↔ G7)은 아래 한 줄 */
+    @media (max-width: 719px) {
+      #sceneCmpCard > summary.fold-head { flex-wrap: wrap; row-gap: 6px; }
+      #sceneCmpCard .fold-title { white-space: normal; overflow: visible; text-overflow: clip; }
+      #sceneCmpCard .fold-chev { order: 2; }
+      #sceneCmpCard .fold-meta {
+        order: 3; flex: 1 1 100%; max-width: 100%; text-align: center;
+        white-space: normal; overflow: visible; text-overflow: clip;
+      }
+    }
+
+    /* ───────── 🔎 정면 모눈 · 추천 굴절률 배지 (두께 카드) ───────── */
+    .thk-view-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .thk-view { display: flex; gap: 3px; background: var(--chip-bg); border-radius: 999px; padding: 3px; }
+    .thk-view-btn {
+      border: none; background: transparent; font-family: inherit; font-size: 11.5px; font-weight: 800;
+      color: var(--text-sub); padding: 7px 12px; border-radius: 999px; cursor: pointer;
+      touch-action: manipulation; white-space: nowrap; min-height: 32px;
+    }
+    .thk-view-btn.on { background: var(--card); color: var(--accent-text); box-shadow: var(--shadow); }
+    .thk-rec-note {
+      display: inline-flex; align-items: center; gap: 6px; margin: 0 0 0 auto;
+      font-size: 11px; font-weight: 700; color: var(--text-sub); min-width: 0;
+    }
+    .thk-rec-note b { font-size: 12.5px; font-weight: 900; color: var(--text); font-variant-numeric: tabular-nums; }
+    .thk-rec-pill {
+      flex: none; font-size: 10px; font-weight: 900; letter-spacing: 0.02em;
+      color: #92400e; background: rgba(251, 191, 36, 0.28); border: 1px solid rgba(217, 119, 6, 0.4);
+      border-radius: 999px; padding: 2px 7px; white-space: nowrap;
+    }
+    @media (prefers-color-scheme: dark) { .thk-rec-pill { color: #fcd34d; } }
+    .thk-chip.rec { color: var(--text); }
+    .thk-chip.rec::before { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2); }
+    .thk-chip.rec::after {
+      content: attr(data-rec); font-size: 9px; font-weight: 900; letter-spacing: 0.01em;
+      color: #92400e; background: rgba(251, 191, 36, 0.32); border-radius: 999px; padding: 1px 5px;
+    }
+    @media (prefers-color-scheme: dark) { .thk-chip.rec::after { color: #fcd34d; } }
+    @media (max-width: 430px) {
+      /* 칩이 좁아 배지는 상단 요약(.thk-rec-note)이 맡는다 */
+      .thk-chip.rec::after { display: none; }
+      .thk-rec-note { margin-left: 0; }
+    }
+
+    /* ───────── ✏️ 상담 펜 메모 (주석) ───────── */
+    .pen-fab {
+      position: fixed; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 8900;
+      display: inline-flex; align-items: center; gap: 6px; border: none; border-radius: 999px;
+      padding: 12px 16px; font-family: inherit; font-size: 13px; font-weight: 800; color: #fff;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      box-shadow: 0 8px 22px rgba(29, 78, 216, 0.38); cursor: pointer;
+      touch-action: manipulation; min-height: 44px;
+    }
+    .pen-fab.on { background: linear-gradient(135deg, #ef4444, #b91c1c); box-shadow: 0 8px 22px rgba(185, 28, 28, 0.38); }
+    .pen-fab:focus-visible { outline: 3px solid rgba(37, 99, 235, 0.45); outline-offset: 2px; }
+    .pen-layer { position: fixed; inset: 0; z-index: 9999; }
+    .pen-layer[hidden] { display: none; }
+    .pen-canvas {
+      position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+      touch-action: none; cursor: crosshair; background: transparent;
+    }
+    .pen-bar {
+      position: absolute; left: 8px; right: 8px;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 2;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 10px; max-width: 470px; margin-inline: auto;
+      border-radius: 18px; background: rgba(15, 23, 42, 0.92);
+      box-shadow: 0 10px 26px rgba(2, 6, 23, 0.45);
+    }
+    .pen-sw {
+      flex: none; width: 28px; height: 28px; border-radius: 50%; padding: 0; cursor: pointer;
+      border: 2px solid rgba(255, 255, 255, 0.5); background: var(--pc); touch-action: manipulation;
+    }
+    .pen-sw.on { border-color: #fff; box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.95); }
+    .pen-w {
+      flex: none; width: 28px; height: 28px; border-radius: 50%; padding: 0; cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.1);
+      display: grid; place-items: center; touch-action: manipulation;
+    }
+    .pen-w i { display: block; border-radius: 50%; background: #fff; }
+    .pen-w.on { border-color: #93c5fd; background: rgba(37, 99, 235, 0.55); }
+    .pen-btn {
+      flex: none; border: none; border-radius: 999px; background: rgba(255, 255, 255, 0.16);
+      color: #fff; font-family: inherit; font-size: 11.5px; font-weight: 800; padding: 9px 12px;
+      cursor: pointer; touch-action: manipulation; white-space: nowrap; min-height: 32px;
+    }
+    .pen-btn.close { background: #ef4444; }
+    .pen-sep { flex: none; width: 1px; height: 18px; background: rgba(255, 255, 255, 0.22); }
+    body.pen-on { overflow: hidden; }
   </style>
 </head>
 <body>
@@ -3500,6 +3664,10 @@
                 <span class="rsight-l" data-i18n="scoreDistortion">왜곡 제어</span>
                 <span class="rsight-bar"><i></i></span><b>4/5</b>
               </div>
+              <div class="rsight-row" data-score="adapt">
+                <span class="rsight-l" data-i18n="scoreAdapt">적응 속도</span>
+                <span class="rsight-bar"><i></i></span><b>3/5</b>
+              </div>
             </div>
 
             <div class="range-stats" aria-live="polite">
@@ -3589,6 +3757,66 @@
 
     <section class="panel" id="panelTry" hidden>
       <div class="layout try-layout">
+
+        <!-- 👁️ 원·중·근 한 장면 등급 비교 — 같은 실사 장면(원경·노트북·스마트폰)을
+             좌·우 두 등급으로 나눠 놓고 선명 구역·주변부 흐림을 바로 견준다.
+             블러 ↔ 등고선 두 가지 모드. 좁은 화면(≤430px)은 위아래로 쌓아 잘리지 않게 한다. -->
+        <details class="card fold-card try-card--wide nfr-card" id="sceneCmpCard" data-fold="scene-cmp">
+          <summary class="fold-head">
+            <h2 class="panel-title fold-title" data-i18n="nfrTitle">👁️ 원·중·근 한 장면 비교</h2>
+            <span class="fold-meta" id="nfrFoldMeta">G4 ↔ G7</span>
+            <span class="fold-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="fold-body">
+            <p class="lens-hint" data-i18n="nfrSub">같은 사진 한 장을 두 등급으로 나눠 놓았어요. 좌·우 등급을 바꾸면 선명한 구역과 주변부 흐림이 바로 달라집니다.</p>
+
+            <div class="nfr-bar">
+              <div class="nfr-sel-wrap">
+                <span class="nfr-side-tag">L</span>
+                <select class="nfr-sel" id="nfrSelL" aria-label="왼쪽 등급" data-i18n-aria="nfrLeftAria"></select>
+              </div>
+              <div class="nfr-sel-wrap">
+                <span class="nfr-side-tag">R</span>
+                <select class="nfr-sel" id="nfrSelR" aria-label="오른쪽 등급" data-i18n-aria="nfrRightAria"></select>
+              </div>
+              <div class="nfr-modes" role="group" aria-label="표현 방식" data-i18n-aria="nfrModeAria">
+                <button class="nfr-mode on" id="nfrModeBlur" type="button" data-mode="blur" aria-pressed="true" data-i18n="nfrModeBlur">블러</button>
+                <button class="nfr-mode" id="nfrModeContour" type="button" data-mode="contour" aria-pressed="false" data-i18n="nfrModeContour">등고선</button>
+              </div>
+            </div>
+
+            <div class="nfr-panes" id="nfrPanes" role="group" aria-label="좌·우 등급 비교 장면" data-i18n-aria="nfrStageAria">
+              <div class="nfr-pane" data-side="l">
+                <div class="nfr-stage" id="nfrStageL" data-grade="4">
+                  <div class="nfr-shot blur" aria-hidden="true"></div>
+                  <div class="nfr-shot sharp" id="nfrSharpL" aria-hidden="true"></div>
+                  <div class="nfr-shade" aria-hidden="true"></div>
+                  <svg class="nfr-contour" id="nfrContourL" viewBox="0 0 1000 677" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+                  <span class="nfr-side-num">L</span>
+                  <span class="nfr-cap" id="nfrCapL">G4</span>
+                </div>
+              </div>
+              <div class="nfr-pane" data-side="r">
+                <div class="nfr-stage" id="nfrStageR" data-grade="7">
+                  <div class="nfr-shot blur" aria-hidden="true"></div>
+                  <div class="nfr-shot sharp" id="nfrSharpR" aria-hidden="true"></div>
+                  <div class="nfr-shade" aria-hidden="true"></div>
+                  <svg class="nfr-contour" id="nfrContourR" viewBox="0 0 1000 677" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+                  <span class="nfr-side-num">R</span>
+                  <span class="nfr-cap" id="nfrCapR">G7</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="nfr-legend" aria-hidden="true">
+              <span class="nfr-chip"><span data-i18n="nfrLegendFar">원거리 · 5m</span></span>
+              <span class="nfr-chip"><span data-i18n="nfrLegendMid">중간 · 60cm 노트북</span></span>
+              <span class="nfr-chip"><span data-i18n="nfrLegendNear">근거리 · 40cm 스마트폰</span></span>
+            </div>
+
+            <p class="try-note" data-i18n="nfrNote">선명 구역(모래시계) 안은 또렷하게 남기고 주변부는 등급이 낮을수록 더 흐려지거나 등고선이 촘촘해집니다. 실제 착용감은 눈 상태·Add·가공에 따라 달라집니다.</p>
+          </div>
+        </details>
 
         <!-- 🧿 안경 안팎 시야 — 실사 3존 위에서 안경테를 끌어 테 안(렌즈)/밖(맨눈)을 비교,
              아래 안구 단면이 지금 렌즈가 향한 거리의 초점을 그린다 -->
@@ -4074,6 +4302,18 @@
           </summary>
           <div class="fold-body">
             <p class="lens-hint" data-i18n="thickSub">Sph·Cyl·Axis·테(A)·DBL·PD를 맞추면 굴절률별 가장자리 두께가 나옵니다. 두께는 추정치예요.</p>
+
+            <div class="thk-view-bar">
+              <div class="thk-view" role="group" aria-label="보기 방식" data-i18n-aria="thickViewAria">
+                <button class="thk-view-btn on" type="button" data-view="cross" aria-pressed="true" data-i18n="thickViewCross">단면</button>
+                <button class="thk-view-btn" type="button" data-view="front" aria-pressed="false" data-i18n="thickViewFront">정면 모눈</button>
+              </div>
+              <p class="thk-rec-note">
+                <span class="thk-rec-pill" data-i18n="thickRecBadge">추천</span>
+                <span data-i18n="thickRecNote">도수 기준 굴절률</span>
+                <b id="thkRecTxt">1.67</b>
+              </p>
+            </div>
 
             <div class="thk-panes">
               <!-- 단면 뷰 A — 기준 -->
@@ -4706,6 +4946,25 @@
         <div class="tzoom-dots" id="tryZoomDots" role="group" aria-label="환경 바로 가기" data-i18n-aria="tryZoomDotsAria"></div>
         <button class="tzoom-nav" id="tryZoomNext" type="button" aria-label="다음" data-i18n-aria="tryZoomNext">›</button>
       </div>
+    </div>
+  </div>
+
+  <!-- ✏️ 상담용 펜 메모 — 켜면 화면 전체를 덮는 투명 캔버스에 손글씨로 표시한다.
+       끄면 hidden + pointer-events 없음이라 평소 터치·스크롤을 건드리지 않는다. -->
+  <button class="pen-fab" id="penFab" type="button" aria-pressed="false" data-i18n="penOpen" data-i18n-aria="penOpenAria">✏️ 메모</button>
+  <div class="pen-layer" id="penLayer" hidden>
+    <canvas class="pen-canvas" id="penCanvas" role="img" data-i18n-aria="penCanvasAria"></canvas>
+    <div class="pen-bar" id="penBar" role="group" aria-label="펜 메모 도구" data-i18n-aria="penBarAria">
+      <button class="pen-sw on" type="button" data-pen-color="#ef4444" style="--pc:#ef4444" aria-pressed="true" aria-label="빨강 펜" data-i18n-aria="penColorRed"></button>
+      <button class="pen-sw" type="button" data-pen-color="#2563eb" style="--pc:#2563eb" aria-pressed="false" aria-label="파랑 펜" data-i18n-aria="penColorBlue"></button>
+      <button class="pen-sw" type="button" data-pen-color="#eab308" style="--pc:#eab308" aria-pressed="false" aria-label="노랑 펜" data-i18n-aria="penColorYellow"></button>
+      <span class="pen-sep" aria-hidden="true"></span>
+      <button class="pen-w on" type="button" data-pen-width="2" aria-pressed="true" aria-label="가는 펜" data-i18n-aria="penWidthThin"><i style="width:5px;height:5px"></i></button>
+      <button class="pen-w" type="button" data-pen-width="5" aria-pressed="false" aria-label="두꺼운 펜" data-i18n-aria="penWidthThick"><i style="width:12px;height:12px"></i></button>
+      <span class="pen-sep" aria-hidden="true"></span>
+      <button class="pen-btn" id="penUndo" type="button" data-i18n="penUndo">되돌리기</button>
+      <button class="pen-btn" id="penClear" type="button" data-i18n="penClear">전체 지우기</button>
+      <button class="pen-btn close" id="penClose" type="button" data-i18n="penClose">✕ 닫기</button>
     </div>
   </div>
 
@@ -6197,9 +6456,12 @@
     }
     const LENS_FX_CODES = ["USD", "SGD", "JPY", "CNY", "EUR", "TWD", "HKD"];
 
+    /* 등급별 5축 평점 — [원거리, 중간거리, 근거리, 왜곡 제어, 적응 속도] (5점 만점).
+       앞 네 축은 기존 가이드 값 그대로이고, 다섯 번째 열(적응 속도)은 v72에서 새로 붙였다.
+       적응 속도는 '이 등급으로 바꿀 때 눈이 얼마나 빨리 편해지는가' — 등급이 올라갈수록 빠르다. */
     const LENS_CATALOG = [
       {
-        grade: 1, scores: [3, 2, 3, 2],
+        grade: 1, scores: [3, 2, 3, 2, 2],
         advantage: "Basic Distortion Control Tech",
         advantageKo: "기본 왜곡 제어 기술",
         advantageZh: "基础变形控制技术",
@@ -6214,7 +6476,7 @@
         consZh: ["中距视野 2/5——室内、看显示器时中距最窄", "变形控制 2/5——周边变形较大，较需要适应期"]
       },
       {
-        grade: 2, scores: [4, 3, 4, 3],
+        grade: 2, scores: [4, 3, 4, 3, 2],
         advantage: "Decent range of Distance View / Reasonable Price",
         advantageKo: "준수한 원거리 시야 / 합리적인 가격",
         advantageZh: "不错的远距视野 / 合理价格",
@@ -6229,7 +6491,7 @@
         consZh: ["中距 3/5——电脑、室内工作略窄", "变形控制 3/5——周边仍有变形"]
       },
       {
-        grade: 3, scores: [4, 4, 5, 4],
+        grade: 3, scores: [4, 4, 5, 4, 3],
         advantage: "Wide range of Distance View",
         advantageKo: "넓은 원거리 시야",
         advantageZh: "宽阔的远距视野",
@@ -6244,7 +6506,7 @@
         consZh: ["与 Grade 4 得分相同，但没有“中距扩展”技术", "变形控制 4/5——高度数、眼睛敏感者更适合 Grade 5"]
       },
       {
-        grade: 4, scores: [4, 4, 5, 4],
+        grade: 4, scores: [4, 4, 5, 4, 3],
         advantage: "Extended Intermediate View",
         advantageKo: "확장된 중간거리 시야",
         advantageZh: "扩展的中距视野",
@@ -6259,7 +6521,7 @@
         consZh: ["高度数、眼睛敏感者更适合 Grade 5 以上", "变形控制 4/5——比 Grade 5 的 5/5 低一档"]
       },
       {
-        grade: 5, scores: [4, 4, 5, 5],
+        grade: 5, scores: [4, 4, 5, 5, 4],
         advantage: "Minimized Distortion Wide & Soft Tech",
         advantageKo: "왜곡 최소화 — 넓고 부드러운 시야 기술",
         advantageZh: "变形最小化——宽阔柔和的视野技术",
@@ -6274,7 +6536,7 @@
         consZh: ["双眼优化与最大视野范围不如 Grade 7", "价格高于 Grade 4"]
       },
       {
-        grade: 6, scores: [4.5, 5, 4.5, 4],
+        grade: 6, scores: [4.5, 5, 4.5, 4, 4],
         advantage: "Softer Transition with Less Distortion (For High Prescripted)",
         advantageKo: "더 부드러운 전환, 적은 왜곡 (고도수용)",
         advantageZh: "更柔和的过渡、更少的变形（高度数专用）",
@@ -6289,7 +6551,7 @@
         consZh: ["变形控制 4/5——周边变形比 Grade 5、7 略多", "价格偏高"]
       },
       {
-        grade: 7, scores: [5, 5, 5, 5],
+        grade: 7, scores: [5, 5, 5, 5, 5],
         advantage: "Harmonized Vision Control / Binocular Optimization",
         advantageKo: "조화로운 시야 제어 / 양안 최적화",
         advantageZh: "协调的视野控制 / 双眼优化",
@@ -6461,20 +6723,22 @@
       const blurFar = (0.30 + v.blur * 0.34 * (0.60 + 0.75 * a)) * BLUR_GAIN;
       const blurNear = (0.35 + v.blur * 0.50 * (0.45 + 1.25 * a)) * BLUR_GAIN;
 
-      /* 거리별 평점 — 카탈로그 점수를 기준으로 Add 효과를 더한다 */
-      const cat = LENS_CATALOG.find(x => x.grade === g) || { scores: [3, 3, 3, 3] };
+      /* 거리별 평점 — 카탈로그 점수를 기준으로 Add 효과를 더한다. 다섯 번째는 적응 속도(5축) */
+      const cat = LENS_CATALOG.find(x => x.grade === g) || { scores: [3, 3, 3, 3, 3] };
       const b0 = cat.scores;
       const far = clampNum(b0[0] - 1.15 * a + 0.15, 1, 5);
       const mid = clampNum(b0[1] - 0.95 * a + 0.10, 1, 5);
       const near = clampNum(b0[2] + 0.90 * a - 0.20, 1, 5);
       const dist = clampNum(b0[3] - 1.25 * a + 0.10, 1, 5);
+      /* 적응 속도 — Add 가 높을수록 천천히 편해진다 */
+      const adapt = clampNum((b0[4] == null ? 3 : b0[4]) - 0.55 * a + 0.10, 1, 5);
 
       const st = {
         grade: g, add: add, band: a,
         waist, sideL, sideR, waistY, farEnd, nearStart, ry, core,
         topClear, bottomClear, skew,
         blurSide, blurFar, blurNear,
-        far, mid, near, dist, distKey: v.dist
+        far, mid, near, dist, adapt, distKey: v.dist
       };
       st.outline = hourglassOutline(st);      /* [[x%, y%], …] 안경알 기준 모래시계 윤곽 */
       return st;
@@ -6978,7 +7242,7 @@
       if (rangeScoresEl) {
         rangeScoresEl.querySelectorAll(".rsight-row").forEach(row => {
           const key = row.dataset.score;
-          const val = key === "far" ? st.far : key === "mid" ? st.mid : key === "near" ? st.near : st.dist;
+          const val = key === "far" ? st.far : key === "mid" ? st.mid : key === "near" ? st.near : key === "adapt" ? st.adapt : st.dist;
           const num = row.querySelector("b");
           const fill = row.querySelector(".rsight-bar i");
           if (num) num.textContent = Math.round(val) + "/5";
@@ -7054,6 +7318,7 @@
           ${lensScoreRow(t("scoreIntermediate"), item.scores[1])}
           ${lensScoreRow(t("scoreNear"), item.scores[2])}
           ${lensScoreRow(t("scoreDistortion"), item.scores[3])}
+          <div class="score-wide">${lensScoreRow(t("scoreAdapt"), item.scores[4] == null ? 3 : item.scores[4])}</div>
         </div>
         <div class="grade-line"><span class="k">${t("gradeAdvantage")}</span>${escapeHtml(lensGradeText(item, "advantage"))}</div>
         <div class="grade-line"><span class="k">${t("gradeRecommended")}</span>${escapeHtml(lensGradeText(item, "recommended"))}</div>
@@ -7073,7 +7338,7 @@
       gradeCompareEl.innerHTML = `<div class="cmp-row cmp-head"><span>G</span><span>${t("compareHead")}</span><span>${t("gradeAdvantage")}</span></div>` +
         LENS_CATALOG.map(item => `<button class="cmp-row" type="button" data-grade="${item.grade}">
           <span class="cmp-g">G${item.grade}</span>
-          <span class="cmp-scores">${item.scores.map(s => `<i>${Number.isInteger(s) ? s : s.toFixed(1)}</i>`).join("")}</span>
+          <span class="cmp-scores">${item.scores.slice(0, 4).map(s => `<i>${Number.isInteger(s) ? s : s.toFixed(1)}</i>`).join("")}</span>
           <span class="cmp-adv">${escapeHtml(lensGradeText(item, "advantage"))}</span>
         </button>`).join("");
     }
@@ -9107,6 +9372,8 @@
       tryZoomPaintPolarImgs();
       tryZoomSync();
       thkRender();
+      /* 원·중·근 비교 카드의 캐프션·등고선도 언어를 따른다 */
+      nfrRender();
       evApplyLang();
       blApplyLang();
     }
@@ -10621,6 +10888,73 @@
       return (v > 0 ? "+" : v < 0 ? "−" : "") + s;
     }
     function thkMmText(v) { return thkNum(v, 1) + unitSpace() + "mm"; }
+
+    /* 도수 한 벌 → 추천 굴절률 키. 수평·수직 경선 중 센 쪽(|Sph| 와 |Sph+Cyl| 중 큰 값)으로 고른다.
+       2.00 미만 1.56 / 2.00~4.00 미만 1.60 / 4.00~6.00 미만 1.67 / 6.00 이상 1.74 */
+    function thkRecIndex(pres) {
+      var eff = Math.max(Math.abs(pres.sph), Math.abs(pres.sph + pres.cyl));
+      if (eff >= 6) return "1.74";
+      if (eff >= 4) return "1.67";
+      if (eff >= 2) return "1.6";
+      return "1.56";
+    }
+
+    /* ── 정면 모눈 — 렌즈를 정면에서 본 원 안의 격자가 도수·난시에 따라 휜다.
+       근시(−)는 바렐(가장자리가 안으로 오므라듬), 원시(+)는 핀쿠션(바깥으로 벌어짐),
+       난시는 axis 방향으로 비대칭(타원)으로 늘어난다. 원둘레 띠 폭은 thkEdgeOf() 가 준
+       이 굴절률의 가장자리 두께(mm) 그대로라, 1.56은 띠가 두껍고 1.74는 얇게 보인다. */
+    function thkFrontMarkup(pres, refIdx, mm, pane) {
+      var cx = 160, cy = 82, R = 62;
+      var num = function (v) { return (Math.round(v * 10) / 10).toFixed(1); };
+      var axis = Number(pres.axis) || 0;
+      var rad = axis * Math.PI / 180, ca = Math.cos(rad), sa = Math.sin(rad);
+      var dH = pres.sph + pres.cyl * sa * sa;
+      var dPerp = dH + pres.cyl * Math.cos(2 * rad);
+      var sgn = dH < 0 ? -1 : (dH > 0 ? 1 : 0);
+      var mag = Math.min(1, Math.abs(dH) / 12);
+      var kRad = sgn * mag * 0.42;                 /* 반지름 3차 항 — 가장자리에서 커진다 */
+      var cylOn = Math.abs(pres.cyl) > 0.005;
+      var kTor = cylOn ? Math.min(1, Math.abs(pres.cyl) / 6) * (Math.abs(dH) >= Math.abs(dPerp) ? 1 : -1) * 0.34 : 0;
+      function warp(x, y) {
+        var dx = x - cx, dy = y - cy;
+        var a = dx * ca + dy * sa, b = -dx * sa + dy * ca;
+        var rr = Math.min(1, Math.sqrt(a * a + b * b) / R);
+        var f = 1 + kRad * rr * rr;
+        if (cylOn) { a *= 1 + kTor * rr * rr; b *= 1 - kTor * rr * rr; }
+        a *= f; b *= f;
+        return [cx + a * ca - b * sa, cy + a * sa + b * ca];
+      }
+      var lines = [], i, off, q, pts;
+      var step = 12;
+      for (off = -R; off <= R + 0.01; off += step) {
+        pts = [];
+        for (i = -R; i <= R + 0.01; i += 3) { q = warp(cx + off, cy + i); pts.push(num(q[0]) + "," + num(q[1])); }
+        lines.push('<polyline points="' + pts.join(" ") + '"/>');
+        pts = [];
+        for (i = -R; i <= R + 0.01; i += 3) { q = warp(cx + i, cy + off); pts.push(num(q[0]) + "," + num(q[1])); }
+        lines.push('<polyline points="' + pts.join(" ") + '"/>');
+      }
+      /* 난시가 있으면 axis 방향을 점선으로 — 격자가 어느 쪽으로 늘어났는지 바로 보이게 */
+      var axisLine = cylOn
+        ? '<line x1="' + num(cx - ca * R) + '" y1="' + num(cy - sa * R) + '" x2="' + num(cx + ca * R) + '" y2="' + num(cy + sa * R)
+          + '" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="5 4" opacity="0.9"/>'
+        : "";
+      var clipId = "thkGrid-" + pane, gid = "thkRim-" + pane;
+      var ring = Math.max(1.6, Math.min(11, Number(mm) * 0.9));
+      return '<defs>'
+        + '<clipPath id="' + clipId + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + R + '"/></clipPath>'
+        + '<linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1">'
+        + '<stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#5eead4"/></linearGradient>'
+        + '</defs>'
+        + '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#0d1a2b"/>'
+        + '<g clip-path="url(#' + clipId + ')" fill="none" stroke="#7cb3ff" stroke-width="0.85" opacity="0.85">'
+        + lines.join("") + '</g>'
+        + '<g clip-path="url(#' + clipId + ')">' + axisLine + '</g>'
+        + '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="url(#' + gid + ')" stroke-width="' + ring.toFixed(1) + '" opacity="0.92"/>'
+        + '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="#dbeafe" stroke-width="0.8" opacity="0.7"/>'
+        + '<text x="' + cx + '" y="166" text-anchor="middle" fill="#d7e8ff" font-size="12" font-weight="800"'
+        + ' style="font-variant-numeric:tabular-nums">' + escapeHtml(thkMmText(mm)) + '</text>';
+    }
     function thkSliderText(k, v) {
       if (k === "axis") return Math.round(v) + "°";
       if (k === "sph" || k === "cyl") return thkSign(v, 2);
@@ -10629,7 +10963,7 @@
     function thkGradeLabel(ix) { return ix.label + " " + t(ix.grade); }
 
     function thkLoad() {
-      var def = { ref: "1.56", cmp: "1.74", sph: -10, cyl: 0, axis: 0, a: 50, dbl: 18, pd: 64, add: 2, bc: null, bcAuto: true };
+      var def = { ref: "1.56", cmp: "1.74", sph: -10, cyl: 0, axis: 0, a: 50, dbl: 18, pd: 64, add: 2, bc: null, bcAuto: true, view: "cross" };
       var out = {}, k;
       for (k in def) if (Object.prototype.hasOwnProperty.call(def, k)) out[k] = def[k];
       try {
@@ -10647,6 +10981,8 @@
         var addV = Number(raw.add);
         if (isFinite(addV)) out.add = Math.min(3.5, Math.max(0, addV));
         if (raw.bcAuto === false) out.bcAuto = false;
+        /* 보기 방식(단면 / 정면 모눈) — 구버전 저장값에는 없으므로 단면으로 뜬다 */
+        if (raw.view === "front") out.view = "front";
         if (raw.bc != null) {
           var bc = Number(raw.bc);
           if (isFinite(bc)) out.bc = Math.min(CRV_BC_MAX, Math.max(CRV_BC_MIN, bc));
@@ -11089,6 +11425,22 @@
       if (sEl) sEl.textContent = shapeTxt || "";
     }
 
+    /* 보기 방식 토글 — 단면 / 정면 모눈 (같은 fx_thk_state.view 하나에 저장) */
+    (function () {
+      var box = document.querySelector("#thickCard .thk-view");
+      if (!box) return;
+      box.addEventListener("click", function (e) {
+        var b = e.target.closest ? e.target.closest(".thk-view-btn") : null;
+        if (!b) return;
+        if (!thkState) thkState = thkLoad();
+        var v = b.dataset.view === "front" ? "front" : "cross";
+        if (thkState.view === v) return;
+        thkState.view = v;
+        thkSave();
+        thkRender();
+      });
+    })();
+
     /* 커브 카드 입력 — 상태는 두께 카드와 같은 fx_thk_state 하나를 쓴다 */
     (function () {
       var sphInp = document.getElementById("crvSph");
@@ -11133,6 +11485,18 @@
       var cmpO = rows.filter(function (o) { return o.ix.key === st.cmp; })[0] || rows[0];
       var refMm = refO.r.maxThick;
 
+      /* 보기 방식(단면 / 정면 모눈)과 도수 기준 추천 굴절률 — 도수 한 벌(pres)에서 바로 나온다 */
+      var viewMode = st.view === "front" ? "front" : "cross";
+      var recKey = thkRecIndex(pres);
+      var recIx = THK_IDX.filter(function (ix) { return ix.key === recKey; })[0] || THK_IDX[0];
+      Array.prototype.slice.call(document.querySelectorAll("#thickCard .thk-view-btn")).forEach(function (b) {
+        var on = b.dataset.view === viewMode;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      var recTxtEl = document.getElementById("thkRecTxt");
+      if (recTxtEl) recTxtEl.textContent = recIx.label;
+
       /* 베이스 커브 — 커브 카드와 같은 fx_thk_state 값을 쓴다. BC 는 단면 모양만 바꾸고 두께 수치는 그대로 둔다 */
       var bc = crvBCNow(st, pres);
       var budget = THK_VB.w - THK_VB.pad * 2;
@@ -11175,6 +11539,9 @@
           Array.prototype.slice.call(box.querySelectorAll(".thk-chip")).forEach(function (b) {
             var on = b.dataset.idx === p.key;
             b.classList.toggle("on", on);
+            /* 도수 기준 추천 굴절률 — 칩에 금색 점·배지(넓은 화면)로 표시 */
+            b.classList.toggle("rec", b.dataset.idx === recKey);
+            b.setAttribute("data-rec", t("thickRecBadge"));
             b.setAttribute("aria-checked", on ? "true" : "false");
             b.tabIndex = on ? 0 : -1;
           });
@@ -11198,11 +11565,15 @@
             : t("thickLabelSpec", { abbe: o.ix.abbe, sg: thkNum(o.ix.sg, 2), d: thkNum(o.r.d, 1) });
         }
         var ampEl = document.getElementById(p.amp);
-        if (ampEl) ampEl.textContent = t("thickAmpBadge", { gain: thkNum(VIS_GAIN, 1) });
+        if (ampEl) ampEl.textContent = viewMode === "front" ? t("thickFrontAmp") : t("thickAmpBadge", { gain: thkNum(VIS_GAIN, 1) });
         var svg = document.getElementById(p.svg);
         if (svg) {
-          svg.innerHTML = thkSvgMarkup(p.id === "ref" ? profRef : profCmp, kpt, ks, thkMmText(mm), p.id);
-          svg.setAttribute("aria-label", t("thickSvgAria", { grade: grade, edgeWord: word, mm: thkNum(mm, 1) }));
+          svg.innerHTML = viewMode === "front"
+            ? thkFrontMarkup(pres, o.ix.n, mm, p.id)
+            : thkSvgMarkup(p.id === "ref" ? profRef : profCmp, kpt, ks, thkMmText(mm), p.id);
+          svg.setAttribute("aria-label", viewMode === "front"
+            ? t("thickFrontAria", { grade: grade, mm: thkNum(mm, 1) })
+            : t("thickSvgAria", { grade: grade, edgeWord: word, mm: thkNum(mm, 1) }));
         }
       });
 
@@ -12349,6 +12720,416 @@
       dsnDesignNote: "设计基准厚度为反映设计修正值的参考值。",
       dsnEstNote: "≈ 为估算值。实际厚度与重量会随镜框形状、加工与镜片设计变化。",
       dsnSecAria: "镜片截面 — {grade}，{word}厚度 {mm}mm"
+    });
+
+    /* ───────── 👁️ 원·중·근 한 장면 등급 비교 (체험 탭) ─────────
+       실사 사진 한 장(원경 · 노트북 · 스마트폰)을 좌·우 두 등급으로 나눠 보여 준다.
+       · 블러 모드  : 바탕은 흐린 사본, 그 위에 선명한 사본을 모래시계 윤곽(clip-path)으로 잘라 얹는다.
+                      흐림 세기·선명 구역 폭은 기존 등급표(LENS_VIEW·LENS_HOURGLASS) 값 그대로.
+       · 등고선 모드: 같은 사진 위에 왜곡 등고선을 얹는다 — 등급이 낮을수록 촘촘하다.
+       좁은 화면(≤430px)은 CSS 가 위아래로 쌓아 잘림을 막는다. */
+    var NFR_STORE = "fx_nfr_state";
+    var nfrState = (function () {
+      var out = { l: 4, r: 7, mode: "blur" };
+      try {
+        var raw = JSON.parse(localStorage.getItem(NFR_STORE) || "null");
+        if (raw && typeof raw === "object") {
+          var l = Number(raw.l), r = Number(raw.r);
+          if (l >= 1 && l <= 7) out.l = Math.round(l);
+          if (r >= 1 && r <= 7) out.r = Math.round(r);
+          if (raw.mode === "contour") out.mode = "contour";
+        }
+      } catch (e) {}
+      return out;
+    })();
+    var nfrEl = {
+      l: {
+        sel: document.getElementById("nfrSelL"), stage: document.getElementById("nfrStageL"),
+        sharp: document.getElementById("nfrSharpL"), contour: document.getElementById("nfrContourL"),
+        cap: document.getElementById("nfrCapL")
+      },
+      r: {
+        sel: document.getElementById("nfrSelR"), stage: document.getElementById("nfrStageR"),
+        sharp: document.getElementById("nfrSharpR"), contour: document.getElementById("nfrContourR"),
+        cap: document.getElementById("nfrCapR")
+      }
+    };
+    var nfrCardEl = document.getElementById("sceneCmpCard");
+    var nfrMetaEl = document.getElementById("nfrFoldMeta");
+
+    function nfrSave() {
+      try { localStorage.setItem(NFR_STORE, JSON.stringify(nfrState)); } catch (e) {}
+    }
+    function nfrOutline(g) {
+      var hg = LENS_HOURGLASS[g] || LENS_HOURGLASS[4];
+      return hourglassOutline({ topClear: hg.top, waist: hg.waist, bottomClear: hg.bottom, waistY: 50, skew: 0 });
+    }
+    function nfrPolygon(g) { return polygonFromPoints(nfrOutline(g)); }
+
+    /* 왜곡 등고선 — 선명 구역을 감싸는 물결 등고선 + 그 구역 경계(점선). 등급이 낮을수록 촘촘하고 물결이 크다 */
+    function nfrContourMarkup(g) {
+      var hg = LENS_HOURGLASS[g] || LENS_HOURGLASS[4];
+      var cx = 500, cy = 50 * 6.77;
+      var baseX = clearWidth(hg.waist) / 2 * 10;      /* 상자 폭 % → viewBox 1000 기준 */
+      var baseY = baseX * 0.62;
+      var rings = Math.max(2, Math.round(2 + (7 - g) * 1.8));
+      var stepX = (470 - baseX) / rings;
+      var wob = 0.02 + (7 - g) * 0.012;
+      var out = [], i, a, r, k, pts, rx, ry;
+      for (i = 1; i <= rings; i++) {
+        rx = baseX + stepX * i;
+        ry = baseY + stepX * i * 0.7;
+        pts = [];
+        for (a = 0; a <= 360; a += 5) {
+          r = a * Math.PI / 180;
+          k = 1 + wob * Math.sin(3 * r + i * 0.7);
+          pts.push((cx + Math.cos(r) * rx * k).toFixed(1) + " " + (cy + Math.sin(r) * ry * k).toFixed(1));
+        }
+        out.push('<path d="M' + pts.join("L") + 'Z" stroke-width="' + (2.4 + i * 0.9).toFixed(2)
+          + '" opacity="' + (0.3 + 0.55 * i / rings).toFixed(2) + '"/>');
+      }
+      var poly = nfrOutline(g);
+      var d = poly.map(function (p, i2) {
+        return (i2 ? "L" : "M") + (p[0] * 10).toFixed(1) + " " + (p[1] * 6.77).toFixed(1);
+      }).join("");
+      out.push('<path class="nfr-edge" d="' + d + '" stroke-width="4.5"/>');
+      return out.join("");
+    }
+
+    /* 흐림 px 은 무대 실폭에 비례해야 모바일·데스크톱이 같은 느낌이 된다 */
+    function nfrSyncBlur() {
+      ["l", "r"].forEach(function (side) {
+        var el = nfrEl[side];
+        if (!el || !el.stage) return;
+        var v = LENS_VIEW[nfrState[side]] || LENS_VIEW[4];
+        var wpx = el.stage.clientWidth || 0;
+        if (wpx > 0) el.stage.style.setProperty("--nfr-blur", Math.max(1.1, wpx * 0.0105 * v.blur).toFixed(2) + "px");
+        el.stage.style.setProperty("--nfr-tint", (v.tint * 0.55).toFixed(2));
+      });
+    }
+    function nfrApplyPane(side) {
+      var el = nfrEl[side];
+      if (!el || !el.stage) return;
+      var g = nfrState[side];
+      var v = LENS_VIEW[g] || LENS_VIEW[4];
+      el.stage.dataset.grade = String(g);
+      el.stage.classList.toggle("contour", nfrState.mode === "contour");
+      if (el.sharp) {
+        var poly = nfrPolygon(g);
+        el.sharp.style.clipPath = poly;
+        el.sharp.style.webkitClipPath = poly;
+      }
+      if (el.contour) el.contour.innerHTML = nfrState.mode === "contour" ? nfrContourMarkup(g) : "";
+      if (el.cap) el.cap.textContent = t("nfrCap", { grade: "G" + g, pct: v.width });
+      if (el.sel) el.sel.value = String(g);
+    }
+    function nfrRender() {
+      if (!nfrEl || !nfrEl.l || !nfrEl.l.stage) return;
+      ["l", "r"].forEach(nfrApplyPane);
+      [["blur", "nfrModeBlur"], ["contour", "nfrModeContour"]].forEach(function (pair) {
+        var btn = document.getElementById(pair[1]);
+        if (!btn) return;
+        var on = nfrState.mode === pair[0];
+        btn.classList.toggle("on", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if (nfrMetaEl) nfrMetaEl.textContent = "G" + nfrState.l + " ↔ G" + nfrState.r;
+      nfrSyncBlur();
+    }
+    (function nfrInit() {
+      var opts = "";
+      for (var i = 1; i <= 7; i++) opts += '<option value="' + i + '">G' + i + "</option>";
+      ["l", "r"].forEach(function (side) {
+        var el = nfrEl[side];
+        if (!el || !el.sel) return;
+        el.sel.innerHTML = opts;
+        el.sel.value = String(nfrState[side]);
+        el.sel.addEventListener("change", function () {
+          var g = Number(el.sel.value);
+          if (!(g >= 1 && g <= 7)) return;
+          nfrState[side] = Math.round(g);
+          nfrSave();
+          nfrApplyPane(side);
+          if (nfrMetaEl) nfrMetaEl.textContent = "G" + nfrState.l + " ↔ G" + nfrState.r;
+        });
+      });
+      [["nfrModeBlur", "blur"], ["nfrModeContour", "contour"]].forEach(function (pair) {
+        var btn = document.getElementById(pair[0]);
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+          if (nfrState.mode === pair[1]) return;
+          nfrState.mode = pair[1];
+          nfrSave();
+          nfrRender();
+        });
+      });
+      if (nfrCardEl) {
+        nfrCardEl.addEventListener("toggle", function () {
+          if (!nfrCardEl.open) return;
+          requestAnimationFrame(function () { nfrRender(); });
+        });
+      }
+      if (typeof ResizeObserver === "function") {
+        var ro = new ResizeObserver(function () { nfrSyncBlur(); });
+        if (nfrEl.l && nfrEl.l.stage) ro.observe(nfrEl.l.stage);
+        if (nfrEl.r && nfrEl.r.stage) ro.observe(nfrEl.r.stage);
+      } else {
+        window.addEventListener("resize", nfrSyncBlur);
+      }
+      nfrRender();
+    })();
+
+    /* ───────── ✏️ 상담용 펜 메모 (주석) ─────────
+       켜면 화면 전체(fixed inset 0, z-index 9999)를 덮는 투명 캔버스에 손글씨로 표시한다.
+       마우스·터치·펜 모두 PointerEvent 하나로 받는다. 끄면 hidden + 스크롤 잠금 해제라
+       평소 터치·스크롤에 간섭하지 않는다. 획은 화면 비율(0~1)로 저장해 회전·창 변경에도 남는다. */
+    var PEN_STORE = "fx_pen_state";
+    (function penInit() {
+      var fab = document.getElementById("penFab");
+      var layer = document.getElementById("penLayer");
+      var canvas = document.getElementById("penCanvas");
+      if (!fab || !layer || !canvas || !canvas.getContext) return;
+      var ctx = canvas.getContext("2d");
+      var dpr = 1, strokes = [], cur = null;
+      var penColor = "#ef4444", penWidth = 2;
+      try {
+        var saved = JSON.parse(localStorage.getItem(PEN_STORE) || "null");
+        if (saved && typeof saved === "object") {
+          if (/^#[0-9a-f]{6}$/i.test(saved.color || "")) penColor = saved.color;
+          if (saved.width === 2 || saved.width === 5) penWidth = saved.width;
+        }
+      } catch (e) {}
+      function persist() {
+        try { localStorage.setItem(PEN_STORE, JSON.stringify({ color: penColor, width: penWidth })); } catch (e) {}
+      }
+      function size() {
+        dpr = Math.min(2, window.devicePixelRatio || 1);
+        var w = window.innerWidth, h = window.innerHeight;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        canvas.style.width = w + "px";
+        canvas.style.height = h + "px";
+      }
+      function strokePath(s, w, h) {
+        if (!s.pts.length) return;
+        ctx.strokeStyle = s.color;
+        ctx.fillStyle = s.color;
+        ctx.lineWidth = s.width;
+        if (s.pts.length === 1) {
+          ctx.beginPath();
+          ctx.arc(s.pts[0][0] * w, s.pts[0][1] * h, s.width / 2, 0, Math.PI * 2);
+          ctx.fill();
+          return;
+        }
+        ctx.beginPath();
+        for (var i = 0; i < s.pts.length; i++) {
+          var x = s.pts[i][0] * w, y = s.pts[i][1] * h;
+          if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+        }
+        ctx.stroke();
+      }
+      function draw() {
+        var w = canvas.width / dpr, h = canvas.height / dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        strokes.forEach(function (s) { strokePath(s, w, h); });
+        if (cur) strokePath(cur, w, h);
+      }
+      function pt(e) {
+        var r = canvas.getBoundingClientRect();
+        return [(e.clientX - r.left) / Math.max(1, r.width), (e.clientY - r.top) / Math.max(1, r.height)];
+      }
+      function paintUi() {
+        Array.prototype.slice.call(layer.querySelectorAll(".pen-sw")).forEach(function (b) {
+          var on = b.dataset.penColor === penColor;
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        Array.prototype.slice.call(layer.querySelectorAll(".pen-w")).forEach(function (b) {
+          var on = Number(b.dataset.penWidth) === penWidth;
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+      function setOn(on) {
+        fab.classList.toggle("on", on);
+        fab.setAttribute("aria-pressed", on ? "true" : "false");
+        layer.hidden = !on;
+        document.body.classList.toggle("pen-on", on);
+        if (on) { size(); draw(); }
+      }
+      fab.addEventListener("click", function () { setOn(layer.hidden); });
+      document.getElementById("penClose").addEventListener("click", function () { setOn(false); });
+      document.getElementById("penUndo").addEventListener("click", function () {
+        if (cur) { cur = null; }
+        else strokes.pop();
+        draw();
+      });
+      document.getElementById("penClear").addEventListener("click", function () {
+        strokes = [];
+        cur = null;
+        draw();
+      });
+      Array.prototype.slice.call(layer.querySelectorAll(".pen-sw")).forEach(function (b) {
+        b.addEventListener("click", function () {
+          penColor = b.dataset.penColor;
+          persist();
+          paintUi();
+        });
+      });
+      Array.prototype.slice.call(layer.querySelectorAll(".pen-w")).forEach(function (b) {
+        b.addEventListener("click", function () {
+          penWidth = Number(b.dataset.penWidth) === 5 ? 5 : 2;
+          persist();
+          paintUi();
+        });
+      });
+      canvas.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        e.preventDefault();
+        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+        cur = { color: penColor, width: penWidth, pts: [pt(e)] };
+        draw();
+      });
+      canvas.addEventListener("pointermove", function (e) {
+        if (!cur) return;
+        e.preventDefault();
+        cur.pts.push(pt(e));
+        draw();
+      });
+      function endStroke() {
+        if (!cur) return;
+        if (cur.pts.length > 1) strokes.push(cur);
+        cur = null;
+        draw();
+      }
+      canvas.addEventListener("pointerup", endStroke);
+      canvas.addEventListener("pointercancel", endStroke);
+      canvas.addEventListener("pointerleave", endStroke);
+      document.addEventListener("keydown", function (e) {
+        if (layer.hidden) return;
+        if (e.key === "Escape") { setOn(false); return; }
+        if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === "z") {
+          e.preventDefault();
+          if (cur) cur = null; else strokes.pop();
+          draw();
+        }
+      });
+      window.addEventListener("resize", function () {
+        if (layer.hidden) return;
+        size();
+        draw();
+      });
+      paintUi();
+    })();
+
+    /* v72 문구 — 원·중·근 비교 · 두께 정면 모눈/추천 · 펜 메모 · 5축(적응 속도) */
+    Object.assign(I18N.ko, {
+      scoreAdapt: "적응 속도",
+      nfrTitle: "👁️ 원·중·근 한 장면 비교",
+      nfrSub: "같은 사진 한 장을 두 등급으로 나눠 놓았어요. 좌·우 등급을 바꾸면 선명한 구역과 주변부 흐림이 바로 달라집니다.",
+      nfrLeftAria: "왼쪽 등급",
+      nfrRightAria: "오른쪽 등급",
+      nfrModeAria: "표현 방식",
+      nfrModeBlur: "블러",
+      nfrModeContour: "등고선",
+      nfrCap: "{grade} · 선명 {pct}%",
+      nfrLegendFar: "원거리 · 5m",
+      nfrLegendMid: "중간 · 60cm 노트북",
+      nfrLegendNear: "근거리 · 40cm 스마트폰",
+      nfrStageAria: "좌·우 등급 비교 장면",
+      nfrNote: "선명 구역(모래시계) 안은 또렷하게 남기고 주변부는 등급이 낮을수록 더 흐려지거나 등고선이 촘촘해집니다. 실제 착용감은 눈 상태·Add·가공에 따라 달라집니다.",
+      thickViewAria: "보기 방식",
+      thickViewCross: "단면",
+      thickViewFront: "정면 모눈",
+      thickRecBadge: "추천",
+      thickRecNote: "도수 기준 굴절률",
+      thickFrontAmp: "정면 · 실비율",
+      thickFrontAria: "{grade} 렌즈 정면 모눈 · 가장자리 {mm}mm",
+      penOpen: "✏️ 메모",
+      penOpenAria: "화면에 펜 메모 켜기",
+      penCanvasAria: "손글씨 메모 화면",
+      penBarAria: "펜 메모 도구",
+      penColorRed: "빨강 펜",
+      penColorBlue: "파랑 펜",
+      penColorYellow: "노랑 펜",
+      penWidthThin: "가는 펜 2px",
+      penWidthThick: "두꺼운 펜 5px",
+      penUndo: "되돌리기",
+      penClear: "전체 지우기",
+      penClose: "✕ 닫기"
+    });
+    Object.assign(I18N.en, {
+      scoreAdapt: "Adaptation",
+      nfrTitle: "👁️ Far, mid and near in one scene",
+      nfrSub: "One photo, split into two grades. Change the left or right grade and the clear zone and peripheral blur change right away.",
+      nfrLeftAria: "Left grade",
+      nfrRightAria: "Right grade",
+      nfrModeAria: "How the view is shown",
+      nfrModeBlur: "Blur",
+      nfrModeContour: "Contour",
+      nfrCap: "{grade} · clear {pct}%",
+      nfrLegendFar: "Distance · 5m",
+      nfrLegendMid: "Mid · 60cm laptop",
+      nfrLegendNear: "Near · 40cm phone",
+      nfrStageAria: "Left and right grade comparison scene",
+      nfrNote: "Inside the clear hourglass the scene stays sharp; the lower the grade, the stronger the peripheral blur or the tighter the contours. Real wear varies with the eye, Add and lens processing.",
+      thickViewAria: "View mode",
+      thickViewCross: "Section",
+      thickViewFront: "Front grid",
+      thickRecBadge: "Rec.",
+      thickRecNote: "Index for this Rx",
+      thickFrontAmp: "Front · real scale",
+      thickFrontAria: "{grade} lens front grid · edge {mm} mm",
+      penOpen: "✏️ Pen",
+      penOpenAria: "Turn on pen notes on this screen",
+      penCanvasAria: "Handwriting note screen",
+      penBarAria: "Pen note tools",
+      penColorRed: "Red pen",
+      penColorBlue: "Blue pen",
+      penColorYellow: "Yellow pen",
+      penWidthThin: "Thin pen 2px",
+      penWidthThick: "Thick pen 5px",
+      penUndo: "Undo",
+      penClear: "Clear all",
+      penClose: "✕ Close"
+    });
+    Object.assign(I18N.zh, {
+      scoreAdapt: "适应速度",
+      nfrTitle: "👁️ 同一场景看远、中、近",
+      nfrSub: "同一张照片分成两个等级。切换左右等级，清晰区域与周边模糊会立即变化。",
+      nfrLeftAria: "左侧等级",
+      nfrRightAria: "右侧等级",
+      nfrModeAria: "显示方式",
+      nfrModeBlur: "模糊",
+      nfrModeContour: "等值线",
+      nfrCap: "{grade} · 清晰 {pct}%",
+      nfrLegendFar: "远距 · 5m",
+      nfrLegendMid: "中距 · 60cm 笔电",
+      nfrLegendNear: "近距 · 40cm 手机",
+      nfrStageAria: "左右等级对比场景",
+      nfrNote: "沙漏内区域保持清晰；等级越低，周边越模糊或等值线越密。实际佩戴感受因眼睛状态、加入度与加工而不同。",
+      thickViewAria: "显示方式",
+      thickViewCross: "截面",
+      thickViewFront: "正面网格",
+      thickRecBadge: "推荐",
+      thickRecNote: "按度数的折射率",
+      thickFrontAmp: "正面 · 实际比例",
+      thickFrontAria: "{grade} 镜片正面网格 · 边缘 {mm} mm",
+      penOpen: "✏️ 批注",
+      penOpenAria: "在本屏幕开启手写批注",
+      penCanvasAria: "手写批注画面",
+      penBarAria: "手写批注工具",
+      penColorRed: "红色笔",
+      penColorBlue: "蓝色笔",
+      penColorYellow: "黄色笔",
+      penWidthThin: "细笔 2px",
+      penWidthThick: "粗笔 5px",
+      penUndo: "撤销",
+      penClear: "全部清除",
+      penClose: "✕ 关闭"
     });
 
     // Init
