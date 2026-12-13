@@ -177,13 +177,14 @@
       border-radius: 14px; padding: 12px 14px; transition: border-color 0.15s;
     }
     .currency-box:focus-within { border-color: var(--accent); }
-    .box-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .box-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; min-width: 0; }
     .box-label { font-size: 11px; font-weight: 700; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.04em; }
-    .select-wrap { position: relative; display: inline-flex; align-items: center; }
+    .select-wrap { position: relative; display: inline-flex; align-items: center; min-width: 0; max-width: 100%; }
     .currency-select {
       appearance: none; border: 1px solid var(--border); background: var(--card); color: var(--text);
       font-family: inherit; font-size: 14px; font-weight: 700;
-      padding: 6px 28px 6px 10px; border-radius: 10px; cursor: pointer; max-width: 220px;
+      padding: 6px 28px 6px 10px; border-radius: 10px; cursor: pointer; min-width: 0;
+      max-width: min(220px, 100%);
     }
     .select-arrow { position: absolute; right: 10px; pointer-events: none; font-size: 10px; color: var(--text-sub); }
     .amount-row { display: flex; align-items: center; gap: 8px; }
@@ -374,6 +375,14 @@
     }
     .lens-hint { font-size: 12px; color: var(--text-sub); margin-bottom: 10px; }
     .lens-table-wrap { overflow-x: auto; margin: 0 -2px; padding: 0 2px 4px; -webkit-overflow-scrolling: touch; }
+    /* P1-7: 표가 화면보다 넓으면 오른쪽 그림자 + 안내 문구로 넘길 수 있음을 알린다 */
+    .lens-table-wrap.is-scrollable { box-shadow: inset -14px 0 10px -10px rgba(15, 23, 42, 0.22); }
+    @media (prefers-color-scheme: dark) { .lens-table-wrap.is-scrollable { box-shadow: inset -14px 0 10px -10px rgba(0, 0, 0, 0.6); } }
+    .table-scroll-hint {
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+      font-size: 11px; font-weight: 700; color: var(--accent-text); margin: 0 2px 6px;
+    }
+    .table-scroll-hint::before { content: "↔"; font-weight: 800; }
     .lens-table { width: 100%; border-collapse: separate; border-spacing: 4px; min-width: 288px; }
     .lens-table.lens-table--wide { min-width: 356px; }
     .lens-table th { font-size: 10.5px; font-weight: 800; color: var(--text-sub); padding: 2px; letter-spacing: 0.02em; text-align: center; }
@@ -385,6 +394,7 @@
       font-family: inherit; font-size: clamp(10.5px, 2.95vw, 13.5px); font-weight: 700;
       font-variant-numeric: tabular-nums; letter-spacing: -0.01em;
       padding: 12px 0; border-radius: 11px; cursor: pointer; touch-action: manipulation;
+      min-height: 44px;
       transition: transform 0.06s ease, background 0.12s ease, border-color 0.12s ease;
     }
     .price-cell:active { transform: scale(0.96); }
@@ -2831,10 +2841,16 @@
     }
     @media (max-width: 430px) {
       .tabbar { gap: 2px; padding: 3px; }
-      .tab { font-size: clamp(9.5px, 2.55vw, 11.5px); padding: 8px 1px; line-height: 1.16; letter-spacing: -0.03em; }
+      /* P1-1: 한 손으로 누를 수 있게 높이 44px·글자 11px·비활성 대비 4.5:1 이상 */
+      .tab {
+        font-size: 11px; min-height: 44px; display: flex; align-items: center; justify-content: center;
+        padding: 6px 1px; line-height: 1.16; letter-spacing: -0.03em; color: #4b5563;
+      }
+      .tab.active { color: var(--accent-text); }
       .tab[data-tab="try"] { flex: 0.62; }
       .tab[data-tab="design"] { flex: 1.06; }
     }
+    @media (max-width: 430px) and (prefers-color-scheme: dark) { .tab { color: #cbd5e1; } }
 
     /* ───────── 🧿 안경 안팎 시야 체험 (v61) ─────────
        실사 3존(원거리 창밖 · 중간 노트북 · 근거리 폰) 위에서 안경테를 끌어
@@ -4719,6 +4735,7 @@
         rateNoDataPill: "환율 없음",
         rateLockHint: "환율을 불러온 뒤 적용할 수 있어요",
         retryRates: "다시 시도",
+        tableScrollHint: "옆으로 넘겨 보세요",
         toastSentFxResult: "{amount}원 → {result} {code}로 환산했어요",
         toastRatesOff: "환율을 불러오지 못해 계산을 잠갔어요",
         quickKRW: ["+1만", "+5만", "+10만", "+100만"],
@@ -4875,6 +4892,7 @@
         rateNoDataPill: "No rate",
         rateLockHint: "Available after rates load",
         retryRates: "Retry",
+        tableScrollHint: "Swipe sideways to see more",
         toastSentFxResult: "{amount} KRW → {result} {code}",
         toastRatesOff: "Rates unavailable — conversion is locked",
         quickKRW: ["+10K", "+50K", "+100K", "+1M"],
@@ -5031,6 +5049,7 @@
         rateNoDataPill: "无汇率",
         rateLockHint: "获取汇率后才能套用",
         retryRates: "重试",
+        tableScrollHint: "请左右滑动查看更多",
         toastSentFxResult: "{amount} 韩元 → {result} {code}",
         toastRatesOff: "无法获取汇率，计算已锁定",
         quickKRW: ["+1万", "+5万", "+10万", "+100万"],
@@ -5391,7 +5410,9 @@
     let rateSource = null;
     function fmtRateDate(ts) {
       if (!ts) return "";
-      return new Date(ts).toLocaleString(numLocale(), { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+      const d = new Date(ts);
+      const p = n => String(n).padStart(2, "0");
+      return `${p(d.getMonth() + 1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
     }
     function rateLabel(ts) {
       if (rateSource === "cached") return ts ? t("rateSavedAt", { date: fmtRateDate(ts) }) : t("ratesSaved");
@@ -6787,6 +6808,27 @@
           ${grades.map(g => `<td><button class="price-cell" type="button" data-index="${idx}" data-grade="${g}" aria-pressed="false">${table[idx][g].toLocaleString(numLocale())}</button></td>`).join("")}
         </tr>
       `).join("");
+      markScrollTables();
+    }
+
+    /* 표가 좌우로 넘칠 때만 오른쪽 그림자 + 「옆으로 넘겨 보세요」 안내를 붙인다(P1-7) */
+    function markScrollTables() {
+      document.querySelectorAll(".lens-table-wrap").forEach(wrap => {
+        const over = wrap.scrollWidth - wrap.clientWidth > 2;
+        wrap.classList.toggle("is-scrollable", over);
+        const prev = wrap.previousElementSibling;
+        if (over) {
+          if (prev && prev.classList.contains("table-scroll-hint")) prev.textContent = t("tableScrollHint");
+          else {
+            const hint = document.createElement("div");
+            hint.className = "table-scroll-hint";
+            hint.textContent = t("tableScrollHint");
+            wrap.before(hint);
+          }
+        } else if (prev && prev.classList.contains("table-scroll-hint")) {
+          prev.remove();
+        }
+      });
     }
 
     function lensScoreRow(label, val) {
@@ -6963,6 +7005,12 @@
     }
 
     function renderLensFx(total) {
+      /* 환율을 확인하지 못했을 때는 기본값으로 환산한 칩을 보여 주지 않는다(P0-3) */
+      if (rateSource === "unavailable") {
+        lensFxPreviewEl.innerHTML = '<span class="fx-empty">' + t("rateNoDataPill") + '</span>';
+        lensFxNoteEl.textContent = "";
+        return;
+      }
       if (!total || !rates.KRW) {
         lensFxPreviewEl.innerHTML = '<span class="fx-empty">' + t("fxEmpty") + '</span>';
         lensFxNoteEl.textContent = "";
@@ -7039,6 +7087,7 @@
       lensApplyBtn.disabled = !total || rateSource === "unavailable";
       lensApplyBtn.title = rateSource === "unavailable" ? t("rateLockHint") : "";
       renderLensFx(total);
+      markScrollTables();
     }
 
     lensPriceTable.addEventListener("click", (e) => {
