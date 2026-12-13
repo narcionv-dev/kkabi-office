@@ -2682,8 +2682,12 @@
        수치 카드·슬라이더만 테마 색을 따른다. */
     .dsn-card .lens-hint, .dsn-note { word-break: keep-all; }
     .dsn-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    /* 720부터 두 칸 — 768 태블릿에서 무대가 화면을 다 먹고 아래가 비지 않게 */
+    @media (min-width: 720px) {
+      .dsn-layout { grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); gap: 16px; align-items: start; }
+    }
     @media (min-width: 900px) {
-      .dsn-layout { grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); gap: 18px; align-items: start; }
+      .dsn-layout { grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); gap: 18px; }
     }
     .dsn-visual { min-width: 0; }
     .dsn-side { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
@@ -2768,9 +2772,30 @@
       font-size: clamp(12.5px, 3.4vw, 15.5px); font-weight: 800; letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .dsn-metric-v small { font-size: 9.5px; font-weight: 700; color: var(--text-sub); margin-left: 1px; }
+    .dsn-metric-v small { font-size: 9.5px; font-weight: 700; color: var(--text-sub); margin-left: 0; }
     .dsn-metric-sub { font-size: 9px; font-weight: 700; color: var(--text-sub); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .dsn-metric-sub:empty { display: none; }
+
+    /* 두께 계산 단계 — 기본 예상 두께 + 설계 보정 = 설계 기준 두께 */
+    .dsn-calc {
+      display: flex; align-items: stretch; gap: 5px;
+      padding: 7px 8px; border-radius: 12px;
+      background: var(--card-sub); border: 1px solid var(--border);
+    }
+    .dsn-calc-i { min-width: 0; flex: 1 1 0; display: flex; flex-direction: column; gap: 1px; }
+    .dsn-calc-k {
+      font-size: 9.5px; font-weight: 800; color: var(--text-sub); letter-spacing: -0.01em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .dsn-calc-v {
+      font-size: clamp(11.5px, 3.2vw, 12.5px); font-weight: 800; letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .dsn-calc-op {
+      flex: 0 0 auto; display: flex; align-items: flex-end; padding-bottom: 1px;
+      font-size: 12px; font-weight: 800; color: var(--text-sub); opacity: 0.7;
+    }
+    .dsn-calc-i--sum .dsn-calc-v { color: var(--accent-text); }
 
     .dsn-sliders { display: flex; flex-direction: column; gap: 6px; }
     .dsn-row {
@@ -2778,7 +2803,12 @@
       padding: 3px 10px; min-height: 38px; border-radius: 999px;
       background: var(--card-sub); border: 1px solid var(--border);
     }
-    .dsn-row-k { font-size: 11px; font-weight: 800; color: var(--text-sub); letter-spacing: -0.01em; white-space: nowrap; }
+    /* DBL 행에 딸린 파생값(편심) — 손가락 밑에서 바로 바뀌는 것을 보이게 */
+    .dsn-row-k .dsn-row-sub {
+      display: block; font-style: normal; font-size: 9px; font-weight: 700;
+      color: var(--text-sub); letter-spacing: 0; font-variant-numeric: tabular-nums;
+      opacity: 0.85;
+    }
     .dsn-row-v {
       font-size: 12.5px; font-weight: 800; text-align: right;
       font-variant-numeric: tabular-nums; white-space: nowrap;
@@ -2802,24 +2832,36 @@
     .dsn-note + .dsn-note { margin-top: 3px; }
     /* 편심 한 줄 — 수치 카드 아래에 전체 폭으로 둬 EN·中文에서도 잘리지 않는다 */
     .dsn-decent { margin: 0; font-size: 11px; font-weight: 800; color: var(--text-sub); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-    /* 태블릿(한 칸 구성) — 무대가 화면 폭을 다 먹으면 좌우만 비어 단면이 작아 보인다.
+    /* 태블릿(한 칸) — 무대가 화면 폭을 다 먹으면 좌우만 비어 단면이 작아 보인다.
        폭을 잡고 가운데 두고, 그만큼 높여 단면을 키운다. */
-    @media (min-width: 520px) and (max-width: 899px) {
-      .dsn-stage { max-width: 560px; margin-inline: auto; }
-      .dsn-svg { height: clamp(336px, 58vw, 460px); }
+    @media (min-width: 520px) and (max-width: 719px) {
+      .dsn-stage { max-width: 520px; margin-inline: auto; }
+      .dsn-svg { height: clamp(320px, 56vw, 420px); }
+    }
+    /* 768 태블릿(두 칸) — 무대는 왼쪽 칸을 채우고, 높이는 화면 높이에 맞춰 줄인다(여백·스크롤 감소).
+       오른쪽 칸이 좀아지므로 수치 카드는 한 줄에 둘씩 */
+    @media (min-width: 720px) and (max-width: 899px) {
+      .dsn-stage { max-width: none; }
+      .dsn-svg { height: clamp(300px, 40vh, 420px); }
+      .dsn-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    /* 좁은 화면에서는 무대 바로 아래에 슬라이더를 — 돌리는 즉시 단면이 바뀌는 것이 보이게 */
-    @media (max-width: 899px) {
+    /* 좁은 화면(한 칸)에서만 무대 바로 아래에 슬라이더를 — 돌리는 즉시 단면이 바뀌는 것이 보이게.
+       720~899 두 칸일 때는 넓은 화면과 같은 순서(수치 → 계산 단계 → 슬라이더)를 지킨다. */
+    @media (max-width: 719px) {
       .dsn-sliders { order: 1; }
       .dsn-metrics { order: 2; }
+      .dsn-calc { order: 2; }
       .dsn-decent { order: 2; }
       .dsn-note { order: 3; }
     }
     @media (max-width: 430px) {
       .dsn-svg { height: clamp(222px, 58vw, 336px); }
-      .dsn-row { grid-template-columns: 48px minmax(0, 1fr) 54px; gap: 6px; padding: 3px 8px; }
+      .dsn-row { grid-template-columns: 52px minmax(0, 1fr) 54px; gap: 6px; padding: 3px 8px; }
       .dsn-row-k { font-size: 10.5px; }
+      .dsn-row-k .dsn-row-sub { font-size: 8.5px; }
+      /* 수치 카드 이름은 두 줄까지 — 좁은 화면에서 '설계 기준 두께'가 잘리지 않게 */
+      .dsn-metric-k { white-space: normal; word-break: keep-all; line-height: 1.2; min-height: 2.4em; }
       .dsn-row-v { font-size: 12px; }
       .dsn-metrics { gap: 6px; }
       .dsn-metric { padding: 7px 6px 8px; }
@@ -3988,8 +4030,8 @@
                     </div>
                     <div class="dl-rx-slider">
                       <label class="dl-rx-k" for="dlRxAdd"><b>ADD</b><small data-i18n="dlRxAddSub">가입도</small></label>
-                      <input class="dl-rx-range" type="range" id="dlRxAdd" min="0" max="3.5" step="0.25" value="1" aria-label="ADD" />
-                      <b class="dl-rx-v" id="dlRxAddVal">+1.00</b>
+                      <input class="dl-rx-range" type="range" id="dlRxAdd" min="0" max="3.5" step="0.25" value="2" aria-label="ADD" />
+                      <b class="dl-rx-v" id="dlRxAddVal">+2.00</b>
                     </div>
                     <div class="dl-rx-slider">
                       <label class="dl-rx-k" for="dlRxPd"><b>PD</b><small data-i18n="dlRxPdSub">동공 거리</small></label>
@@ -4033,7 +4075,7 @@
                   <svg class="thk-svg" id="thkSvgRef" viewBox="0 0 320 170" role="img" aria-label=""></svg>
                 </div>
                 <div class="thk-pill">
-                  <b id="thkRefTitle">1.56 중굴절 · 가장자리 7.6mm</b>
+                  <b id="thkRefTitle">1.56 중굴절 · 예상 가장자리 두께 7.6mm</b>
                   <small id="thkRefSpec">아베수 37 · 비중 1.28 · 편심 2.0mm</small>
                 </div>
               </div>
@@ -4051,7 +4093,7 @@
                   <svg class="thk-svg" id="thkSvgCmp" viewBox="0 0 320 170" role="img" aria-label=""></svg>
                 </div>
                 <div class="thk-pill">
-                  <b id="thkCmpTitle">1.74 특고굴절 · 가장자리 5.9mm (−21%)</b>
+                  <b id="thkCmpTitle">1.74 특고굴절 · 예상 가장자리 두께 5.9mm (−21%)</b>
                   <small id="thkCmpSpec">아베수 33 · 비중 1.47 · 편심 2.0mm</small>
                 </div>
               </div>
@@ -4454,7 +4496,7 @@
       <div class="card dsn-card">
         <div class="panel-head">
           <h2 class="panel-title" data-i18n="dsnTitle">🔬 렌즈 설계 시뮬레이터</h2>
-          <span class="dsn-index-badge" id="dsnIndexBadge">1.60 고굴절</span>
+          <span class="dsn-index-badge" id="dsnIndexBadge">1.56 중굴절</span>
         </div>
         <p class="lens-hint" data-i18n="dsnSub">굴절률과 도수를 바꾸면 단면 두께가 바로 바뀝니다. 두께·무게는 추정치예요.</p>
 
@@ -4521,17 +4563,36 @@
                 </svg>
               </div>
               <div class="dsn-float" id="dsnFloat">
-                <b id="dsnFloatMain">1.60 고굴절 · 중심 4.0mm</b>
-                <small id="dsnFloatSpec">아베수 41 · 비중 1.30 · 편심 4.0mm</small>
+                <b id="dsnFloatMain">1.56 중굴절 · 가장자리 8.3mm</b>
+                <small id="dsnFloatSpec">아베수 37 · 비중 1.28 · 편심 2.0mm</small>
               </div>
             </div>
           </div>
 
           <div class="dsn-side">
             <div class="dsn-metrics" id="dsnMetrics"></div>
-            <p class="dsn-decent" id="dsnDecentLine">편심 2.0mm</p>
+            <!-- 두께 계산 단계 — 두께 비교 탭의 공통값(기본 예상 두께)과 설계 보정을 나눠 보여 준다.
+                 값은 dsnPaintReadouts() 가 채운다(여기 숫자는 첫 페인트 전 자리표시). -->
+            <div class="dsn-calc" id="dsnCalc" role="group" data-i18n-aria="dsnCalcAria">
+              <div class="dsn-calc-i">
+                <span class="dsn-calc-k" data-i18n="dsnCalcBase">기본 예상 두께</span>
+                <b class="dsn-calc-v" id="dsnCalcBase">7.6mm</b>
+              </div>
+              <span class="dsn-calc-op" aria-hidden="true">+</span>
+              <div class="dsn-calc-i">
+                <span class="dsn-calc-k" data-i18n="dsnCalcCorr">설계 보정</span>
+                <b class="dsn-calc-v" id="dsnCalcCorr">+0.7mm</b>
+              </div>
+              <span class="dsn-calc-op" aria-hidden="true">=</span>
+              <div class="dsn-calc-i dsn-calc-i--sum">
+                <span class="dsn-calc-k" data-i18n="dsnCalcTotal">설계 기준 두께</span>
+                <b class="dsn-calc-v" id="dsnCalcTotal">8.3mm</b>
+              </div>
+            </div>
+            <p class="dsn-decent" id="dsnDecentLine">편심 = (A 50 + DBL 18 − PD 64) ÷ 2 = 2.0mm</p>
             <div class="dsn-sliders" id="dsnSliders"></div>
-            <p class="dsn-note" data-i18n="dsnNote">사지타(sag) 근사 — 수평 경선 도수 Sph+Cyl·sin²Axis, 편심은 (테(A)+DBL−PD)/2 로 잡았습니다.</p>
+            <p class="dsn-note" data-i18n="dsnDesignNote">설계 기준 두께는 설계 보정값을 반영한 참고값입니다.</p>
+            <p class="dsn-note" data-i18n="dsnNote">사지타(sag) 근사 — 수평 경선 도수 Sph+Cyl·sin²Axis. 설계 보정은 가입도(Add)에 따른 근거리부 두께 몫입니다.</p>
             <p class="dsn-note" data-i18n="dsnEstNote">≈ 표시는 추정치예요. 실제 두께·무게는 테 모양·가공·렌즈 설계에 따라 달라집니다.</p>
           </div>
         </div>
@@ -8058,7 +8119,7 @@
     Object.assign(I18N.ko, {
       thickTitle: "🔎 렌즈 두께 비교",
       thickSub: "Sph·Cyl·Axis·테(A)·DBL·PD를 맞추면 굴절률별 가장자리 두께가 나옵니다. 두께는 추정치예요.",
-      thickFoldMeta: "{refMm} → {cmpMm}mm",
+      thickFoldMeta: "{refMm} → {cmpMm} mm",
       thickChipsRefAria: "기준 굴절률 선택",
       thickChipsCmpAria: "비교 굴절률 선택",
       thickGrade156: "중굴절",
@@ -8067,8 +8128,8 @@
       thickGrade174: "특고굴절",
       thickEdgeWord: "가장자리",
       thickCenterWord: "중심",
-      thickLabel: "{grade} · {edgeWord} {mm}mm",
-      thickLabelDelta: "{grade} · {edgeWord} {mm}mm ({pct})",
+      thickLabel: "{grade} · 예상 {edgeWord} 두께 {mm}mm",
+      thickLabelDelta: "{grade} · 예상 {edgeWord} 두께 {mm}mm ({pct})",
       thickLabelSpec: "아베수 {abbe} · 비중 {sg} · 편심 {d}mm",
       thickDeltaSame: "기준과 같은 굴절률이에요",
       thickAmpBadge: "차이 {gain}배 강조",
@@ -8108,8 +8169,8 @@
       thickGrade174: "special high-index",
       thickEdgeWord: "edge",
       thickCenterWord: "centre",
-      thickLabel: "{grade} · {edgeWord} {mm} mm",
-      thickLabelDelta: "{grade} · {edgeWord} {mm} mm ({pct})",
+      thickLabel: "{grade} · estimated {edgeWord} thickness {mm} mm",
+      thickLabelDelta: "{grade} · estimated {edgeWord} thickness {mm} mm ({pct})",
       thickLabelSpec: "Abbe {abbe} · SG {sg} · decentration {d} mm",
       thickDeltaSame: "Same index as the reference",
       thickAmpBadge: "{gain}× difference",
@@ -8149,8 +8210,8 @@
       thickGrade174: "特高折射率",
       thickEdgeWord: "边缘",
       thickCenterWord: "中心",
-      thickLabel: "{grade} · {edgeWord} {mm} mm",
-      thickLabelDelta: "{grade} · {edgeWord} {mm} mm（{pct}）",
+      thickLabel: "{grade} · 预计{edgeWord}厚度 {mm} mm",
+      thickLabelDelta: "{grade} · 预计{edgeWord}厚度 {mm} mm（{pct}）",
       thickLabelSpec: "阿贝数 {abbe} · 比重 {sg} · 偏心 {d} mm",
       thickDeltaSame: "与基准折射率相同",
       thickAmpBadge: "差异放大 {gain} 倍",
@@ -10492,6 +10553,7 @@
       { k: "pd", label: "thickPd", aria: "thickPdAria", min: 50, max: 76, step: 0.5, def: 64 }
     ];
     var thkState = null;
+    var thkRxLock = false;   /* 도수모드가 원인이 되어 그리는 중인지 — 그때는 도수모드를 다시 그리지 않는다 */
 
     /* 사지타 근사 — 코·귀 반지름을 따로 잡고, 수평 경선 도수로 계산한다(option-pro 와 동일) */
     function thkEdgeOf(pres, n) {
@@ -10532,7 +10594,7 @@
     function thkGradeLabel(ix) { return ix.label + " " + t(ix.grade); }
 
     function thkLoad() {
-      var def = { ref: "1.56", cmp: "1.74", sph: -10, cyl: 0, axis: 0, a: 50, dbl: 18, pd: 64, add: 1, bc: null, bcAuto: true };
+      var def = { ref: "1.56", cmp: "1.74", sph: -10, cyl: 0, axis: 0, a: 50, dbl: 18, pd: 64, add: 2, bc: null, bcAuto: true };
       var out = {}, k;
       for (k in def) if (Object.prototype.hasOwnProperty.call(def, k)) out[k] = def[k];
       try {
@@ -11148,6 +11210,12 @@
 
       /* 두께 카드가 그려질 때마다 커브 카드도 같이 — 처방·굴절률·BC 를 공유한다 */
       crvRender();
+      /* 도수모드도 같은 처방 한 벌을 본다 — 다른 화면(설계 탭·두께 카드·커브 카드)이 값을 바꾸면
+         도수모드 슬라이더·단면도 같이 맞춘다. 도수모드가 원인이면 애니메이션을 끊기지 않게 건너뛰다 */
+      if (!thkRxLock && typeof dlRxReady !== "undefined" && dlRxReady) {
+        dlRxSyncInputs();
+        dlRxApply(false);
+      }
     }
     thkRender();
 
@@ -11169,6 +11237,7 @@
       { id: "dlRxPd", out: "dlRxPdVal", key: "pd", min: 50, max: 76, step: 0.5 }
     ];
     var dlRxView = null, dlRxFrom = null, dlRxTo = null, dlRxT0 = 0;
+    var dlRxReady = false;   /* 도수모드 초기화 완료 — thkRender 가 이 전에 부르면 건너뛴다 */
     var dlRxRaf = 0, dlRxThkRaf = 0;
 
     function dlRxPres() {
@@ -11280,9 +11349,9 @@
         + seg + dim;
 
       var cEl = document.getElementById("dlRxCenterVal");
-      if (cEl) cEl.textContent = f(v.center) + " mm";
+      if (cEl) cEl.textContent = f(v.center) + unitSpace() + "mm";
       var eEl = document.getElementById("dlRxEdgeVal");
-      if (eEl) eEl.textContent = f(v.edge) + " mm";
+      if (eEl) eEl.textContent = f(v.edge) + unitSpace() + "mm";
       var ix = dlRxIx();
       var iEl = document.getElementById("dlRxIndexVal");
       if (iEl) iEl.textContent = ix ? ix.label : "—";
@@ -11347,7 +11416,12 @@
     /* 두께·커브 카드도 같은 상태를 보므로 같이 다시 그린다 — 한 프레임에 한 번만 */
     function dlRxSyncThk() {
       if (dlRxThkRaf) return;
-      dlRxThkRaf = requestAnimationFrame(function () { dlRxThkRaf = 0; thkRender(); });
+      dlRxThkRaf = requestAnimationFrame(function () {
+        dlRxThkRaf = 0;
+        thkRxLock = true;
+        thkRender();
+        thkRxLock = false;
+      });
     }
     function dlRxSyncInputs() {
       if (!thkState) thkState = thkLoad();
@@ -11375,6 +11449,7 @@
     }
 
     (function bindDlRx() {
+      dlRxReady = true;
       var box = document.getElementById("dlRxSliders");
       if (box) {
         box.addEventListener("input", function (e) {
@@ -11406,7 +11481,7 @@
             thkState.sph = -6;
             thkState.cyl = 0;
             thkState.axis = 0;
-            thkState.add = 1;
+            thkState.add = 2;
             thkState.pd = 64;
             thkSave(); dlRxSyncInputs(); dlRxApply(true); dlRxSyncThk();
           }
@@ -11666,7 +11741,8 @@
     /* ───────── 🔬 렌즈 설계 (Lens Design) — 독립 탭 ─────────
        계산·소재 데이터를 이 블록 하나에 모아 둔다. 나중에 소재·코팅·처방·렌즈 타입을
        붙일 때는 LENS_DESIGN_MATERIALS 와 calcLensDesignMetrics() 만 넓히면 된다.
-       기존 두께 카드의 fx_thk_state 와는 저장 키를 섞지 않는다(fx_design_state). */
+       처방·테·굴절률은 두께 카드·도수모드와 **같은 저장 키(fx_thk_state)** 를 쓰고,
+       예전 설계 탭 전용 저장 키(fx_design_state)는 첫 진입 마이그레이션에만 읽는다. */
     var DSN_STORE = "fx_design_state";
     var DSN_DBL = 18;                                   /* 기본 다리 폭(mm) — 저장값이 없거나 범위를 벗어났을 때 쓰는 기본값 */
     var DSN_VB = { y0: 30, y1: 262, dim: 292, txt: 312, budget: 118 };
@@ -11684,11 +11760,11 @@
       { k: "axis", label: "dsnAxis", aria: "dsnAxisAria", min: 0, max: 180, step: 5, def: 0 },
       { k: "add", label: "dsnAdd", aria: "dsnAddAria", min: 0, max: 3.5, step: 0.25, def: 0 },
       { k: "bc", label: "dsnBc", aria: "dsnBcAria", min: 0.5, max: 10, step: 0.25, def: 4 },
-      { k: "dia", label: "dsnDia", aria: "dsnDiaAria", min: 38, max: 64, step: 1, def: 50 },
+      { k: "dia", label: "dsnDia", aria: "dsnDiaAria", min: 38, max: 64, step: 0.5, def: 50 },
       { k: "dbl", label: "dsnDbl", aria: "dsnDblAria", min: 14, max: 26, step: 0.5, def: 18 },
       { k: "pd", label: "dsnPd", aria: "dsnPdAria", min: 50, max: 76, step: 0.5, def: 64 }
     ];
-    var DSN_METRICS = ["dsnCenter", "dsnEdge", "dsnDiameter", "dsnBcK", "dsnPower", "dsnIndexK", "dsnWeight", "dsnAbbe"];
+    var DSN_METRICS = ["dsnCenter", "dsnDesignThk", "dsnDiameter", "dsnBcK", "dsnPower", "dsnIndexK", "dsnWeight", "dsnAbbe"];
 
     var dsnState = null, dsnCur = null, dsnTarget = null, dsnRaf = 0;
 
@@ -11843,38 +11919,80 @@
       if (tx) tx.textContent = dsnF1(met.maxThick) + "mm";
     }
 
+    function dsnPt(v) { return Math.round(v * 10) % 10 === 0 ? String(Math.round(v)) : Number(v).toFixed(1); }
+    /* 편심은 음수부호만 — ＋ 는 읽기 번거로워서 붙이지 않는다 */
+    function dsnSgn(v, dec) { return (v < 0 ? "−" : "") + Math.abs(Number(v)).toFixed(dec); }
     function dsnValText(k, v) {
       if (k === "axis") return Math.round(v) + "°";
-      if (k === "sph" || k === "cyl") return thkSign(v, 2);
-      if (k === "add") return v === 0 ? "0.00" : "+" + Number(v).toFixed(2);
-      if (k === "bc") return Number(v).toFixed(2);
-      return Math.round(v * 10) % 10 === 0 ? String(Math.round(v)) : Number(v).toFixed(1);
+      if (k === "sph" || k === "cyl") return thkSign(v, 2) + unitSpace() + "D";
+      if (k === "add") return (v === 0 ? "0.00" : thkSign(v, 2)) + unitSpace() + "D";
+      if (k === "bc") return Number(v).toFixed(2) + unitSpace() + "D";
+      /* 테(A)·DBL·PD — 두께 카드와 같은 mm 표기 */
+      return dsnPt(v) + unitSpace() + "mm";
     }
 
-    function dsnLoad() {
-      var out = { index: "1.60", sph: -4, cyl: 0, axis: 0, add: 0, bc: null, dia: 50, dbl: 18, pd: 64 };
+    /* 설계 탭은 두께 카드·도수모드와 **같은 처방 한 벌**(fx_thk_state)을 본다.
+       예전(v58~) 설계 탭 전용 저장값(fx_design_state)은 두께 카드에 아직 저장값이 없을 때
+       한 번만 이어받는다 — 이미 맞춰 둔 도수·테·굴절률이 사라지지 않게. */
+    function dsnIxKey(ref) { return ref === "1.6" ? "1.60" : ref; }
+    function dsnRefKey(ix) { return ix === "1.60" ? "1.6" : ix; }
+    function dsnBCPres(st) { return { sph: st.sph, cyl: st.cyl, axis: st.axis, a: st.a, dbl: st.dbl, pd: st.pd }; }
+    var dsnMigrated = false;
+    function dsnMigrate() {
+      if (dsnMigrated) return;
+      dsnMigrated = true;
       try {
+        if (localStorage.getItem(THK_STORE)) return;          /* 두께 카드 저장값이 있으면 그쪽이 정답 */
         var raw = JSON.parse(localStorage.getItem(DSN_STORE) || "null");
-        if (raw && typeof raw === "object") {
-          var mm = dsnMat(raw.index);
-          if (mm && mm.key === raw.index) out.index = raw.index;
-          LENS_DESIGN_SLIDERS.forEach(function (s) {
-            var v = Number(raw[s.k]);
-            if (!isFinite(v)) return;
-            /* 테(A)·DBL은 범위 밖(또는 예전 저장값에 없던) 값을 기본값으로 되돌린다 */
-            if (s.k === "dia" || s.k === "dbl") {
-              out[s.k] = (v >= s.min && v <= s.max) ? v : s.def;
-              return;
-            }
-            out[s.k] = Math.min(s.max, Math.max(s.min, v));
-          });
-        }
+        if (!raw || typeof raw !== "object") return;
+        if (!thkState) thkState = thkLoad();
+        var st = thkState, mm = dsnMat(raw.index);
+        if (mm && mm.key === raw.index) st.ref = dsnRefKey(mm.key);
+        LENS_DESIGN_SLIDERS.forEach(function (s) {
+          var v = Number(raw[s.k]);
+          if (!isFinite(v)) return;
+          if (s.k === "dia" || s.k === "dbl") { if (v >= s.min && v <= s.max) st[s.k === "dia" ? "a" : s.k] = v; return; }
+          st[s.k] = Math.min(s.max, Math.max(s.min, v));
+        });
+        var bc = Number(raw.bc);
+        if (raw.bc != null && isFinite(bc)) { st.bc = Math.min(CRV_BC_MAX, Math.max(CRV_BC_MIN, bc)); st.bcAuto = false; }
+        thkSave();
       } catch (e) {}
-      if (out.bc == null || !isFinite(out.bc)) out.bc = dsnRecommendedBC(out.sph, out.cyl);
-      return out;
     }
-    function dsnSave() {
-      try { localStorage.setItem(DSN_STORE, JSON.stringify(dsnState)); } catch (e) {}
+    function dsnLoad() {
+      if (!thkState) thkState = thkLoad();
+      var st = thkState;
+      return {
+        index: dsnIxKey(st.ref),
+        sph: st.sph, cyl: st.cyl, axis: st.axis, add: Number(st.add) || 0,
+        bc: crvBCNow(st, dsnBCPres(st)),
+        dia: st.a, dbl: st.dbl, pd: st.pd
+      };
+    }
+    /* 설계 탭에서 만진 값을 공통 처방으로 되돌려 저장하고, 두께·커브·도수 화면을 같은 프레임에 다시 그린다 */
+    var dsnThkRaf = 0;
+    function dsnSyncThk() {
+      if (dsnThkRaf) return;
+      dsnThkRaf = requestAnimationFrame(function () { dsnThkRaf = 0; thkRender(); });
+    }
+    function dsnCommit(animate) {
+      if (!dsnState) dsnState = dsnLoad();
+      if (!thkState) thkState = thkLoad();
+      var st = thkState;
+      st.ref = dsnRefKey(dsnState.index);
+      st.sph = Number(dsnState.sph);
+      st.cyl = Number(dsnState.cyl);
+      st.axis = Number(dsnState.axis);
+      st.add = Number(dsnState.add);
+      st.a = Number(dsnState.dia);
+      st.dbl = Number(dsnState.dbl);
+      st.pd = Number(dsnState.pd);
+      if (st.bcAuto) { st.bc = null; dsnState.bc = crvBCNow(st, dsnBCPres(st)); }
+      else st.bc = Math.min(CRV_BC_MAX, Math.max(CRV_BC_MIN, Number(dsnState.bc)));
+      thkSave();
+      dsnSyncThk();
+      dsnSyncSliders();
+      dsnKick(animate);
     }
 
     function dsnBuildPills() {
@@ -11915,9 +12033,8 @@
       var m = dsnMat(key);
       if (!m || m.key === dsnState.index) { dsnSyncPills(); return; }
       dsnState.index = m.key;
-      dsnSave();
       dsnSyncPills();
-      dsnKick(true);
+      dsnCommit(true);
       if (focus) {
         var btn = document.querySelector('#dsnIndexBar .dsn-pill[data-index="' + m.key + '"]');
         if (btn) btn.focus();
@@ -11930,7 +12047,9 @@
       if (box.dataset.built === "1" && !force) return;
       box.innerHTML = LENS_DESIGN_SLIDERS.map(function (s) {
         return '<label class="dsn-row">'
-          + '<span class="dsn-row-k" data-lab="' + s.k + '">' + escapeHtml(t(s.label)) + '</span>'
+          + '<span class="dsn-row-k" data-lab="' + s.k + '">' + escapeHtml(t(s.label))
+          + (s.k === "dbl" ? '<em class="dsn-row-sub" data-sub="dbl"></em>' : "")
+          + '</span>'
           + '<input class="dsn-range" type="range" data-k="' + s.k + '" min="' + s.min + '" max="' + s.max
           + '" step="' + s.step + '" aria-label="' + escapeHtml(t(s.aria)) + '">'
           + '<b class="dsn-row-v" data-v="' + s.k + '"></b>'
@@ -11957,12 +12076,14 @@
       var inp = document.querySelector('#dsnSliders input[data-k="' + s.k + '"]');
       var v = dsnState[s.k];
       if (!isFinite(v)) v = s.def;
+      var txt = dsnValText(s.k, v);
       if (inp) {
         inp.value = String(v);
         inp.style.setProperty("--p", (((v - s.min) / (s.max - s.min)) * 100).toFixed(2) + "%");
+        inp.setAttribute("aria-valuetext", txt);
       }
       var b = document.querySelector('#dsnSliders [data-v="' + s.k + '"]');
-      if (b) b.textContent = dsnValText(s.k, v);
+      if (b) b.textContent = txt;
     }
     function dsnSyncSliders() {
       if (!dsnState) return;
@@ -11974,16 +12095,11 @@
       var v = Number(inp.value);
       if (!isFinite(v)) return;
       if (!dsnState) dsnState = dsnLoad();
-      dsnState[inp.dataset.k] = v;
-      dsnSave();
-      var i, s = null;
-      for (i = 0; i < LENS_DESIGN_SLIDERS.length; i++) if (LENS_DESIGN_SLIDERS[i].k === inp.dataset.k) s = LENS_DESIGN_SLIDERS[i];
-      if (s) {
-        inp.style.setProperty("--p", (((v - s.min) / (s.max - s.min)) * 100).toFixed(2) + "%");
-        var b = document.querySelector('#dsnSliders [data-v="' + s.k + '"]');
-        if (b) b.textContent = dsnValText(s.k, v);
-      }
-      dsnKick(true);
+      var k = inp.dataset.k;
+      dsnState[k] = v;
+      /* BC 를 직접 만지면 자동 권장에서 빠진다 — 두께 카드의 자동 권장 버튼과 같은 규칙 */
+      if (k === "bc") { if (!thkState) thkState = thkLoad(); thkState.bcAuto = false; }
+      dsnCommit(true);
     }
 
     function dsnReducedMotion() {
@@ -12030,18 +12146,46 @@
       var ue = box.querySelector('[data-u="' + k + '"]');
       var se = box.querySelector('[data-s="' + k + '"]');
       if (ve) ve.textContent = v;
-      if (ue) ue.textContent = u || "";
+      /* 단위는 언어 규칙(ko 붙여쓰기 / en·zh 띄어쓰기)을 따른다 — 카드 안에서도 표기가 갈리지 않게 */
+      if (ue) ue.textContent = u ? unitSpace() + u : "";
       if (se) se.textContent = sub || "";
+    }
+    /* 두께 비교 탭과 같은 공통 비교값 — thkEdgeOf() 한 식·같은 상수(근시 중심 1.0mm)를 쓴다.
+       설계 탭은 이 값에 설계 보정(가입도 근거리부 몫)을 더해 '설계 기준 두께'를 보여 준다. */
+    function dsnBaseEdge(st, n) {
+      return thkEdgeOf({ sph: st.sph, cyl: st.cyl, axis: st.axis, a: st.dia, dbl: st.dbl, pd: st.pd }, n).maxThick;
     }
     function dsnPaintReadouts(st, met, m) {
       var badge = document.getElementById("dsnIndexBadge");
       if (badge) badge.textContent = m.label + " " + t(m.grade);
+      /* 두께 계산 단계 — 기본 예상(두께 비교 탭 공통값) + 설계 보정 = 설계 기준 */
+      var baseR = Math.round(dsnBaseEdge(st, met.n) * 10) / 10;
+      var totalR = Math.round(met.maxThick * 10) / 10;
+      var corrR = Math.round((totalR - baseR) * 10) / 10;
+      var baseEl = document.getElementById("dsnCalcBase");
+      if (baseEl) baseEl.textContent = thkMmText(baseR);
+      var corrEl = document.getElementById("dsnCalcCorr");
+      if (corrEl) corrEl.textContent = (corrR > 0 ? "+" : corrR < 0 ? "−" : "") + thkMmText(Math.abs(corrR));
+      var totalEl = document.getElementById("dsnCalcTotal");
+      if (totalEl) totalEl.textContent = thkMmText(totalR);
       dsnSetMetric("dsnCenter", "≈" + Number(met.center).toFixed(1), "mm");
-      dsnSetMetric("dsnEdge", "≈" + Number(met.maxEdge).toFixed(1), "mm");
-      dsnSetMetric("dsnDiameter", dsnValText("dia", st.dia), "mm");
+      /* 가장자리·중심 중 두꺼운 쪽(설계 기준) — 원시에서는 중심이 기준이 되므로 이름은 중립으로 */
+      dsnSetMetric("dsnDesignThk", "≈" + totalR.toFixed(1), "mm");
+      dsnSetMetric("dsnDiameter", dsnValText("dia", st.dia), "");
       dsnSetMetric("dsnBcK", Number(st.bc).toFixed(2), "D");
+      /* 편심 = (테(A)+DBL−PD)/2 — 숫자를 그대로 넣어 눈으로 검산할 수 있게 */
+      var decentTxt = dsnSgn(met.decent, 1) + unitSpace() + "mm";
       var decentEl = document.getElementById("dsnDecentLine");
-      if (decentEl) decentEl.textContent = t("dsnDecent") + " " + Math.abs(met.decent).toFixed(1) + "mm";
+      if (decentEl) {
+        decentEl.textContent = t("dsnDecentCalc", {
+          a: dsnPt(st.dia), dbl: dsnPt(st.dbl), pd: dsnPt(st.pd), d: decentTxt
+        });
+      }
+      /* DBL 행에 파생값(편심)을 붙여 — 슬라이더를 만지는 동안 바로 보인다 */
+      var dblSub = document.querySelector('#dsnSliders [data-sub="dbl"]');
+      if (dblSub) dblSub.textContent = t("dsnDecent") + " " + dsnSgn(met.decent, 1);
+      var dblInp = document.querySelector('#dsnSliders input[data-k="dbl"]');
+      if (dblInp) dblInp.setAttribute("aria-valuetext", dsnValText("dbl", st.dbl) + " · " + t("dsnDecent") + " " + decentTxt);
       var sub = st.cyl ? thkSign(st.cyl, 2) + " × " + Math.round(st.axis) + "°" : "DS";
       dsnSetMetric("dsnPower", thkSign(st.sph, 2), "D", sub);
       dsnSetMetric("dsnIndexK", m.label, "");
@@ -12059,7 +12203,8 @@
     function dsnRender() {
       /* #design 직접 링크는 이 블록이 실행되기 전에 switchTab 이 먼저 부를 수 있다 */
       if (!LENS_DESIGN_MATERIALS || !document.getElementById("panelDesign")) return;
-      if (!dsnState) dsnState = dsnLoad();
+      dsnMigrate();
+      dsnState = dsnLoad();            /* 두께·도수모드에서 맞춘 처방을 그대로 이어받는다 */
       dsnBuildPills();
       dsnBuildSliders(false);
       dsnBuildMetrics(false);
@@ -12069,7 +12214,8 @@
     }
     function dsnApplyLang() {
       if (!LENS_DESIGN_MATERIALS || !document.getElementById("panelDesign")) return;
-      if (!dsnState) dsnState = dsnLoad();
+      dsnMigrate();
+      dsnState = dsnLoad();
       dsnBuildPills();
       dsnBuildSliders(true);
       dsnBuildMetrics(true);
@@ -12092,14 +12238,20 @@
       dsnFloatMain: "{grade} · {word} {mm}mm",
       dsnFloatSpec: "아베수 {abbe} · 비중 {sg} · 편심 {e}mm",
       dsnEdgeWord: "가장자리", dsnCenterWord: "중심",
-      dsnCenter: "중심 두께", dsnEdge: "가장자리 두께", dsnDiameter: "테(A)", dsnBcK: "베이스 커브",
+      dsnCenter: "중심 두께", dsnDesignThk: "설계 기준 두께", dsnEdge: "가장자리 두께", dsnDiameter: "테(A)", dsnBcK: "베이스 커브",
       dsnPower: "도수", dsnIndexK: "굴절률", dsnWeight: "무게 (추정)", dsnAbbe: "아베수",
       dsnSph: "Sph", dsnCyl: "Cyl", dsnAxis: "Axis", dsnAdd: "Add", dsnBc: "BC", dsnDia: "테(A)", dsnPd: "PD",
       dsnDbl: "DBL", dsnDblAria: "DBL (다리 폭)",
       dsnSphAria: "구면 도수 (Sph)", dsnCylAria: "난시 도수 (Cyl)", dsnAxisAria: "축 (Axis)",
       dsnAddAria: "가입도 (Add)", dsnBcAria: "베이스 커브 (BC)", dsnDiaAria: "테 폭 (A)", dsnPdAria: "동공 거리 (PD)",
-      dsnNote: "사지타(sag) 근사 — 수평 경선 도수 Sph+Cyl·sin²Axis, 편심은 (테(A)+DBL−PD)/2 로 잡았습니다.",
+      dsnNote: "사지타(sag) 근사 — 수평 경선 도수 Sph+Cyl·sin²Axis. 설계 보정은 가입도(Add)에 따른 근거리부 두께 몫입니다.",
       dsnDecent: "편심",
+      dsnDecentCalc: "편심 = (A {a} + DBL {dbl} − PD {pd}) ÷ 2 = {d}",
+      dsnCalcAria: "두께 계산 단계",
+      dsnCalcBase: "기본 예상 두께",
+      dsnCalcCorr: "설계 보정",
+      dsnCalcTotal: "설계 기준 두께",
+      dsnDesignNote: "설계 기준 두께는 설계 보정값을 반영한 참고값입니다.",
       dsnEstNote: "≈ 표시는 추정치예요. 실제 두께·무게는 테 모양·가공·렌즈 설계에 따라 달라집니다.",
       dsnSecAria: "렌즈 단면 — {grade}, {word} 두께 {mm}mm"
     });
@@ -12116,14 +12268,20 @@
       dsnFloatMain: "{grade} · {word} {mm}mm",
       dsnFloatSpec: "Abbe {abbe} · SG {sg} · decentre {e}mm",
       dsnEdgeWord: "edge", dsnCenterWord: "centre",
-      dsnCenter: "Centre thickness", dsnEdge: "Edge thickness", dsnDiameter: "A (frame)", dsnBcK: "Base curve",
+      dsnCenter: "Centre thickness", dsnDesignThk: "Design ref. thickness", dsnEdge: "Edge thickness", dsnDiameter: "A (frame)", dsnBcK: "Base curve",
       dsnPower: "Power", dsnIndexK: "Index", dsnWeight: "Weight (est.)", dsnAbbe: "Abbe",
       dsnSph: "Sph", dsnCyl: "Cyl", dsnAxis: "Axis", dsnAdd: "Add", dsnBc: "BC", dsnDia: "A (frame)", dsnPd: "PD",
       dsnDbl: "DBL", dsnDblAria: "DBL (bridge width)",
       dsnSphAria: "Sphere power (Sph)", dsnCylAria: "Cylinder power (Cyl)", dsnAxisAria: "Axis",
       dsnAddAria: "Near addition (Add)", dsnBcAria: "Base curve (BC)", dsnDiaAria: "Eye size (A)", dsnPdAria: "Pupillary distance (PD)",
-      dsnNote: "Sagittal approximation — horizontal meridian power Sph+Cyl·sin²Axis, decentration (frame A + DBL − PD)/2.",
+      dsnNote: "Sagittal (sag) approximation — horizontal meridian power Sph+Cyl·sin²Axis. The design correction is the near-zone share from the ADD.",
       dsnDecent: "Decentre",
+      dsnDecentCalc: "Decentre = (A {a} + DBL {dbl} − PD {pd}) ÷ 2 = {d}",
+      dsnCalcAria: "Thickness calculation steps",
+      dsnCalcBase: "Base estimate",
+      dsnCalcCorr: "Design correction",
+      dsnCalcTotal: "Design reference",
+      dsnDesignNote: "The design reference thickness includes the design correction and is for reference only.",
       dsnEstNote: "≈ marks an estimate. Real thickness and weight vary with frame shape, edging and lens design.",
       dsnSecAria: "Lens section — {grade}, {word} thickness {mm}mm"
     });
@@ -12140,14 +12298,20 @@
       dsnFloatMain: "{grade} · {word} {mm}mm",
       dsnFloatSpec: "阿贝数 {abbe} · 比重 {sg} · 偏心 {e}mm",
       dsnEdgeWord: "边缘", dsnCenterWord: "中心",
-      dsnCenter: "中心厚度", dsnEdge: "边缘厚度", dsnDiameter: "框宽(A)", dsnBcK: "基弧",
+      dsnCenter: "中心厚度", dsnDesignThk: "设计基准厚度", dsnEdge: "边缘厚度", dsnDiameter: "框宽(A)", dsnBcK: "基弧",
       dsnPower: "度数", dsnIndexK: "折射率", dsnWeight: "重量 (估算)", dsnAbbe: "阿贝数",
       dsnSph: "Sph", dsnCyl: "Cyl", dsnAxis: "Axis", dsnAdd: "Add", dsnBc: "BC", dsnDia: "框宽(A)", dsnPd: "PD",
       dsnDbl: "DBL", dsnDblAria: "DBL (鼻梁宽度)",
       dsnSphAria: "球镜度数 (Sph)", dsnCylAria: "柱镜度数 (Cyl)", dsnAxisAria: "轴位 (Axis)",
       dsnAddAria: "加入度 (Add)", dsnBcAria: "基弧 (BC)", dsnDiaAria: "镜框宽度 (A)", dsnPdAria: "瞳距 (PD)",
-      dsnNote: "矢高(sag)近似 — 水平子午线度数 Sph+Cyl·sin²Axis，偏心按 (框宽 A+DBL−PD)/2 计算。",
+      dsnNote: "矢高(sag)近似 — 水平子午线度数 Sph+Cyl·sin²Axis。设计修正为加入度(Add)带来的近用区厚度份额。",
       dsnDecent: "偏心",
+      dsnDecentCalc: "偏心 = (A {a} + DBL {dbl} − PD {pd}) ÷ 2 = {d}",
+      dsnCalcAria: "厚度计算步骤",
+      dsnCalcBase: "基本预计厚度",
+      dsnCalcCorr: "设计修正",
+      dsnCalcTotal: "设计基准厚度",
+      dsnDesignNote: "设计基准厚度为反映设计修正值的参考值。",
       dsnEstNote: "≈ 为估算值。实际厚度与重量会随镜框形状、加工与镜片设计变化。",
       dsnSecAria: "镜片截面 — {grade}，{word}厚度 {mm}mm"
     });
