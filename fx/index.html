@@ -3315,6 +3315,8 @@
     .pen-btn.close { background: #ef4444; }
     .pen-sep { flex: none; width: 1px; height: 18px; background: rgba(255, 255, 255, 0.22); }
     body.pen-on { overflow: hidden; }
+    /* 펜 모드에서는 플로팅 버튼을 감춘다 — 캔버스가 그 위를 덮어 누를 수 없기 때문(닫기는 툴바 ✕·Esc) */
+    body.pen-on .pen-fab { display: none; }
   </style>
 </head>
 <body>
