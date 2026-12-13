@@ -1,5 +1,5 @@
 /* 까비 비서실 - 오프라인 캐시 */
-const CACHE = 'kkabi-office-v66';
+const CACHE = 'kkabi-office-v67';
 const ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const ASSETS = [
   './icons/icon-512.png',
   './fx/',
   './fx/index.html',
+  './fx/manifest.webmanifest',
   './lens/',
   './lens/index.html',
   './dinner/',

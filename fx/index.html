@@ -6,6 +6,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#2563eb" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../icons/icon-192.png" />
   <title>까비 계산기 — 환율 · 일반 · 렌즈</title>
   <style>
     :root {
@@ -54,6 +56,29 @@
     .header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
     .title-wrap h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
     .updated-at { font-size: 12px; color: var(--text-sub); margin-top: 2px; }
+    .updated-at.is-error { color: #b91c1c; font-weight: 700; }
+    @media (prefers-color-scheme: dark) { .updated-at.is-error { color: #fca5a5; } }
+    /* ── 환율 상태 배너 (캐시 사용 · 불러오기 실패) ── */
+    .rate-alert {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      border-radius: 12px; padding: 9px 12px; margin-bottom: 12px;
+      font-size: 12.5px; font-weight: 600; line-height: 1.4;
+      border: 1px solid #fcd34d; background: #fffbeb; color: #92400e;
+    }
+    .rate-alert.error { border-color: #fca5a5; background: #fef2f2; color: #b91c1c; }
+    @media (prefers-color-scheme: dark) {
+      .rate-alert { border-color: #92400e; background: #3a2a10; color: #fde68a; }
+      .rate-alert.error { border-color: #b91c1c; background: #3b1414; color: #fecaca; }
+    }
+    .rate-alert-text { flex: 1 1 180px; min-width: 0; }
+    .rate-alert-retry {
+      border: 1px solid currentColor; background: transparent; color: inherit;
+      font-family: inherit; font-size: 12px; font-weight: 700;
+      padding: 5px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+      touch-action: manipulation;
+    }
+    .rate-alert-retry .spin { display: inline-block; }
+    .rate-alert-retry.loading .spin { animation: spin 0.8s linear infinite; }
     .refresh-btn {
       display: inline-flex; align-items: center; gap: 6px;
       border: 1px solid var(--border); background: var(--card); color: var(--text);
@@ -3091,6 +3116,11 @@
     </div>
 
     <section class="panel" id="panelFx">
+    <div class="rate-alert" id="rateAlert" role="status" aria-live="polite" hidden>
+      <span aria-hidden="true">⚠️</span>
+      <span class="rate-alert-text" id="rateAlertText"></span>
+      <button class="rate-alert-retry" id="rateAlertRetry" type="button"><span class="spin">↻</span> <span data-i18n="retryRates">다시 시도</span></button>
+    </div>
     <div class="layout">
       <div class="card">
         <div class="currency-box">
@@ -4680,6 +4710,17 @@
         toastRates: "최신 환율을 불러왔어요",
         toastNet: "네트워크 연결을 확인해 주세요",
         rateUpdated: "기준: {date}", ratesSaved: "저장된 환율",
+        rateSavedAt: "저장된 환율 · 기준: {date}",
+        rateCacheWarn: "최신 환율을 불러오지 못했어요 · 저장된 환율({date})로 계산 중",
+        rateCacheWarnNoDate: "최신 환율을 불러오지 못했어요 · 저장된 환율로 계산 중",
+        rateFailWarn: "환율을 불러오지 못했어요 · 숫자를 확인할 수 없어 계산을 잠갔어요",
+        rateFailShort: "환율을 불러오지 못했어요",
+        rateNoData: "환율 없음 · 다시 시도해 주세요",
+        rateNoDataPill: "환율 없음",
+        rateLockHint: "환율을 불러온 뒤 적용할 수 있어요",
+        retryRates: "다시 시도",
+        toastSentFxResult: "{amount}원 → {result} {code}로 환산했어요",
+        toastRatesOff: "환율을 불러오지 못해 계산을 잠갔어요",
         quickKRW: ["+1만", "+5만", "+10만", "+100만"],
         quickUnit: ["+10", "+50", "+100", "+500"],
         ccpTitle: "🛡️ 렌즈 코팅 비교 — 일반 · 초발수 · 고강도",
@@ -4825,6 +4866,17 @@
         toastRates: "Live rates updated",
         toastNet: "Check your network connection",
         rateUpdated: "Updated: {date}", ratesSaved: "Saved rates",
+        rateSavedAt: "Saved rate · as of {date}",
+        rateCacheWarn: "Couldn't load live rates · using saved rates ({date})",
+        rateCacheWarnNoDate: "Couldn't load live rates · using saved rates",
+        rateFailWarn: "Couldn't load exchange rates · conversion is locked until rates load",
+        rateFailShort: "Couldn't load rates",
+        rateNoData: "No rates · tap Retry",
+        rateNoDataPill: "No rate",
+        rateLockHint: "Available after rates load",
+        retryRates: "Retry",
+        toastSentFxResult: "{amount} KRW → {result} {code}",
+        toastRatesOff: "Rates unavailable — conversion is locked",
         quickKRW: ["+10K", "+50K", "+100K", "+1M"],
         quickUnit: ["+10", "+50", "+100", "+500"],
         ccpTitle: "🛡️ Lens Coating Comparison — Standard · Super-hydrophobic · High-hardness",
@@ -4970,6 +5022,17 @@
         toastRates: "已更新最新汇率",
         toastNet: "请检查网络连接",
         rateUpdated: "基准：{date}", ratesSaved: "已保存的汇率",
+        rateSavedAt: "已保存汇率 · 基准：{date}",
+        rateCacheWarn: "无法获取最新汇率 · 正在使用已保存汇率（{date}）计算",
+        rateCacheWarnNoDate: "无法获取最新汇率 · 正在使用已保存汇率计算",
+        rateFailWarn: "无法获取汇率 · 为确保准确，计算已锁定",
+        rateFailShort: "无法获取汇率",
+        rateNoData: "无汇率 · 请点按[重试]",
+        rateNoDataPill: "无汇率",
+        rateLockHint: "获取汇率后才能套用",
+        retryRates: "重试",
+        toastSentFxResult: "{amount} 韩元 → {result} {code}",
+        toastRatesOff: "无法获取汇率，计算已锁定",
         quickKRW: ["+1万", "+5万", "+10万", "+100万"],
         quickUnit: ["+10", "+50", "+100", "+500"],
         ccpTitle: "🛡️ 镜片镀膜对比 — 普通 · 超疏水 · 高强度",
@@ -5090,9 +5153,12 @@
     };
     const PRIORITY_ORDER = ["KRW", "USD", "JPY", "EUR", "CNY", "IDR", "INR", "TWD", "VND", "THB", "GBP", "HKD", "SGD", "AUD", "CAD", "CHF", "PHP", "MYR"];
 
-    let rates = { USD: 1, KRW: 1415, JPY: 150, EUR: 0.95, CNY: 7.25 };
+    /* API를 못 받았을 때만 쓰는 참고용 기본값. 이 값으로 조용히 환산하지 않는다(P0-3). */
+    const FALLBACK_RATES = { USD: 1, KRW: 1415, JPY: 150, EUR: 0.95, CNY: 7.25 };
+    let rates = { ...FALLBACK_RATES };
     let fromCur = localStorage.getItem("fx_from") || "USD";
     let toCur = localStorage.getItem("fx_to") || "KRW";
+    let lastForeignTo = localStorage.getItem("fx_to_foreign") || "USD";
     let fromAmountStr = localStorage.getItem("fx_amount") || "100";
     let feePct = parseFloat(localStorage.getItem("fx_fee_pct") || "0") || 0;
     let favs = (() => {
@@ -5123,6 +5189,9 @@
     const feeNote = document.getElementById("feeNote");
     const feeAppliedBadge = document.getElementById("feeAppliedBadge");
     const toast = document.getElementById("toast");
+    const rateAlertEl = document.getElementById("rateAlert");
+    const rateAlertText = document.getElementById("rateAlertText");
+    const rateAlertRetry = document.getElementById("rateAlertRetry");
 
     function showToast(msg) {
       toast.textContent = msg;
@@ -5201,6 +5270,24 @@
     function getUnitRate(from, to) {
       return (!rates[from] || !rates[to]) ? 1 : rates[to] / rates[from];
     }
+    function rememberForeignTo(code) {
+      if (!code || code === "KRW") return;
+      lastForeignTo = code;
+      try { localStorage.setItem("fx_to_foreign", code); } catch (e) {}
+    }
+    /* P0-1: 같은 통화끼리(1:1) 계산이 되지 않도록 양쪽 통화를 벌려 놓는다 */
+    function separateCurrencies() {
+      if (fromCur !== toCur) return;
+      if (toCur === "KRW") {
+        toCur = (lastForeignTo && lastForeignTo !== "KRW") ? lastForeignTo : "USD";
+        toSelect.value = toCur;
+        try { localStorage.setItem("fx_to", toCur); } catch (e) {}
+      } else {
+        fromCur = "KRW";
+        fromSelect.value = fromCur;
+        try { localStorage.setItem("fx_from", fromCur); } catch (e) {}
+      }
+    }
     function updateRatePill() {
       const raw = getUnitRate(fromCur, toCur);
       const m = getMeta(fromCur);
@@ -5224,6 +5311,17 @@
       }
     }
     function recalculate() {
+      /* P0-3: 환율을 한 번도 확인하지 못했으면 숫자를 만들어 내지 않고 결과를 잠근다 */
+      if (rateSource === "unavailable") {
+        fromKorean.textContent = formatKoreanUnit(parseNum(fromInput.value), fromCur);
+        toInput.value = "";
+        toKorean.textContent = "";
+        ratePill.textContent = t("rateNoDataPill");
+        const summary = document.getElementById("summaryBar");
+        if (summary) summary.textContent = t("rateNoData");
+        renderMultiList();
+        return;
+      }
       const baseRate = getUnitRate(fromCur, toCur);
       const mul = 1 + feePct / 100;
       if (lastEdited === "from") {
@@ -5253,6 +5351,7 @@
     }
     function renderMultiList() {
       const q = searchInput.value.trim().toLowerCase();
+      const blocked = rateSource === "unavailable";
       const baseAmount = parseNum(fromInput.value);
       const mul = 1 + feePct / 100;
       const favSet = new Set(favs);
@@ -5267,9 +5366,11 @@
         const m = getMeta(code);
         const unitRate = getUnitRate(fromCur, code);
         const converted = baseAmount * unitRate * mul;
-        const rateStr = m.unit100 && unitRate < 1
-          ? `100 ${fromCur} = ${(unitRate * 100).toFixed(2)} ${code}`
-          : `1 ${fromCur} = ${unitRate < 1 ? unitRate.toFixed(4) : formatNum(unitRate, code)} ${code}`;
+        const rateStr = blocked
+          ? "—"
+          : (m.unit100 && unitRate < 1
+            ? `100 ${fromCur} = ${(unitRate * 100).toFixed(2)} ${code}`
+            : `1 ${fromCur} = ${unitRate < 1 ? unitRate.toFixed(4) : formatNum(unitRate, code)} ${code}`);
         return `
           <div class="multi-item ${code === toCur ? "is-target" : ""}" data-code="${code}">
             <div class="multi-left">
@@ -5278,7 +5379,7 @@
               <div class="cur-meta"><div class="cur-code">${code}</div><div class="cur-name">${curName(code)}</div></div>
             </div>
             <div class="multi-right">
-              <div class="multi-val">${baseAmount ? formatNum(converted, code) : "0"} ${code}</div>
+              <div class="multi-val">${blocked ? "—" : `${baseAmount ? formatNum(converted, code) : "0"} ${code}`}</div>
               <div class="multi-rate">${rateStr}</div>
             </div>
           </div>
@@ -5286,42 +5387,106 @@
       }).join("");
     }
     let rateTs = null;
-    let rateSource = null; /* null = 로딩 중, "cache" = 저장된 환율, "live" = 방금 받은 환율 */
+    /* 환율 상태 3분류: null(로딩 중) / "live" / "cached"(저장된 환율) / "unavailable"(실패·캐시 없음) */
+    let rateSource = null;
+    function fmtRateDate(ts) {
+      if (!ts) return "";
+      return new Date(ts).toLocaleString(numLocale(), { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+    }
     function rateLabel(ts) {
+      if (rateSource === "cached") return ts ? t("rateSavedAt", { date: fmtRateDate(ts) }) : t("ratesSaved");
       if (!ts) return t("ratesSaved");
-      const date = new Date(ts).toLocaleString(numLocale(), { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
-      return t("rateUpdated", { date });
+      return t("rateUpdated", { date: fmtRateDate(ts) });
     }
     function updateRateLabel() {
+      updatedAtEl.classList.toggle("is-error", rateSource === "unavailable");
+      if (rateSource === "unavailable") { updatedAtEl.textContent = t("rateFailShort"); return; }
       if (rateTs) { updatedAtEl.textContent = rateLabel(rateTs); return; }
       updatedAtEl.textContent = rateSource ? t("ratesSaved") : t("loadingRates");
+    }
+    /* API 응답이 200이라도 값이 깨졌으면 실패로 본다(KRW 기준값이 없거나 0·음수·NaN). */
+    function isValidRates(map) {
+      if (!map || typeof map !== "object") return false;
+      const krw = map.KRW, usd = map.USD;
+      if (!Number.isFinite(krw) || krw <= 0) return false;
+      if (!Number.isFinite(usd) || usd <= 0) return false;
+      return Object.keys(map).every(code => {
+        const v = map[code];
+        return typeof v === "number" && Number.isFinite(v) && v > 0;
+      });
+    }
+    function updateRateBanner() {
+      if (!rateAlertEl) return;
+      document.documentElement.dataset.rates = rateSource || "loading";
+      rateAlertEl.classList.remove("warn", "error");
+      const unavailable = rateSource === "unavailable";
+      if (rateSource === "cached") {
+        rateAlertEl.hidden = false;
+        rateAlertEl.classList.add("warn");
+        rateAlertText.textContent = rateTs ? t("rateCacheWarn", { date: fmtRateDate(rateTs) }) : t("rateCacheWarnNoDate");
+      } else if (unavailable) {
+        rateAlertEl.hidden = false;
+        rateAlertEl.classList.add("error");
+        rateAlertText.textContent = t("rateFailWarn");
+      } else {
+        rateAlertEl.hidden = true;
+        rateAlertText.textContent = "";
+      }
+      if (rateAlertRetry) {
+        rateAlertRetry.hidden = rateSource === "live" || rateSource === null;
+        rateAlertRetry.classList.remove("loading");
+      }
+      /* 환율을 확인하지 못한 동안에는 견적 환산 적용도 잠근다 */
+      lensApplyBtn.disabled = unavailable;
+      lensApplyBtn.title = unavailable ? t("rateLockHint") : "";
     }
     function applyData(ratesMap, ts, source) {
       rates = ratesMap;
       rateTs = ts || null;
       rateSource = source === undefined ? "live" : source;
       updateRateLabel();
+      updateRateBanner();
       populateSelects();
       renderQuickChips();
       updateFeeUI();
       recalculate();
       renderLens();
     }
+    function handleRateFailure() {
+      if (rateSource !== "cached") {
+        rateSource = "unavailable";
+        rateTs = null;
+        rates = { ...FALLBACK_RATES };
+      }
+      updateRateLabel();
+      updateRateBanner();
+      populateSelects();
+      recalculate();
+    }
     async function fetchRates(showMsg = false) {
       refreshBtn.classList.add("loading");
+      if (rateAlertRetry) rateAlertRetry.classList.add("loading");
+      let ok = false;
+      const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
       try {
-        const res = await fetch("https://open.er-api.com/v6/latest/USD");
+        const res = await fetch("https://open.er-api.com/v6/latest/USD", ctrl ? { signal: ctrl.signal } : undefined);
+        if (!res || !res.ok) throw new Error("http");
         const data = await res.json();
-        if (data && data.result === "success" && data.rates) {
+        if (data && data.result === "success" && isValidRates(data.rates)) {
           const ts = data.time_last_update_unix ? new Date(data.time_last_update_unix * 1000) : new Date();
           try { localStorage.setItem("fx_rates_cache", JSON.stringify({ rates: data.rates, ts: ts.getTime(), at: Date.now() })); } catch (e) {}
           applyData(data.rates, ts.getTime(), "live");
+          ok = true;
           if (showMsg) showToast(t("toastRates"));
         }
       } catch (e) {
         if (showMsg) showToast(t("toastNet"));
       } finally {
+        if (timer) clearTimeout(timer);
+        if (!ok) handleRateFailure();
         refreshBtn.classList.remove("loading");
+        if (rateAlertRetry) rateAlertRetry.classList.remove("loading");
       }
     }
 
@@ -5339,6 +5504,7 @@
     });
     toSelect.addEventListener("change", () => {
       toCur = toSelect.value; localStorage.setItem("fx_to", toCur);
+      rememberForeignTo(toCur);
       lastEdited = "from"; recalculate();
     });
     document.getElementById("swapBtn").addEventListener("click", () => {
@@ -5380,9 +5546,10 @@
       const item = e.target.closest("[data-code]");
       if (!item) return;
       toCur = item.dataset.code; toSelect.value = toCur;
-      localStorage.setItem("fx_to", toCur); lastEdited = "from"; recalculate();
+      localStorage.setItem("fx_to", toCur); rememberForeignTo(toCur); lastEdited = "from"; recalculate();
     });
     refreshBtn.addEventListener("click", () => fetchRates(true));
+    if (rateAlertRetry) rateAlertRetry.addEventListener("click", () => fetchRates(true));
 
     /* ───────── 일반 계산기 ───────── */
     const tabButtons = Array.from(document.querySelectorAll(".tab"));
@@ -5521,10 +5688,10 @@
           if ((rawNum.match(/\./g) || []).length > 1) throw new Error("invalid");
           const num = parseFloat(rawNum);
           if (!Number.isFinite(num)) throw new Error("invalid");
-          let value = num;
+          let pct = false;
           i = j;
-          while (s[i] === "%") { value /= 100; i++; }
-          tokens.push({ type: "num", value });
+          while (s[i] === "%") { pct = true; i++; }
+          tokens.push({ type: "num", value: num, pct });
         } else if ("+-*/".includes(ch)) {
           const prev = tokens[tokens.length - 1];
           const unaryOk = !prev || prev.type === "op" || prev.type === "lp";
@@ -5588,27 +5755,34 @@
         }
 
         const st = [];
+        /* %는 앞 연산자에 따라 뜻이 다르다: a + b% = a + a·b/100 (할인), a × b% = a·b/100 */
+        const plain = (entry) => (entry.pct ? entry.value / 100 : entry.value);
         for (const tk of out) {
-          if (tk.type === "num") { st.push(tk.value); continue; }
+          if (tk.type === "num") { st.push({ value: tk.value, pct: !!tk.pct }); continue; }
           if (tk.type === "unary") {
             if (!st.length) throw new Error("invalid");
             const a = st.pop();
-            st.push(tk.value === "-" ? -a : a);
+            st.push({ value: tk.value === "-" ? -a.value : a.value, pct: a.pct });
             continue;
           }
           if (st.length < 2) throw new Error("invalid");
           const b = st.pop();
           const a = st.pop();
-          if (tk.value === "+") st.push(a + b);
-          else if (tk.value === "-") st.push(a - b);
-          else if (tk.value === "*") st.push(a * b);
+          const av = plain(a);
+          if ((tk.value === "+" || tk.value === "-") && b.pct) {
+            const delta = av * b.value / 100;
+            st.push({ value: tk.value === "+" ? av + delta : av - delta, pct: false });
+          } else if (tk.value === "+") st.push({ value: av + plain(b), pct: false });
+          else if (tk.value === "-") st.push({ value: av - plain(b), pct: false });
+          else if (tk.value === "*") st.push({ value: av * plain(b), pct: false });
           else {
-            if (b === 0) return { ok: false, err: "div0" };
-            st.push(a / b);
+            const bv = plain(b);
+            if (bv === 0) return { ok: false, err: "div0" };
+            st.push({ value: av / bv, pct: false });
           }
         }
         if (st.length !== 1) return { ok: false };
-        const v = st[0];
+        const v = plain(st[0]);
         if (!Number.isFinite(v)) return { ok: false };
         const rounded = Math.abs(v) < 1e10 ? Math.round(v * 1e8) / 1e8 : v;
         return { ok: true, value: rounded };
@@ -5669,6 +5843,7 @@
     function applyCalcToFx(target) {
       const v = currentCalcValue();
       if (v === null) { showToast(t("toastCalcFirst")); return; }
+      if (rateSource === "unavailable") { showToast(t("toastRatesOff")); return; }
       const plain = plainNumber(v);
       if (plain === null) { showToast(t("toastCalcCant")); return; }
       const code = (calcApplyCur && calcApplyCur.value) || "KRW";
@@ -5687,6 +5862,7 @@
         lastEdited = "from";
         try { localStorage.setItem("fx_amount", text); } catch (e) {}
       }
+      separateCurrencies();
       renderQuickChips();
       recalculate();
       switchTab("fx");
@@ -6860,7 +7036,8 @@
       if (lensSel.extra > 0) rows.push([t("bdFrame"), lensSel.extra]);
       lensBreakdownEl.innerHTML = rows.map(([k, v]) => `<div class="bd-row"><span>${escapeHtml(k)}</span><b>${fmtN(v)}${unitSpace()}${t("won")}</b></div>`).join("");
       lensBreakdownWrap.hidden = !rows.length;
-      lensApplyBtn.disabled = !total;
+      lensApplyBtn.disabled = !total || rateSource === "unavailable";
+      lensApplyBtn.title = rateSource === "unavailable" ? t("rateLockHint") : "";
       renderLensFx(total);
     }
 
@@ -7192,16 +7369,20 @@
     lensApplyBtn.addEventListener("click", () => {
       const total = lensTotalPrice();
       if (!total) { showToast(t("toastPickLens")); return; }
+      if (rateSource === "unavailable") { showToast(t("toastRatesOff")); return; }
       fromCur = "KRW";
       fromSelect.value = "KRW";
       try { localStorage.setItem("fx_from", "KRW"); } catch (e) {}
+      /* P0-1: 받는 통화가 KRW면 200,000 = 200,000이 되므로 마지막 외화(기본 USD)로 바꾼다 */
+      separateCurrencies();
       fromInput.value = fmtN(total);
       lastEdited = "from";
       try { localStorage.setItem("fx_amount", fromInput.value); } catch (e) {}
       renderQuickChips();
       recalculate();
       switchTab("fx");
-      showToast(t("toastSentFx", { amount: fmtN(total) }));
+      if (toInput.value) showToast(t("toastSentFxResult", { amount: fmtN(total), result: toInput.value, code: toCur }));
+      else showToast(t("toastSentFx", { amount: fmtN(total) }));
     });
 
     /* ───────── 🌐 언어 적용 ───────── */
@@ -7225,6 +7406,7 @@
       calcSubtitleEl.textContent = t("subCalc");
       lensSubtitleEl.textContent = t("subLens");
       updateRateLabel();
+      updateRateBanner();
       populateSelects();
       renderQuickChips();
       updateFeeUI();
@@ -11925,13 +12107,20 @@
     fromInput.value = fromAmountStr;
     try {
       const cached = JSON.parse(localStorage.getItem("fx_rates_cache") || "null");
-      if (cached && cached.rates) applyData(cached.rates, cached.ts || null, "cache");
+      if (cached && cached.rates) applyData(cached.rates, cached.ts || null, "cached");
     } catch (e) {}
     if (rateSource === null) {
       applyData(rates, null, null);
     }
     applyLang();
     fetchRates(false);
+
+    /* 서비스 워커 — /fx/만 열어도 오프라인·홈화면 설치가 되도록 (스코프는 /kkabi-office/) */
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("../sw.js").catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
