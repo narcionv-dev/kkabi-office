@@ -51,6 +51,12 @@
 - **상담용 `✏️ 펜 메모(주석)` 모드**: 전체 화면 투명 캔버스(`PointerEvent`), 색상 3종·굵기 2종·되돌리기·전체 지우기·✕ 닫기
 - **5축 시야 막대 그래프**: `#rangeScores`와 `#gradeDetail`에 5번째 축 `적응 속도`(`scoreAdapt`) 추가 (기존 1~4축은 `LENS_CATALOG` 및 3개 언어 문구와 일관 유지)
 
+### Sprint 6 — 단초점 렌즈 왕복·입력값 유지·하단 견적 요약 바 (⏳ 2026-12-15, PR 검수 대기, `sw.js` v76)
+- **P0-1 상호 왕복 숏컷**: `/fx/` `#svShortcut` ↔ `/single-vision/` `#kcShortcut` — `href` 를 상태 변경 때마다 쿼리와 함께 갱신(새 탭·우클릭 동일)
+- **P0-2 입력값 유지**: `sph`·`cyl`·`axis`·`add`·`pd`·`frame`(`a`/`frameA`)·`lang` 을 URL 쿼리로 주고받고, 받는 쪽은 복원 후 두께·설계·도수모드·견적을 즉시 재그림. 양쪽 같은 규격·같은 클램프
+- **P0-3 하단 고정 견적 요약 바**: `/fx/` 견적 탭에서 견적 영역이 화면에 온전히 보이지 않을 때 하단 고정(`브랜드·굴절률·GRADE·옵션 · 합계`), 클릭 시 견적 영역으로 스크롤, KO/EN/中文
+- Acceptance: `/fx/` → `/single-vision/` → `/fx/` 왕복에서 값이 그대로, 비정상 파라미터는 클램프, 390/1440 콘솔 오류 0·넘침 0px, `v75` 숨김 카드 6개 유지
+
 ## Do Not
 - 가격표·렌즈 스펙·두께/설계 수치(`cap`·`formula`·`BLUR_GAIN`·`VIS_GAIN`·`sag`) 변경 금지 — 수치 모델 변경은 사용자 확인 후
 - 기존 `localStorage` 키 이름·스키마(`fx_amount`, `fx_from`, `fx_to`, `fx_rates_cache`, `fx_tab`, `lens_sel` 등) 변경 금지 — 추가 키만 허용(`fx_to_foreign`)
