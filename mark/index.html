@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#2563eb" />
+<meta name="description" content="누진렌즈 비측 각인 4,783건 검색 — 카메라 확대경·도형 패드·제조사/굴절률/MFH 필터·각인 도식 (매장 실무용)" />
+<title>🔍 누진 마크 검색기 — 까비오피스</title>
+<link rel="icon" href="../favicon.svg" />
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --card-sub:#f8fafc; --text:#111827; --text-sub:#6b7280;
+    --border:#e5e7eb; --accent:#2563eb; --accent-soft:#eff6ff; --accent-text:#1d4ed8;
+    --chip-bg:#f3f4f6; --chip-hover:#e5e7eb; --good:#059669; --warn:#92400e; --warn-bg:#fffbeb; --warn-line:#fcd34d;
+    --shadow:0 2px 12px rgba(15,23,42,.06); --radius:18px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0f172a; --card:#1e293b; --card-sub:#162032; --text:#f8fafc; --text-sub:#94a3b8;
+      --border:#334155; --accent:#3b82f6; --accent-soft:rgba(59,130,246,.16); --accent-text:#60a5fa;
+      --chip-bg:#273449; --chip-hover:#334155; --good:#34d399; --warn:#fde68a; --warn-bg:#3a2a10; --warn-line:#92400e;
+      --shadow:0 4px 16px rgba(0,0,0,.28);
+    }
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  [hidden]{display:none !important;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0; background:var(--bg); color:var(--text); line-height:1.45;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    padding:14px 14px calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:1180px; margin:0 auto;}
+  h1,h2{letter-spacing:-.02em;}
+
+  /* ── 헤더 ── */
+  .top{display:flex; flex-wrap:wrap; gap:10px; align-items:flex-start; justify-content:space-between; margin-bottom:10px;}
+  .brand{display:flex; gap:9px; align-items:flex-start; min-width:0; flex:1 1 220px;}
+  .brand-ico{font-size:22px; line-height:1.15;}
+  .brand h1{margin:0; font-size:19px; font-weight:800;}
+  .brand p{margin:2px 0 0; font-size:12px; color:var(--text-sub);}
+  .tools{display:flex; gap:8px; align-items:center; flex-wrap:wrap; min-width:0;}
+  .lang-switch{display:inline-flex; gap:2px; padding:3px; background:var(--chip-bg); border-radius:11px;}
+  .lang-btn{
+    border:0; background:transparent; color:var(--text-sub); font-family:inherit; font-size:12px; font-weight:800;
+    padding:6px 9px; border-radius:8px; cursor:pointer; white-space:nowrap; min-height:32px; touch-action:manipulation;
+  }
+  .lang-btn.on{background:var(--card); color:var(--accent-text); box-shadow:var(--shadow);}
+  .nav-btn{
+    display:inline-flex; align-items:center; gap:4px; text-decoration:none; white-space:nowrap;
+    border:1px solid var(--accent); background:var(--accent-soft); color:var(--accent-text);
+    font-size:12.5px; font-weight:800; padding:8px 11px; border-radius:11px; min-height:40px; box-shadow:var(--shadow);
+  }
+  .nav-btn:hover,.nav-btn:focus-visible{background:var(--accent); color:#fff;}
+  .nav-btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+
+  .data-note{
+    display:flex; gap:8px; align-items:flex-start; font-size:11.5px; line-height:1.5;
+    border:1px solid var(--warn-line); background:var(--warn-bg); color:var(--warn);
+    border-radius:12px; padding:9px 11px; margin:0 0 12px;
+  }
+  .data-note b{font-weight:800;}
+  .data-note .stat{display:block; margin-top:3px; font-weight:700;}
+
+  /* ── 카드 공통 ── */
+  .card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow);}
+  .card-pad{padding:13px 14px;}
+
+  /* ── 카메라 확대경 ── */
+  .cam{margin-bottom:12px; overflow:hidden;}
+  .cam-head{display:flex; align-items:center; gap:8px; padding:6px 8px 6px 6px;}
+  .cam-toggle{
+    flex:1; display:flex; align-items:center; gap:8px; min-width:0; min-height:44px;
+    border:0; background:transparent; color:var(--text); font-family:inherit; font-size:14px; font-weight:800;
+    text-align:left; cursor:pointer; padding:0 6px; border-radius:12px;
+  }
+  .cam-toggle .caret{margin-left:auto; color:var(--text-sub); transition:transform .15s ease; font-size:13px;}
+  .cam-toggle[aria-expanded="true"] .caret{transform:rotate(180deg);}
+  .cam-badge{
+    font-size:10.5px; font-weight:800; border-radius:999px; padding:3px 8px; white-space:nowrap;
+    background:var(--chip-bg); color:var(--text-sub);
+  }
+  .cam-badge.live{background:#ecfdf5; color:#047857;}
+  @media (prefers-color-scheme:dark){ .cam-badge.live{background:rgba(16,185,129,.18); color:#6ee7b7;} }
+  .cam-notice{
+    margin:0; padding:0 14px 12px; font-size:12px; font-weight:700; color:var(--warn);
+  }
+  .cam-body{padding:0 14px 14px;}
+  .cam-stage{
+    position:relative; width:100%; aspect-ratio:4/3; max-height:54vh; background:#0b1220;
+    border-radius:14px; overflow:hidden; border:1px solid var(--border);
+  }
+  #camVideo{width:100%; height:100%; object-fit:cover; display:block; transform-origin:50% 50%; transition:transform .12s linear;}
+  .cam-stage.hc #camVideo{filter:grayscale(1) contrast(1.9) brightness(1.12);}
+  .cam-stage.neg #camVideo{filter:invert(1);}
+  .cam-stage.hc.neg #camVideo{filter:grayscale(1) contrast(1.9) brightness(1.12) invert(1);}
+  .cam-frame{position:absolute; inset:0; pointer-events:none;}
+  .cam-frame::before,.cam-frame::after{
+    content:""; position:absolute; background:rgba(255,255,255,.55);
+  }
+  .cam-frame::before{left:50%; top:0; bottom:0; width:1px;}
+  .cam-frame::after{top:50%; left:0; right:0; height:1px;}
+  .cam-frame .ring{
+    position:absolute; left:50%; top:50%; width:52%; aspect-ratio:1/1; transform:translate(-50%,-50%);
+    border:1.5px solid rgba(255,255,255,.55); border-radius:50%;
+  }
+  .cam-off{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center;
+    padding:18px; color:#cbd5e1; font-size:12.5px; font-weight:700; line-height:1.5;
+  }
+  .cam-controls{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
+  .tg{
+    border:1px solid var(--border); background:var(--card-sub); color:var(--text); font-family:inherit;
+    font-size:12.5px; font-weight:800; padding:9px 12px; border-radius:11px; min-height:42px; cursor:pointer;
+    touch-action:manipulation;
+  }
+  .tg[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#fff;}
+  .tg:disabled{opacity:.45; cursor:not-allowed;}
+  .zoom-row{display:flex; align-items:center; gap:10px; width:100%; margin-top:2px; font-size:12.5px; font-weight:800;}
+  .zoom-row input[type="range"]{flex:1; min-width:0; accent-color:var(--accent); height:28px;}
+  .zoom-val{min-width:44px; text-align:right; color:var(--text-sub); font-variant-numeric:tabular-nums;}
+  .cam-privacy{margin:9px 0 0; font-size:11.5px; color:var(--text-sub); line-height:1.5;}
+  .cam-guide{margin:5px 0 0; font-size:11.5px; color:var(--text-sub); line-height:1.5;}
+
+  /* ── 검색 ── */
+  .search{margin-bottom:12px;}
+  .search-field{position:relative; display:flex; align-items:center;}
+  #q{
+    width:100%; font-family:inherit; font-size:16px; font-weight:600; color:var(--text);
+    background:var(--card); border:1.5px solid var(--border); border-radius:14px;
+    padding:13px 46px 13px 42px; min-height:52px;
+  }
+  #q::placeholder{color:var(--text-sub); font-weight:500;}
+  #q:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft);}
+  .q-ico{position:absolute; left:13px; font-size:16px; color:var(--text-sub); pointer-events:none;}
+  .q-clear{
+    position:absolute; right:8px; width:34px; height:34px; border-radius:50%; border:0;
+    background:var(--chip-bg); color:var(--text-sub); font-size:16px; font-weight:800; cursor:pointer;
+    display:none; align-items:center; justify-content:center; line-height:1;
+  }
+  .q-clear.show{display:flex;}
+  .pad{margin-top:11px;}
+  .f-label{font-size:10.5px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--text-sub); margin:0 0 6px;}
+  .pad-btns{display:flex; flex-wrap:wrap; gap:6px;}
+  /* ── 접히는 필터 ── */
+  .filters{margin-top:12px; border-top:1px solid var(--border); padding-top:10px;}
+  .filters > summary{
+    display:flex; align-items:center; gap:7px; min-height:44px; cursor:pointer; list-style:none;
+    font-size:13px; font-weight:800; color:var(--text); touch-action:manipulation;
+  }
+  .filters > summary::-webkit-details-marker{display:none;}
+  .filters > summary::after{content:"▾"; margin-left:auto; color:var(--text-sub); font-size:12px; transition:transform .15s ease;}
+  .filters[open] > summary::after{transform:rotate(180deg);}
+  .filters .fcount{font-size:11px; font-weight:800; color:var(--accent-text); background:var(--accent-soft); border-radius:999px; padding:2px 8px;}
+  .filters .fcount:empty{display:none;}
+  .shape{
+    min-width:44px; min-height:44px; padding:0 8px; font-family:inherit; font-size:18px; font-weight:800;
+    color:var(--text); background:var(--card-sub); border:1px solid var(--border); border-radius:12px; cursor:pointer;
+    touch-action:manipulation; display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  }
+  .shape .n{font-size:9.5px; font-weight:700; color:var(--text-sub); font-variant-numeric:tabular-nums;}
+  .shape.zero{opacity:.5;}
+  .shape.zero .n{color:#b91c1c;}
+  @media (prefers-color-scheme:dark){ .shape.zero .n{color:#fca5a5;} }
+  .shape:hover{border-color:var(--accent); color:var(--accent-text);}
+  .shape:active{background:var(--accent-soft);}
+  .fgroup{margin-top:12px;}
+  .chips{display:flex; flex-wrap:wrap; gap:6px;}
+  .chip{
+    border:1px solid var(--border); background:var(--card); color:var(--text-sub);
+    font-family:inherit; font-size:12px; font-weight:700; padding:7px 11px; border-radius:999px;
+    min-height:36px; cursor:pointer; touch-action:manipulation; max-width:100%;
+  }
+  .chip .cnt{opacity:.62; font-weight:700; margin-left:3px;}
+  .chip.on{background:var(--accent); border-color:var(--accent); color:#fff;}
+  .chip.on .cnt{opacity:.85;}
+  .chip-brand{text-align:left;}
+  .hint{margin:11px 0 0; font-size:11.5px; color:var(--text-sub); line-height:1.55;}
+
+  /* ── 결과 ── */
+  .res-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:16px 2px 9px;}
+  .res-head h2{margin:0; font-size:15px; font-weight:800;}
+  .res-count{font-size:12px; font-weight:800; color:var(--text-sub); font-variant-numeric:tabular-nums;}
+  .list{display:grid; grid-template-columns:minmax(0,1fr); gap:10px;}
+  @media (min-width:900px){ .list{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  .item{background:var(--card); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); padding:12px 13px; min-width:0;}
+  .item-top{display:flex; gap:8px; align-items:flex-start; justify-content:space-between;}
+  .item-tags{display:flex; flex-wrap:wrap; gap:5px; align-items:center; min-width:0;}
+  .item-brand{font-size:11px; font-weight:800; color:var(--accent-text); background:var(--accent-soft); border-radius:6px; padding:2px 6px; max-width:100%; overflow-wrap:anywhere;}
+  .badge{font-size:10px; font-weight:800; border-radius:999px; padding:2px 7px; white-space:nowrap; border:1px solid transparent;}
+  .badge.kr{background:#ecfdf5; color:#047857; border-color:#a7f3d0;}
+  .badge.check{background:var(--accent-soft); color:var(--accent-text); border-color:var(--accent);}
+  .badge.clic{background:var(--chip-bg); color:var(--text-sub); border-color:var(--border);}
+  .badge.need{background:var(--warn-bg); color:var(--warn); border-color:var(--warn-line);}
+  .badge.official{background:#ecfdf5; color:#047857; border-color:#a7f3d0;}
+  @media (prefers-color-scheme:dark){
+    .badge.kr,.badge.official{background:rgba(16,185,129,.16); color:#6ee7b7; border-color:rgba(16,185,129,.4);}
+    .badge.need{background:var(--warn-bg); color:var(--warn); border-color:var(--warn-line);}
+  }
+  .item-idx{font-size:12px; font-weight:800; border-radius:8px; padding:3px 7px; background:var(--chip-bg); color:var(--text); white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .item-name{margin:6px 0 0; font-size:14px; font-weight:700; line-height:1.4; overflow-wrap:anywhere; word-break:break-word;}
+  .diagram{width:100%; max-width:440px; height:auto; display:block; margin:9px auto 2px; color:var(--text);}
+  .dg-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:10.5px; font-weight:700; fill:var(--accent-text);}
+  .dg-code.none{fill:var(--text-sub); font-family:inherit; font-weight:600; font-size:9.5px;}
+  .dg-lbl{font-size:8.5px; font-weight:700; fill:var(--text-sub);}
+  .dg-note{font-size:7.6px; fill:var(--text-sub); opacity:.85;}
+  .specs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px 10px; margin:8px 0 0; padding:0; list-style:none;}
+  .spec{min-width:0; border-top:1px solid var(--border); padding-top:5px;}
+  .spec-k{display:block; font-size:10px; font-weight:700; color:var(--text-sub);}
+  .spec-v{display:block; font-size:12.5px; font-weight:800; overflow-wrap:anywhere; word-break:break-word;}
+  .spec-v.dim{color:var(--text-sub); font-weight:600;}
+  .codes{margin:8px 0 0; font-size:11px; color:var(--text-sub); line-height:1.5; overflow-wrap:anywhere;}
+  .codes b{color:var(--text); font-weight:800;}
+  .copy-btn{
+    margin-top:9px; width:100%; border:1px solid var(--border); background:var(--card-sub); color:var(--text);
+    font-family:inherit; font-size:12px; font-weight:800; padding:9px 10px; border-radius:11px; min-height:40px; cursor:pointer;
+    touch-action:manipulation;
+  }
+  .copy-btn:hover{border-color:var(--accent); color:var(--accent-text);}
+  .empty{
+    text-align:center; padding:26px 16px; border:1px dashed var(--border); border-radius:16px; background:var(--card);
+  }
+  .empty b{display:block; font-size:14px; margin-bottom:5px;}
+  .empty p{margin:0 0 12px; font-size:12.5px; color:var(--text-sub);}
+  .empty .reset{
+    border:1px solid var(--accent); background:var(--accent); color:#fff; font-family:inherit; font-size:13px; font-weight:800;
+    padding:10px 16px; border-radius:11px; min-height:44px; cursor:pointer;
+  }
+  .more{
+    display:block; width:100%; margin:12px 0 0; border:1px solid var(--border); background:var(--card); color:var(--text);
+    font-family:inherit; font-size:13px; font-weight:800; padding:12px; border-radius:12px; min-height:46px; cursor:pointer;
+  }
+  .more:hover{border-color:var(--accent); color:var(--accent-text);}
+  .toast{
+    position:fixed; left:50%; bottom:24px; transform:translate(-50%,16px); opacity:0; pointer-events:none;
+    background:rgba(17,24,39,.94); color:#fff; font-size:12.5px; font-weight:700; padding:10px 16px; border-radius:999px;
+    transition:opacity .18s ease, transform .18s ease; z-index:60; max-width:calc(100% - 32px); text-align:center;
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0);}
+  @media (prefers-color-scheme:dark){ .toast{background:rgba(226,232,240,.95); color:#0f172a;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <span class="brand-ico" aria-hidden="true">🔍</span>
+      <div>
+        <h1 data-i18n="title">누진 마크 검색기</h1>
+        <p data-i18n="subtitle">누진렌즈 비측 각인 대조 · 4,783건 · 30개 제조사</p>
+      </div>
+    </div>
+    <div class="tools">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn on" type="button" data-lang="ko" aria-pressed="true">🇰🇷 KO</button>
+        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">🇺🇸 EN</button>
+        <button class="lang-btn" type="button" data-lang="zh" aria-pressed="false">🇨🇳 中文</button>
+      </div>
+      <a class="nav-btn" href="../fx/" data-i18n="toFx">🧮 까비계산기</a>
+    </div>
+  </header>
+
+  <p class="data-note" role="note">
+    <span aria-hidden="true">⚠️</span>
+    <span>
+      <span data-i18n="dataNote">국내 유통 3,883건 + 해외 Clic-Optic 900건 = 4,783건. 공식 카탈로그 대조 전이라 모든 항목이 ‘카탈로그 확인 필요’입니다 — 매장에서 실제 렌즈 각인과 한 번 더 대조하세요.</span>
+      <span class="stat" id="verifyStat"></span>
+      <span class="stat" id="sourceStat"></span>
+    </span>
+  </p>
+
+  <!-- ── 카메라 확대경 ── -->
+  <section class="card cam" id="camCard" aria-labelledby="camToggle">
+    <div class="cam-head">
+      <button class="cam-toggle" id="camToggle" type="button" aria-expanded="false" aria-controls="camBody">
+        <span aria-hidden="true">📷</span>
+        <span id="camToggleLabel" data-i18n="camOpen">카메라 확대경 열기</span>
+        <span class="caret" aria-hidden="true">▾</span>
+      </button>
+      <span class="cam-badge" id="camBadge" data-i18n="camBadgeOff">카메라 미연결</span>
+    </div>
+    <p class="cam-notice" id="camNotice" hidden></p>
+    <div class="cam-body" id="camBody" hidden>
+      <div class="cam-stage" id="camStage">
+        <video id="camVideo" playsinline muted autoplay></video>
+        <div class="cam-frame" aria-hidden="true"><span class="ring"></span></div>
+        <div class="cam-off" id="camOff" data-i18n="camOffText">카메라 미연결 — 아래 도형·문자 검색을 바로 사용하세요</div>
+      </div>
+      <div class="cam-controls">
+        <button class="tg" type="button" id="tgHc" aria-pressed="false" data-i18n="camHc">고대비</button>
+        <button class="tg" type="button" id="tgNeg" aria-pressed="false" data-i18n="camNeg">색반전</button>
+        <button class="tg" type="button" id="tgTorch" aria-pressed="false" data-i18n="camTorch">플래시</button>
+        <div class="zoom-row">
+          <span data-i18n="camZoom">확대</span>
+          <input type="range" id="camZoom" min="1" max="3" step="0.1" value="1" aria-label="Zoom" />
+          <span class="zoom-val" id="camZoomVal">1.0×</span>
+        </div>
+      </div>
+      <p class="cam-privacy" data-i18n="camPrivacy">🔒 카메라 영상은 이 기기 안에서만 처리되며 서버로 전송되거나 저장되지 않습니다.</p>
+      <p class="cam-guide" data-i18n="camGuide">각인 위 10~20cm에서 빛을 비스듬히 비추면 비측 코드가 잘 보입니다. 보인 코드를 아래 검색창에 옮겨 적으세요.</p>
+    </div>
+  </section>
+
+  <!-- ── 검색 ── -->
+  <section class="card card-pad search" aria-labelledby="resTitle">
+    <form class="search-field" id="searchForm" role="search" autocomplete="off" onsubmit="return false;">
+      <span class="q-ico" aria-hidden="true">🔍</span>
+      <input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+             data-i18n-ph="searchPh" placeholder="각인·제품명·제조사 검색" aria-label="Search" />
+      <button class="q-clear" id="qClear" type="button" aria-label="Clear">×</button>
+    </form>
+
+    <div class="pad">
+      <p class="f-label" data-i18n="padLabel">자주 쓰는 도형·기호 (누르면 바로 검색)</p>
+      <div class="pad-btns" id="padBtns"></div>
+      <p class="hint" style="margin-top:7px;" data-i18n="padNote">버튼 옆 숫자는 그 기호가 들어간 항목 수입니다. 0이면 이 자료에 없는 기호입니다.</p>
+    </div>
+
+    <details class="filters" id="filterBox">
+      <summary>
+        <span data-i18n="filters">필터 — 출처 · 제조사 · 굴절률 · MFH · 검증</span>
+        <span class="fcount" id="fCount"></span>
+      </summary>
+    <div class="fgroup">
+      <p class="f-label" data-i18n="fSrc">출처</p>
+      <div class="chips" id="srcChips"></div>
+    </div>
+    <div class="fgroup">
+      <p class="f-label" data-i18n="fBrand">제조사</p>
+      <div class="chips" id="brandChips"></div>
+    </div>
+    <div class="fgroup">
+      <p class="f-label" data-i18n="fIdx">굴절률</p>
+      <div class="chips" id="idxChips"></div>
+    </div>
+    <div class="fgroup">
+      <p class="f-label" data-i18n="fMfh">최소 피팅 높이(MFH)</p>
+      <div class="chips" id="mfhChips"></div>
+    </div>
+    <div class="fgroup">
+      <p class="f-label" data-i18n="fVerify">검증 상태</p>
+      <div class="chips" id="verifyChips"></div>
+    </div>
+    <p class="hint" data-i18n="hint">여러 단어는 모두 들어간 항목만 찾습니다. 기호는 모양이 달라도 같은 기호로 찾습니다(○＝◯). 국내 유통 자료를 먼저 보여 줍니다.</p>
+    </details>
+  </section>
+
+  <!-- ── 결과 ── -->
+  <div class="res-head">
+    <h2 id="resTitle" data-i18n="results">검색 결과</h2>
+    <span class="res-count" id="resCount">0</span>
+  </div>
+  <div class="list" id="list"></div>
+  <div class="empty" id="empty" hidden>
+    <b data-i18n="emptyTitle">조건에 맞는 항목이 없습니다</b>
+    <p data-i18n="emptyBody">검색어를 지우거나 필터를 초기화해 보세요.</p>
+    <button class="reset" id="resetBtn" type="button" data-i18n="reset">조건 초기화</button>
+  </div>
+  <button class="more" id="moreBtn" type="button" hidden data-i18n="more">더 보기</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./markings.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  /* ══════════════════════════════════════════════════════════
+     0. 다국어 (KO / EN / 中文)
+     ══════════════════════════════════════════════════════════ */
+  var I18N = {
+    ko: {
+      title:'누진 마크 검색기', subtitle:'누진렌즈 비측 각인 대조 · 4,783건 · 30개 제조사',
+      toFx:'🧮 까비계산기',
+      dataNote:'국내 3,883 + 해외 Clic-Optic 900 = 4,783건. 공식 카탈로그 대조 전이라 모든 항목이 ‘카탈로그 확인 필요’입니다 — 매장에서 실제 각인과 한 번 더 대조하세요.',
+      verifyStat:'공식 확인 {v}건 · 카탈로그 확인 필요 {u}건',
+      sourceStat:'국내 3,883건은 2026-12-15 엑셀과 전수 대조(불일치 0) · 해외 900건은 3자 자료',
+      srcKCheck:'국내 유통 · 원문 대조', srcCTitle:'해외 3자 카탈로그 수집분 — 공식 대조 전',
+      needTitle:'제조사 공식 카탈로그와 대조하지 않은 항목입니다', officialTitle:'제조사 공식 카탈로그 대조 완료',
+      camOpen:'카메라 확대경 열기', camClose:'카메라 접기', camBadgeOff:'카메라 미연결', camBadgeOn:'카메라 사용 중',
+      camOffText:'카메라 미연결 — 아래 도형·문자 검색을 바로 사용하세요',
+      camNoticeOff:'카메라 미연결 — 아래 도형·문자 검색을 바로 사용하세요',
+      camNoticeDenied:'카메라 권한이 거부되었습니다 — 아래 검색은 그대로 쓸 수 있어요',
+      camNoticeInsecure:'HTTPS가 아니어서 카메라를 켤 수 없습니다 — 아래 검색을 사용하세요',
+      camNoticeNoCam:'연결된 카메라를 찾지 못했습니다 — 아래 검색을 사용하세요',
+      camNoticeErr:'카메라를 켜지 못했습니다 — 아래 검색을 사용하세요',
+      camNoticeTorch:'이 기기는 플래시를 지원하지 않습니다',
+      camHc:'고대비', camNeg:'색반전', camTorch:'플래시', camZoom:'확대',
+      camPrivacy:'🔒 카메라 영상은 이 기기 안에서만 처리되며 서버로 전송되거나 저장되지 않습니다.',
+      camGuide:'각인 위 10~20cm에서 빛을 비스듬히 비추면 비측 코드가 잘 보입니다. 보인 코드를 아래 검색창에 옮겨 적으세요.',
+      searchPh:'각인·제품명·제조사 검색',
+      padLabel:'자주 쓰는 도형·기호 (누르면 바로 검색)',
+      padNote:'버튼 옆 숫자는 그 기호가 들어간 항목 수입니다. 0이면 이 자료에 없는 기호입니다.',
+      fSrc:'출처', fBrand:'제조사', fIdx:'굴절률', fMfh:'최소 피팅 높이(MFH)', fVerify:'검증 상태',
+      filters:'필터 — 출처 · 제조사 · 굴절률 · MFH · 검증', filtersActive:'{n}개 적용',
+      all:'전체', srcK:'국내 유통', srcC:'해외 카탈로그',
+      vOfficial:'공식 확인', vNeed:'카탈로그 확인 필요',
+      idxNone:'미기재', mfhNone:'미기재', mfhLe:'14mm 이하', mfhMid:'15~18mm', mfhGe:'19mm 이상',
+      hint:'여러 단어는 모두 들어간 항목만 찾습니다. 기호는 모양이 달라도 같은 기호로 찾습니다(○＝◯). 국내 유통 자료를 먼저 보여 줍니다.',
+      results:'검색 결과', count:'{n}건', shown:'전체 {n}건 중 {m}건 표시',
+      emptyTitle:'조건에 맞는 항목이 없습니다', emptyBody:'검색어를 지우거나 필터를 초기화해 보세요.', reset:'조건 초기화', more:'더 보기',
+      moreBrands:'더 보기', lessBrands:'접기',
+      specCross:'피팅 크로스', crossVal:'중심(+) · 표준', specCorr:'누진대 길이', specMfh:'최소 피팅 높이(MFH)',
+      specIdx:'굴절률', specMat:'재질', specType:'유형 · 이측 표기', specPrice:'소비자가',
+      notrec:'미기재', nasal:'비측', temporal:'이측', cross:'피팅 크로스',
+      codesLabel:'각인', codesMore:'외 {n}개',
+      diagramNote:'도식은 각인 위치 이해용 · 실제 크기 아님',
+      copy:'📋 마킹 텍스트 복사', copied:'복사했어요', copyFail:'복사가 막혀 있어요 — 길게 눌러 선택해 주세요',
+      unitMm:'mm', won:'원'
+    },
+    en: {
+      title:'Progressive Marking Finder', subtitle:'Nasal laser marks of 4,783 progressive lenses · 30 makers',
+      toFx:'🧮 Kkabi Calc',
+      dataNote:'3,883 domestic-distribution rows + 900 Clic-Optic rows = 4,783. None has been checked against the makers’ official catalogs yet, so every entry is “Catalog check needed” — verify against the real lens in store.',
+      verifyStat:'Official confirmed {v} · Catalog check needed {u}',
+      sourceStat:'Domestic 3,883 rows re-checked row by row against the Excel received 2026-12-15 (0 mismatches) · 900 overseas rows from a third-party catalog',
+      srcKCheck:'Domestic · source-checked', srcCTitle:'Third-party catalog — not officially checked',
+      needTitle:'Not yet checked against the maker’s official catalog', officialTitle:'Checked against the maker’s official catalog',
+      camOpen:'Open camera loupe', camClose:'Close camera', camBadgeOff:'No camera', camBadgeOn:'Camera live',
+      camOffText:'No camera — use the shape and text search below',
+      camNoticeOff:'No camera — use the shape and text search below',
+      camNoticeDenied:'Camera permission was denied — the search below still works',
+      camNoticeInsecure:'Camera needs HTTPS — use the search below',
+      camNoticeNoCam:'No camera found — use the search below',
+      camNoticeErr:'Could not start the camera — use the search below',
+      camNoticeTorch:'This device has no flash',
+      camHc:'High contrast', camNeg:'Invert', camTorch:'Flash', camZoom:'Zoom',
+      camPrivacy:'🔒 The camera image is processed on this device only — never sent or stored.',
+      camGuide:'Hold 10–20 cm from the lens and light it at an angle; the nasal mark shows best. Then type the code below.',
+      searchPh:'Search marking, lens name or maker',
+      padLabel:'Common shapes & symbols (tap to search)',
+      padNote:'The number counts entries containing that symbol; 0 means this data has none.',
+      fSrc:'Source', fBrand:'Maker', fIdx:'Index', fMfh:'Min. fitting height (MFH)', fVerify:'Verification',
+      filters:'Filters — source · maker · index · MFH · check', filtersActive:'{n} applied',
+      all:'All', srcK:'Domestic', srcC:'Overseas catalog',
+      vOfficial:'Official confirmed', vNeed:'Catalog check needed',
+      idxNone:'Not listed', mfhNone:'Not listed', mfhLe:'14mm or less', mfhMid:'15–18mm', mfhGe:'19mm+',
+      hint:'All words must match. Shape variants are treated as one symbol (○＝◯). Domestic rows are listed first.',
+      results:'Results', count:'{n}', shown:'{m} of {n}',
+      emptyTitle:'No lens matches these conditions', emptyBody:'Clear the search or reset the filters.', reset:'Reset filters', more:'Show more',
+      moreBrands:'More', lessBrands:'Less',
+      specCross:'Fitting cross', crossVal:'Centre (+) · standard', specCorr:'Corridor length', specMfh:'Min. fitting height (MFH)',
+      specIdx:'Index', specMat:'Material', specType:'Type · temporal mark', specPrice:'Retail price',
+      notrec:'Not listed', nasal:'Nasal', temporal:'Temporal', cross:'Fitting cross',
+      codesLabel:'Marks', codesMore:'+{n} more',
+      diagramNote:'Diagram for position reference · not to scale',
+      copy:'📋 Copy marking text', copied:'Copied', copyFail:'Copy blocked — press and hold to select',
+      unitMm:'mm', won:'KRW'
+    },
+    zh: {
+      title:'渐进镜片标记查询', subtitle:'渐进镜片鼻侧刻印对照 · 4,783 条 · 30 家厂商',
+      toFx:'🧮 计算器',
+      dataNote:'国内流通 3,883 条 + 海外 Clic-Optic 900 条 = 4,783 条。尚未与厂商官方目录逐条核对，因此所有条目均为“需核对目录”——请与店内实物镜片再次核对。',
+      verifyStat:'官方确认 {v} 条 · 需核对目录 {u} 条',
+      sourceStat:'国内流通 3,883 条已与 2026-12-15 重新收到的 Excel 逐行核对（0 处不一致）· 海外 900 条来自第三方目录',
+      srcKCheck:'国内流通 · 原文核对', srcCTitle:'第三方目录 — 尚未官方核对',
+      needTitle:'尚未与厂商官方目录核对', officialTitle:'已与厂商官方目录核对',
+      camOpen:'打开相机放大镜', camClose:'收起相机', camBadgeOff:'无相机', camBadgeOn:'相机使用中',
+      camOffText:'无相机 — 请直接使用下方的图形·文字搜索',
+      camNoticeOff:'无相机 — 请直接使用下方的图形·文字搜索',
+      camNoticeDenied:'相机权限被拒绝 — 下方搜索仍可正常使用',
+      camNoticeInsecure:'非 HTTPS 环境无法使用相机 — 请使用下方搜索',
+      camNoticeNoCam:'未找到相机 — 请使用下方搜索',
+      camNoticeErr:'相机无法启动 — 请使用下方搜索',
+      camNoticeTorch:'此设备不支持闪光灯',
+      camHc:'高对比', camNeg:'反色', camTorch:'闪光灯', camZoom:'放大',
+      camPrivacy:'🔒 相机画面仅在本机处理，不会上传或保存。',
+      camGuide:'距镜片 10~20cm 斜向打光，鼻侧代码最清晰。然后把代码输入下方搜索框。',
+      searchPh:'搜索标记·镜片名·厂商',
+      padLabel:'常用图形·符号（点按即搜索）',
+      padNote:'按钮旁的数字为含该符号的条目数；0 表示本资料中没有该符号。',
+      fSrc:'来源', fBrand:'厂商', fIdx:'折射率', fMfh:'最小配适高度(MFH)', fVerify:'核对状态',
+      filters:'筛选 — 来源 · 厂商 · 折射率 · MFH · 核对', filtersActive:'已选 {n}',
+      all:'全部', srcK:'国内流通', srcC:'海外目录',
+      vOfficial:'官方确认', vNeed:'需核对目录',
+      idxNone:'未记载', mfhNone:'未记载', mfhLe:'14mm 以下', mfhMid:'15~18mm', mfhGe:'19mm 以上',
+      hint:'多个关键词需全部匹配。不同形状的同一符号按相同符号查找（○＝◯）。国内流通资料优先显示。',
+      results:'搜索结果', count:'{n} 条', shown:'共 {n} 条，显示 {m} 条',
+      emptyTitle:'没有符合条件的条目', emptyBody:'请清除搜索词或重置筛选条件。', reset:'重置条件', more:'显示更多',
+      moreBrands:'更多', lessBrands:'收起',
+      specCross:'配适十字', crossVal:'中心(+) · 标准', specCorr:'通道长度', specMfh:'最小配适高度(MFH)',
+      specIdx:'折射率', specMat:'材质', specType:'类型 · 颞侧标记', specPrice:'零售价',
+      notrec:'未记载', nasal:'鼻侧', temporal:'颞侧', cross:'配适十字',
+      codesLabel:'刻印', codesMore:'另 {n} 个',
+      diagramNote:'示意图仅说明刻印位置 · 非实际尺寸',
+      copy:'📋 复制标记文本', copied:'已复制', copyFail:'无法复制 — 请长按选择',
+      unitMm:'mm', won:'韩元'
+    }
+  };
+  var LANG_KEY = 'mark_lang';
+  var lang = 'ko';
+  try { var saved = localStorage.getItem(LANG_KEY); if (saved && I18N[saved]) lang = saved; } catch (e) {}
+
+  function t(k){
+    var d = I18N[lang] || I18N.ko;
+    return (d[k] != null) ? d[k] : (I18N.ko[k] != null ? I18N.ko[k] : k);
+  }
+  function tf(k, vars){
+    var s = t(k);
+    for (var key in vars){ if (Object.prototype.hasOwnProperty.call(vars, key)) s = s.replace('{' + key + '}', vars[key]); }
+    return s;
+  }
+  function locale(){ return lang === 'en' ? 'en-US' : (lang === 'zh' ? 'zh-CN' : 'ko-KR'); }
+  function num(n){ try { return Number(n).toLocaleString(locale()); } catch (e) { return String(n); } }
+
+  /* ══════════════════════════════════════════════════════════
+     1. 데이터 구성 (브라우저 로컬 JS — 외부 전송 0건)
+     ══════════════════════════════════════════════════════════ */
+  var SYM = {
+    '◯':'○','〇':'○','⭕':'○','●':'○','◉':'○',
+    '▲':'△','▽':'△','▼':'△','▴':'△','▾':'△',
+    '■':'□','▢':'□','▪':'□','◼':'□',
+    '◆':'◇','♦':'◇','◈':'◇',
+    '★':'☆','✩':'☆','✪':'☆',
+    '✱':'*','✳':'*','✺':'*','＊':'*',
+    '＋':'+','／':'/','－':'−','–':'−','—':'−','‐':'−','ー':'−','﹣':'−'
+  };
+  var SYM_ALIAS = {
+    '○':['원','동그라미','circle'],
+    '△':['세모','삼각','triangle'],
+    '□':['네모','사각','square'],
+    '◇':['다이아','마름모','diamond'],
+    '☆':['별','star']
+  };
+
+  function norm(v){
+    if (v == null) return '';
+    var s = String(v);
+    /* 전각 → 반각 */
+    s = s.replace(/[\uFF01-\uFF5E]/g, function(ch){ return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0); });
+    s = s.replace(/\u3000/g, ' ');
+    /* 도형·기호 정규화 */
+    s = s.replace(/[◯〇⭕●◉▲△▽▼▴▾■▢▪◼◆◇♦◈★☆✩✪✱✳✺＊＋／－–—‐ー﹣]/g, function(ch){
+      return SYM[ch] || ch;
+    });
+    return s.toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+  function compact(s){ return String(s || '').replace(/\s+/g, ''); }
+
+  /* 공식 카탈로그 대조를 마친 항목의 키를 여기에 넣으면 배지가 ‘공식 확인’으로 바뀝니다.
+     지금은 대조를 마친 데이터가 없으므로 비어 있습니다 — 전부 ‘공식 확인’으로 표시하지 않습니다. */
+  var OFFICIAL_VERIFIED = Object.create(null);
+  function vkey(it){ return it.src + '|' + it.b + '|' + it.n + '|' + (it.markRaw || ''); }
+
+  function mfhNumbers(f){
+    var m = String(f == null ? '' : f).match(/\d+(?:\.\d+)?/g);
+    return m ? m.map(Number) : [];
+  }
+
+  function makeItem(o){
+    var ns = (o.ns || []).filter(function(v){ return v != null && String(v).trim() !== ''; });
+    var ax = (o.ax || []).filter(function(v){ return v && String(v).trim() !== '' && String(v).trim().toLowerCase() !== 'c'; });
+    var markRaw = o.src === 'k' ? (o.mk || '') : ns[0] || '';
+    var numIdx = parseFloat(String(o.idx).replace(',', '.'));
+    var nums = mfhNumbers(o.mfh);
+    var it = {
+      src:o.src, b:o.b || '', n:o.n || '', idx:o.idx || '', mat:o.mat || '', mfh:o.mfh || '',
+      tp:o.tp || '', ax:ax, ns:ns, mk:o.mk || '', corr:(o.corr === '' || o.corr == null) ? '' : o.corr,
+      price:Number(o.price) || 0, markRaw:markRaw,
+      idxNum:isFinite(numIdx) ? numIdx : null,
+      mfhMin:nums.length ? Math.min.apply(null, nums) : null,
+      verified:false
+    };
+    it.verified = !!OFFICIAL_VERIFIED[vkey(it)];
+    /* 검색용 코드 모음 — 쉼표로 여러 코드가 적힌 자료는 낱개로도 찾는다 */
+    var codes = [];
+    [it.mk].concat(ns).concat(ax).forEach(function(c){
+      String(c || '').split(/[,/]/).forEach(function(part){
+        var p = norm(part);
+        if (p && codes.indexOf(p) < 0) codes.push(p);
+      });
+    });
+    it.codes = codes;
+    var hayParts = [it.b, it.n, it.idx, it.mat, it.mfh, it.tp, it.corr, it.mk].concat(ns).concat(ax);
+    codes.forEach(function(c){ hayParts.push(c, compact(c)); });
+    Object.keys(SYM_ALIAS).forEach(function(sym){
+      if (norm(it.mk + ' ' + ns.join(' ')).indexOf(sym) >= 0) hayParts = hayParts.concat(SYM_ALIAS[sym]);
+    });
+    it.hay = norm(hayParts.join(' '));
+    it.hayC = compact(it.hay);
+    it.bn = norm(it.b); it.nn = norm(it.n);
+    return it;
+  }
+
+  function buildAll(){
+    var out = [];
+    var KR = window.OPTICIAN_MARKINGS_KR;
+    if (KR && Array.isArray(KR.r)){
+      var brands = KR.b || [], names = KR.n || [];
+      for (var i = 0; i < KR.r.length; i++){
+        var r = KR.r[i];
+        out.push(makeItem({ src:'k', b:brands[r[0]] || '', n:names[r[1]] || '', idx:r[2] || '',
+          price:r[3], corr:r[4], mk:r[5] || '' }));
+      }
+    }
+    var CL = Array.isArray(window.OPTICIAN_MARKINGS) ? window.OPTICIAN_MARKINGS : [];
+    for (var j = 0; j < CL.length; j++){
+      var d = CL[j];
+      out.push(makeItem({ src:'c', b:d.b || '', n:d.n || '', idx:d.i || '', mat:d.m || '',
+        mfh:d.f || '', tp:d.tp || '', ns:d.ns || [], ax:d.ax || [] }));
+    }
+    return out;
+  }
+
+  var ALL = buildAll();
+
+  /* ══════════════════════════════════════════════════════════
+     2. 상태
+     ══════════════════════════════════════════════════════════ */
+  var state = { query:'', src:'ALL', brand:'ALL', idx:'ALL', mfh:'ALL', verify:'ALL', shown:0 };
+  var PAGE = 24;
+  var BRAND_CAP = 10;
+  var brandsOpen = false;
+  var lastResults = [];
+
+  var $ = function(id){ return document.getElementById(id); };
+  var qEl = $('q'), listEl = $('list'), emptyEl = $('empty'), moreBtn = $('moreBtn'), resCount = $('resCount');
+  var qClear = $('qClear');
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c];
+    });
+  }
+  function clip(s, n){
+    s = String(s == null ? '' : s);
+    return s.length > n ? s.slice(0, n - 1) + '…' : s;
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     3. 필터 칩
+     ══════════════════════════════════════════════════════════ */
+  function brandCounts(){
+    var c = {}, total = 0;
+    for (var i = 0; i < ALL.length; i++){
+      if (state.src === 'K' && ALL[i].src !== 'k') continue;
+      if (state.src === 'C' && ALL[i].src !== 'c') continue;
+      c[ALL[i].b] = (c[ALL[i].b] || 0) + 1; total++;
+    }
+    return { c:c, total:total };
+  }
+
+  function renderSrcChips(){
+    var kr = 0, cl = 0;
+    for (var i = 0; i < ALL.length; i++){ if (ALL[i].src === 'k') kr++; else cl++; }
+    var opts = [
+      { v:'ALL', label:t('all'), n:ALL.length },
+      { v:'K', label:t('srcK'), n:kr },
+      { v:'C', label:t('srcC'), n:cl }
+    ];
+    $('srcChips').innerHTML = opts.map(function(o){
+      return '<button class="chip' + (state.src === o.v ? ' on' : '') + '" type="button" data-k="src" data-v="' + o.v + '">'
+        + esc(o.label) + '<span class="cnt">' + num(o.n) + '</span></button>';
+    }).join('');
+    updateFilterCount();
+  }
+
+  function renderBrandChips(){
+    var bc = brandCounts();
+    var list = Object.keys(bc.c).sort(function(a, b){ return a.localeCompare(b, 'ko'); });
+    if (state.brand !== 'ALL' && !bc.c[state.brand]) state.brand = 'ALL';
+    var shown = brandsOpen ? list : list.slice(0, BRAND_CAP);
+    if (state.brand !== 'ALL' && shown.indexOf(state.brand) < 0) shown = [state.brand].concat(shown);
+    var html = '<button class="chip' + (state.brand === 'ALL' ? ' on' : '') + '" type="button" data-k="brand" data-v="ALL">'
+      + esc(t('all')) + '<span class="cnt">' + num(bc.total) + '</span></button>';
+    html += shown.map(function(b){
+      return '<button class="chip chip-brand' + (state.brand === b ? ' on' : '') + '" type="button" data-k="brand" data-v="' + esc(b) + '">'
+        + esc(b) + '<span class="cnt">' + num(bc.c[b]) + '</span></button>';
+    }).join('');
+    if (list.length > BRAND_CAP){
+      html += '<button class="chip" type="button" data-k="morebrand" data-v="1">'
+        + esc(brandsOpen ? t('lessBrands') : t('moreBrands') + ' +' + (list.length - BRAND_CAP)) + '</button>';
+    }
+    $('brandChips').innerHTML = html;
+    updateFilterCount();
+  }
+
+  function idxBucket(it){
+    if (state.src === 'K' && it.src !== 'k') return null;
+    if (state.src === 'C' && it.src !== 'c') return null;
+    var n = it.idxNum;
+    if (n == null || !isFinite(n)) return 'none';
+    if (n <= 1.535) return '150';
+    if (n <= 1.62) return '155';
+    if (n <= 1.71) return '167';
+    return '174';
+  }
+  function renderIdxChips(){
+    var counts = { ALL:0, '150':0, '155':0, '167':0, '174':0, none:0 };
+    for (var i = 0; i < ALL.length; i++){
+      var b = idxBucket(ALL[i]); if (b == null) continue;
+      counts[b]++; counts.ALL++;
+    }
+    var opts = [
+      { v:'ALL', label:t('all'), n:counts.ALL },
+      { v:'150', label:'1.50', n:counts['150'] },
+      { v:'155', label:'1.55~1.60', n:counts['155'] },
+      { v:'167', label:'1.67', n:counts['167'] },
+      { v:'174', label:'1.74+', n:counts['174'] },
+      { v:'none', label:t('idxNone'), n:counts.none }
+    ];
+    $('idxChips').innerHTML = opts.map(function(o){
+      return '<button class="chip' + (state.idx === o.v ? ' on' : '') + '" type="button" data-k="idx" data-v="' + o.v + '">'
+        + esc(o.label) + '<span class="cnt">' + num(o.n) + '</span></button>';
+    }).join('');
+    updateFilterCount();
+  }
+
+  function mfhBucket(it){
+    if (state.src === 'K' && it.src !== 'k') return null;
+    if (state.src === 'C' && it.src !== 'c') return null;
+    var n = it.mfhMin;
+    if (n == null) return 'none';
+    if (n <= 14) return 'le';
+    if (n <= 18) return 'mid';
+    return 'ge';
+  }
+  function renderMfhChips(){
+    var counts = { ALL:0, le:0, mid:0, ge:0, none:0 };
+    for (var i = 0; i < ALL.length; i++){
+      var b = mfhBucket(ALL[i]); if (b == null) continue;
+      counts[b]++; counts.ALL++;
+    }
+    var opts = [
+      { v:'ALL', label:t('all'), n:counts.ALL },
+      { v:'le', label:t('mfhLe'), n:counts.le },
+      { v:'mid', label:t('mfhMid'), n:counts.mid },
+      { v:'ge', label:t('mfhGe'), n:counts.ge },
+      { v:'none', label:t('mfhNone'), n:counts.none }
+    ];
+    $('mfhChips').innerHTML = opts.map(function(o){
+      return '<button class="chip' + (state.mfh === o.v ? ' on' : '') + '" type="button" data-k="mfh" data-v="' + o.v + '">'
+        + esc(o.label) + '<span class="cnt">' + num(o.n) + '</span></button>';
+    }).join('');
+    updateFilterCount();
+  }
+
+  function verifyCounts(){
+    var v = 0;
+    for (var i = 0; i < ALL.length; i++) if (ALL[i].verified) v++;
+    return { v:v, u:ALL.length - v };
+  }
+  function renderVerifyChips(){
+    var vc = verifyCounts();
+    $('verifyStat').textContent = tf('verifyStat', { v:num(vc.v), u:num(vc.u) });
+    $('sourceStat').textContent = t('sourceStat');
+    var opts = [
+      { v:'ALL', label:t('all'), n:ALL.length },
+      { v:'official', label:t('vOfficial'), n:vc.v },
+      { v:'need', label:t('vNeed'), n:vc.u }
+    ];
+    $('verifyChips').innerHTML = opts.map(function(o){
+      return '<button class="chip' + (state.verify === o.v ? ' on' : '') + '" type="button" data-k="verify" data-v="' + o.v + '">'
+        + esc(o.label) + '<span class="cnt">' + num(o.n) + '</span></button>';
+    }).join('');
+    updateFilterCount();
+  }
+
+  function renderChips(){
+    renderSrcChips(); renderBrandChips(); renderIdxChips(); renderMfhChips(); renderVerifyChips();
+  }
+
+  /* 적용된 필터 수를 접힌 머리말에 보여 준다 */
+  function updateFilterCount(){
+    var n = 0;
+    if (state.src !== 'ALL') n++;
+    if (state.brand !== 'ALL') n++;
+    if (state.idx !== 'ALL') n++;
+    if (state.mfh !== 'ALL') n++;
+    if (state.verify !== 'ALL') n++;
+    var el = $('fCount');
+    if (el) el.textContent = n ? tf('filtersActive', { n:num(n) }) : '';
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     4. 검색 · 정렬
+     ══════════════════════════════════════════════════════════ */
+  function tokenScore(it, tok){
+    var best = 0;
+    for (var i = 0; i < it.codes.length; i++){
+      var c = it.codes[i];
+      if (c === tok){ return 100; }
+      if (c.indexOf(tok) === 0) best = Math.max(best, 55);
+      else if (c.indexOf(tok) > 0) best = Math.max(best, 22);
+    }
+    if (it.nn === tok) best = Math.max(best, 50);
+    else if (it.nn.indexOf(tok) === 0) best = Math.max(best, 30);
+    else if (it.nn.indexOf(tok) > 0) best = Math.max(best, 14);
+    if (it.bn === tok) best = Math.max(best, 45);
+    else if (it.bn.indexOf(tok) === 0) best = Math.max(best, 25);
+    else if (it.bn.indexOf(tok) > 0) best = Math.max(best, 14);
+    return best;
+  }
+
+  function matches(it, tokens){
+    if (state.src === 'K' && it.src !== 'k') return false;
+    if (state.src === 'C' && it.src !== 'c') return false;
+    if (state.brand !== 'ALL' && it.b !== state.brand) return false;
+    if (state.idx !== 'ALL' && idxBucket(it) !== state.idx) return false;
+    if (state.mfh !== 'ALL' && mfhBucket(it) !== state.mfh) return false;
+    if (state.verify === 'official' && !it.verified) return false;
+    if (state.verify === 'need' && it.verified) return false;
+    for (var i = 0; i < tokens.length; i++){
+      var tk = tokens[i];
+      if (!tk) continue;
+      var hit = it.hay.indexOf(tk) >= 0 || it.hayC.indexOf(compact(tk)) >= 0;
+      if (!hit) return false;
+    }
+    return true;
+  }
+
+  function runSearch(){
+    var tokens = norm(state.query).split(' ').filter(Boolean);
+    var res = [];
+    for (var i = 0; i < ALL.length; i++){
+      var it = ALL[i];
+      if (!matches(it, tokens)) continue;
+      if (tokens.length){
+        var score = 0;
+        for (var k = 0; k < tokens.length; k++) score += tokenScore(it, tokens[k]);
+        it.score = score;
+      } else {
+        it.score = 0;
+      }
+      res.push(it);
+    }
+    res.sort(function(a, b){
+      if (b.score !== a.score) return b.score - a.score;
+      if (a.src !== b.src) return a.src === 'k' ? -1 : 1;   /* 국내 유통 우선 */
+      var ab = a.b.localeCompare(b.b, 'ko'); if (ab) return ab;
+      return a.n.localeCompare(b.n, 'ko');
+    });
+    lastResults = res;
+    state.shown = PAGE;
+    paint(true);
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     5. 카드 · 각인 도식(SVG)
+     ══════════════════════════════════════════════════════════ */
+  function diagram(it){
+    var nasal = it.src === 'k' ? it.mk : (it.ns[0] || '');
+    var temp = it.tp || '';
+    var nShort = clip(nasal, 14) || '—';
+    var tShort = clip(temp, 12) || '—';
+    var nNone = !nasal, tNone = !temp;
+    var nW = Math.min(Math.max(30, nShort.length * 6.3 + 14), 100);
+    var tW = Math.min(Math.max(30, tShort.length * 6.3 + 14), 100);
+    var aria = t('nasal') + ' ' + (nasal || t('notrec')) + ' · ' + t('cross') + ' · ' + t('temporal') + ' ' + (temp || t('notrec'));
+    return ''
+      + '<svg class="diagram" viewBox="0 0 300 114" role="img" aria-label="' + esc(aria) + '">'
+      +   '<ellipse cx="150" cy="50" rx="140" ry="43" fill="none" stroke="currentColor" stroke-opacity=".26" stroke-width="1.3"/>'
+      +   '<line x1="12" y1="50" x2="288" y2="50" stroke="currentColor" stroke-opacity=".16" stroke-dasharray="4 4"/>'
+      +   '<rect x="' + (58 - nW / 2) + '" y="30" width="' + nW + '" height="20" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity=".5"/>'
+      +   '<text class="dg-code' + (nNone ? ' none' : '') + '" x="58" y="44" text-anchor="middle">' + esc(nShort) + '</text>'
+      +   '<circle cx="150" cy="50" r="9" fill="none" stroke="currentColor" stroke-opacity=".65" stroke-width="1.5"/>'
+      +   '<line x1="150" y1="41" x2="150" y2="59" stroke="currentColor" stroke-opacity=".65" stroke-width="1.5"/>'
+      +   '<line x1="141" y1="50" x2="159" y2="50" stroke="currentColor" stroke-opacity=".65" stroke-width="1.5"/>'
+      +   '<rect x="' + (242 - tW / 2) + '" y="30" width="' + tW + '" height="20" rx="6" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-dasharray="3 2"/>'
+      +   '<text class="dg-code' + (tNone ? ' none' : '') + '" x="242" y="44" text-anchor="middle">' + esc(tShort) + '</text>'
+      +   '<text class="dg-lbl" x="58" y="72" text-anchor="middle">' + esc(t('nasal')) + '</text>'
+      +   '<text class="dg-lbl" x="150" y="72" text-anchor="middle">' + esc(t('cross')) + '</text>'
+      +   '<text class="dg-lbl" x="242" y="72" text-anchor="middle">' + esc(t('temporal')) + '</text>'
+      +   '<text class="dg-note" x="150" y="108" text-anchor="middle">' + esc(t('diagramNote')) + '</text>'
+      + '</svg>';
+  }
+
+  function val(v, dim){
+    return v === '' || v == null
+      ? '<span class="spec-v dim">' + esc(t('notrec')) + '</span>'
+      : '<span class="spec-v' + (dim ? ' dim' : '') + '">' + esc(v) + '</span>';
+  }
+
+  function card(it){
+    var idxTxt = it.idx ? esc(it.idx) : '—';
+    var srcBadge = it.src === 'k'
+      ? '<span class="badge check" title="' + esc(t('sourceStat')) + '">✓&nbsp;' + esc(t('srcKCheck')) + '</span>'
+      : '<span class="badge clic" title="' + esc(t('srcCTitle')) + '">' + esc(t('srcC')) + '</span>';
+    var vBadge = it.verified
+      ? '<span class="badge official" title="' + esc(t('officialTitle')) + '">✓&nbsp;' + esc(t('vOfficial')) + '</span>'
+      : '<span class="badge need" title="' + esc(t('needTitle')) + '">' + esc(t('vNeed')) + '</span>';
+
+    var corrMissing = it.corr === '' || !isFinite(parseFloat(it.corr));
+    var corr = corrMissing ? t('notrec') : (it.corr + ' ' + t('unitMm'));
+    var mfh = it.mfh ? (it.mfh + ' ' + t('unitMm')) : t('notrec');
+    var mat = it.mat || '';
+    var type = it.tp || '';
+    var price = it.src === 'k' && it.price ? num(it.price) + t('won') : '';
+
+    var codesAll = [];
+    if (it.src === 'k'){ if (it.mk) codesAll.push(it.mk); }
+    else { it.ns.slice(0, 6).forEach(function(c){ codesAll.push(c); }); }
+    if (it.ax.length) codesAll = codesAll.concat(it.ax.slice(0, 3));
+    var codesMore = it.ns.length > 6 ? tf('codesMore', { n:it.ns.length - 6 }) : '';
+    var copyLines = [it.b + ' ' + it.n, t('nasal') + ' ' + (it.markRaw || '—')];
+    if (!corrMissing) copyLines.push(t('specCorr') + ' ' + it.corr + t('unitMm'));
+    if (it.mfh) copyLines.push(t('specMfh') + ' ' + it.mfh + t('unitMm'));
+    if (it.idx) copyLines.push(t('specIdx') + ' ' + it.idx);
+    var copyText = copyLines.join(' · ');
+
+    return ''
+      + '<article class="item">'
+      +   '<div class="item-top">'
+      +     '<div class="item-tags">'
+      +       '<span class="item-brand">' + esc(it.b || '—') + '</span>'
+      +       srcBadge + vBadge
+      +     '</div>'
+      +     '<span class="item-idx">' + idxTxt + '</span>'
+      +   '</div>'
+      +   '<p class="item-name">' + esc(it.n || '—') + '</p>'
+      +   diagram(it)
+      +   '<ul class="specs">'
+      +     '<li class="spec"><span class="spec-k">' + esc(t('specCross')) + '</span><span class="spec-v">' + esc(t('crossVal')) + '</span></li>'
+      +     '<li class="spec"><span class="spec-k">' + esc(t('specCorr')) + '</span>' + val(corr, corrMissing) + '</li>'
+      +     '<li class="spec"><span class="spec-k">' + esc(t('specMfh')) + '</span>' + val(mfh, !it.mfh) + '</li>'
+      +     '<li class="spec"><span class="spec-k">' + esc(t('specIdx')) + '</span>' + val(it.idx) + '</li>'
+      +     '<li class="spec"><span class="spec-k">' + esc(t('specMat')) + '</span>' + val(mat) + '</li>'
+      +     '<li class="spec"><span class="spec-k">' + esc(t('specType')) + '</span>' + val(type) + '</li>'
+      +     (price ? '<li class="spec"><span class="spec-k">' + esc(t('specPrice')) + '</span><span class="spec-v">' + esc(price) + '</span></li>' : '')
+      +   '</ul>'
+      +   '<p class="codes"><b>' + esc(t('codesLabel')) + '</b> ' + esc(codesAll.join(' · ')) + (codesMore ? ' <span>(' + esc(codesMore) + ')</span>' : '') + '</p>'
+      +   '<button class="copy-btn" type="button" data-copy="' + esc(copyText) + '">' + esc(t('copy')) + '</button>'
+      + '</article>';
+  }
+
+  function paint(reset){
+    var total = lastResults.length;
+    if (reset) state.shown = Math.min(state.shown || PAGE, total);
+    var slice = lastResults.slice(0, state.shown);
+    listEl.innerHTML = slice.map(card).join('');
+    resCount.textContent = total
+      ? (total > slice.length ? tf('shown', { n:num(total), m:num(slice.length) }) : tf('count', { n:num(total) }))
+      : tf('count', { n:'0' });
+    emptyEl.hidden = total !== 0;
+    moreBtn.hidden = total <= slice.length;
+    moreBtn.textContent = t('more') + ' (' + num(total - slice.length) + ')';
+    qClear.classList.toggle('show', state.query.length > 0);
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     6. 입력 · 칩 이벤트
+     ══════════════════════════════════════════════════════════ */
+  var timer = null;
+
+  qEl.addEventListener('input', function(){ state.query = qEl.value; runSearch(); });
+  qEl.addEventListener('search', function(){ state.query = qEl.value; runSearch(); });
+  qClear.addEventListener('click', function(){ qEl.value = ''; state.query = ''; runSearch(); qEl.focus(); });
+
+  /* 도형 패드 — 자료에 그 기호가 들어간 항목 수를 함께 보여 준다(0건이면 흐리게) */
+  var SHAPES = ['○','△','□','◇','☆','*','+','/','-'];
+  function shapeCount(sym){
+    var n = 0;
+    for (var i = 0; i < ALL.length; i++){
+      var it = ALL[i];
+      var hay = it.mk + ' ' + it.ns.join(' ') + ' ' + it.tp;
+      if (norm(hay).indexOf(sym) >= 0) n++;
+    }
+    return n;
+  }
+  $('padBtns').innerHTML = SHAPES.map(function(s){
+    var n = shapeCount(s);
+    return '<button class="shape' + (n ? '' : ' zero') + '" type="button" data-shape="' + esc(s) + '" aria-label="' + esc(s) + ' (' + num(n) + ')' + '">'
+      + '<span aria-hidden="true">' + esc(s) + '</span><span class="n" aria-hidden="true">' + num(n) + '</span></button>';
+  }).join('');
+  $('padBtns').addEventListener('click', function(e){
+    var b = e.target.closest('[data-shape]');
+    if (!b) return;
+    var sym = b.getAttribute('data-shape');
+    var cur = qEl.value.replace(/\s+$/, '');
+    qEl.value = cur ? (cur + ' ' + sym) : sym;
+    state.query = qEl.value;
+    runSearch();
+    if (window.innerWidth > 900) qEl.focus();
+  });
+
+  document.querySelector('.search').addEventListener('click', function(e){
+    var chip = e.target.closest('.chip');
+    if (!chip) return;
+    var kind = chip.getAttribute('data-k'), v = chip.getAttribute('data-v');
+    if (kind === 'morebrand'){ brandsOpen = !brandsOpen; renderBrandChips(); return; }
+    if (kind === 'src'){ state.src = v; state.brand = 'ALL'; renderChips(); runSearch(); return; }
+    if (kind === 'brand'){ state.brand = (state.brand === v && v !== 'ALL') ? 'ALL' : v; renderBrandChips(); runSearch(); return; }
+    if (kind === 'idx'){ state.idx = v; renderIdxChips(); runSearch(); return; }
+    if (kind === 'mfh'){ state.mfh = v; renderMfhChips(); runSearch(); return; }
+    if (kind === 'verify'){ state.verify = v; renderVerifyChips(); runSearch(); return; }
+  });
+
+  $('resetBtn').addEventListener('click', function(){
+    state.query = ''; qEl.value = '';
+    state.src = 'ALL'; state.brand = 'ALL'; state.idx = 'ALL'; state.mfh = 'ALL'; state.verify = 'ALL';
+    renderChips(); runSearch();
+  });
+
+  moreBtn.addEventListener('click', function(){
+    state.shown += PAGE;
+    paint(false);
+  });
+
+  listEl.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    copyText(btn.getAttribute('data-copy'), btn);
+  });
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ el.classList.remove('show'); }, 1600);
+  }
+  function copyText(text, btn){
+    function done(){ toast(t('copied')); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      toast(ok ? t('copied') : t('copyFail'));
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else { fallback(); }
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     7. 카메라 확대경 (100% 브라우저 로컬 · 전송/저장 없음)
+     ══════════════════════════════════════════════════════════ */
+  var camEls = {
+    card: $('camCard'), toggle: $('camToggle'), label: $('camToggleLabel'), badge: $('camBadge'),
+    notice: $('camNotice'), body: $('camBody'), stage: $('camStage'), video: $('camVideo'), off: $('camOff'),
+    hc: $('tgHc'), neg: $('tgNeg'), torch: $('tgTorch'), zoom: $('camZoom'), zoomVal: $('camZoomVal')
+  };
+  var cam = { stream:null, track:null, live:false, nativeZoom:false, caps:{}, noticeKind:null };
+
+  function camSetNotice(kind){
+    cam.noticeKind = kind || null;
+    if (cam.noticeKind){
+      camEls.notice.textContent = t('camNotice' + cam.noticeKind);
+      camEls.notice.hidden = false;
+    } else {
+      camEls.notice.hidden = true; camEls.notice.textContent = '';
+    }
+  }
+  function camSetBadge(live){
+    camEls.badge.textContent = live ? t('camBadgeOn') : t('camBadgeOff');
+    camEls.badge.classList.toggle('live', !!live);
+  }
+
+  function camStop(){
+    if (cam.stream){
+      cam.stream.getTracks().forEach(function(tr){ try { tr.stop(); } catch (e) {} });
+    }
+    cam.stream = null; cam.track = null; cam.live = false; cam.nativeZoom = false; cam.caps = {};
+    try { camEls.video.pause(); } catch (e) {}
+    camEls.video.srcObject = null;
+    camEls.video.style.transform = 'scale(1)';
+    camEls.off.hidden = false;
+    camEls.torch.setAttribute('aria-pressed', 'false');
+    camEls.torch.disabled = true;
+    camSetBadge(false);
+  }
+
+  function camApplyFilter(){
+    camEls.stage.classList.toggle('hc', camEls.hc.getAttribute('aria-pressed') === 'true');
+    camEls.stage.classList.toggle('neg', camEls.neg.getAttribute('aria-pressed') === 'true');
+  }
+
+  function camApplyZoom(){
+    var v = parseFloat(camEls.zoom.value) || 1;
+    camEls.zoomVal.textContent = v.toFixed(1) + '×';
+    if (!cam.track) return;
+    if (cam.nativeZoom){
+      try {
+        cam.track.applyConstraints({ advanced: [{ zoom: v }] }).catch(function(){});
+      } catch (e) {}
+      return;
+    }
+    camEls.video.style.transform = 'scale(' + v + ')';
+  }
+
+  function camSetupControls(){
+    var caps = {};
+    try { caps = (cam.track && cam.track.getCapabilities) ? cam.track.getCapabilities() : {}; } catch (e) { caps = {}; }
+    cam.caps = caps;
+    /* 줌 */
+    if (caps.zoom && isFinite(caps.zoom.min) && isFinite(caps.zoom.max) && caps.zoom.max > caps.zoom.min){
+      cam.nativeZoom = true;
+      camEls.zoom.min = caps.zoom.min;
+      camEls.zoom.max = caps.zoom.max;
+      camEls.zoom.step = caps.zoom.step || 0.1;
+      camEls.zoom.value = caps.zoom.min;
+    } else {
+      cam.nativeZoom = false;
+      camEls.zoom.min = 1; camEls.zoom.max = 3; camEls.zoom.step = 0.1; camEls.zoom.value = 1;
+    }
+    camApplyZoom();
+    /* 플래시(토치) */
+    if (caps.torch){
+      camEls.torch.disabled = false;
+      camEls.torch.removeAttribute('title');
+    } else {
+      camEls.torch.disabled = true;
+      camEls.torch.setAttribute('title', t('camNoticeTorch'));
+      camEls.torch.setAttribute('aria-pressed', 'false');
+    }
+  }
+
+  function camStart(){
+    if (cam.live) return;
+    if (!window.isSecureContext){
+      camSetNotice('Insecure'); camSetBadge(false); return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      camSetNotice('Off'); camSetBadge(false); return;
+    }
+    camSetNotice(null);
+    navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+      audio: false
+    }).then(function(stream){
+      cam.stream = stream;
+      cam.track = stream.getVideoTracks()[0] || null;
+      cam.live = true;
+      camEls.video.srcObject = stream;
+      var p = camEls.video.play(); if (p && p.catch) p.catch(function(){});
+      camEls.off.hidden = true;
+      camSetBadge(true);
+      camSetupControls();
+      if (cam.track){
+        cam.track.addEventListener('ended', function(){ camStop(); camSetNotice('Off'); }, { once:true });
+      }
+    }).catch(function(err){
+      var name = err && err.name;
+      if (name === 'NotAllowedError' || name === 'SecurityError') camSetNotice('Denied');
+      else if (name === 'NotFoundError' || name === 'OverconstrainedError') camSetNotice('NoCam');
+      else camSetNotice('Err');
+      camStop();
+      camEls.toggle.setAttribute('aria-expanded', 'false');
+      camEls.body.hidden = true;
+      camEls.label.textContent = t('camOpen');
+    });
+  }
+
+  camEls.toggle.addEventListener('click', function(){
+    var open = camEls.toggle.getAttribute('aria-expanded') === 'true';
+    if (open){
+      camEls.toggle.setAttribute('aria-expanded', 'false');
+      camEls.body.hidden = true;
+      camEls.label.textContent = t('camOpen');
+      camStop();
+    } else {
+      camEls.toggle.setAttribute('aria-expanded', 'true');
+      camEls.body.hidden = false;
+      camEls.label.textContent = t('camClose');
+      camStart();
+    }
+  });
+
+  camEls.hc.addEventListener('click', function(){
+    var on = camEls.hc.getAttribute('aria-pressed') === 'true';
+    camEls.hc.setAttribute('aria-pressed', on ? 'false' : 'true');
+    camApplyFilter();
+  });
+  camEls.neg.addEventListener('click', function(){
+    var on = camEls.neg.getAttribute('aria-pressed') === 'true';
+    camEls.neg.setAttribute('aria-pressed', on ? 'false' : 'true');
+    camApplyFilter();
+  });
+  camEls.torch.addEventListener('click', function(){
+    if (camEls.torch.disabled || !cam.track) return;
+    var on = camEls.torch.getAttribute('aria-pressed') === 'true';
+    try {
+      cam.track.applyConstraints({ advanced: [{ torch: !on }] }).then(function(){
+        camEls.torch.setAttribute('aria-pressed', !on ? 'true' : 'false');
+      }).catch(function(){ camSetNotice('Torch'); });
+    } catch (e) { camSetNotice('Torch'); }
+  });
+  camEls.zoom.addEventListener('input', camApplyZoom);
+
+  /* 페이지 이탈·백그라운드에서 스트림 해제 */
+  window.addEventListener('pagehide', camStop);
+  window.addEventListener('beforeunload', camStop);
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState === 'hidden') camStop();
+  });
+
+  /* ══════════════════════════════════════════════════════════
+     8. 언어 적용
+     ══════════════════════════════════════════════════════════ */
+  function applyLang(){
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+    document.title = '🔍 ' + t('title') + ' — 까비오피스';
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute('data-i18n'));
+    var ph = document.querySelectorAll('[data-i18n-ph]');
+    for (var j = 0; j < ph.length; j++) ph[j].setAttribute('placeholder', t(ph[j].getAttribute('data-i18n-ph')));
+    camEls.label.textContent = camEls.toggle.getAttribute('aria-expanded') === 'true' ? t('camClose') : t('camOpen');
+    camSetBadge(cam.live);
+    if (cam.noticeKind) camSetNotice(cam.noticeKind);
+    camEls.torch.setAttribute('title', t('camNoticeTorch'));
+    document.querySelectorAll('.lang-btn').forEach(function(b){
+      var on = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    renderChips();
+    paint(true);
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      lang = b.getAttribute('data-lang');
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      applyLang();
+    });
+  });
+
+  /* ══════════════════════════════════════════════════════════
+     9. 시작
+     ══════════════════════════════════════════════════════════ */
+  var canCam = !!(window.isSecureContext && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  camSetBadge(false);
+  camEls.torch.disabled = true;
+  if (!canCam){
+    camSetNotice(window.isSecureContext ? 'Off' : 'Insecure');
+    camEls.toggle.disabled = true;
+    camEls.off.textContent = t('camNotice' + (window.isSecureContext ? 'Off' : 'Insecure'));
+  } else if (navigator.mediaDevices.enumerateDevices){
+    /* 카메라가 없는 PC·태블릿이면 미리 ‘카메라 미연결’ 안내를 띄우고 검색을 바로 쓰게 한다.
+       목록이 비어 있는 것은 권한 제한일 수도 있으므로 버튼은 그대로 살려 둔다. */
+    navigator.mediaDevices.enumerateDevices().then(function(list){
+      var hasVideo = list.some(function(d){ return d.kind === 'videoinput'; });
+      if (!hasVideo && !cam.live) camSetNotice('Off');
+    }).catch(function(){});
+  }
+
+  applyLang();          /* 칩·카드·문구를 현재 언어로 그린다 */
+  state.shown = PAGE;
+  runSearch();
+
+  /* 서비스워커 — 오프라인에서도 열리도록 (HTTPS 에서만) */
+  if ('serviceWorker' in navigator && location.protocol === 'https:'){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('../sw.js').catch(function(){});
+    });
+  }
+})();
+</script>
+</body>
+</html>

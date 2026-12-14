@@ -1,5 +1,5 @@
 /* 까비 비서실 - 오프라인 캐시 */
-const CACHE = 'kkabi-office-v76';
+const CACHE = 'kkabi-office-v77';
 const ASSETS = [
   './',
   './index.html',
@@ -15,6 +15,9 @@ const ASSETS = [
   './dinner/',
   './dinner/index.html',
   './dinner/manifest.webmanifest',
+  './mark/',
+  './mark/index.html',
+  './mark/markings.js',
   './fx/assets/scene-daily.webp',
   './fx/assets/scene-daily.jpg',
   './fx/assets/scene-drive.webp',
@@ -70,6 +73,7 @@ function fallbackFor(url) {
   if (/\/dinner\/(index\.html)?$/.test(url.pathname)) return './dinner/index.html';
   if (/\/fx\/(index\.html)?$/.test(url.pathname)) return './fx/index.html';
   if (/\/lens\/(index\.html)?$/.test(url.pathname)) return './lens/index.html';
+  if (/\/mark\/(index\.html)?$/.test(url.pathname)) return './mark/index.html';
   return './index.html';
 }
 
