@@ -3319,6 +3319,41 @@
     body.pen-on .pen-fab { display: none; }
     /* 롤백 가능한 체험 탭 카드 숨김 */
     .try-card--hidden, [hidden] { display: none !important; }
+    /* ── 하단 고정 견적 요약 바 — 렌즈 견적 탭에서 견적 영역이 화면 밖일 때만 뜬다.
+       누르면 견적 영역으로 부드럽게 올라간다. 값은 #lensSummary·#lensTotal 과 같은 계산을 쓴다. */
+    .qbar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: block; width: 100%;
+      margin: 0; border: 0; border-top: 1px solid var(--border); background: var(--card);
+      color: var(--text); font-family: inherit; text-align: left; cursor: pointer;
+      padding: 7px 14px calc(7px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.14); touch-action: manipulation;
+    }
+    .qbar:focus-visible { outline: 3px solid rgba(37, 99, 235, 0.5); outline-offset: -3px; }
+    .qbar-in { max-width: 1360px; margin: 0 auto; display: flex; align-items: center; gap: 10px; }
+    .qbar-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .qbar-lab { font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; color: var(--accent-text); }
+    .qbar-sum {
+      font-size: 12.5px; font-weight: 700; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .qbar-right { flex: none; display: flex; align-items: center; gap: 7px; }
+    .qbar-total { font-size: 18px; font-weight: 900; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .qbar-total span { font-size: 11.5px; font-weight: 700; color: var(--text-sub); margin-left: 2px; }
+    .qbar-chev { font-size: 10px; color: var(--accent-text); }
+    /* 요약 바가 떠 있는 동안 본문 끝·펜 버튼·토스트가 바에 가리지 않게 */
+    body.qbar-on { padding-bottom: calc(116px + env(safe-area-inset-bottom)); }
+    body.qbar-on .pen-fab { bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+    body.qbar-on .toast { bottom: calc(122px + env(safe-area-inset-bottom)); }
+    /* 요약 바에서 올라온 견적 영역 — 잠깐 테두리로 짚어 준다 */
+    .quote-box.qbar-flash { animation: qbarFlash 1.1s ease; }
+    @keyframes qbarFlash {
+      0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.55); }
+      100% { box-shadow: 0 0 0 14px rgba(37, 99, 235, 0); }
+    }
+    @media (max-width: 430px) {
+      .qbar { padding-left: 12px; padding-right: 12px; }
+      .qbar-total { font-size: 17px; }
+    }
   </style>
 </head>
 <body>
@@ -3557,7 +3592,7 @@
             </div>
           </div>
 
-          <div class="quote-box">
+          <div class="quote-box" id="lensQuoteBox">
             <div class="quote-label" data-i18n="quoteLabel">견적 합계</div>
             <div class="quote-summary" id="lensSummary" data-i18n="pickPrompt">가격표에서 굴절률과 GRADE를 선택하세요</div>
             <div class="quote-total" id="lensTotal">0<span>원</span></div>
@@ -4975,6 +5010,21 @@
     </div>
   </div>
 
+  <!-- 🧾 하단 고정 견적 요약 바 — 렌즈 견적 탭에서 견적 영역이 화면 밖으로 나갔을 때만 보인다.
+       누르면 견적 영역으로 부드럽게 올라가고, 값은 화면 안 견적과 같은 계산(lensTotalPrice)을 쓴다. -->
+  <button class="qbar" id="quoteBar" type="button" hidden>
+    <span class="qbar-in">
+      <span class="qbar-main">
+        <span class="qbar-lab" data-i18n="qbLabel">견적 요약</span>
+        <span class="qbar-sum" id="quoteBarSummary"></span>
+      </span>
+      <span class="qbar-right">
+        <span class="qbar-total" id="quoteBarTotal">0<span>원</span></span>
+        <span class="qbar-chev" aria-hidden="true">▲</span>
+      </span>
+    </span>
+  </button>
+
   <div class="toast" id="toast" data-i18n="toastRates">최신 환율을 불러왔어요</div>
 
   <script>
@@ -4983,6 +5033,7 @@
       ko: {
         refresh: "새로고침", tabAria: "계산기 선택",
         shortcutSv: "👓 단초점 렌즈",
+        qbLabel: "견적 요약", qbJumpAria: "견적 영역으로 이동",
         tabFx: "💱 환율 계산기", tabCalc: "🧮 일반 계산기", tabLens: "👓 렌즈 견적",
         tabFxShort: "💱 환율", tabCalcShort: "🧮 계산", tabLensShort: "👓 견적",
         titleFx: "💱 실시간 환율 계산기", titleCalc: "🧮 일반 계산기", titleLens: "👓 렌즈 견적",
@@ -5140,6 +5191,7 @@
       en: {
         refresh: "Refresh", tabAria: "Choose a tab",
         shortcutSv: "👓 Single Vision",
+        qbLabel: "Quote summary", qbJumpAria: "Go to the quote",
         tabFx: "💱 FX Converter", tabCalc: "🧮 Calculator", tabLens: "👓 Lens Quote",
         tabFxShort: "💱 FX", tabCalcShort: "🧮 Calc", tabLensShort: "👓 Lens",
         titleFx: "💱 Live FX Converter", titleCalc: "🧮 Calculator", titleLens: "👓 Lens Quote",
@@ -5297,6 +5349,7 @@
       zh: {
         refresh: "刷新", tabAria: "选择计算器",
         shortcutSv: "👓 单焦点镜片",
+        qbLabel: "报价摘要", qbJumpAria: "跳到报价区域",
         tabFx: "💱 汇率计算器", tabCalc: "🧮 普通计算器", tabLens: "👓 镜片报价",
         tabFxShort: "💱 汇率", tabCalcShort: "🧮 计算", tabLensShort: "👓 报价",
         titleFx: "💱 实时汇率计算器", titleCalc: "🧮 普通计算器", titleLens: "👓 镜片报价",
@@ -6001,6 +6054,7 @@
         history.replaceState(null, "", location.pathname + location.search + (isFx ? "" : "#" + currentTab));
       }
       window.scrollTo(0, 0);
+      updateQuoteBar();
     }
 
     function formatExprDisplay(raw) {
@@ -7434,6 +7488,128 @@
       lensApplyBtn.title = rateSource === "unavailable" ? t("rateLockHint") : "";
       renderLensFx(total);
       markScrollTables();
+      updateQuoteBar();
+    }
+
+    /* ───────── 🧾 하단 고정 견적 요약 바 ─────────
+       렌즈 견적 탭에서 견적 영역(#lensQuoteBox)이 화면 밖으로 나갔을 때만 보인다.
+       값은 화면 안 견적과 **같은 계산**을 써서 두 곳이 어긋나지 않는다. */
+    var qbarEl = document.getElementById("quoteBar");
+    var qbarSumEl = document.getElementById("quoteBarSummary");
+    var qbarTotalEl = document.getElementById("quoteBarTotal");
+    var qbarRaf = 0;
+
+    /* 견적 영역이 화면 안에 **온전히** 보일 때만 바를 감춘다 — 반이 가려지면 바가 나머지를 채운다 */
+    function quoteBoxFullyInView() {
+      var box = document.getElementById("lensQuoteBox");
+      if (!box || !box.getBoundingClientRect) return true;
+      var r = box.getBoundingClientRect();
+      if (!r.width && !r.height) return true;      /* 탭이 숨겨져 있을 때 — 바를 띄우지 않는다 */
+      var h = window.innerHeight || 0;
+      return r.top >= 0 && r.bottom <= h;
+    }
+
+    function updateQuoteBar() {
+      var bar = qbarEl || document.getElementById("quoteBar");
+      if (!bar) return;
+      var total = lensTotalPrice();
+      var sum = lensSel.grade ? lensSummaryEl.textContent : t("pickPrompt");
+      if (qbarSumEl) qbarSumEl.textContent = sum;
+      if (qbarTotalEl) qbarTotalEl.innerHTML = `${fmtN(total)}${unitSpace()}<span>${t("won")}</span>`;
+      var show = currentTab === "lens" && !!lensSel.grade && !quoteBoxFullyInView();
+      if (show) {
+        bar.setAttribute("aria-label", `${t("qbLabel")} ${sum} · ${t("qbJumpAria")}`);
+        bar.hidden = false;
+      } else {
+        bar.hidden = true;
+      }
+      document.body.classList.toggle("qbar-on", show);
+    }
+    function queueQuoteBar() {
+      if (qbarRaf) return;
+      qbarRaf = requestAnimationFrame(function () { qbarRaf = 0; updateQuoteBar(); });
+    }
+    window.addEventListener("scroll", queueQuoteBar, { passive: true });
+    window.addEventListener("resize", queueQuoteBar);
+    if (qbarEl) {
+      qbarEl.addEventListener("click", function () {
+        var box = document.getElementById("lensQuoteBox");
+        if (!box) return;
+        var rm = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+        if (box.scrollIntoView) box.scrollIntoView({ behavior: rm.matches ? "auto" : "smooth", block: "center" });
+        box.classList.remove("qbar-flash");
+        void box.offsetWidth;
+        box.classList.add("qbar-flash");
+        setTimeout(function () { box.classList.remove("qbar-flash"); }, 1200);
+      });
+    }
+
+    /* ───────── 🔗 단초점 렌즈(option-pro) 왕복 숏컷 · 공통 입력값 ─────────
+       양쪽이 같은 이름으로 주고받는 값 — sph · cyl · axis · add · pd · frame(a) · lang.
+       개인정보 없이 광학 수치와 언어 코드만 싣고, 받을 때는 숫자가 아니면 무시,
+       슬라이더 범위를 벗어나면 그 범위로 클램프한다. */
+    var SV_SHORTCUT_URL = "https://narcion-spec.github.io/option-pro/single-vision/";
+    var SHARE_KEYS = ["sph", "cyl", "axis", "add", "pd", "frame", "lang"];
+
+    function fxShareFix(v, dec) { var n = Number(v); return isFinite(n) ? n.toFixed(dec) : ""; }
+    function fxSharePt(v) {
+      var n = Number(v);
+      if (!isFinite(n)) return "";
+      return Math.round(n * 10) % 10 === 0 ? String(Math.round(n)) : n.toFixed(1);
+    }
+    function fxShareQuery() {
+      var st = thkState || thkLoad();
+      return "sph=" + fxShareFix(st.sph, 2)
+        + "&cyl=" + fxShareFix(st.cyl, 2)
+        + "&axis=" + Math.round(Number(st.axis) || 0)
+        + "&add=" + fxShareFix(st.add, 2)
+        + "&pd=" + fxSharePt(st.pd)
+        + "&frame=" + fxSharePt(st.a)
+        + "&lang=" + encodeURIComponent(lang);
+    }
+    /* href 를 지금 값으로 계속 갱신 — 우클릭·새 탭으로 열어도 같은 값이 따라간다 */
+    function fxSyncShortcut() {
+      var el = document.getElementById("svShortcut");
+      if (el) el.href = SV_SHORTCUT_URL + "?" + fxShareQuery();
+    }
+    function fxShareNum(raw, min, max, step) {
+      if (raw == null || raw === "") return null;
+      var v = Number(raw);
+      if (!isFinite(v)) return null;
+      var x = Math.min(max, Math.max(min, v));
+      if (step) x = Math.min(max, Math.max(min, Math.round(x / step) * step));
+      return x;
+    }
+    /* 넘어온 공통 값을 이 화면 상태에 복원 — 두께·설계·도수모드가 같은 한 벌(fx_thk_state)을 본다 */
+    function fxApplyShareQuery() {
+      var sp;
+      try { sp = new URLSearchParams(location.search); } catch (e) { return false; }
+      var any = false;
+      SHARE_KEYS.forEach(function (k) { if (sp.has(k)) any = true; });
+      if (!any) return false;
+      if (!thkState) thkState = thkLoad();
+      var st = thkState, touched = false;
+      var sph = fxShareNum(sp.get("sph"), -15, 8, 0.25);
+      if (sph != null) { st.sph = sph; touched = true; }
+      var cyl = fxShareNum(sp.get("cyl"), -6, 0, 0.25);
+      if (cyl != null) { st.cyl = cyl; touched = true; }
+      var axis = fxShareNum(sp.get("axis"), 0, 180, 5);
+      if (axis != null) { st.axis = Math.round(axis); touched = true; }
+      var pd = fxShareNum(sp.get("pd"), 50, 76, 0.5);
+      if (pd != null) { st.pd = pd; touched = true; }
+      var frameRaw = sp.get("frame");
+      if (frameRaw == null) frameRaw = sp.get("frameA");
+      if (frameRaw == null) frameRaw = sp.get("a");
+      var frame = fxShareNum(frameRaw, 38, 64, 0.5);
+      if (frame != null) { st.a = frame; touched = true; }
+      var add = fxShareNum(sp.get("add"), 0, 3.5, 0.25);
+      if (add != null) {
+        st.add = add; touched = true;
+        /* 견적 탭 Add(0.75~3)도 같은 값으로 — 그 범위를 벗어나면 견적 쪽 값은 그대로 둔다 */
+        if (add >= 0.75 && add <= 3) { lensSel.add = add; persistLensSel(); }
+      }
+      if (touched) thkSave();
+      return touched;
     }
 
     lensPriceTable.addEventListener("click", (e) => {
@@ -7823,6 +7999,7 @@
       renderCare();
       renderZoneTip();
       switchTab(currentTab);
+      fxSyncShortcut();
     }
 
     /* ── FAQ 아코디언 — 문구는 I18N 키, 기본 닫힘, 한 번에 하나만 열기 ──
@@ -11629,6 +11806,8 @@
         dlRxSyncInputs();
         dlRxApply(false);
       }
+      /* 숏컷 href 도 같은 처방을 따라간다 — 화면에서 도수를 만지면 링크도 같이 바뀐다 */
+      fxSyncShortcut();
     }
     thkRender();
 
@@ -13141,6 +13320,10 @@
 
     // Init
     fromInput.value = fromAmountStr;
+    /* 🔗 단초점 렌즈(/single-vision/)에서 넘어온 공통 값(sph·cyl·axis·add·pd·frame)을 먼저 복원하고,
+       두께 카드·도수모드·설계 탭이 같은 한 벌(fx_thk_state)로 다시 그려지게 한다. */
+    if (fxApplyShareQuery()) thkRender();
+    fxSyncShortcut();
     try {
       const cached = JSON.parse(localStorage.getItem("fx_rates_cache") || "null");
       if (cached && cached.rates) applyData(cached.rates, cached.ts || null, "cached");

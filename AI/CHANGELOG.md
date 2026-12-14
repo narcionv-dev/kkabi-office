@@ -12,6 +12,21 @@
 
 ---
 
+## 2026-12-15 (/fx/ P0 3건 — 단초점 왕복 숏컷·입력값 URL 유지·하단 고정 견적 요약 바, `sw.js` v76)
+- **날짜**: 2026-12-15
+- **작업 내용** (까바 `@kkaba1`, 노션 안건 1 `개선사항확인` P0 · `narcion-spec/option-pro` `/single-vision/` 과 같은 규격으로 동시 구현):
+  - **상호 왕복 숏컷**: 헤더 `#svShortcut`(`👓 단초점 렌즈`) `href` 를 상태가 바뀔 때마다 `https://narcion-spec.github.io/option-pro/single-vision/?sph=…&cyl=…&axis=…&add=…&pd=…&frame=…&lang=…` 로 갱신 — 우클릭·새 탭 열기도 같은 값을 따라간다. 라벨은 KO/EN/中文(`shortcutSv`)
+  - **입력값 유지(URL 쿼리)**: `fxApplyShareQuery()` 가 `sph`(-15~8·0.25) · `cyl`(-6~0·0.25) · `axis`(0~180·5) · `add`(0~3.5·0.25) · `pd`(50~76·0.5) · `frame`(38~64·0.5, `a`/`frameA` 별칭) 을 `fx_thk_state` 한 벌에 복원하고 `thkRender()` 로 두께·커브·도수모드·설계 탭을 즉시 다시 그린다. `add` 가 0.75~3 이면 견적 탭 `lensSel.add` 도 같이. 숫자가 아니면 무시, 범위를 벗어나면 슬라이더 범위로 클램프(개인정보 없이 광학 수치·언어 코드만)
+  - **하단 고정 견적 요약 바** `#quoteBar`: 렌즈 견적 탭에서 GRADE 를 고른 뒤 견적 영역(`#lensQuoteBox`)이 화면에 온전히 보이지 않을 때만 `position: fixed` 로 하단에 뜬다. 왼쪽에 `견적 요약` + `lensSummary`(브랜드·굴절률·GRADE·옵션), 오른쪽에 `lensTotal` 과 같은 계산의 합계. 누르면 견적 영역으로 부드럽게 스크롤(`prefers-reduced-motion` 이면 즉시) + 1.1s 테두리 강조
+  - 하단 여백: `body.qbar-on` 일 때 `padding-bottom: 116px`(+safe-area), 펜 메모 버튼 `bottom: 100px`, 토스트 `bottom: 122px` — 본문 끝·플로팅 버튼이 바에 가리지 않는다. KO/EN/中文 문구(`qbLabel`·`qbJumpAria`)
+  - `sw.js` 캐시 `v75 → v76`
+- **변경 파일**: `fx/index.html`(style·i18n·`#lensQuoteBox` id·`#quoteBar` 마크업·JS 3블록), `sw.js`(v76), `AI/CHANGELOG.md`, `AI/CURRENT_TASK.md`
+- **변경 이유**: 매장에서 단초점 렌즈 안내와 계산기를 오갈 때 도수를 다시 입력해야 했고, 견적 탭에서 아래 카드를 보는 동안 합계가 화면 밖으로 사라졌다. 노션 안건 1 의 P0 3건
+- **테스트 결과**: 로컬 Playwright — `/fx/` ↔ `/single-vision/` 왕복(값·언어), 복원 후 두께·설계·도수모드·견적 값 일치, 비정상 파라미터(문자·범위 밖·음수) 클램프, 요약 바 표시/숨김·값 동기화·클릭 스크롤, 390×844·1440×900 KO/EN/中文 콘솔 오류 0·가로 넘침 0px, `v75` 숨김 카드 6개 유지 — 상세 수치는 PR 본문
+- **주의사항**: 새 `localStorage` 키는 없다(기존 `fx_thk_state`·`lens_sel` 그대로). `frame` 은 `a`(테 가로)와 같은 값 — 두께·설계 탭의 테(A)와 견적 탭의 `lensExtra`(안경테 추가 금액)는 다른 값이므로 섞지 않는다
+
+---
+
 ## 2026-12-13 (/fx/ 실사화 — 코팅 물방울 장면·설계 눈 사진, sw v71)
 - **날짜**: 2026-12-13
 - **작업 내용** (까비, 요청 "안경렌즈 상담가이드의 그림들 보고 우리꺼에서 적용해서 실사화" · 옵션프로 `narcion-spec/option-pro/single-vision/` 대조):
