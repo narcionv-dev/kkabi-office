@@ -22,7 +22,7 @@ kkabi-office/
 ├── robots.txt                # 검색엔진 수집 차단 (/kkabi-office/dinner/)
 ├── index.html                # 까비 비서실 메인 페이지 (1,280줄)
 ├── manifest.webmanifest      # PWA 매니페스트(비서실 홈)
-├── sw.js                     # 전체 경로 공용 오프라인 캐시 서비스워커 (현재 v69)
+├── sw.js                     # 전체 경로 공용 오프라인 캐시 서비스워커 (현재 v77)
 ├── favicon.svg               # 빨간 'ㄱ' SVG 파비콘
 ├── icons/                    # PWA PNG 아이콘 4종 (32, 192, 512, maskable-512)
 ├── fx/
@@ -35,6 +35,9 @@ kkabi-office/
 ├── dinner/
 │   ├── index.html            # 명동점 저녁식사 체크 (1,356줄, 외부 에셋 없음)
 │   └── manifest.webmanifest  # /dinner/ 전용 PWA 매니페스트 (start_url "./", display standalone)
+├── mark/
+│   ├── index.html            # 누진 마크 검색기 — 카메라 확대경·도형 패드·각인 도식·KO/EN/中文
+│   └── markings.js           # window.OPTICIAN_MARKINGS_KR(국내 3,883행) + window.OPTICIAN_MARKINGS(해외 900행), 270KB
 └── AI/                       # AI 협업 공통 문서 폴더
     ├── MASTER.md
     ├── CURRENT_TASK.md
@@ -54,6 +57,7 @@ kkabi-office/
   - `/fx/`: `fx_amount`, `fx_calc_cur`, `fx_calc_history`, `fx_favs`, `fx_fee_pct`, `fx_from`, `fx_rates_cache`, `fx_tab`, `fx_to`, `fx_to_foreign`(v67 추가 — 견적 적용 시 쓸 마지막 외화), `fx_fold_state`(접힌 카드 열림 상태), `fx_thk_state`(렌즈 처방 공통 상태 — 도수·테(A)·DBL·PD·굴절률·Add·BC/bcAuto), `fx_design_state`(v69부터 읽기 전용 — 두께 카드 저장값이 없을 때 1회 이전용), `lens_lang`, `lens_sel`
   - `/lens/`: 위 `/fx/` 키 + `lens_tab`
   - `/dinner/`: 4개 키 — `dinner_sched_v1`(날짜별 근무표 수정값, localStorage), `dinner_members_v1`(멤버 명단, localStorage), `dinner_eat_v1`(날짜별로 뺀 사람 `{이름:0}`, localStorage), `dinner_date_v1`(마지막으로 보던 날짜, v65부터 **localStorage**)
+  - `/mark/`: `mark_lang`(KO/EN/中文 선택, v77 추가) 하나뿐 — 검색어·필터는 저장하지 않습니다
     - 날짜는 v64까지 `sessionStorage`이었고, v65에서 `localStorage`로 옮기며 기존 값은 1회 이전됩니다.
     - `DEFAULT_MEMBERS`(21명)·`DEFAULT_SCHEDULE`(2026년 12월)은 코드에 내장된 기본값이며, 저장된 수정값이 있으면 그쪽이 우선합니다.
     - 저장이 실패하면(생활 보호 모드·용량 초과) `localStorage.setItem`이 예외를 던져 상단 경고 배너(`#saveWarn`)와 토스트로 알립니다.
@@ -74,7 +78,7 @@ kkabi-office/
 
 ## 5. 중요한 기술적 주의사항
 
-1. **단일 서비스워커(`sw.js`) 공유**: `/`, `/fx/`, `/lens/`, `/dinner/`가 최상위 `sw.js` 하나를 공유하므로, 한 페이지를 고치고 `CACHE` 버전을 올리면 전체 캐시가 함께 갱신됩니다. (단, `navigate` 요청은 네트워크 우선 전략 사용, 오프라인 폴백은 요청 경로에 맞는 화면 — `/dinner/` → `./dinner/index.html`)
+1. **단일 서비스워커(`sw.js`) 공유**: `/`, `/fx/`, `/lens/`, `/dinner/`, `/mark/`가 최상위 `sw.js` 하나를 공유하므로, 한 페이지를 고치고 `CACHE` 버전을 올리면 전체 캐시가 함께 갱신됩니다. (단, `navigate` 요청은 네트워크 우선 전략 사용, 오프라인 폴백은 요청 경로에 맞는 화면 — `/dinner/` → `./dinner/index.html`, `/mark/` → `./mark/index.html`)
    - **등록 위치**: `index.html`(홈)은 `2026-12-13 v67`까지 유일한 등록 지점이었고, `https`에서만 등록했습니다. v67부터(현재 v69) `fx/index.html`도 `<head>`의 manifest 링크와 `../sw.js` 등록(같은 `https` 조건)을 가지므로 **`/fx/`만 열어도** 스코프 `/kkabi-office/` 워커가 설치돼 오프라인·홈화면 설치가 됩니다.
 2. **환율 상태와 표시 규칙 (`/fx/`)**: `rateSource`는 `null`(로딩) · `live` · `cached` · `unavailable` 네 값입니다.
    - `rates = { USD:1, KRW:1415, … }`의 하드코딩 값은 `FALLBACK_RATES`(참고용)로만 두고, `unavailable`일 때 이 값으로 환산하지 않습니다(결과 `—`, `ratePill` = `환율 없음`).
@@ -87,3 +91,8 @@ kkabi-office/
 6. **GitHub App 권한 제약**: Pickle의 GitHub 연동 앱에는 `.github/workflows/*.yml` 푸시(`workflows`) 권한이 없습니다. 추후 GitHub Actions 워크플로우를 추가할 때는 GitHub 웹 편집기나 저장소 소유자 계정으로 직접 커밋해야 합니다.
 7. **대용량 인라인 파일 주의**: `fx/index.html`이 약 12,300줄대(약 710KB)이므로 수정 시 정확한 구간 탐색과 문법 검증(JS 파싱·콘솔 에러 0건 확인)이 필수입니다.
 8. **`/dinner/` 검색엔진 차단**: `dinner/index.html`의 `<meta name="robots" content="noindex, nofollow, noarchive">`와 루트 `robots.txt`(`Disallow: /kkabi-office/dinner/`)로 색인을 막습니다. 직원 실명·휴무표가 공개 저장소·공개 URL에 들어 있으므로 이 두 줄을 지우지 않습니다.
+9. **`/mark/` 데이터·카메라 (v77)**:
+   - `mark/markings.js` 는 두 전역을 그대로 씁니다 — `window.OPTICIAN_MARKINGS_KR = {b:[21개 제조사], n:[302개 제품명], r:[[제조사idx, 제품명idx, 굴절률, 소비자가, 누진대, 누진마크], …3,883행]}`, `window.OPTICIAN_MARKINGS = [{b,n,ns[],tp,i,m,f,ax?}, …900]`. 국내 행의 누진대가 `-` 면 자료에 값이 없다는 표기이므로 화면에는 `미기재`로 보입니다(값을 지우거나 0으로 바꾸지 않음).
+   - 국내 3,883행은 2026-12-15 재수신 엑셀 `누진마크 전체` 6열(제조사·제품명·굴절률·소비자가·누진대·누진마크) 원문 그대로이며, 엑셀에 MFH·피팅 크로스·도식 열은 없습니다. MFH 값은 해외 900건의 `f` 필드에만 있습니다.
+   - 검증 배지는 `mark/index.html` 의 `OFFICIAL_VERIFIED`(현재 빈 객체)에 `src|제조사|제품명|각인` 키를 넣으면 `공식 확인`으로 바뀝니다. 공식 카탈로그 대조 전이므로 현재는 모두 `카탈로그 확인 필요`입니다.
+   - 카메라는 `getUserMedia({video:{facingMode:{ideal:'environment'}}})` 로만 열고 영상을 서버로 보내지 않으며 저장하지 않습니다. 접기·`pagehide`·`beforeunload`·`visibilitychange=hidden` 에서 `track.stop()`으로 해제하고, 기기에 `zoom`·`torch` 능력이 없으면 각각 CSS `scale`·버튼 비활성으로 대체합니다.
