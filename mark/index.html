@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#2563eb" />
-<meta name="description" content="누진렌즈 비측 각인 11,114건 검색 — 카메라 확대경·도형 패드·제조사/굴절률/MFH 필터·각인 도식 (매장 실무용)" />
+<meta name="description" content="누진렌즈 제품마크 11,130건 검색 — 카메라 확대경·도형 패드·제조사/굴절률/MFH 필터·각인 도식 (매장 실무용)" />
 <title>🔍 누진 마크 검색기 — 까비오피스</title>
 <link rel="icon" href="../favicon.svg" />
 <style>
@@ -253,7 +253,7 @@
       <span class="brand-ico" aria-hidden="true">🔍</span>
       <div>
         <h1 data-i18n="title">누진 마크 검색기</h1>
-        <p data-i18n="subtitle">누진렌즈 비측 각인 대조 · 11,114건 · 93개 제조사</p>
+        <p data-i18n="subtitle">누진렌즈 제품마크 대조 · 11,130건 · 81개 제조사</p>
       </div>
     </div>
     <div class="tools">
@@ -269,7 +269,7 @@
   <p class="data-note" role="note">
     <span aria-hidden="true">⚠️</span>
     <span>
-      <span data-i18n="dataNote">국내 3,883 + 해외 7,231 = 11,114건. 공식 PDF 4종으로 대조한 697건만 ‘공식 확인’, 나머지 10,417건은 ‘카탈로그 확인 필요’입니다 — 매장에서 실제 렌즈 각인과 한 번 더 대조하세요.</span>
+      <span data-i18n="dataNote">국내 3,899 + 해외 7,231 = 11,130건. 공식 PDF 4종으로 대조한 697건만 ‘공식 확인’, 나머지 10,433건은 ‘카탈로그 확인 필요’입니다 — 매장에서 실제 렌즈 각인과 한 번 더 대조하세요.</span>
       <span class="stat" id="verifyStat"></span>
       <span class="stat" id="sourceStat"></span>
     </span>
@@ -367,6 +367,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="./markings.js"></script>
+<script src="./hoya-amplitude-20260401.js"></script>
 <script>
 (function(){
   'use strict';
@@ -376,9 +377,10 @@
      ══════════════════════════════════════════════════════════ */
   var I18N = {
     ko: {
-      title:'누진 마크 검색기', subtitle:'누진렌즈 비측 각인 대조 · {total}건 · {brands}개 제조사',
+      title:'누진 마크 검색기', subtitle:'누진렌즈 제품마크 대조 · {total}건 · {brands}개 제조사',
       toFx:'🧮 까비계산기',
       dataNote:'국내 {kr} + 해외 {intl} = {total}건. 공식 PDF {pdfs}종으로 대조한 {official}건만 ‘공식 확인’, 나머지 {need}건은 ‘카탈로그 확인 필요’입니다 — 매장에서 실제 각인과 한 번 더 대조하세요.',
+      productMark:'제품마크', markPositionUnknown:'위치 미확인', catalogPrice:'카탈로그 권장 소비자가', legacyPrice:'기존 자료 가격', qtyUnknown:'한 장/한 쌍 단위 미기재', catalogRef:'호야 카탈로그 원문', catalogBadge:'국내 · 호야 카탈로그', catalogNeed:'제품마크와 가격은 카탈로그 대조, 각인 위치는 미확인입니다.',
       verifyStat:'공식 확인 {v}건 · 카탈로그 확인 필요 {u}건',
       sourceStat:'공식 확인 근거: Varilux 2026 PDF {varilux} · EPIC 2020 PDF {epic} · ABDO 2020 PDF {abdo20} · ABDO 2018 PDF {abdo18}. Grez Optic·OptoGrid·Clic-Optic은 2차 DB라 ‘확인 필요’.',
       srcKCheck:'국내 유통 · 원문 대조', srcCTitle:'해외 수집 자료 — 출처는 카드 배지 참고', symSingle:'심볼',
@@ -416,9 +418,10 @@
       unitMm:'mm', won:'원'
     },
     en: {
-      title:'Progressive Marking Finder', subtitle:'Nasal marks of {total} progressive lenses · {brands} makers',
+      title:'Progressive Marking Finder', subtitle:'Progressive lens product marks · {total} entries · {brands} makers',
       toFx:'🧮 Kkabi Calc',
       dataNote:'{kr} domestic rows + {intl} overseas rows = {total}. Only the {official} rows checked against the {pdfs} official PDFs are “Official confirmed”; the other {need} are “Catalog check needed” — verify against the real lens in store.',
+      productMark:'Product mark', markPositionUnknown:'Position unconfirmed', catalogPrice:'Catalog recommended retail price', legacyPrice:'Legacy dataset price', qtyUnknown:'Per lens/pair not stated', catalogRef:'HOYA catalog source', catalogBadge:'Domestic · HOYA catalog', catalogNeed:'Catalog product mark and price; engraving position unconfirmed.',
       verifyStat:'Official confirmed {v} · Catalog check needed {u}',
       sourceStat:'Official sources: Varilux 2026 PDF {varilux} · EPIC 2020 PDF {epic} · ABDO 2020 PDF {abdo20} · ABDO 2018 PDF {abdo18}. Grez Optic, OptoGrid and Clic-Optic are secondary databases (“check needed”).',
       srcKCheck:'Domestic · source-checked', srcCTitle:'Collected overseas source — see the badge on each card', symSingle:'Symbol',
@@ -456,9 +459,10 @@
       unitMm:'mm', won:'KRW'
     },
     zh: {
-      title:'渐进镜片标记查询', subtitle:'渐进镜片鼻侧刻印对照 · {total} 条 · {brands} 家厂商',
+      title:'渐进镜片标记查询', subtitle:'渐进镜片产品标记对照 · {total} 条 · {brands} 家厂商',
       toFx:'🧮 计算器',
       dataNote:'国内流通 {kr} 条 + 海外 {intl} 条 = {total} 条。只有与 {pdfs} 种官方 PDF 核对过的 {official} 条为“官方确认”，其余 {need} 条为“需核对目录”——请与店内实物镜片再次核对。',
+      productMark:'产品标记', markPositionUnknown:'位置未确认', catalogPrice:'目录建议零售价', legacyPrice:'原数据价格', qtyUnknown:'未注明单片/一对', catalogRef:'HOYA 目录原文', catalogBadge:'韩国 · HOYA 目录', catalogNeed:'产品标记和价格已与目录对照；刻印位置未确认。',
       verifyStat:'官方确认 {v} 条 · 需核对目录 {u} 条',
       sourceStat:'官方来源：Varilux 2026 PDF {varilux} · EPIC 2020 PDF {epic} · ABDO 2020 PDF {abdo20} · ABDO 2018 PDF {abdo18}。Grez Optic、OptoGrid、Clic-Optic 为二手资料（需核对）。',
       srcKCheck:'国内流通 · 原文核对', srcCTitle:'海外收集资料 — 详见卡片徽章', symSingle:'符号',
@@ -636,6 +640,50 @@
     return it;
   }
 
+  /* ── 호야 앰플리튜드 카탈로그(2026-04-01판 v40 p.12) ─────────────────
+     `mark/hoya-amplitude-20260401.js` 의 카드 묶음(신규 16 + 기존 플러스 4건 가격 이력).
+     카탈로그에 각인 위치·MFH·가격 단위가 적혀 있지 않아 비측·이측 도식 대신
+     ‘제품마크 … · 위치 미확인’ 으로만 적고, `공식 확인` 배지도 주지 않습니다.
+     · 신규 카드: 국내 데이터에 같은 검색 코드가 없을 때만 추가(두 번째 카드를 만들지 않음)
+     · 기존 플러스(APP) 4건: 제조사·제품명·굴절률·누진대·마크가 정확히 1건 일치하고
+       기존 가격도 기준값과 같을 때만 가격 이력을 붙입니다(기존 값은 지우지 않음). */
+  function catalogKey(b, n, idx, corr, mk){
+    return JSON.stringify([b, n, String(idx), Number(corr), norm(mk)]);
+  }
+
+  function attachHoyaCatalog(out){
+    var batch = window.OPTICIAN_HOYA_20260401;
+    if (!batch || !window.OPTICIAN_MARKINGS_KR || !Array.isArray(window.OPTICIAN_MARKINGS_KR.r)
+        || !Array.isArray(window.OPTICIAN_MARKINGS) || !Array.isArray(batch.adds) || !Array.isArray(batch.history)) return;
+    var domestic = new Map();
+    var codes = new Set();
+    out.forEach(function(it){
+      if (it.src !== 'k') return;
+      it.codes.forEach(function(code){ codes.add(code); });
+      var k = catalogKey(it.b, it.n, it.idx, it.corr, it.mk);
+      if (!domestic.has(k)) domestic.set(k, []);
+      domestic.get(k).push(it);
+    });
+    var pending = [];
+    for (var i = 0; i < batch.adds.length; i++){
+      var row = batch.adds[i], key = row.key, code = norm(key[4]);
+      /* 기준값이 바뀌거나 이미 있는 코드일 때는 그 행만 건너뛰고 나머지 행은 그대로 본다 */
+      if (!code || codes.has(code)) continue;
+      codes.add(code);
+      var item = makeItem({ kind:'k', b:key[0], n:key[1], idx:key[2], corr:key[3], mk:key[4] });
+      item.catalogNew = true;
+      item.catalogPrices = row.prices;
+      item.verified = false;
+      item.evidence = '';
+      pending.push(item);
+    }
+    batch.history.forEach(function(row){
+      var matches = domestic.get(catalogKey.apply(null, row.key));
+      if (matches && matches.length === 1 && matches[0].price === row.legacy) matches[0].catalogPrices = row.prices;
+    });
+    pending.forEach(function(item){ out.push(item); });
+  }
+
   function buildAll(){
     var out = [];
     var KR = window.OPTICIAN_MARKINGS_KR;
@@ -654,6 +702,7 @@
         mfh:d.f || '', tp:d.tp || '', tx:d.tx || '', ns:d.ns || [], ax:d.ax || [],
         corr:d.corr || '', img:d.img || [] }));
     }
+    attachHoyaCatalog(out);
     return out;
   }
 
@@ -981,7 +1030,13 @@
   /* ══════════════════════════════════════════════════════════
      5. 카드 · 각인 도식(SVG)
      ══════════════════════════════════════════════════════════ */
+  /* 카탈로그 묶음 카드는 각인 위치를 모르므로 도식 대신 이 한 줄로 보여 준다 */
+  function productMarkText(it){
+    return t('productMark') + ' ' + it.mk + ' · ' + t('markPositionUnknown');
+  }
+
   function diagram(it){
+    if (it.catalogNew) return '<p class="codes">' + esc(productMarkText(it)) + '</p>';
     var nasal = it.src === 'k' ? it.mk : (it.ns[0] || '');
     var temp = it.tx || '';
     var nShort = clip(nasal, 14) || '—';
@@ -1026,14 +1081,26 @@
     return '<div class="syms">' + it.img.map(symImg).join('') + '</div>';
   }
 
+  /* 카탈로그 권장 소비자가 — 단위(한 장/한 쌍)가 카탈로그에 적혀 있지 않아 그 사실을 같이 적는다 */
+  function catalogPriceBlock(it){
+    if (!it.catalogPrices) return '';
+    var catalog = window.OPTICIAN_HOYA_20260401;
+    var label = t('catalogPrice') + ' · ' + t('qtyUnknown') + ' · Ver. ' + catalog.edition;
+    var source = '<a href="' + esc(catalog.url) + '">' + esc(t('catalogRef')) + ' p.' + esc(catalog.page) + '</a>';
+    var entries = it.catalogPrices.map(function(p){ return esc(p[0] + ': ' + num(p[1]) + ' ' + catalog.currency); });
+    return '<p class="codes"><b>' + esc(label) + '</b><br>' + entries.join('<br>') + '<br>' + source + '</p>';
+  }
+
   function card(it){
     var idxTxt = it.idx ? esc(it.idx) : '—';
-    var srcBadge = it.src === 'k'
-      ? '<span class="badge check" title="' + esc(t('sourceStat')) + '">✓&nbsp;' + esc(t('srcKCheck')) + '</span>'
+    var srcBadge = it.catalogNew
+      ? '<span class="badge check" title="' + esc(t('catalogNeed')) + '">' + esc(t('catalogBadge')) + '</span>'
+      : it.src === 'k'
+      ? '<span class="badge check" title="' + esc(tf('sourceStat', statVars())) + '">✓&nbsp;' + esc(t('srcKCheck')) + '</span>'
       : '<span class="badge clic" title="' + esc([it.s].concat(it.srcList).join(' · ') + ' — ' + t('srcCTitle')) + '">' + esc(it.s || t('srcC')) + '</span>';
     var vBadge = it.verified
       ? '<span class="badge official" title="' + esc(t('officialTitle')) + '">✓&nbsp;' + esc(t('vOfficial')) + '</span>'
-      : '<span class="badge need" title="' + esc(t('needTitle')) + '">' + esc(t('vNeed')) + '</span>';
+      : '<span class="badge need" title="' + esc(t(it.catalogNew ? 'catalogNeed' : 'needTitle')) + '">' + esc(t('vNeed')) + '</span>';
     var evBadge = (it.verified && it.evidence)
       ? '<span class="badge ev" title="' + esc(tf('officialEvidence', { e:it.evidence })) + '">' + esc(it.evidence) + '</span>'
       : '';
@@ -1053,7 +1120,7 @@
     }
     if (it.ax.length) codesAll = codesAll.concat(it.ax.slice(0, 3));
     var codesMore = it.ns.length > 6 ? tf('codesMore', { n:it.ns.length - 6 }) : '';
-    var copyLines = [it.b + ' ' + it.n, t('nasal') + ' ' + (it.markRaw || '—')];
+    var copyLines = [it.b + ' ' + it.n, it.catalogNew ? productMarkText(it) : t('nasal') + ' ' + (it.markRaw || '—')];
     if (it.tx) copyLines.push(t('temporal') + ' ' + it.tx);
     if (!corrMissing) copyLines.push(t('specCorr') + ' ' + it.corr + t('unitMm'));
     if (it.mfh) copyLines.push(t('specMfh') + ' ' + it.mfh + t('unitMm'));
@@ -1073,15 +1140,16 @@
       +   diagram(it)
       +   symBlock(it)
       +   '<ul class="specs">'
-      +     '<li class="spec"><span class="spec-k">' + esc(t('specCross')) + '</span><span class="spec-v">' + esc(t('crossVal')) + '</span></li>'
+      +   (it.catalogNew ? '' : '<li class="spec"><span class="spec-k">' + esc(t('specCross')) + '</span><span class="spec-v">' + esc(t('crossVal')) + '</span></li>')
       +     '<li class="spec"><span class="spec-k">' + esc(t('specCorr')) + '</span>' + val(corr, corrMissing) + '</li>'
       +     '<li class="spec"><span class="spec-k">' + esc(t('specMfh')) + '</span>' + val(mfh, !it.mfh) + '</li>'
       +     '<li class="spec"><span class="spec-k">' + esc(t('specIdx')) + '</span>' + val(it.idx) + '</li>'
       +     '<li class="spec"><span class="spec-k">' + esc(t('specMat')) + '</span>' + val(mat) + '</li>'
-      +     '<li class="spec"><span class="spec-k">' + esc(t('specType')) + '</span>' + val(type) + '</li>'
-      +     (price ? '<li class="spec"><span class="spec-k">' + esc(t('specPrice')) + '</span><span class="spec-v">' + esc(price) + '</span></li>' : '')
+      +   (it.catalogNew ? '' : '<li class="spec"><span class="spec-k">' + esc(t('specType')) + '</span>' + val(type) + '</li>')
+      +     (price ? '<li class="spec"><span class="spec-k">' + esc(t(it.catalogPrices ? 'legacyPrice' : 'specPrice')) + '</span><span class="spec-v">' + esc(price) + '</span></li>' : '')
       +   '</ul>'
-      +   (codesAll.length ? '<p class="codes"><b>' + esc(t('codesLabel')) + '</b> ' + esc(codesAll.join(' · ')) + (codesMore ? ' <span>(' + esc(codesMore) + ')</span>' : '') + '</p>' : '')
+      +   catalogPriceBlock(it)
+      +   (!it.catalogNew && codesAll.length ? '<p class="codes"><b>' + esc(t('codesLabel')) + '</b> ' + esc(codesAll.join(' · ')) + (codesMore ? ' <span>(' + esc(codesMore) + ')</span>' : '') + '</p>' : '')
       +   '<button class="copy-btn" type="button" data-copy="' + esc(copyText) + '">' + esc(t('copy')) + '</button>'
       + '</article>';
   }
