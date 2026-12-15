@@ -12,6 +12,40 @@
 
 ---
 
+## 2026-12-16 (`/mark/` PR #33 — 호야 앰플리튜드 카탈로그 이식 + PR #32 후속 3건, `sw.js` v80)
+- **날짜**: 2026-12-16
+- **작업 내용** (까바 `@kkaba1` · PR 만 제출, `main` 직접 푸시·자동 merge 없음 · 브랜치 `feat/mark-hoya-amplitude-and-followup`, 기준 `main` `a814105`):
+  1. **호야 앰플리튜드 카탈로그(2026-04-01판 v40 p.12) 이식** — `mark/hoya-amplitude-20260401.js` 신규
+     - **신규 카드 16건**: 앰플리튜드 맥스 8(APX15·APX13·APX11L·APX12L·APX45·APX43·APX41L·APX42L) + 앰플리튜드 클래식 8(APC15·APC13·APC11L·APC12L·APC45·APC43·APC41L·APC42L) — 굴절률 1.50·1.55·1.60·1.67 × 누진대 11/14
+     - **기존 플러스(APP) 4건 가격 이력**: APP15·APP13·APP45·APP43 — 제조사·제품명·굴절률·누진대·마크가 **정확히 1건 일치**하고 기존 가격이 기준값(420,000/320,000원)과 같을 때만 카탈로그 가격을 덧붙임. 기존 값은 지우지 않고 `기존 자료 가격` 라벨로 함께 보여 줌
+     - 카탈로그에 **각인 위치·MFH·가격 단위(한 장/한 쌍)가 적혀 있지 않아** 비측·이측 도식 대신 `제품마크 … · 위치 미확인` 표기, MFH `미기재`(수치 필터 미포함 · `미기재` 필터 포함), `공식 확인` 배지 **미부여**(배지 `국내 · 호야 카탈로그`, 검증은 `카탈로그 확인 필요`). 복사 문구도 `비측 —` 대신 같은 제품마크 문구
+     - 국내 데이터에 **같은 검색 코드가 이미 있으면 그 행만 건너뛰고**(두 번째 카드·기존 카드 변경 없음) 나머지 행은 그대로 처리 — 패치 원본의 `return`(첫 중복에서 루프 전체 중단)을 `continue`로 바로잡음
+  2. **PR #32 후속 3건**
+     - **EPIC 2020 10행 제조사·제품명 복원**: 원인은 색인 파서가 본문에서 머리글 낱말(`Lens`·`Name`·`Company`·`Item`)을 **텍스트로 걸러 낸 것** — 회사명 `Landon Lens` → `Landon`, `Nassau Lens Company` → `Nassau`, `Shore Lens Company` → `Shore` 로 잘리고 남은 `Lens …`가 제품명 앞에 붙었습니다. 머리글 줄은 y좌표로 이미 걸러지므로 텍스트 조건을 없애(`work/external-markings/patch_epic_index.py`) 원문대로 복원 → 색인 493행 중 **바뀐 행은 정확히 이 10행**(`Landon Lens` 6 · `Nassau Lens` 1 · `Shore Lens` 3)
+     - **정적 HTML 부제**: JS가 덮어쓰기 전 텍스트 `93개 제조사` → **81개 제조사**(아래 제조사 칩 수 변화 반영). `markings.js` 머리말·`AI/MASTER.md`의 같은 수치도 함께 맞춤
+     - **`AI/CHANGELOG.md` 수치 오기**: 국내 `NIKON` 검색 `110건` → **102건**(같은 문서 검증표의 102와 일치)
+  3. **부수 수정**: 카드 출처 배지의 `title`에 남아 있던 자리표시자(`{varilux}` 등)를 실제 숫자로 채움(`tf('sourceStat', statVars())`)
+- **데이터 변화**: 화면 카드 **11,114 → 11,130건**(국내 3,883 → 3,899 · 해외 7,231 그대로 · 호야 카탈로그 16건은 `markings.js` 가 아니라 화면에서 붙음) · 제조사 칩 **84 → 81개** · `공식 확인` **697건 그대로** · `카탈로그 확인 필요` 10,417 → **10,433건**
+  - `mark/markings.js` 자체의 행 수는 **11,114건(3,883 + 7,231) 그대로**입니다 — 카탈로그 카드는 브라우저에서만 합칩니다(가격·판본이 바뀌면 그 파일만 고치고 `edition`을 올리면 됨). 국내 3,883건 리터럴은 바이트 그대로, 해외 7,231건은 EPIC 10행의 제조사·제품명만 바뀌었습니다
+- **변경 파일**: `mark/hoya-amplitude-20260401.js`(신규 · 4.0KB), `mark/index.html`, `mark/markings.js`(머리말 + EPIC 10행), `sw.js`(v80 · 프리캐시에 신규 파일 추가), `AI/CHANGELOG.md`, `AI/MARK_COLLECTION.md`, `AI/CURRENT_TASK.md`, `AI/MASTER.md`
+- **변경 이유**: ① 매장에서 보는 호야 앰플리튜드 맥스·클래식 제품마크(APX/APC)와 카탈로그 권장 소비자가를 찾을 수 없었고, ② PR #32 검수에서 EPIC 2020 10행의 제조사·제품명 쪼개짐과 정적 부제의 낡은 숫자, CHANGELOG 수치 오기가 지적됨
+- **테스트 결과** (로컬 Playwright Chromium, `work/kkabi-mark-v4/verify.py`): **127검사 · 실패 0**
+  | 항목 | 결과 |
+  | --- | --- |
+  | `/mark/` 390×844 · 1440×900 × KO/EN/中文 | 콘솔·페이지 오류 0, 가로 넘침 0px, 외부 요청 0건, 카드 24건, 자리표시자(`{total}` 등, title·placeholder 포함) 남김 0 |
+  | 화면 숫자 | 부제 11,130건 · 국내/해외 3,899+7,231 · 공식 확인 697 / 확인 필요 10,433 · 제조사 81 |
+  | 신규 카드 16개 | 코드마다 정확히 1건 검색 · `제품마크 APX13 · 위치 미확인` · 카탈로그 가격 2종 + `호야 카탈로그 원문 p.12` 링크 · 도식 없음 · `공식 확인` 배지 없음 · MFH `미기재`(수치 필터 제외, `미기재` 필터 포함) · 복사 문구에 `제품마크` |
+  | 기존 플러스 4건 | APP13/15/43/45 각 1건, 기존 자료 가격(320,000/420,000원)과 카탈로그 가격 이력이 함께 표시, 도식 유지 |
+  | EPIC 복원 10행 | `Landon` 12건(EPIC 6 + Grez 6) · `LANDON LENS` 칩 12건 · 제품명 앞 `Lens` 접두사 0건 · `NASSAU LENS`·`SHORE LENS` 칩 존재 |
+  | 도형 패드 9종 | 검색어 없음/`P`/`1.60`/`니콘`/`앰플리튜드` → 버튼 숫자 = 누른 뒤 결과 건수 |
+  | 제조사 짝 9쌍 | 국내↔영문 양방향(호야 126/1,136 · 니콘 102/426 · …), `니콘·NIKON` 칩 하나, `제조사 미상` 7건 |
+  | 공식 확인 필터 | 697건, 카탈로그 신규 카드 미포함 |
+  | 회귀 검색 | `P` 7,859 · `DEM50` 3 · `65 60` 870 · `니콘` 528 · `*` 1,087 · `APP` 13 |
+  | 스크린샷 | `work/kkabi-mark-v4-shots/mark-v80-{mobile-390,desktop-1440}.png` |
+- **주의사항**: ① 이 PR은 **PR 제출까지만**이며 병합·배포는 까비·주민균 몫입니다. ② 호야 카탈로그 파일은 `markings.js` 바깥(`mark/hoya-amplitude-20260401.js`)에 두었습니다 — 가격이 바뀌면 이 파일만 고치고 `edition`을 올리면 됩니다. ③ 카탈로그의 가격 단위(한 장/한 쌍)와 각인 위치는 원문에 없어 **비워 둔 채 화면에 그 사실을 적었습니다** — 확인되면 그때 채웁니다. ④ `AI/TECHNICAL.md`의 `/mark/` 데이터 설명(해외 900행 등)은 v78 이전 기준으로 남아 있습니다.
+
+---
+
 ## 2026-12-15 (`/mark/` 해외 데이터 통합 11,120건 · 공식 PDF 611건 승격 · 후속 개선 3건, `sw.js` v78)
 - **날짜**: 2026-12-15
 - **작업 내용** (까바 `@kkaba1` · PR 만 제출, `main` 직접 푸시·자동 merge 없음):
@@ -63,7 +97,7 @@
      - 남은 7행은 EPIC 색인 자체에 회사 칸이 빈 행(`AO b’Active`·`AO Force 55`·`AO Pro 15`·`AO Pro 16`·`TruVision`·`TruVision Omni`·`TruVision Technica`) — **값을 지어내지 않고** `제조사 미상` 칩(7건)으로 노출해 칩 합계 = 전체 건수가 되게 함
   2. **이름이 잘린 제조사 9종 38행 복원** — `of America` 9 · `Optical USA` 10 · `Optical` 3 · `Optics` 3 · `Global` 4 · `Optical Products` 6 · `Optical Industries` 1 · `Optical Canada` 1 · `Dynamics Lab/Optical` 1 → 원래 제조사(ESSILOR·NIKON·SEIKO·PFO Global 등)로 복원. EPIC 제품명에 붙어 있던 회사명 접두사도 함께 정리(`Essilor of America  Definity` → `Definity`)
   3. **동일 제조사 중복 표기 18묶음 5,353행 정규화** — 법인 접미사(`Inc.`·`Ltd.`·`LLC`·`Company`) 제거 + 별칭표. 예: `Rite-Style Optical Company Inc`/`…, Inc.`/`Rite-Style Optical` → `Rite-Style Optical`, `Robertson Optical Laboratories, Inc.`/`Robertson Optical` → `Robertson Optical Laboratories`, `KBco Inc`/`KBco, Inc.` → `KBco`, `FEA Industries, Inc.` → `FEA Industries`, `Carl Zeiss` ↔ `CARL ZEISS`, `Novacel` ↔ `NOVACEL`, `Hoya Vision Care - Dallas` → `HOYA`, `Informance par Rodenstock`/`L Rodenstock Canada` → `RODENSTOCK`. 해외 제조사 표기 **96 → 74종**
-  4. **국내·해외 같은 제조사 짝 9쌍** — 니콘/NIKON · 호야/HOYA · 에실로/ESSILOR · 로덴스톡/RODENSTOCK · 세이코/SEIKO · 펜탁스/PENTAX · 토카이/TOKAI · 소모/SOMO OPTICAL · 자이스/CARL ZEISS(같은 회사명이라 함께 묶음). 데이터 값은 원문(한글) 그대로 두고 **화면에서만** `니콘 · NIKON` 한 칩으로 묶으며, **어느 표기로 검색해도 상대편 자료까지** 찾습니다(예: 국내 자료를 `NIKON`으로 110건, 해외 자료를 `호야`로 1,136건)
+  4. **국내·해외 같은 제조사 짝 9쌍** — 니콘/NIKON · 호야/HOYA · 에실로/ESSILOR · 로덴스톡/RODENSTOCK · 세이코/SEIKO · 펜탁스/PENTAX · 토카이/TOKAI · 소모/SOMO OPTICAL · 자이스/CARL ZEISS(같은 회사명이라 함께 묶음). 데이터 값은 원문(한글) 그대로 두고 **화면에서만** `니콘 · NIKON` 한 칩으로 묶으며, **어느 표기로 검색해도 상대편 자료까지** 찾습니다(예: 국내 자료를 `NIKON`으로 102건, 해외 자료를 `호야`로 1,136건)
   5. **ABDO 2020 신규 편입 — 공식 확인 +156건**
      - `New-2020-Engravings-April.pdf`(ABDO, 2020-04, 38쪽) 내려받아 텍스트층이 있는 **Zeiss 표(p36~38) 158행**을 좌표 기반으로 추출(`parse_abdo2020.py`) → 제품명·굴절률·비측각인 그대로 반영, 중복 접기 후 **156행**이 남아 111행 단독 + 45행은 ABDO 2018과 교차 출처로 승격
      - 같은 PDF의 Hoya·Nikon·Rodenstock·Seiko·Shamir·Jai Kudo·CZV·Signet Armorlite 표는 **페이지가 이미지뿐이라 OCR 없이 추출 불가** — `AI/MARK_COLLECTION.md`에 한계로 기록(ABDO 2018과 같은 사정)

@@ -1,8 +1,8 @@
 # 누진마크 공동 수집·검증 가이드 (MARK_COLLECTION)
 
-이 문서는 **`/mark/` 누진 마크 검색기(11,114건)** 를 여러 작업자가 함께 키우기 위한 공통 기준입니다. 데이터를 새로 넣거나, 제조사 공식 카탈로그와 대조해 `공식 확인` 으로 승격하거나, 화면(`/mark/index.html`)을 고칠 때 이 문서를 먼저 읽습니다.
+이 문서는 **`/mark/` 누진 마크 검색기(화면 11,130건)** 를 여러 작업자가 함께 키우기 위한 공통 기준입니다. 데이터를 새로 넣거나, 제조사 공식 카탈로그와 대조해 `공식 확인` 으로 승격하거나, 화면(`/mark/index.html`)을 고칠 때 이 문서를 먼저 읽습니다.
 
-- 대상 페이지: `mark/index.html`(화면·검색·필터·도식) + `mark/markings.js`(브라우저 로컬 데이터)
+- 대상 페이지: `mark/index.html`(화면·검색·필터·도식) + `mark/markings.js`(브라우저 로컬 데이터) + `mark/hoya-amplitude-20260401.js`(호야 앰플리튜드 카탈로그 16건 — 화면에서만 합침)
 - 배포: `https://narcionv-dev.github.io/kkabi-office/mark/`
 - 공통 규칙: `AI/MASTER.md`(§4 개발 규칙, §6 절대 보호 규칙)를 그대로 따릅니다.
 
@@ -11,8 +11,9 @@
 ## 1. 목적
 
 1. 매장에서 손님이 가져온 렌즈의 **비측 각인만으로 제품을 찾아낸다**. 각인 → 제조사·제품명·굴절률·누진대·MFH.
-2. 지금 데이터는 **국내 유통 원문(엑셀) 3,883건 + 해외 7,231건** 입니다 — 해외 = Clic-Optic 2차 DB 2,100 · Grez Optic 4,344 · EPIC 2020 465 · **ABDO 2020 156** · OptoGrid 90 · ABDO 2018 56 · Varilux 2026 20 (Clic-Optic과 완전히 같은 4건은 접음, 2026-12-16 기준). 이 중 **공식 PDF 4종과 대조가 끝난 697건**만 `공식 확인` 이고 나머지 **10,417건은 `카탈로그 확인 필요`** 입니다.
+2. 지금 데이터는 **국내 유통 원문(엑셀) 3,883건 + 해외 7,231건 = 11,114건** 이고, 화면에는 여기에 **호야 앰플리튜드 카탈로그 16건**이 더해져 **11,130건(국내 3,899)** 으로 보입니다 — 해외 = Clic-Optic 2차 DB 2,100 · Grez Optic 4,344 · EPIC 2020 465 · **ABDO 2020 156** · OptoGrid 90 · ABDO 2018 56 · Varilux 2026 20 (Clic-Optic과 완전히 같은 4건은 접음, 2026-12-16 기준). 이 중 **공식 PDF 4종과 대조가 끝난 697건**만 `공식 확인` 이고 나머지 **10,433건은 `카탈로그 확인 필요`** 입니다.
    - 2026-12-16 PR #32에서 ABDO 2020(Zeiss 156건)을 새로 편입하면서, 같은 제품을 여러 자료가 각각 갖고 있던 162행(ABDO 2018 64 · OptoGrid 92 · EPIC 6)이 `src`(교차 출처)로 합쳐져 총계가 11,120 → 11,114로 바뀌었습니다. 각인·굴절률·제조사 값이 같은 행만 합쳤고, 다른 값은 그대로 두었습니다.
+   - 2026-12-16 PR #33에서 호야 앰플리튜드 맥스·클래식 카탈로그(2026-04-01판 v40 p.12) 16건을 `mark/hoya-amplitude-20260401.js` 로 더했습니다. 카탈로그에 각인 위치·MFH·가격 단위가 없어 **`공식 확인` 으로 승격하지 않고** `제품마크 … · 위치 미확인` 으로만 보여 줍니다.
    - Clic-Optic **추가 수집분 5,137건은 이 PR 범위 밖**입니다(기준은 v78의 2,100건). 다음 PR에서 다룹니다.
 3. 이 문서의 목표는 그 확인 건수를 **근거가 남는 방식으로** 늘리는 것입니다. 확인하지 못한 값을 `공식 확인` 으로 올리지 않습니다.
 
@@ -110,9 +111,9 @@ window.OPTICIAN_MARKINGS_KR = {
 | 상태 | 조건 | 화면 표기 | 건수 |
 | --- | --- | --- | --- |
 | `공식 확인` | 제조사/업계 **공식 PDF와 대조 완료**, 근거 기록됨 | 배지 `공식 확인` + 근거 배지(`EPIC 2020 PDF` 등) | 697 |
-| `카탈로그 확인 필요` | 수집만 됐고 공식 대조 전 | 배지 `카탈로그 확인 필요` | 10,417 |
+| `카탈로그 확인 필요` | 수집만 됐고 공식 대조 전 | 배지 `카탈로그 확인 필요` | 10,433 |
 
-- `국내 유통 · 원문 대조` 는 **보조 배지**입니다(국내 3,883건). "엑셀 원문과는 대조했다"는 뜻이지 공식 대조가 아닙니다.
+- `국내 유통 · 원문 대조` 는 **보조 배지**입니다(국내 3,883건 + 호야 카탈로그 16건은 `국내 · 호야 카탈로그`). "엑셀 원문과는 대조했다"는 뜻이지 공식 대조가 아닙니다.
 - 승격은 `mark/markings.js` 의 `window.OPTICIAN_MARKINGS_OFFICIAL` 에 키를 넣으면 `mark/index.html` 의 `OFFICIAL_VERIFIED` 로 그대로 들어갑니다.
 
 ```js
@@ -139,7 +140,8 @@ function vkey(it){ return (it.s || '') + '|' + it.b + '|' + it.n + '|' + (it.mar
 
 2. **법인 접미사·표기 차이 정리** — `Inc.` `Ltd.` `LLC` `Company` 등을 떼고 같은 회사로 묶었습니다(18묶음 · 5,353행). 대표 사례: `Rite-Style Optical Company Inc`/`Rite-Style Optical Company, Inc.`/`Rite-Style Optical` → `Rite-Style Optical`, `Robertson Optical Laboratories, Inc.`/`Robertson Optical` → `Robertson Optical Laboratories`, `KBco Inc`/`KBco, Inc.` → `KBco`, `FEA Industries, Inc.` → `FEA Industries`, `Riverside Opticalab Ltd` → `Riverside Opticalab`, `Excelite, Inc.` → `Excelite`, `Eye Kraft Optical, Inc.` → `Eye Kraft Optical`, `Sutherlin Optical Inc` → `Sutherlin Optical`, `Vision-Ease Lens, Inc.` → `Vision Ease`, `Carl Zeiss` ↔ `CARL ZEISS`, `Novacel` ↔ `NOVACEL`, `Shamir Insight Inc.` → `SHAMIR`, `Hoya Vision Care - Dallas`/`Vision Care - Dallas` → `HOYA`, `Informance par Rodenstock`/`L Rodenstock Canada` → `RODENSTOCK`.
 3. **이름이 잘린 제조사 복원** — 원인은 EPIC 2020 색인(p4~9)을 회사 열 고정 폭(`x0+128~235`)으로 잘라 읽은 파서였습니다. 머리글 `Company`·`Item` 좌표로 열을 다시 나누고(`work/external-markings/patch_epic_index.py`), 회사명이 다음 줄로 넘어간 표는 이어 붙여 **493개 항목 전부의 제조사를 원문에서 다시 읽었습니다**(빈 값 8 → 중복 포함 정리 후 7행). 잘려 있던 표기 9종 38행(`of America` 9 · `Optical USA` 10 · `Optical` 3 · `Optics` 3 · `Global` 4 · `Optical Products` 6 · `Optical Industries` 1 · `Optical Canada` 1 · `Dynamics Lab/Optical` 1)이 모두 원래 제조사로 돌아갔습니다.
-4. **제조사 미분류 99건 → 7건** — 99건은 ① Grez의 `IOT`(26)·`VSP`(23)가 “4자 미만은 버린다” 규칙에 걸려 빈 값이 된 49건, ② EPIC 색인 열이 잘려 회사가 빈 50건이었습니다. ①은 규칙을 고쳐 원문 표기 그대로 살렸고, ②는 위 3번으로 43건을 채웠습니다. **남은 7건은 EPIC 색인 자체에 회사 칸이 비어 있는 행**(`AO b’Active`·`AO Force 55`·`AO Pro 15`·`AO Pro 16`·`TruVision`·`TruVision Omni`·`TruVision Technica`)이라 **값을 지어내지 않고 빈 값으로 두고**, 화면에 `제조사 미상` 칩(7건)으로 드러냅니다.
+4. **EPIC 2020 제조사·제품명 10행 복원 (2026-12-16, PR #33)** — 색인 파서가 본문에서 머리글 낱말(`Lens`·`Name`·`Company`·`Item`)을 텍스트로 걸러 내 회사명이 잘리고(`Landon Lens` → `Landon`, `Nassau Lens Company` → `Nassau`, `Shore Lens Company` → `Shore`) 남은 `Lens …`가 제품명 앞에 붙어 있었습니다. 머리글 줄은 y좌표로 이미 걸러지므로 텍스트 조건을 없애 원문대로 되돌렸고, 바뀐 행은 정확히 10행(`Landon Lens` 6 · `Nassau Lens` 1 · `Shore Lens` 3)입니다. 이 3개 표기가 `Landon Lens`·`Nassau Lens`·`Shore Lens` 로 돌아오면서(앞뒤 둘은 Grez 행의 같은 표기와 합쳐짐) 해외 제조사 표기 74 → 71종, 화면 제조사 칩 **84 → 81개**가 됐습니다.
+5. **제조사 미분류 99건 → 7건** — 99건은 ① Grez의 `IOT`(26)·`VSP`(23)가 “4자 미만은 버린다” 규칙에 걸려 빈 값이 된 49건, ② EPIC 색인 열이 잘려 회사가 빈 50건이었습니다. ①은 규칙을 고쳐 원문 표기 그대로 살렸고, ②는 위 3번으로 43건을 채웠습니다. **남은 7건은 EPIC 색인 자체에 회사 칸이 비어 있는 행**(`AO b’Active`·`AO Force 55`·`AO Pro 15`·`AO Pro 16`·`TruVision`·`TruVision Omni`·`TruVision Technica`)이라 **값을 지어내지 않고 빈 값으로 두고**, 화면에 `제조사 미상` 칩(7건)으로 드러냅니다.
 
 ---
 
