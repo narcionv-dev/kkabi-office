@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#2563eb" />
-<meta name="description" content="누진렌즈 비측 각인 11,120건 검색 — 카메라 확대경·도형 패드·제조사/굴절률/MFH 필터·각인 도식 (매장 실무용)" />
+<meta name="description" content="누진렌즈 비측 각인 11,114건 검색 — 카메라 확대경·도형 패드·제조사/굴절률/MFH 필터·각인 도식 (매장 실무용)" />
 <title>🔍 누진 마크 검색기 — 까비오피스</title>
 <link rel="icon" href="../favicon.svg" />
 <style>
@@ -253,7 +253,7 @@
       <span class="brand-ico" aria-hidden="true">🔍</span>
       <div>
         <h1 data-i18n="title">누진 마크 검색기</h1>
-        <p data-i18n="subtitle">누진렌즈 비측 각인 대조 · 11,120건 · 114개 제조사</p>
+        <p data-i18n="subtitle">누진렌즈 비측 각인 대조 · 11,114건 · 93개 제조사</p>
       </div>
     </div>
     <div class="tools">
@@ -269,7 +269,7 @@
   <p class="data-note" role="note">
     <span aria-hidden="true">⚠️</span>
     <span>
-      <span data-i18n="dataNote">국내 3,883 + 해외 7,237 = 11,120건. 공식 PDF 3종으로 대조한 611건만 ‘공식 확인’, 나머지 10,509건은 ‘카탈로그 확인 필요’입니다 — 매장에서 실제 렌즈 각인과 한 번 더 대조하세요.</span>
+      <span data-i18n="dataNote">국내 3,883 + 해외 7,231 = 11,114건. 공식 PDF 4종으로 대조한 697건만 ‘공식 확인’, 나머지 10,417건은 ‘카탈로그 확인 필요’입니다 — 매장에서 실제 렌즈 각인과 한 번 더 대조하세요.</span>
       <span class="stat" id="verifyStat"></span>
       <span class="stat" id="sourceStat"></span>
     </span>
@@ -376,11 +376,11 @@
      ══════════════════════════════════════════════════════════ */
   var I18N = {
     ko: {
-      title:'누진 마크 검색기', subtitle:'누진렌즈 비측 각인 대조 · 11,120건 · 114개 제조사',
+      title:'누진 마크 검색기', subtitle:'누진렌즈 비측 각인 대조 · {total}건 · {brands}개 제조사',
       toFx:'🧮 까비계산기',
-      dataNote:'국내 3,883 + 해외 7,237 = 11,120건. 공식 PDF 3종으로 대조한 611건만 ‘공식 확인’, 나머지 10,509건은 ‘카탈로그 확인 필요’입니다 — 매장에서 실제 각인과 한 번 더 대조하세요.',
+      dataNote:'국내 {kr} + 해외 {intl} = {total}건. 공식 PDF {pdfs}종으로 대조한 {official}건만 ‘공식 확인’, 나머지 {need}건은 ‘카탈로그 확인 필요’입니다 — 매장에서 실제 각인과 한 번 더 대조하세요.',
       verifyStat:'공식 확인 {v}건 · 카탈로그 확인 필요 {u}건',
-      sourceStat:'공식 확인 근거: Varilux 2026 PDF 20 · EPIC 2020 PDF 471 · ABDO 2018 PDF 120. Grez Optic·OptoGrid·Clic-Optic은 2차 DB라 ‘확인 필요’.',
+      sourceStat:'공식 확인 근거: Varilux 2026 PDF {varilux} · EPIC 2020 PDF {epic} · ABDO 2020 PDF {abdo20} · ABDO 2018 PDF {abdo18}. Grez Optic·OptoGrid·Clic-Optic은 2차 DB라 ‘확인 필요’.',
       srcKCheck:'국내 유통 · 원문 대조', srcCTitle:'해외 수집 자료 — 출처는 카드 배지 참고', symSingle:'심볼',
       officialEvidence:'근거 {e}',
       needTitle:'제조사 공식 카탈로그와 대조하지 않은 항목입니다', officialTitle:'제조사 공식 카탈로그 대조 완료',
@@ -397,11 +397,11 @@
       camGuide:'각인 위 10~20cm에서 빛을 비스듬히 비추면 비측 코드가 잘 보입니다. 보인 코드를 아래 검색창에 옮겨 적으세요.',
       searchPh:'각인·제품명·제조사 검색',
       padLabel:'자주 쓰는 도형·기호 (누르면 바로 검색)',
-      padNote:'버튼 옆 숫자는 지금 필터 조건에서 각인(비측·이측)에 그 기호가 들어간 항목 수입니다. 누르면 그 수만큼 정확히 보여 줍니다. 0이면 이 자료에 없는 기호입니다.',
+      padNote:'버튼 옆 숫자는 지금 검색어·필터 결과 중 각인(비측·이측)에 그 기호가 들어간 항목 수입니다. 검색어가 있을 때는 그 결과와의 교집합만 세고, 누르면 그 수만큼 정확히 보여 줍니다. 0이면 이 조건에 없는 기호입니다.',
       fSrc:'출처', fBrand:'제조사', fIdx:'굴절률', fMfh:'최소 피팅 높이(MFH)', fVerify:'검증 상태',
       filters:'필터 — 출처 · 제조사 · 굴절률 · MFH · 검증', filtersActive:'{n}개 적용',
       all:'전체', srcK:'국내 유통', srcC:'해외 카탈로그',
-      vOfficial:'공식 확인', vNeed:'카탈로그 확인 필요',
+      vOfficial:'공식 확인', vNeed:'카탈로그 확인 필요', brandUnknown:'제조사 미상',
       idxNone:'미기재', mfhNone:'미기재', mfhLe:'14mm 이하', mfhMid:'15~18mm', mfhGe:'19mm 이상',
       hint:'여러 단어는 모두 들어간 항목만 찾습니다. 기호는 모양이 달라도 같은 기호로 찾습니다(○＝◯). 각인에 검색어가 그대로 있는 항목을 제품명·제조사만 겹치는 항목보다 먼저 보여 주고, 같은 등급 안에서는 국내 유통 자료를 먼저 보여 줍니다.',
       results:'검색 결과', count:'{n}건', shown:'전체 {n}건 중 {m}건 표시',
@@ -416,11 +416,11 @@
       unitMm:'mm', won:'원'
     },
     en: {
-      title:'Progressive Marking Finder', subtitle:'Nasal marks of 11,120 progressive lenses · 114 makers',
+      title:'Progressive Marking Finder', subtitle:'Nasal marks of {total} progressive lenses · {brands} makers',
       toFx:'🧮 Kkabi Calc',
-      dataNote:'3,883 domestic rows + 7,237 overseas rows = 11,120. Only the 611 rows checked against the three official PDFs are “Official confirmed”; the other 10,509 are “Catalog check needed” — verify against the real lens in store.',
+      dataNote:'{kr} domestic rows + {intl} overseas rows = {total}. Only the {official} rows checked against the {pdfs} official PDFs are “Official confirmed”; the other {need} are “Catalog check needed” — verify against the real lens in store.',
       verifyStat:'Official confirmed {v} · Catalog check needed {u}',
-      sourceStat:'Official sources: Varilux 2026 PDF 20 · EPIC 2020 PDF 471 · ABDO 2018 PDF 120. Grez Optic, OptoGrid and Clic-Optic are secondary databases (“check needed”).',
+      sourceStat:'Official sources: Varilux 2026 PDF {varilux} · EPIC 2020 PDF {epic} · ABDO 2020 PDF {abdo20} · ABDO 2018 PDF {abdo18}. Grez Optic, OptoGrid and Clic-Optic are secondary databases (“check needed”).',
       srcKCheck:'Domestic · source-checked', srcCTitle:'Collected overseas source — see the badge on each card', symSingle:'Symbol',
       officialEvidence:'Source {e}',
       needTitle:'Not yet checked against the maker’s official catalog', officialTitle:'Checked against the maker’s official catalog',
@@ -437,11 +437,11 @@
       camGuide:'Hold 10–20 cm from the lens and light it at an angle; the nasal mark shows best. Then type the code below.',
       searchPh:'Search marking, lens name or maker',
       padLabel:'Common shapes & symbols (tap to search)',
-      padNote:'The number counts entries whose nasal or temporal marking contains that symbol under the current filters; tapping it shows exactly that many. 0 means this data has none.',
+      padNote:'The number counts entries whose nasal or temporal marking contains that symbol among the current search and filters; with a search term it is the intersection with those results, and tapping shows exactly that many. 0 means none here.',
       fSrc:'Source', fBrand:'Maker', fIdx:'Index', fMfh:'Min. fitting height (MFH)', fVerify:'Verification',
       filters:'Filters — source · maker · index · MFH · check', filtersActive:'{n} applied',
       all:'All', srcK:'Domestic', srcC:'Overseas catalog',
-      vOfficial:'Official confirmed', vNeed:'Catalog check needed',
+      vOfficial:'Official confirmed', vNeed:'Catalog check needed', brandUnknown:'Maker not listed',
       idxNone:'Not listed', mfhNone:'Not listed', mfhLe:'14mm or less', mfhMid:'15–18mm', mfhGe:'19mm+',
       hint:'All words must match. Shape variants are treated as one symbol (○＝◯). Rows whose marking contains the words come before rows that only match on product name or maker; within the same level, domestic rows come first.',
       results:'Results', count:'{n}', shown:'{m} of {n}',
@@ -456,11 +456,11 @@
       unitMm:'mm', won:'KRW'
     },
     zh: {
-      title:'渐进镜片标记查询', subtitle:'渐进镜片鼻侧刻印对照 · 11,120 条 · 114 家厂商',
+      title:'渐进镜片标记查询', subtitle:'渐进镜片鼻侧刻印对照 · {total} 条 · {brands} 家厂商',
       toFx:'🧮 计算器',
-      dataNote:'国内流通 3,883 条 + 海外 7,237 条 = 11,120 条。只有与三种官方 PDF 核对过的 611 条为“官方确认”，其余 10,509 条为“需核对目录”——请与店内实物镜片再次核对。',
+      dataNote:'国内流通 {kr} 条 + 海外 {intl} 条 = {total} 条。只有与 {pdfs} 种官方 PDF 核对过的 {official} 条为“官方确认”，其余 {need} 条为“需核对目录”——请与店内实物镜片再次核对。',
       verifyStat:'官方确认 {v} 条 · 需核对目录 {u} 条',
-      sourceStat:'官方来源：Varilux 2026 PDF 20 · EPIC 2020 PDF 471 · ABDO 2018 PDF 120。Grez Optic、OptoGrid、Clic-Optic 为二手资料（需核对）。',
+      sourceStat:'官方来源：Varilux 2026 PDF {varilux} · EPIC 2020 PDF {epic} · ABDO 2020 PDF {abdo20} · ABDO 2018 PDF {abdo18}。Grez Optic、OptoGrid、Clic-Optic 为二手资料（需核对）。',
       srcKCheck:'国内流通 · 原文核对', srcCTitle:'海外收集资料 — 详见卡片徽章', symSingle:'符号',
       officialEvidence:'来源 {e}',
       needTitle:'尚未与厂商官方目录核对', officialTitle:'已与厂商官方目录核对',
@@ -477,11 +477,11 @@
       camGuide:'距镜片 10~20cm 斜向打光，鼻侧代码最清晰。然后把代码输入下方搜索框。',
       searchPh:'搜索标记·镜片名·厂商',
       padLabel:'常用图形·符号（点按即搜索）',
-      padNote:'按钮旁的数字为当前筛选条件下鼻侧·颞侧刻印中含该符号的条目数；点按后刚好显示这么多条。0 表示本资料中没有该符号。',
+      padNote:'按钮旁的数字为当前搜索词与筛选结果的条目中鼻侧·颞侧刻印含该符号的数量（有搜索词时为交集）；点按后刚好显示这么多条。0 表示当前条件下没有该符号。',
       fSrc:'来源', fBrand:'厂商', fIdx:'折射率', fMfh:'最小配适高度(MFH)', fVerify:'核对状态',
       filters:'筛选 — 来源 · 厂商 · 折射率 · MFH · 核对', filtersActive:'已选 {n}',
       all:'全部', srcK:'国内流通', srcC:'海外目录',
-      vOfficial:'官方确认', vNeed:'需核对目录',
+      vOfficial:'官方确认', vNeed:'需核对目录', brandUnknown:'厂商未记载',
       idxNone:'未记载', mfhNone:'未记载', mfhLe:'14mm 以下', mfhMid:'15~18mm', mfhGe:'19mm 以上',
       hint:'多个关键词需全部匹配。不同形状的同一符号按相同符号查找（○＝◯）。刻印中直接含关键词的条目优先于仅镜片名·厂商匹配的条目；同一等级内国内流通资料优先显示。',
       results:'搜索结果', count:'{n} 条', shown:'共 {n} 条，显示 {m} 条',
@@ -531,6 +531,34 @@
     '◇':['다이아','마름모','diamond'],
     '☆':['별','star']
   };
+
+  /* ── 국내·해외 같은 제조사 짝 ─────────────────────────────
+     국내 유통 자료(`OPTICIAN_MARKINGS_KR`)는 제조사를 한글로, 해외 자료는 영문으로 적습니다.
+     데이터 값은 원문 그대로 두고, 화면에서만 한 칩·한 검색어로 묶습니다(2026-12-16).
+     짝이 없는 국내 제조사(케미렌즈·대명광학·디오·아사히·슈나이더 등)는 그대로 올립니다. */
+  var BRAND_PAIRS = [
+    { kr:'니콘', intl:'NIKON' },
+    { kr:'호야', intl:'HOYA' },
+    { kr:'에실로', intl:'ESSILOR' },
+    { kr:'로덴스톡', intl:'RODENSTOCK' },
+    { kr:'세이코', intl:'SEIKO' },
+    { kr:'펜탁스', intl:'PENTAX' },
+    { kr:'토카이', intl:'TOKAI' },
+    { kr:'소모', intl:'SOMO OPTICAL' },
+    { kr:'자이스', intl:'CARL ZEISS' }
+  ];
+  var BRAND_TO_KEY = Object.create(null);
+  var BRAND_PAIR_NAME = Object.create(null);
+  BRAND_PAIRS.forEach(function(p){
+    var key = p.intl.toUpperCase();
+    BRAND_TO_KEY[p.kr.toUpperCase()] = key;
+    BRAND_TO_KEY[key] = key;
+    BRAND_PAIR_NAME[key] = p;
+  });
+  function brandKey(b){
+    var u = String(b == null ? '' : b).trim().toUpperCase();
+    return BRAND_TO_KEY[u] || u;
+  }
 
   function norm(v){
     if (v == null) return '';
@@ -598,11 +626,13 @@
     Object.keys(SYM_ALIAS).forEach(function(sym){
       if (norm(it.mk + ' ' + it.tx + ' ' + ns.join(' ')).indexOf(sym) >= 0) hayParts = hayParts.concat(SYM_ALIAS[sym]);
     });
+    it.bk = brandKey(it.b);
+    var brandPair = BRAND_PAIR_NAME[it.bk];
+    if (brandPair) hayParts = hayParts.concat([brandPair.kr, brandPair.intl]);
     it.hay = norm(hayParts.join(' '));
     it.hayC = compact(it.hay);
-    it.bn = norm(it.b); it.nn = norm(it.n);
-    /* 제조사 대소문자 차이(Carl Zeiss / CARL ZEISS)를 한 칩으로 묶기 위한 키 */
-    it.bk = String(it.b || '').toUpperCase();
+    it.bn = norm(it.b + (brandPair ? ' ' + brandPair.kr + ' ' + brandPair.intl : ''));
+    it.nn = norm(it.n);
     return it;
   }
 
@@ -628,6 +658,35 @@
   }
 
   var ALL = buildAll();
+
+  /* 화면 문구에 박아 두지 않고 데이터에서 바로 센 숫자(원본 수치) */
+  var STATS = (function(){
+    var kr = 0, official = 0, brandSet = Object.create(null);
+    for (var i = 0; i < ALL.length; i++){
+      if (ALL[i].src === 'k') kr++;
+      if (ALL[i].verified) official++;
+      if (ALL[i].bk) brandSet[ALL[i].bk] = 1;
+    }
+    var ev = { varilux:0, epic:0, abdo20:0, abdo18:0 };
+    for (var k in OFFICIAL_VERIFIED){
+      if (!Object.prototype.hasOwnProperty.call(OFFICIAL_VERIFIED, k)) continue;
+      var s = k.split('|')[0];
+      if (s === 'Varilux 2026') ev.varilux++;
+      else if (s === 'EPIC 2020') ev.epic++;
+      else if (s === 'ABDO 2020') ev.abdo20++;
+      else if (s === 'ABDO 2018') ev.abdo18++;
+    }
+    var pdfs = 0;
+    for (var e in ev){ if (ev[e]) pdfs++; }
+    return { kr:kr, intl:ALL.length - kr, total:ALL.length, brands:Object.keys(brandSet).length,
+             official:official, need:ALL.length - official, ev:ev, pdfs:pdfs };
+  })();
+  function statVars(){
+    return { total:num(STATS.total), kr:num(STATS.kr), intl:num(STATS.intl), brands:num(STATS.brands),
+             official:num(STATS.official), need:num(STATS.need), pdfs:num(STATS.pdfs),
+             varilux:num(STATS.ev.varilux), epic:num(STATS.ev.epic),
+             abdo20:num(STATS.ev.abdo20), abdo18:num(STATS.ev.abdo18) };
+  }
 
   /* ══════════════════════════════════════════════════════════
      2. 상태
@@ -660,19 +719,31 @@
     for (var i = 0; i < ALL.length; i++){
       if (state.src === 'K' && ALL[i].src !== 'k') continue;
       if (state.src === 'C' && ALL[i].src !== 'c') continue;
-      if (!ALL[i].bk) continue;          /* 제조사 미상 행은 제조사 칩에 넣지 않는다 */
+      if (!ALL[i].bk) continue;          /* 제조사 미상 행은 '제조사 미상' 칩으로 따로 센다 */
       c[ALL[i].bk] = (c[ALL[i].bk] || 0) + 1; total++;
+    }
+    for (var j = 0; j < ALL.length; j++){
+      if (state.src === 'K' && ALL[j].src !== 'k') continue;
+      if (state.src === 'C' && ALL[j].src !== 'c') continue;
+      if (ALL[j].bk) continue;
+      c[''] = (c[''] || 0) + 1; total++;
     }
     return { c:c, total:total };
   }
-  /* 같은 제조사가 표기만 달라 두 칩으로 갈라지지 않게, 처음 만난 표기를 라벨로 쓴다 */
+  /* 같은 제조사가 표기만 달라 두 칩으로 갈라지지 않게, 처음 만난 표기를 라벨로 쓴다.
+     국내·해외 짝이 있는 제조사는 '니콘 · NIKON' 처럼 두 표기를 같이 보여 준다. */
   var BK_LABEL = Object.create(null);
   (function(){
+    BRAND_PAIRS.forEach(function(p){ BK_LABEL[p.intl.toUpperCase()] = p.kr + ' · ' + p.intl; });
     for (var i = 0; i < ALL.length; i++){
       var k = ALL[i].bk;
       if (k && !BK_LABEL[k]) BK_LABEL[k] = ALL[i].b;
     }
   })();
+  function brandLabel(k){
+    if (k === '') return t('brandUnknown');
+    return BK_LABEL[k] || k;
+  }
 
   function renderSrcChips(){
     var kr = 0, cl = 0;
@@ -691,7 +762,11 @@
 
   function renderBrandChips(){
     var bc = brandCounts();
-    var list = Object.keys(bc.c).sort(function(a, b){ return BK_LABEL[a].localeCompare(BK_LABEL[b], 'ko'); });
+    var list = Object.keys(bc.c).sort(function(a, b){
+      if (a === '') return 1;
+      if (b === '') return -1;
+      return brandLabel(a).localeCompare(brandLabel(b), 'ko');
+    });
     if (state.brand !== 'ALL' && !bc.c[state.brand]) state.brand = 'ALL';
     var shown = brandsOpen ? list : list.slice(0, BRAND_CAP);
     if (state.brand !== 'ALL' && shown.indexOf(state.brand) < 0) shown = [state.brand].concat(shown);
@@ -699,7 +774,7 @@
       + esc(t('all')) + '<span class="cnt">' + num(bc.total) + '</span></button>';
     html += shown.map(function(b){
       return '<button class="chip chip-brand' + (state.brand === b ? ' on' : '') + '" type="button" data-k="brand" data-v="' + esc(b) + '">'
-        + esc(BK_LABEL[b] || b) + '<span class="cnt">' + num(bc.c[b]) + '</span></button>';
+        + esc(brandLabel(b)) + '<span class="cnt">' + num(bc.c[b]) + '</span></button>';
     }).join('');
     if (list.length > BRAND_CAP){
       html += '<button class="chip" type="button" data-k="morebrand" data-v="1">'
@@ -781,7 +856,7 @@
   function renderVerifyChips(){
     var vc = verifyCounts();
     $('verifyStat').textContent = tf('verifyStat', { v:num(vc.v), u:num(vc.u) });
-    $('sourceStat').textContent = t('sourceStat');
+    $('sourceStat').textContent = tf('sourceStat', statVars());
     var opts = [
       { v:'ALL', label:t('all'), n:ALL.length },
       { v:'official', label:t('vOfficial'), n:vc.v },
@@ -856,7 +931,8 @@
     for (var i = 0; i < tokens.length; i++){
       var tk = tokens[i];
       if (!tk) continue;
-      if (symOnly){
+      /* 기호는 언제나 각인 필드에서만 찾는다 — 도형 패드 숫자와 누른 뒤 결과가 같은 기준 */
+      if (isSymToken(tk)){
         if (!symHit(it.markHay, tk)) return false;
         continue;
       }
@@ -899,6 +975,7 @@
     lastResults = res;
     state.shown = PAGE;
     paint(true);
+    renderPad();      /* 검색어가 바뀌면 도형 패드 숫자도 그 결과와의 교집합으로 다시 그린다 */
   }
 
   /* ══════════════════════════════════════════════════════════
@@ -1032,13 +1109,15 @@
   qEl.addEventListener('search', function(){ state.query = qEl.value; runSearch(); });
   qClear.addEventListener('click', function(){ qEl.value = ''; state.query = ''; runSearch(); qEl.focus(); });
 
-  /* 도형 패드 — 지금 필터 조건에서 각인 필드에 그 기호가 들어간 항목 수를 함께 보여 준다(0건이면 흐리게).
-     버튼 건수(shapeCount)와 기호 검색(symHit)이 같은 기준을 쓰므로 버튼 숫자 = 누른 뒤 결과 건수. */
+  /* 도형 패드 — 지금 검색어·필터 결과 중 각인 필드에 그 기호가 들어간 항목 수를 함께 보여 준다(0건이면 흐리게).
+     검색어가 있으면 그 결과와의 교집합만 세고, 버튼 건수·기호 검색·결과 건수가 같은 기준(matches+symHit)을 쓴다. */
+  function queryTokens(){ return norm(state.query).split(' ').filter(Boolean); }
   function shapeCount(sym){
+    var tokens = queryTokens(), symOnly = isSymbolQuery(tokens);
     var n = 0;
     for (var i = 0; i < ALL.length; i++){
       var it = ALL[i];
-      if (!matches(it, [], false)) continue;      /* 지금 걸린 출처·제조사·굴절률·MFH·검증 필터 */
+      if (!matches(it, tokens, symOnly)) continue;   /* 지금 검색어 + 출처·제조사·굴절률·MFH·검증 필터 */
       if (symHit(it.markHay, sym)) n++;
     }
     return n;
@@ -1282,7 +1361,14 @@
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
     document.title = '🔍 ' + t('title') + ' — 까비오피스';
     var nodes = document.querySelectorAll('[data-i18n]');
-    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute('data-i18n'));
+    var vars = statVars();
+    for (var i = 0; i < nodes.length; i++){
+      var k = nodes[i].getAttribute('data-i18n');
+      nodes[i].textContent = (k === 'subtitle' || k === 'dataNote') ? tf(k, vars) : t(k);
+    }
+    var vsEl = $('verifyStat'), ssEl = $('sourceStat');
+    if (vsEl) vsEl.textContent = tf('verifyStat', { v:vars.official, u:vars.need });
+    if (ssEl) ssEl.textContent = tf('sourceStat', vars);
     var ph = document.querySelectorAll('[data-i18n-ph]');
     for (var j = 0; j < ph.length; j++) ph[j].setAttribute('placeholder', t(ph[j].getAttribute('data-i18n-ph')));
     camEls.label.textContent = camEls.toggle.getAttribute('aria-expanded') === 'true' ? t('camClose') : t('camOpen');

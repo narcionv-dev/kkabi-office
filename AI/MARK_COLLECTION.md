@@ -1,6 +1,6 @@
 # 누진마크 공동 수집·검증 가이드 (MARK_COLLECTION)
 
-이 문서는 **`/mark/` 누진 마크 검색기(11,120건)** 를 여러 작업자가 함께 키우기 위한 공통 기준입니다. 데이터를 새로 넣거나, 제조사 공식 카탈로그와 대조해 `공식 확인` 으로 승격하거나, 화면(`/mark/index.html`)을 고칠 때 이 문서를 먼저 읽습니다.
+이 문서는 **`/mark/` 누진 마크 검색기(11,114건)** 를 여러 작업자가 함께 키우기 위한 공통 기준입니다. 데이터를 새로 넣거나, 제조사 공식 카탈로그와 대조해 `공식 확인` 으로 승격하거나, 화면(`/mark/index.html`)을 고칠 때 이 문서를 먼저 읽습니다.
 
 - 대상 페이지: `mark/index.html`(화면·검색·필터·도식) + `mark/markings.js`(브라우저 로컬 데이터)
 - 배포: `https://narcionv-dev.github.io/kkabi-office/mark/`
@@ -11,7 +11,9 @@
 ## 1. 목적
 
 1. 매장에서 손님이 가져온 렌즈의 **비측 각인만으로 제품을 찾아낸다**. 각인 → 제조사·제품명·굴절률·누진대·MFH.
-2. 지금 데이터는 **국내 유통 원문(엑셀) 3,883건 + 해외 7,237건**(Clic-Optic 2차 DB 2,100 · Grez Optic 4,344 · EPIC 2020 471 · OptoGrid 182 · ABDO 2018 120 · Varilux 2026 20) 입니다. 이 중 **공식 PDF 3종과 대조가 끝난 611건**만 `공식 확인` 이고 나머지 **10,509건은 `카탈로그 확인 필요`** 입니다.
+2. 지금 데이터는 **국내 유통 원문(엑셀) 3,883건 + 해외 7,231건** 입니다 — 해외 = Clic-Optic 2차 DB 2,100 · Grez Optic 4,344 · EPIC 2020 465 · **ABDO 2020 156** · OptoGrid 90 · ABDO 2018 56 · Varilux 2026 20 (Clic-Optic과 완전히 같은 4건은 접음, 2026-12-16 기준). 이 중 **공식 PDF 4종과 대조가 끝난 697건**만 `공식 확인` 이고 나머지 **10,417건은 `카탈로그 확인 필요`** 입니다.
+   - 2026-12-16 PR #32에서 ABDO 2020(Zeiss 156건)을 새로 편입하면서, 같은 제품을 여러 자료가 각각 갖고 있던 162행(ABDO 2018 64 · OptoGrid 92 · EPIC 6)이 `src`(교차 출처)로 합쳐져 총계가 11,120 → 11,114로 바뀌었습니다. 각인·굴절률·제조사 값이 같은 행만 합쳤고, 다른 값은 그대로 두었습니다.
+   - Clic-Optic **추가 수집분 5,137건은 이 PR 범위 밖**입니다(기준은 v78의 2,100건). 다음 PR에서 다룹니다.
 3. 이 문서의 목표는 그 확인 건수를 **근거가 남는 방식으로** 늘리는 것입니다. 확인하지 못한 값을 `공식 확인` 으로 올리지 않습니다.
 
 ---
@@ -35,9 +37,12 @@
 
 1. **국내 다빈도 브랜드**: 케미(케미렌즈), 한미, 대명(대명광학), 에실로, 자이스, 호야, 니콘, 토카이, 세이코.
    - 단, `/mark/` 의 `제조사` 표기와 매장에서 쓰는 **유통 브랜드명이 다를 수 있습니다**(예: `/fx/` 견적의 `한미`). 그래서 첫 작업은 **유통 브랜드 ↔ 데이터 제조사 대조표**를 만드는 것입니다. 이 표가 없으면 "없는 브랜드"와 "이름이 다른 브랜드"를 구분할 수 없습니다.
-2. **해외 공개 자료**: Clic-Optic(2차 DB, 2,100건 수집·카탈로그 6,908건 중 30.4%), Grez Optic(4,596 수집 → 4,348 채택), OptoGrid(251 → 182).
+2. **해외 공개 자료**: Clic-Optic(2차 DB, 2,100건 수집·카탈로그 6,908건 중 30.4%), Grez Optic(4,596 수집 → 4,344 행), OptoGrid(251 → 90 행 — 2026-12-16 ABDO 2020·ABDO 2018과 같은 행이 합쳐짐).
 3. **공식 자료(1순위 승격 근거)**: 제조사 카탈로그·식별표·가격표 PDF, 매장 실물 카탈로그 사진.
-   - **지금 승격 근거로 쓰는 PDF 3종**: Varilux 2026 Design & Material Engraving Symbols Guide(20) · Vision Council **EPIC 2020** eBook(471) · ABDO **2018** Hidden Markings(120). `mark/markings.js` 의 `OPTICIAN_MARKINGS_OFFICIAL` 에 키와 근거 문자열이 들어 있습니다.
+   - **지금 승격 근거로 쓰는 PDF 4종**: Varilux 2026 Design & Material Engraving Symbols Guide(20) · Vision Council **EPIC 2020** eBook(465) · **ABDO 2020** Hidden Markings(156, Zeiss) · ABDO **2018** Hidden Markings(56, 교차 출처 45건 포함). `mark/markings.js` 의 `OPTICIAN_MARKINGS_OFFICIAL` 에 키와 근거 문자열이 들어 있습니다(697키).
+   - **ABDO 2020 파일**: `New-2020-Engravings-April.pdf`(ABDO, 2020-04, 38쪽) — `https://www.abdo.org.uk/wp-content/uploads/2020/04/New-2020-Engravings-April.pdf` (2026-12-16 내려받음, 5.6MB). 텍스트층이 있는 곳은 **Zeiss p36~38**(제품명·굴절률·비측 각인 158행)과 Essilor p5~10(디자인별 'NASAL ENGRAVINGS' 심볼 그림 + 재질 목록 — 코드 문자 없음), Norville 일부뿐입니다. Hoya·Nikon·Rodenstock·Seiko·Shamir·Jai Kudo·CZV·Signet Armorlite 표는 **페이지가 이미지뿐이라 OCR 없이 추출 불가**(ABDO 2018과 같은 한계, OCR 미설치). 추출 스크립트 `work/external-markings/parse_abdo2020.py`.
+   - **Rodenstock Tips & Technology 2026**: `https://www.rodenstock-pro.com/dam/jcr:5078cb3e-8eba-44cb-a361-7cb715a540ac/Tips%20and%20Technology%202026.pdf`(256쪽). 각인 설명은 **§7.5 Engraving(7-30~7-32)** 뿐이며, `기능 각인 = 기본곡선 2자리 + 굴절률 + 제품별 주문코드 3자리(I9F·IAE·J2K는 예시)` 구조만 있습니다. **제품별 각인표는 없어 승격하지 않았습니다**(아래 §5.2 검증 참고).
+   - **업계 기준 문서(TVC)**: Vision Council **Lens Marking Guidelines v2.0**(2014-06, 2021 재배포) · **Lens Description Standard v2.3**(2025-12). 두 문서는 각인·기준점 용어와 배치 기준을 정할 때 대조합니다 — §5.1.
    - **아직 못 쓰는 부분**: ABDO PDF 12페이지(BBGR·CZV·Hoya·Jai Kudo·Rodenstock·Seiko·Shamir)는 스캔 이미지라 OCR 없이는 추출 불가, EPIC 2020의 각인 기호는 그림뿐이라 코드 없음, Grez의 Essilor 다수는 각인이 문자 코드가 아니라 심볼 서술임 — 원문 그대로 두었습니다(`work/external-markings/README.md`).
    - `smartweb.eyeyes.com` 카탈로그는 403.14/404/HTTPS 미응답으로 **접근 불가**였습니다(2026-12-15 확인). 접근이 되는 다른 경로를 찾으면 이 문서에 적어 둡니다.
 
@@ -96,7 +101,7 @@ window.OPTICIAN_MARKINGS_KR = {
 
 - `markRaw`: 국내는 `mk`(누진마크), 해외는 `ns[0]`
 - `idxNum`, `mfhMin`: 굴절률·MFH 숫자 파싱(정렬·필터용)
-- `markHay`: **각인 필드만(`mk + ns + tp + ax`)** 모은 정규화 문자열 — 도형 패드 건수(`shapeCount`)·기호 검색(`symHit`)·정렬 가중치가 모두 이 하나를 씁니다(버튼 숫자와 결과 건수가 어걋나지 않게)
+- `markHay`: **각인 필드만(`mk + ns + tp + ax`)** 모은 정규화 문자열 — 도형 패드 건수(`shapeCount`)·기호 검색(`symHit`)·정렬 가중치가 모두 이 하나를 씁니다(버튼 숫자와 결과 건수가 어긋나지 않게). 2026-12-16(v79)부터 `shapeCount`는 **현재 검색어 결과와의 교집합**을 세고, 기호 토큰은 검색어에 섞여 있어도 `markHay`에서만 찾습니다.
 - `tx`/`tp`: 카드의 `유형 · 이측 표기` 는 두 값을 ` · ` 로 잇고, 도식의 이측 칸은 `tx` 만 씁니다(설계 유형이 이측으로 보이지 않게)
 - `verified` / `evidence`: `OFFICIAL_VERIFIED` 에 키가 있을 때만 `true`, 값은 근거 문자열(`EPIC 2020 PDF` 등)
 
@@ -104,8 +109,8 @@ window.OPTICIAN_MARKINGS_KR = {
 
 | 상태 | 조건 | 화면 표기 | 건수 |
 | --- | --- | --- | --- |
-| `공식 확인` | 제조사/업계 **공식 PDF와 대조 완료**, 근거 기록됨 | 배지 `공식 확인` + 근거 배지(`EPIC 2020 PDF` 등) | 611 |
-| `카탈로그 확인 필요` | 수집만 됐고 공식 대조 전 | 배지 `카탈로그 확인 필요` | 10,509 |
+| `공식 확인` | 제조사/업계 **공식 PDF와 대조 완료**, 근거 기록됨 | 배지 `공식 확인` + 근거 배지(`EPIC 2020 PDF` 등) | 697 |
+| `카탈로그 확인 필요` | 수집만 됐고 공식 대조 전 | 배지 `카탈로그 확인 필요` | 10,417 |
 
 - `국내 유통 · 원문 대조` 는 **보조 배지**입니다(국내 3,883건). "엑셀 원문과는 대조했다"는 뜻이지 공식 대조가 아닙니다.
 - 승격은 `mark/markings.js` 의 `window.OPTICIAN_MARKINGS_OFFICIAL` 에 키를 넣으면 `mark/index.html` 의 `OFFICIAL_VERIFIED` 로 그대로 들어갑니다.
@@ -118,6 +123,24 @@ function vkey(it){ return (it.s || '') + '|' + it.b + '|' + it.n + '|' + (it.mar
 - 키는 **`출처|제조사|제품명|비측각인`** 4요소입니다(v78에서 출처 추가). 출처(`s`)가 키에 들어가므로 **Grez/OptoGrid 행이 같은 제품명의 EPIC 행과 섞여 승격되지 않습니다**. 각인이 다르면 다른 항목이므로 한 제품의 두 번째 각인은 따로 넣습니다.
 - **절대 승격 금지**: Grez Optic · OptoGrid(2차 DB), Clic-Optic(2차 DB). 원본 병합본이 교차 확인으로 `verified:true` 가 된 행(2026-12-15 기준 Grez 22·OptoGrid 5)도 **출처가 2차 DB이면 승격하지 않습니다**.
 
+### 4.5 제조사 정규화 (2026-12-16, PR #32)
+
+데이터 값은 원문을 두고 **표기만** 정리합니다. 정규화는 `work/external-markings/merge.py`의 `brand_norm()` 한 곳에서 하고, 국내 유통 제조사 이름은 원문(한글) 그대로 둡니다.
+
+1. **국내·해외 같은 제조사 짝** — 화면(`mark/index.html`의 `BRAND_PAIRS`)에서만 묶습니다. 칩 하나(`니콘 · NIKON`)로 서고, 검색은 어느 표기로 넣어도 상대편 자료까지 찾습니다(국내 자료를 `NIKON`으로, 해외 자료를 `니콘`으로 검색 가능 — v79 검증 22건).
+
+   | 짝 | | 짝 |
+   | --- | --- | --- |
+   | 니콘 / NIKON | | 세이코 / SEIKO |
+   | 호야 / HOYA | | 펜탁스 / PENTAX |
+   | 에실로 / ESSILOR | | 토카이 / TOKAI |
+   | 로덴스톡 / RODENSTOCK | | 소모 / SOMO OPTICAL |
+   | 자이스 / CARL ZEISS (계획에 없던 짝 — 같은 회사명이라 함께 묶음) | | |
+
+2. **법인 접미사·표기 차이 정리** — `Inc.` `Ltd.` `LLC` `Company` 등을 떼고 같은 회사로 묶었습니다(18묶음 · 5,353행). 대표 사례: `Rite-Style Optical Company Inc`/`Rite-Style Optical Company, Inc.`/`Rite-Style Optical` → `Rite-Style Optical`, `Robertson Optical Laboratories, Inc.`/`Robertson Optical` → `Robertson Optical Laboratories`, `KBco Inc`/`KBco, Inc.` → `KBco`, `FEA Industries, Inc.` → `FEA Industries`, `Riverside Opticalab Ltd` → `Riverside Opticalab`, `Excelite, Inc.` → `Excelite`, `Eye Kraft Optical, Inc.` → `Eye Kraft Optical`, `Sutherlin Optical Inc` → `Sutherlin Optical`, `Vision-Ease Lens, Inc.` → `Vision Ease`, `Carl Zeiss` ↔ `CARL ZEISS`, `Novacel` ↔ `NOVACEL`, `Shamir Insight Inc.` → `SHAMIR`, `Hoya Vision Care - Dallas`/`Vision Care - Dallas` → `HOYA`, `Informance par Rodenstock`/`L Rodenstock Canada` → `RODENSTOCK`.
+3. **이름이 잘린 제조사 복원** — 원인은 EPIC 2020 색인(p4~9)을 회사 열 고정 폭(`x0+128~235`)으로 잘라 읽은 파서였습니다. 머리글 `Company`·`Item` 좌표로 열을 다시 나누고(`work/external-markings/patch_epic_index.py`), 회사명이 다음 줄로 넘어간 표는 이어 붙여 **493개 항목 전부의 제조사를 원문에서 다시 읽었습니다**(빈 값 8 → 중복 포함 정리 후 7행). 잘려 있던 표기 9종 38행(`of America` 9 · `Optical USA` 10 · `Optical` 3 · `Optics` 3 · `Global` 4 · `Optical Products` 6 · `Optical Industries` 1 · `Optical Canada` 1 · `Dynamics Lab/Optical` 1)이 모두 원래 제조사로 돌아갔습니다.
+4. **제조사 미분류 99건 → 7건** — 99건은 ① Grez의 `IOT`(26)·`VSP`(23)가 “4자 미만은 버린다” 규칙에 걸려 빈 값이 된 49건, ② EPIC 색인 열이 잘려 회사가 빈 50건이었습니다. ①은 규칙을 고쳐 원문 표기 그대로 살렸고, ②는 위 3번으로 43건을 채웠습니다. **남은 7건은 EPIC 색인 자체에 회사 칸이 비어 있는 행**(`AO b’Active`·`AO Force 55`·`AO Pro 15`·`AO Pro 16`·`TruVision`·`TruVision Omni`·`TruVision Technica`)이라 **값을 지어내지 않고 빈 값으로 두고**, 화면에 `제조사 미상` 칩(7건)으로 드러냅니다.
+
 ---
 
 ## 5. 검증 원칙 (추측 데이터 금지)
@@ -129,13 +152,36 @@ function vkey(it){ return (it.s || '') + '|' + it.b + '|' + it.n + '|' + (it.mar
 5. **숫자 표기 통일**: 굴절률은 소수점 두 자리 문자열(`1.60`), MFH는 숫자 문자열(`14`), 누진대는 `-`(없음) 또는 숫자.
 6. **개인정보 없음**: 공개 저장소입니다. 카탈로그 사진에 손님 이름·연락처가 찍혀 있으면 올리지 않습니다.
 
+### 5.1 업계 기준 문서 대조 (2026-12-16)
+
+- **TVC Lens Marking Guidelines v2.0**(2014-06, 2021 재배포, 7쪽) §4.1 — 누진렌즈 영구 각인의 기준: ① 정렬 기준 각인 두 개가 **34mm ±0.5mm** 간격으로 PRP 높이에 있을 것 ② **ADD는 이측(temporal) 정렬 각인 바로 아래** ③ **제조사·공급사·상표 표시는 비측(nasal) 정렬 각인 바로 아래**(또는 알아볼 수 있는 정렬 각인 자체) ④ PRP 중심 **30mm 배제 영역(Exclusion Zone)** 안에는 시기능을 해칠 영구 각인을 넣지 말 것. §4.3 — 보상 도수가 적용된 경우 이측 ADD 옆에 `^` 표시.
+  - `/mark/` 의 스키마와 맞는 부분: `ns`(비측) = 제조사·제품·굴절률 코드, `tx`(이측) = `20`·`ADD` 같은 가산도수 자리 → 카드의 `비측`/`이측` 표기가 이 기준과 같은 방향입니다.
+- **TVC Lens Description Standard v2.3**(2025-12, 28쪽) — PRP/LRP/NRP 등 기준점 용어의 정의(§2.1.6.4: PRP는 34mm 각인 사이 중점). 우리 스키마의 `f`(MFH)는 **제조사 권장 최소 피팅 높이**이고, OptoGrid의 `fitting_cross_mm`처럼 PRP·피팅크로스에서 잰 거리와는 다른 값이라는 구분을 그대로 유지합니다.
+- 두 문서는 **배치·용어 기준**일 뿐 제품별 각인표가 아니므로, 이 문서들만으로 `공식 확인` 승격하지 않습니다.
+
+### 5.2 Rodenstock 2026 대조 결과 — 구조 검증만, 승격 0
+
+- Tips & Technology 2026 §7.5(7-30~7-32)에 적힌 구조: **기능 각인 = 기본곡선 2자리 + 굴절률 + (제품별) 주문코드 3자리**, 이측 = 가산도수. 그림 예시는 `65 60`(기본곡선 65 / 1.60), 주문코드 `I9F`(Impression B.I.G. EXACT Sensitive)·`IAE`(Impression B.I.G. NORM)·`J2K`(MyCon 2).
+- 비교 결과(`work/kkabi-mark-v3/rodenstock_structure.json`): Rodenstock 1,155행 중 **1,075행이 `기본곡선(2자리) + 굴절률` 형식과 일치**(예: `65 60` ↔ 1.60). 형식이 다른 40행(광물 `46 L`·`H 90 7` 같은 전용 표기), 굴절률 미기재 2행, 빈 각인 33행, 굴절률과 숫자가 맞지 않는 5행(`16 * 22` · `46 L` · `48 L` · `55 5`)은 **매장 확인 대상**으로 기록만 했습니다.
+- **제품별 각인표가 PDF에 없으므로 Rodenstock 행은 `공식 확인` 으로 올리지 않았습니다.** 주문코드 3자리(I9F·IAE·J2K)는 그림 설명용 예시이지 제품별 값이 아닙니다.
+
+### 5.3 디오안경렌즈(`diolens.co.kr`) 각인 찾기 대조 (2026-12-16)
+
+- 공개 페이지 `https://www.diolens.co.kr/find-the-lens-engraving-mark/` 는 검색할 때 **`/wp-content/uploads/data.xlsx`**(렌즈 이름·각인마크 256행)를 내려받아 브라우저에서 찾습니다. 이 표를 그대로 받아 국내 `디오` 124행과 대조했습니다.
+- 결과: **124행 중 106행의 각인 코드가 공식 표에 있음**(46개 코드 중 40개). 제품명 계열도 일치(예: `DKK` → DIO KIDS mid-index, `FPK` → DIO FatiFree-plus mid-index).
+- **공식 표에 없는 18행**: `WISEN` 6개 코드(`D2K`·`D2M`·`D2H`·`D2U`·`TPW`·`T7W`) × 3개 도수 — 공식 각인 찾기에는 WISEN 계열이 올라와 있지 않습니다.
+- **굴절률이 다른 4행**: `OPTIMA 1.50` 의 `DOM` 을 공식 표는 `DIO Optima 1.60` 으로 적고 있습니다. 엑셀 원문을 지우지 않고 이 문서에만 충돌을 기록합니다.
+- 대조 결과 JSON: `work/kkabi-mark-v3/diolens_compare.json`. 각인 찾기 페이지는 공개(로그인 불필요)이며, 표를 내려받는 데만 브라우저가 필요했습니다.
+
 ---
 
 ## 6. 알려진 개선 후보 (`/mark/` 화면)
 
 | 항목 | 지금 상태 | 방향 |
 | --- | --- | --- |
-| 도형 패드 건수 표시 | ✅ 완료(v78) — 건수와 기호 검색이 같은 함수(`symHit`, 각인 필드) 사용, 버튼 숫자 = 결과 건수 | — |
+| 도형 패드 건수 표시 | ✅ 완료(v78) — 건수와 기호 검색이 같은 함수(`symHit`, 각인 필드) 사용, 버튼 숫자 = 결과 건수<br>✅ 완료(v79) — **검색어가 있을 때는 그 결과와의 교집합**을 세고, 기호 토큰은 검색어에 섞여 있어도 `markHay`에서만 찾는다 | — |
+| 제조사 칩 국내·해외 짝 | ✅ 완료(v79) — 데이터는 원문 표기 그대로, 화면에서만 `니콘 · NIKON`처럼 한 칩으로 묶고 어느 표기로 검색해도 상대편 자료까지 찾는다 | — |
+| 제조사 미상 행 | ✅ 완료(v79) — 빈 제조사 7건을 `제조사 미상` 칩으로 노출(전체 칩 숫자 = 실제 건수) | 원문에 회사가 생기면 채운다 |
 | 정렬 | ✅ 완료(v78) — 각인 코드 일치 120 / 각인 필드 포함 70 > 제품명 50 > 제조사 45, 같은 등급 안에서 국내 유통 우선(해외끼리는 공식 확인 먼저) | — |
 | 굴절률 필터 | ✅ 완료(v78) — `1.50 ≤1.505` · `1.53 ≤1.535` · `1.55~1.60 ≤1.62` · `1.67 ≤1.71` · `1.74+` | — |
 | MFH 필터 | 14 이하 / 15~18 / 19 이상 / 미기재 | 유지 |
@@ -175,6 +221,8 @@ function vkey(it){ return (it.s || '') + '|' + it.b + '|' + it.n + '|' + (it.mar
 
 - 데이터 원본(국내): `누진렌즈 마크자료 검색.xlsx` → `누진마크 전체`(2026-12-15 재수신분)
 - 해외: Clic-Optic 공개 카탈로그 수집분(`work/clic-optic/markings.json`, 2차 DB 2,100건) + 해외 5종 병합본(`work/external-markings/merged_external.json` 5,141건 — 수집 방법·한계는 같은 폴더 `README.md`)
-- 데이터 재생성: `work/kkabi-mark-v2/build_markings_v2.py`(국내 리터럴 무변경 재사용 · 해외 병합 · 승격 키 생성)
-- 화면 검증 스크립트: `work/kkabi-mark-v2/verify.py`(109검사 — 뷰포트×언어·패드·정렬·1.53·심볼·승격·SW 오프라인·`/fx/` 회귀), 스크린샷 `work/kkabi-mark-v2-shots/`
+- 데이터 재생성: `work/kkabi-mark-v2/build_markings_v2.py`(국내 리터럴 무변경 재사용 · 해외 병합 · 승격 키 생성). 입력은 `work/clic-optic/markings.json`이 아니라 **v78에 실린 Clic-Optic 2,100건**(`work/kkabi-mark-v2/markings.v78.js`)을 씁니다(추가 수집분 5,137건은 별도 PR).
+- 해외 병합 재현: `work/external-markings/parse_epic.py` → `patch_epic_index.py`(EPIC 색인 열 재파싱) → `parse_abdo2020.py`(ABDO 2020 Zeiss) → `merge.py`(제조사 정규화 · ABDO 2020 소스 · 중복 접기) → `merged_external.json`
+- 화면 검증 스크립트: `work/kkabi-mark-v3/verify.py`(66검사 — 뷰포트×언어 넘침·오류·외부 요청, 도형 패드 교집합, 제조사 짝 9종 양방향, 제조사 미상 7건, 공식 확인 697, 회귀 검색), 스크린샷 `work/kkabi-mark-v3-shots/`(`mark-v79-mobile-390.png`·`mark-v79-mobile-pad.png`·`mark-v79-desktop-1440.png`). v78 검증은 `work/kkabi-mark-v2/verify.py`(109검사).
+- 자료 파일(저장소 밖): `work/mark-sources/`(ABDO 2020 `abdo2020-New-Engravings-April.pdf` · Rodenstock `rodenstock2026.pdf` · TVC v2.0·v2.3, 2026-12-16 내려받음), 대조 결과 JSON `work/kkabi-mark-v3/{rodenstock_structure,diolens_compare}.json`
 - 관련 문서: `AI/MASTER.md`, `AI/TECHNICAL.md`, `AI/UX.md`, `AI/CHANGELOG.md`(2026-12-15 `/mark/` 신규 항목)
