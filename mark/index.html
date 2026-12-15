@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#2563eb" />
-<meta name="description" content="누진렌즈 비측 각인 4,783건 검색 — 카메라 확대경·도형 패드·제조사/굴절률/MFH 필터·각인 도식 (매장 실무용)" />
+<meta name="description" content="누진렌즈 비측 각인 11,120건 검색 — 카메라 확대경·도형 패드·제조사/굴절률/MFH 필터·각인 도식 (매장 실무용)" />
 <title>🔍 누진 마크 검색기 — 까비오피스</title>
 <link rel="icon" href="../favicon.svg" />
 <style>
@@ -193,6 +193,11 @@
   .badge.clic{background:var(--chip-bg); color:var(--text-sub); border-color:var(--border);}
   .badge.need{background:var(--warn-bg); color:var(--warn); border-color:var(--warn-line);}
   .badge.official{background:#ecfdf5; color:#047857; border-color:#a7f3d0;}
+  .badge.ev{background:var(--card-sub); color:var(--text-sub); border-color:var(--border); font-weight:700;}
+  .syms{display:flex; flex-wrap:wrap; gap:8px; margin:9px 0 0;}
+  .sym{margin:0; display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0;}
+  .sym img{height:58px; width:auto; max-width:100%; display:block; border:1px solid var(--border); border-radius:10px; background:#fefce8;}
+  .sym figcaption{font-size:9.5px; font-weight:700; color:var(--text-sub);}
   @media (prefers-color-scheme:dark){
     .badge.kr,.badge.official{background:rgba(16,185,129,.16); color:#6ee7b7; border-color:rgba(16,185,129,.4);}
     .badge.need{background:var(--warn-bg); color:var(--warn); border-color:var(--warn-line);}
@@ -248,7 +253,7 @@
       <span class="brand-ico" aria-hidden="true">🔍</span>
       <div>
         <h1 data-i18n="title">누진 마크 검색기</h1>
-        <p data-i18n="subtitle">누진렌즈 비측 각인 대조 · 4,783건 · 30개 제조사</p>
+        <p data-i18n="subtitle">누진렌즈 비측 각인 대조 · 11,120건 · 114개 제조사</p>
       </div>
     </div>
     <div class="tools">
@@ -264,7 +269,7 @@
   <p class="data-note" role="note">
     <span aria-hidden="true">⚠️</span>
     <span>
-      <span data-i18n="dataNote">국내 유통 3,883건 + 해외 Clic-Optic 900건 = 4,783건. 공식 카탈로그 대조 전이라 모든 항목이 ‘카탈로그 확인 필요’입니다 — 매장에서 실제 렌즈 각인과 한 번 더 대조하세요.</span>
+      <span data-i18n="dataNote">국내 3,883 + 해외 7,237 = 11,120건. 공식 PDF 3종으로 대조한 611건만 ‘공식 확인’, 나머지 10,509건은 ‘카탈로그 확인 필요’입니다 — 매장에서 실제 렌즈 각인과 한 번 더 대조하세요.</span>
       <span class="stat" id="verifyStat"></span>
       <span class="stat" id="sourceStat"></span>
     </span>
@@ -371,12 +376,13 @@
      ══════════════════════════════════════════════════════════ */
   var I18N = {
     ko: {
-      title:'누진 마크 검색기', subtitle:'누진렌즈 비측 각인 대조 · 4,783건 · 30개 제조사',
+      title:'누진 마크 검색기', subtitle:'누진렌즈 비측 각인 대조 · 11,120건 · 114개 제조사',
       toFx:'🧮 까비계산기',
-      dataNote:'국내 3,883 + 해외 Clic-Optic 900 = 4,783건. 공식 카탈로그 대조 전이라 모든 항목이 ‘카탈로그 확인 필요’입니다 — 매장에서 실제 각인과 한 번 더 대조하세요.',
+      dataNote:'국내 3,883 + 해외 7,237 = 11,120건. 공식 PDF 3종으로 대조한 611건만 ‘공식 확인’, 나머지 10,509건은 ‘카탈로그 확인 필요’입니다 — 매장에서 실제 각인과 한 번 더 대조하세요.',
       verifyStat:'공식 확인 {v}건 · 카탈로그 확인 필요 {u}건',
-      sourceStat:'국내 3,883건은 2026-12-15 엑셀과 전수 대조(불일치 0) · 해외 900건은 3자 자료',
-      srcKCheck:'국내 유통 · 원문 대조', srcCTitle:'해외 3자 카탈로그 수집분 — 공식 대조 전',
+      sourceStat:'공식 확인 근거: Varilux 2026 PDF 20 · EPIC 2020 PDF 471 · ABDO 2018 PDF 120. Grez Optic·OptoGrid·Clic-Optic은 2차 DB라 ‘확인 필요’.',
+      srcKCheck:'국내 유통 · 원문 대조', srcCTitle:'해외 수집 자료 — 출처는 카드 배지 참고', symSingle:'심볼',
+      officialEvidence:'근거 {e}',
       needTitle:'제조사 공식 카탈로그와 대조하지 않은 항목입니다', officialTitle:'제조사 공식 카탈로그 대조 완료',
       camOpen:'카메라 확대경 열기', camClose:'카메라 접기', camBadgeOff:'카메라 미연결', camBadgeOn:'카메라 사용 중',
       camOffText:'카메라 미연결 — 아래 도형·문자 검색을 바로 사용하세요',
@@ -391,13 +397,13 @@
       camGuide:'각인 위 10~20cm에서 빛을 비스듬히 비추면 비측 코드가 잘 보입니다. 보인 코드를 아래 검색창에 옮겨 적으세요.',
       searchPh:'각인·제품명·제조사 검색',
       padLabel:'자주 쓰는 도형·기호 (누르면 바로 검색)',
-      padNote:'버튼 옆 숫자는 그 기호가 들어간 항목 수입니다. 0이면 이 자료에 없는 기호입니다.',
+      padNote:'버튼 옆 숫자는 지금 필터 조건에서 각인(비측·이측)에 그 기호가 들어간 항목 수입니다. 누르면 그 수만큼 정확히 보여 줍니다. 0이면 이 자료에 없는 기호입니다.',
       fSrc:'출처', fBrand:'제조사', fIdx:'굴절률', fMfh:'최소 피팅 높이(MFH)', fVerify:'검증 상태',
       filters:'필터 — 출처 · 제조사 · 굴절률 · MFH · 검증', filtersActive:'{n}개 적용',
       all:'전체', srcK:'국내 유통', srcC:'해외 카탈로그',
       vOfficial:'공식 확인', vNeed:'카탈로그 확인 필요',
       idxNone:'미기재', mfhNone:'미기재', mfhLe:'14mm 이하', mfhMid:'15~18mm', mfhGe:'19mm 이상',
-      hint:'여러 단어는 모두 들어간 항목만 찾습니다. 기호는 모양이 달라도 같은 기호로 찾습니다(○＝◯). 국내 유통 자료를 먼저 보여 줍니다.',
+      hint:'여러 단어는 모두 들어간 항목만 찾습니다. 기호는 모양이 달라도 같은 기호로 찾습니다(○＝◯). 각인에 검색어가 그대로 있는 항목을 제품명·제조사만 겹치는 항목보다 먼저 보여 주고, 같은 등급 안에서는 국내 유통 자료를 먼저 보여 줍니다.',
       results:'검색 결과', count:'{n}건', shown:'전체 {n}건 중 {m}건 표시',
       emptyTitle:'조건에 맞는 항목이 없습니다', emptyBody:'검색어를 지우거나 필터를 초기화해 보세요.', reset:'조건 초기화', more:'더 보기',
       moreBrands:'더 보기', lessBrands:'접기',
@@ -410,12 +416,13 @@
       unitMm:'mm', won:'원'
     },
     en: {
-      title:'Progressive Marking Finder', subtitle:'Nasal laser marks of 4,783 progressive lenses · 30 makers',
+      title:'Progressive Marking Finder', subtitle:'Nasal marks of 11,120 progressive lenses · 114 makers',
       toFx:'🧮 Kkabi Calc',
-      dataNote:'3,883 domestic-distribution rows + 900 Clic-Optic rows = 4,783. None has been checked against the makers’ official catalogs yet, so every entry is “Catalog check needed” — verify against the real lens in store.',
+      dataNote:'3,883 domestic rows + 7,237 overseas rows = 11,120. Only the 611 rows checked against the three official PDFs are “Official confirmed”; the other 10,509 are “Catalog check needed” — verify against the real lens in store.',
       verifyStat:'Official confirmed {v} · Catalog check needed {u}',
-      sourceStat:'Domestic 3,883 rows re-checked row by row against the Excel received 2026-12-15 (0 mismatches) · 900 overseas rows from a third-party catalog',
-      srcKCheck:'Domestic · source-checked', srcCTitle:'Third-party catalog — not officially checked',
+      sourceStat:'Official sources: Varilux 2026 PDF 20 · EPIC 2020 PDF 471 · ABDO 2018 PDF 120. Grez Optic, OptoGrid and Clic-Optic are secondary databases (“check needed”).',
+      srcKCheck:'Domestic · source-checked', srcCTitle:'Collected overseas source — see the badge on each card', symSingle:'Symbol',
+      officialEvidence:'Source {e}',
       needTitle:'Not yet checked against the maker’s official catalog', officialTitle:'Checked against the maker’s official catalog',
       camOpen:'Open camera loupe', camClose:'Close camera', camBadgeOff:'No camera', camBadgeOn:'Camera live',
       camOffText:'No camera — use the shape and text search below',
@@ -430,13 +437,13 @@
       camGuide:'Hold 10–20 cm from the lens and light it at an angle; the nasal mark shows best. Then type the code below.',
       searchPh:'Search marking, lens name or maker',
       padLabel:'Common shapes & symbols (tap to search)',
-      padNote:'The number counts entries containing that symbol; 0 means this data has none.',
+      padNote:'The number counts entries whose nasal or temporal marking contains that symbol under the current filters; tapping it shows exactly that many. 0 means this data has none.',
       fSrc:'Source', fBrand:'Maker', fIdx:'Index', fMfh:'Min. fitting height (MFH)', fVerify:'Verification',
       filters:'Filters — source · maker · index · MFH · check', filtersActive:'{n} applied',
       all:'All', srcK:'Domestic', srcC:'Overseas catalog',
       vOfficial:'Official confirmed', vNeed:'Catalog check needed',
       idxNone:'Not listed', mfhNone:'Not listed', mfhLe:'14mm or less', mfhMid:'15–18mm', mfhGe:'19mm+',
-      hint:'All words must match. Shape variants are treated as one symbol (○＝◯). Domestic rows are listed first.',
+      hint:'All words must match. Shape variants are treated as one symbol (○＝◯). Rows whose marking contains the words come before rows that only match on product name or maker; within the same level, domestic rows come first.',
       results:'Results', count:'{n}', shown:'{m} of {n}',
       emptyTitle:'No lens matches these conditions', emptyBody:'Clear the search or reset the filters.', reset:'Reset filters', more:'Show more',
       moreBrands:'More', lessBrands:'Less',
@@ -449,12 +456,13 @@
       unitMm:'mm', won:'KRW'
     },
     zh: {
-      title:'渐进镜片标记查询', subtitle:'渐进镜片鼻侧刻印对照 · 4,783 条 · 30 家厂商',
+      title:'渐进镜片标记查询', subtitle:'渐进镜片鼻侧刻印对照 · 11,120 条 · 114 家厂商',
       toFx:'🧮 计算器',
-      dataNote:'国内流通 3,883 条 + 海外 Clic-Optic 900 条 = 4,783 条。尚未与厂商官方目录逐条核对，因此所有条目均为“需核对目录”——请与店内实物镜片再次核对。',
+      dataNote:'国内流通 3,883 条 + 海外 7,237 条 = 11,120 条。只有与三种官方 PDF 核对过的 611 条为“官方确认”，其余 10,509 条为“需核对目录”——请与店内实物镜片再次核对。',
       verifyStat:'官方确认 {v} 条 · 需核对目录 {u} 条',
-      sourceStat:'国内流通 3,883 条已与 2026-12-15 重新收到的 Excel 逐行核对（0 处不一致）· 海外 900 条来自第三方目录',
-      srcKCheck:'国内流通 · 原文核对', srcCTitle:'第三方目录 — 尚未官方核对',
+      sourceStat:'官方来源：Varilux 2026 PDF 20 · EPIC 2020 PDF 471 · ABDO 2018 PDF 120。Grez Optic、OptoGrid、Clic-Optic 为二手资料（需核对）。',
+      srcKCheck:'国内流通 · 原文核对', srcCTitle:'海外收集资料 — 详见卡片徽章', symSingle:'符号',
+      officialEvidence:'来源 {e}',
       needTitle:'尚未与厂商官方目录核对', officialTitle:'已与厂商官方目录核对',
       camOpen:'打开相机放大镜', camClose:'收起相机', camBadgeOff:'无相机', camBadgeOn:'相机使用中',
       camOffText:'无相机 — 请直接使用下方的图形·文字搜索',
@@ -469,13 +477,13 @@
       camGuide:'距镜片 10~20cm 斜向打光，鼻侧代码最清晰。然后把代码输入下方搜索框。',
       searchPh:'搜索标记·镜片名·厂商',
       padLabel:'常用图形·符号（点按即搜索）',
-      padNote:'按钮旁的数字为含该符号的条目数；0 表示本资料中没有该符号。',
+      padNote:'按钮旁的数字为当前筛选条件下鼻侧·颞侧刻印中含该符号的条目数；点按后刚好显示这么多条。0 表示本资料中没有该符号。',
       fSrc:'来源', fBrand:'厂商', fIdx:'折射率', fMfh:'最小配适高度(MFH)', fVerify:'核对状态',
       filters:'筛选 — 来源 · 厂商 · 折射率 · MFH · 核对', filtersActive:'已选 {n}',
       all:'全部', srcK:'国内流通', srcC:'海外目录',
       vOfficial:'官方确认', vNeed:'需核对目录',
       idxNone:'未记载', mfhNone:'未记载', mfhLe:'14mm 以下', mfhMid:'15~18mm', mfhGe:'19mm 以上',
-      hint:'多个关键词需全部匹配。不同形状的同一符号按相同符号查找（○＝◯）。国内流通资料优先显示。',
+      hint:'多个关键词需全部匹配。不同形状的同一符号按相同符号查找（○＝◯）。刻印中直接含关键词的条目优先于仅镜片名·厂商匹配的条目；同一等级内国内流通资料优先显示。',
       results:'搜索结果', count:'{n} 条', shown:'共 {n} 条，显示 {m} 条',
       emptyTitle:'没有符合条件的条目', emptyBody:'请清除搜索词或重置筛选条件。', reset:'重置条件', more:'显示更多',
       moreBrands:'更多', lessBrands:'收起',
@@ -538,10 +546,17 @@
   }
   function compact(s){ return String(s || '').replace(/\s+/g, ''); }
 
-  /* 공식 카탈로그 대조를 마친 항목의 키를 여기에 넣으면 배지가 ‘공식 확인’으로 바뀝니다.
-     지금은 대조를 마친 데이터가 없으므로 비어 있습니다 — 전부 ‘공식 확인’으로 표시하지 않습니다. */
+  /* 공식 카탈로그 대조를 마친 항목 — `mark/markings.js` 의 `OPTICIAN_MARKINGS_OFFICIAL` 에
+     `출처|제조사|제품명|비측각인` 키와 근거 문자열(`Varilux 2026 PDF` 등)이 들어 있습니다.
+     Grez Optic · OptoGrid(2차 DB)와 Clic-Optic(2차 DB)은 여기에 넣지 않습니다 — 넣지 않았습니다. */
   var OFFICIAL_VERIFIED = Object.create(null);
-  function vkey(it){ return it.src + '|' + it.b + '|' + it.n + '|' + (it.markRaw || ''); }
+  (function(){
+    var o = window.OPTICIAN_MARKINGS_OFFICIAL;
+    if (!o) return;
+    for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) OFFICIAL_VERIFIED[k] = o[k];
+  })();
+  /* 키 = 출처(수집 자료 이름) | 제조사 | 제품명 | 비측각인 — 출처가 다르면 다른 항목이므로 섞이지 않습니다. */
+  function vkey(it){ return (it.s || '') + '|' + it.b + '|' + it.n + '|' + (it.markRaw || ''); }
 
   function mfhNumbers(f){
     var m = String(f == null ? '' : f).match(/\d+(?:\.\d+)?/g);
@@ -549,37 +564,45 @@
   }
 
   function makeItem(o){
+    var kind = o.kind || 'k';
     var ns = (o.ns || []).filter(function(v){ return v != null && String(v).trim() !== ''; });
     var ax = (o.ax || []).filter(function(v){ return v && String(v).trim() !== '' && String(v).trim().toLowerCase() !== 'c'; });
-    var markRaw = o.src === 'k' ? (o.mk || '') : ns[0] || '';
+    var markRaw = kind === 'k' ? (o.mk || '') : ns[0] || '';
     var numIdx = parseFloat(String(o.idx).replace(',', '.'));
     var nums = mfhNumbers(o.mfh);
     var it = {
-      src:o.src, b:o.b || '', n:o.n || '', idx:o.idx || '', mat:o.mat || '', mfh:o.mfh || '',
-      tp:o.tp || '', ax:ax, ns:ns, mk:o.mk || '', corr:(o.corr === '' || o.corr == null) ? '' : o.corr,
-      price:Number(o.price) || 0, markRaw:markRaw,
+      src:kind, s:o.s || '', srcList:o.srcList || [], b:o.b || '', n:o.n || '', idx:o.idx || '', mat:o.mat || '', mfh:o.mfh || '',
+      tp:o.tp || '', tx:o.tx || '', ax:ax, ns:ns, mk:o.mk || '', corr:(o.corr === '' || o.corr == null) ? '' : o.corr,
+      price:Number(o.price) || 0, markRaw:markRaw, img:o.img || [],
       idxNum:isFinite(numIdx) ? numIdx : null,
       mfhMin:nums.length ? Math.min.apply(null, nums) : null,
-      verified:false
+      verified:false, evidence:''
     };
-    it.verified = !!OFFICIAL_VERIFIED[vkey(it)];
-    /* 검색용 코드 모음 — 쉼표로 여러 코드가 적힌 자료는 낱개로도 찾는다 */
+    var ev = OFFICIAL_VERIFIED[vkey(it)];
+    it.verified = !!ev;
+    it.evidence = typeof ev === 'string' ? ev : '';
+    /* 각인 필드만 모은 검색용 문자열 — 도형 패드 건수·기호 검색·가중치가 모두 이 하나를 씁니다 */
+    it.markHay = norm([it.mk, it.tp, it.tx].concat(ns).concat(ax).join(' '));
+    it.markHayC = compact(it.markHay);
+    /* 검색용 코드 모음 — 쉼표/슬래시로 여러 코드가 적힌 자료는 낱개로도 찾는다 */
     var codes = [];
-    [it.mk].concat(ns).concat(ax).forEach(function(c){
+    [it.mk, it.tx].concat(ns).concat(ax).forEach(function(c){
       String(c || '').split(/[,/]/).forEach(function(part){
         var p = norm(part);
         if (p && codes.indexOf(p) < 0) codes.push(p);
       });
     });
     it.codes = codes;
-    var hayParts = [it.b, it.n, it.idx, it.mat, it.mfh, it.tp, it.corr, it.mk].concat(ns).concat(ax);
+    var hayParts = [it.b, it.n, it.idx, it.mat, it.mfh, it.tp, it.tx, it.corr, it.mk].concat(ns).concat(ax);
     codes.forEach(function(c){ hayParts.push(c, compact(c)); });
     Object.keys(SYM_ALIAS).forEach(function(sym){
-      if (norm(it.mk + ' ' + ns.join(' ')).indexOf(sym) >= 0) hayParts = hayParts.concat(SYM_ALIAS[sym]);
+      if (norm(it.mk + ' ' + it.tx + ' ' + ns.join(' ')).indexOf(sym) >= 0) hayParts = hayParts.concat(SYM_ALIAS[sym]);
     });
     it.hay = norm(hayParts.join(' '));
     it.hayC = compact(it.hay);
     it.bn = norm(it.b); it.nn = norm(it.n);
+    /* 제조사 대소문자 차이(Carl Zeiss / CARL ZEISS)를 한 칩으로 묶기 위한 키 */
+    it.bk = String(it.b || '').toUpperCase();
     return it;
   }
 
@@ -590,15 +613,16 @@
       var brands = KR.b || [], names = KR.n || [];
       for (var i = 0; i < KR.r.length; i++){
         var r = KR.r[i];
-        out.push(makeItem({ src:'k', b:brands[r[0]] || '', n:names[r[1]] || '', idx:r[2] || '',
+        out.push(makeItem({ kind:'k', b:brands[r[0]] || '', n:names[r[1]] || '', idx:r[2] || '',
           price:r[3], corr:r[4], mk:r[5] || '' }));
       }
     }
     var CL = Array.isArray(window.OPTICIAN_MARKINGS) ? window.OPTICIAN_MARKINGS : [];
     for (var j = 0; j < CL.length; j++){
       var d = CL[j];
-      out.push(makeItem({ src:'c', b:d.b || '', n:d.n || '', idx:d.i || '', mat:d.m || '',
-        mfh:d.f || '', tp:d.tp || '', ns:d.ns || [], ax:d.ax || [] }));
+      out.push(makeItem({ kind:'c', s:d.s || '', srcList:d.src || [], b:d.b || '', n:d.n || '', idx:d.i || '', mat:d.m || '',
+        mfh:d.f || '', tp:d.tp || '', tx:d.tx || '', ns:d.ns || [], ax:d.ax || [],
+        corr:d.corr || '', img:d.img || [] }));
     }
     return out;
   }
@@ -636,10 +660,19 @@
     for (var i = 0; i < ALL.length; i++){
       if (state.src === 'K' && ALL[i].src !== 'k') continue;
       if (state.src === 'C' && ALL[i].src !== 'c') continue;
-      c[ALL[i].b] = (c[ALL[i].b] || 0) + 1; total++;
+      if (!ALL[i].bk) continue;          /* 제조사 미상 행은 제조사 칩에 넣지 않는다 */
+      c[ALL[i].bk] = (c[ALL[i].bk] || 0) + 1; total++;
     }
     return { c:c, total:total };
   }
+  /* 같은 제조사가 표기만 달라 두 칩으로 갈라지지 않게, 처음 만난 표기를 라벨로 쓴다 */
+  var BK_LABEL = Object.create(null);
+  (function(){
+    for (var i = 0; i < ALL.length; i++){
+      var k = ALL[i].bk;
+      if (k && !BK_LABEL[k]) BK_LABEL[k] = ALL[i].b;
+    }
+  })();
 
   function renderSrcChips(){
     var kr = 0, cl = 0;
@@ -658,7 +691,7 @@
 
   function renderBrandChips(){
     var bc = brandCounts();
-    var list = Object.keys(bc.c).sort(function(a, b){ return a.localeCompare(b, 'ko'); });
+    var list = Object.keys(bc.c).sort(function(a, b){ return BK_LABEL[a].localeCompare(BK_LABEL[b], 'ko'); });
     if (state.brand !== 'ALL' && !bc.c[state.brand]) state.brand = 'ALL';
     var shown = brandsOpen ? list : list.slice(0, BRAND_CAP);
     if (state.brand !== 'ALL' && shown.indexOf(state.brand) < 0) shown = [state.brand].concat(shown);
@@ -666,7 +699,7 @@
       + esc(t('all')) + '<span class="cnt">' + num(bc.total) + '</span></button>';
     html += shown.map(function(b){
       return '<button class="chip chip-brand' + (state.brand === b ? ' on' : '') + '" type="button" data-k="brand" data-v="' + esc(b) + '">'
-        + esc(b) + '<span class="cnt">' + num(bc.c[b]) + '</span></button>';
+        + esc(BK_LABEL[b] || b) + '<span class="cnt">' + num(bc.c[b]) + '</span></button>';
     }).join('');
     if (list.length > BRAND_CAP){
       html += '<button class="chip" type="button" data-k="morebrand" data-v="1">'
@@ -676,18 +709,21 @@
     updateFilterCount();
   }
 
+  /* 굴절률 구간 — 1.50 이하 / 1.53(트라이벡스 등) / 1.55~1.60 / 1.67 / 1.74+ 로 나눈다.
+     1.53 을 1.50 구간에 묶으면 카드에는 1.53 인데 필터는 1.50 으로 보이는 문제가 있었다. */
   function idxBucket(it){
     if (state.src === 'K' && it.src !== 'k') return null;
     if (state.src === 'C' && it.src !== 'c') return null;
     var n = it.idxNum;
     if (n == null || !isFinite(n)) return 'none';
-    if (n <= 1.535) return '150';
+    if (n <= 1.505) return '150';
+    if (n <= 1.535) return '153';
     if (n <= 1.62) return '155';
     if (n <= 1.71) return '167';
     return '174';
   }
   function renderIdxChips(){
-    var counts = { ALL:0, '150':0, '155':0, '167':0, '174':0, none:0 };
+    var counts = { ALL:0, '150':0, '153':0, '155':0, '167':0, '174':0, none:0 };
     for (var i = 0; i < ALL.length; i++){
       var b = idxBucket(ALL[i]); if (b == null) continue;
       counts[b]++; counts.ALL++;
@@ -695,6 +731,7 @@
     var opts = [
       { v:'ALL', label:t('all'), n:counts.ALL },
       { v:'150', label:'1.50', n:counts['150'] },
+      { v:'153', label:'1.53', n:counts['153'] },
       { v:'155', label:'1.55~1.60', n:counts['155'] },
       { v:'167', label:'1.67', n:counts['167'] },
       { v:'174', label:'1.74+', n:counts['174'] },
@@ -758,7 +795,7 @@
   }
 
   function renderChips(){
-    renderSrcChips(); renderBrandChips(); renderIdxChips(); renderMfhChips(); renderVerifyChips();
+    renderSrcChips(); renderBrandChips(); renderIdxChips(); renderMfhChips(); renderVerifyChips(); renderPad();
   }
 
   /* 적용된 필터 수를 접힌 머리말에 보여 준다 */
@@ -776,14 +813,29 @@
   /* ══════════════════════════════════════════════════════════
      4. 검색 · 정렬
      ══════════════════════════════════════════════════════════ */
+  /* ── 기호 판정 ─────────────────────────────────────────
+     도형 패드의 기호는 **각인 필드(mk + ns + tp + ax)** 에서만 찾습니다.
+     버튼 건수와 눌렀을 때 결과 건수가 같은 함수(symHit)를 쓰므로 둘이 어긋나지 않습니다. */
+  var SHAPES = ['○','△','□','◇','☆','*','+','/','-'];
+  var SYM_SET = { '○':1, '△':1, '□':1, '◇':1, '☆':1, '*':1, '+':1, '/':1, '-':1, '−':1 };
+  function isSymToken(tok){ return !!SYM_SET[tok]; }
+  function symHit(markHay, tok){
+    if (tok === '-' || tok === '−') return /[-−]/.test(markHay);
+    return markHay.indexOf(tok) >= 0;
+  }
+
   function tokenScore(it, tok){
     var best = 0;
     for (var i = 0; i < it.codes.length; i++){
       var c = it.codes[i];
-      if (c === tok){ return 100; }
-      if (c.indexOf(tok) === 0) best = Math.max(best, 55);
-      else if (c.indexOf(tok) > 0) best = Math.max(best, 22);
+      if (c === tok){ return 120; }                 /* 각인 코드가 검색어와 똑같다 */
+      if (c.indexOf(tok) === 0) best = Math.max(best, 90);
+      else if (c.indexOf(tok) > 0) best = Math.max(best, 80);
     }
+    /* 코드가 쉼표·슬래시로 쪼개진 각인("15/13")과 기호는 각인 필드 전체에서 찾는다.
+       제품명(50)·제조사(45) 일치보다 위에 두어 '/', '-' 같은 기호 검색이 동점 알파벳순에 묻히지 않게 한다. */
+    if (it.markHay === tok) best = Math.max(best, 110);
+    else if (symHit(it.markHay, tok)) best = Math.max(best, 70);
     if (it.nn === tok) best = Math.max(best, 50);
     else if (it.nn.indexOf(tok) === 0) best = Math.max(best, 30);
     else if (it.nn.indexOf(tok) > 0) best = Math.max(best, 14);
@@ -793,10 +845,10 @@
     return best;
   }
 
-  function matches(it, tokens){
+  function matches(it, tokens, symOnly){
     if (state.src === 'K' && it.src !== 'k') return false;
     if (state.src === 'C' && it.src !== 'c') return false;
-    if (state.brand !== 'ALL' && it.b !== state.brand) return false;
+    if (state.brand !== 'ALL' && it.bk !== state.brand) return false;
     if (state.idx !== 'ALL' && idxBucket(it) !== state.idx) return false;
     if (state.mfh !== 'ALL' && mfhBucket(it) !== state.mfh) return false;
     if (state.verify === 'official' && !it.verified) return false;
@@ -804,19 +856,31 @@
     for (var i = 0; i < tokens.length; i++){
       var tk = tokens[i];
       if (!tk) continue;
+      if (symOnly){
+        if (!symHit(it.markHay, tk)) return false;
+        continue;
+      }
       var hit = it.hay.indexOf(tk) >= 0 || it.hayC.indexOf(compact(tk)) >= 0;
       if (!hit) return false;
     }
     return true;
   }
 
+  /* 검색어가 도형·기호만으로 이루어졌는지 — 그렇다면 각인 필드에서만 찾는다(pad 건수와 같은 기준) */
+  function isSymbolQuery(tokens){
+    if (!tokens.length) return false;
+    for (var i = 0; i < tokens.length; i++){ if (!isSymToken(tokens[i])) return false; }
+    return true;
+  }
+
   function runSearch(){
     var tokens = norm(state.query).split(' ').filter(Boolean);
+    var symOnly = isSymbolQuery(tokens);
     var res = [];
     for (var i = 0; i < ALL.length; i++){
       var it = ALL[i];
-      if (!matches(it, tokens)) continue;
-      if (tokens.length){
+      if (!matches(it, tokens, symOnly)) continue;
+      if (tokens.length && !symOnly){
         var score = 0;
         for (var k = 0; k < tokens.length; k++) score += tokenScore(it, tokens[k]);
         it.score = score;
@@ -828,6 +892,7 @@
     res.sort(function(a, b){
       if (b.score !== a.score) return b.score - a.score;
       if (a.src !== b.src) return a.src === 'k' ? -1 : 1;   /* 국내 유통 우선 */
+      if (a.verified !== b.verified) return a.verified ? -1 : 1;  /* 해외에서는 공식 PDF 확인 항목 먼저 */
       var ab = a.b.localeCompare(b.b, 'ko'); if (ab) return ab;
       return a.n.localeCompare(b.n, 'ko');
     });
@@ -841,7 +906,7 @@
      ══════════════════════════════════════════════════════════ */
   function diagram(it){
     var nasal = it.src === 'k' ? it.mk : (it.ns[0] || '');
-    var temp = it.tp || '';
+    var temp = it.tx || '';
     var nShort = clip(nasal, 14) || '—';
     var tShort = clip(temp, 12) || '—';
     var nNone = !nasal, tNone = !temp;
@@ -872,28 +937,47 @@
       : '<span class="spec-v' + (dim ? ' dim' : '') + '">' + esc(v) + '</span>';
   }
 
+  /* Varilux 2026 가이드의 각인 심볼 그림(로컬 PNG 25컷) — 카드에서 바로 보여 준다 */
+  function symImg(p){
+    var file = String(p).split('/').pop().replace(/\.png$/i, '');
+    var side = /-nasal$/.test(file) ? t('nasal') : (/-temporal$/.test(file) ? t('temporal') : t('symSingle'));
+    return '<figure class="sym"><img src="' + esc(p) + '" alt="' + esc(side) + '" loading="lazy" decoding="async" width="120" height="100" />'
+      + '<figcaption>' + esc(side) + '</figcaption></figure>';
+  }
+  function symBlock(it){
+    if (!it.img || !it.img.length) return '';
+    return '<div class="syms">' + it.img.map(symImg).join('') + '</div>';
+  }
+
   function card(it){
     var idxTxt = it.idx ? esc(it.idx) : '—';
     var srcBadge = it.src === 'k'
       ? '<span class="badge check" title="' + esc(t('sourceStat')) + '">✓&nbsp;' + esc(t('srcKCheck')) + '</span>'
-      : '<span class="badge clic" title="' + esc(t('srcCTitle')) + '">' + esc(t('srcC')) + '</span>';
+      : '<span class="badge clic" title="' + esc([it.s].concat(it.srcList).join(' · ') + ' — ' + t('srcCTitle')) + '">' + esc(it.s || t('srcC')) + '</span>';
     var vBadge = it.verified
       ? '<span class="badge official" title="' + esc(t('officialTitle')) + '">✓&nbsp;' + esc(t('vOfficial')) + '</span>'
       : '<span class="badge need" title="' + esc(t('needTitle')) + '">' + esc(t('vNeed')) + '</span>';
+    var evBadge = (it.verified && it.evidence)
+      ? '<span class="badge ev" title="' + esc(tf('officialEvidence', { e:it.evidence })) + '">' + esc(it.evidence) + '</span>'
+      : '';
 
     var corrMissing = it.corr === '' || !isFinite(parseFloat(it.corr));
     var corr = corrMissing ? t('notrec') : (it.corr + ' ' + t('unitMm'));
     var mfh = it.mfh ? (it.mfh + ' ' + t('unitMm')) : t('notrec');
     var mat = it.mat || '';
-    var type = it.tp || '';
+    var type = [it.tp, it.tx].filter(Boolean).join(' · ');
     var price = it.src === 'k' && it.price ? num(it.price) + t('won') : '';
 
     var codesAll = [];
     if (it.src === 'k'){ if (it.mk) codesAll.push(it.mk); }
-    else { it.ns.slice(0, 6).forEach(function(c){ codesAll.push(c); }); }
+    else {
+      it.ns.slice(0, 6).forEach(function(c){ codesAll.push(c); });
+      if (it.tx) codesAll.push(it.tx);
+    }
     if (it.ax.length) codesAll = codesAll.concat(it.ax.slice(0, 3));
     var codesMore = it.ns.length > 6 ? tf('codesMore', { n:it.ns.length - 6 }) : '';
     var copyLines = [it.b + ' ' + it.n, t('nasal') + ' ' + (it.markRaw || '—')];
+    if (it.tx) copyLines.push(t('temporal') + ' ' + it.tx);
     if (!corrMissing) copyLines.push(t('specCorr') + ' ' + it.corr + t('unitMm'));
     if (it.mfh) copyLines.push(t('specMfh') + ' ' + it.mfh + t('unitMm'));
     if (it.idx) copyLines.push(t('specIdx') + ' ' + it.idx);
@@ -904,12 +988,13 @@
       +   '<div class="item-top">'
       +     '<div class="item-tags">'
       +       '<span class="item-brand">' + esc(it.b || '—') + '</span>'
-      +       srcBadge + vBadge
+      +       srcBadge + vBadge + evBadge
       +     '</div>'
       +     '<span class="item-idx">' + idxTxt + '</span>'
       +   '</div>'
       +   '<p class="item-name">' + esc(it.n || '—') + '</p>'
       +   diagram(it)
+      +   symBlock(it)
       +   '<ul class="specs">'
       +     '<li class="spec"><span class="spec-k">' + esc(t('specCross')) + '</span><span class="spec-v">' + esc(t('crossVal')) + '</span></li>'
       +     '<li class="spec"><span class="spec-k">' + esc(t('specCorr')) + '</span>' + val(corr, corrMissing) + '</li>'
@@ -919,7 +1004,7 @@
       +     '<li class="spec"><span class="spec-k">' + esc(t('specType')) + '</span>' + val(type) + '</li>'
       +     (price ? '<li class="spec"><span class="spec-k">' + esc(t('specPrice')) + '</span><span class="spec-v">' + esc(price) + '</span></li>' : '')
       +   '</ul>'
-      +   '<p class="codes"><b>' + esc(t('codesLabel')) + '</b> ' + esc(codesAll.join(' · ')) + (codesMore ? ' <span>(' + esc(codesMore) + ')</span>' : '') + '</p>'
+      +   (codesAll.length ? '<p class="codes"><b>' + esc(t('codesLabel')) + '</b> ' + esc(codesAll.join(' · ')) + (codesMore ? ' <span>(' + esc(codesMore) + ')</span>' : '') + '</p>' : '')
       +   '<button class="copy-btn" type="button" data-copy="' + esc(copyText) + '">' + esc(t('copy')) + '</button>'
       + '</article>';
   }
@@ -947,22 +1032,24 @@
   qEl.addEventListener('search', function(){ state.query = qEl.value; runSearch(); });
   qClear.addEventListener('click', function(){ qEl.value = ''; state.query = ''; runSearch(); qEl.focus(); });
 
-  /* 도형 패드 — 자료에 그 기호가 들어간 항목 수를 함께 보여 준다(0건이면 흐리게) */
-  var SHAPES = ['○','△','□','◇','☆','*','+','/','-'];
+  /* 도형 패드 — 지금 필터 조건에서 각인 필드에 그 기호가 들어간 항목 수를 함께 보여 준다(0건이면 흐리게).
+     버튼 건수(shapeCount)와 기호 검색(symHit)이 같은 기준을 쓰므로 버튼 숫자 = 누른 뒤 결과 건수. */
   function shapeCount(sym){
     var n = 0;
     for (var i = 0; i < ALL.length; i++){
       var it = ALL[i];
-      var hay = it.mk + ' ' + it.ns.join(' ') + ' ' + it.tp;
-      if (norm(hay).indexOf(sym) >= 0) n++;
+      if (!matches(it, [], false)) continue;      /* 지금 걸린 출처·제조사·굴절률·MFH·검증 필터 */
+      if (symHit(it.markHay, sym)) n++;
     }
     return n;
   }
-  $('padBtns').innerHTML = SHAPES.map(function(s){
-    var n = shapeCount(s);
-    return '<button class="shape' + (n ? '' : ' zero') + '" type="button" data-shape="' + esc(s) + '" aria-label="' + esc(s) + ' (' + num(n) + ')' + '">'
-      + '<span aria-hidden="true">' + esc(s) + '</span><span class="n" aria-hidden="true">' + num(n) + '</span></button>';
-  }).join('');
+  function renderPad(){
+    $('padBtns').innerHTML = SHAPES.map(function(s){
+      var n = shapeCount(s);
+      return '<button class="shape' + (n ? '' : ' zero') + '" type="button" data-shape="' + esc(s) + '" aria-label="' + esc(s) + ' (' + num(n) + ')' + '">'
+        + '<span aria-hidden="true">' + esc(s) + '</span><span class="n" aria-hidden="true">' + num(n) + '</span></button>';
+    }).join('');
+  }
   $('padBtns').addEventListener('click', function(e){
     var b = e.target.closest('[data-shape]');
     if (!b) return;

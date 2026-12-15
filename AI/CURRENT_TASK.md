@@ -4,7 +4,33 @@
 
 ---
 
-## Task (2026-12-15) — `/mark/` **누진 마크 검색기** 신규 구현 (PR 제출)
+## Task (2026-12-15, 2차) — `/mark/` **해외 5종·Clic-Optic 통합 + PR #29 후속 개선 3건** (PR 제출)
+담당 **까바(`@kkaba1`)** 구현 → 까비·주민균 검수·배포(PR 만, `main` 직접 푸시 금지). 기준 `main` `24115cc`
+
+### Goal
+1) 해외 자료를 **11,120건**으로 늘려 매장에서 만나는 해외 렌즈 각인을 찾을 수 있게 하고, 2) 공식 PDF 3종으로 **611건**을 `공식 확인` 으로 승격하며, 3) PR #29 검수에서 나온 **도형 패드 건수 불일치 · `/`·`-` 검색이 각인 카드를 상위에 못 올림 · 1.53 굴절률 구간** 문제를 고친다.
+
+### Data
+- 국내 3,883건: **원문 무변경**(v77 리터럴 바이트 동일)
+- 해외 7,237건 = Clic-Optic 2차 DB 2,100 + 해외 5종 5,141 − 명백한 동일 항목 4(Grez MyCon)
+- 승격 611 = Varilux 2026 PDF 20 · EPIC 2020 PDF 471 · ABDO 2018 PDF 120 / 미승격 10,509(Grez·OptoGrid·Clic-Optic)
+- Varilux 심볼 PNG 25컷 `mark/varilux-symbols/` (204KB)
+
+### Acceptance Criteria
+- [x] `markings.js` 통합 후 총 11,120건 · 국내 리터럴 무변경 · `-`/빈 값 추측 채움 0
+- [x] 도형 패드 9종 버튼 건수 = 결과 건수 / `/`·`-` 상위 24건 모두 각인 포함 / 1.53 칩 별도
+- [x] Varilux 카드에 심볼 그림(`naturalWidth>0`), 외부 요청 0건
+- [x] 390×844 · 1440×900 × KO/EN/中文 오류 0 · 넘침 0px · 시크릿 0
+- [x] `sw.js` v78 + 심볼 25컷 프리캐시 · 오프라인 동작 · `/fx/` 회귀 0(v75 숨김 카드 6개·5탭)
+
+### Test Result (2026-12-15, 로컬 Playwright Chromium · `work/kkabi-mark-v2/verify.py`)
+- **109검사 · 실패 0** — 상세 수치는 `AI/CHANGELOG.md` 2026-12-15 2차 항목
+- 스크린샷 `work/kkabi-mark-v2-shots/` (`v78-mark-{390,1440}-{ko,en,zh}-{top,cards}.png`, `…-ko-{slash,dash,idx153,official,varilux,grez-card,offline}.png`, `v78-fx-*`)
+
+### Final Result
+- 브랜치 `feat/mark-overseas-5sources` → **PR 제출**(`sw.js` v78). 병합·배포는 까비 담당
+
+---
 노션 안건 3 `누진마크검색기제작` 확정 사양 · 담당 **까바(`@kkaba1`)** 구현 → 까비 검수·배포(PR 만, `main` 직접 푸시 금지)
 
 ### Goal
