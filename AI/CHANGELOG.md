@@ -12,6 +12,50 @@
 
 ---
 
+## 2026-12-16 (`/mark/` PR #34 — Clic-Optic 5,420건 반영 · 화면 14,446건, `sw.js` v81)
+- **날짜**: 2026-12-16
+- **작업 내용** (까바 `@kkaba1` · PR 만 제출, `main` 직접 푸시·자동 merge 없음 · 브랜치 `feat/mark-clic-optic-5420`, 기준 `main` `6ee5ea0`):
+  1. **Clic-Optic 수집분 2,100 → 5,420건 병합** (`work/clic-optic/markings.json`, 2026-12-16 13:55 수집 · 커버리지 78.5%)
+     - 기존 v78 Clic-Optic 2,100건은 새 5,420건에 **값 변경 없이 전부 포함**됨을 확인(누락 0) → 신규 **+3,320건** 추가
+     - 변환 규칙은 v78과 동일: 비측 `nasal[].codes[]` 평탄화 → `ns[]`, 이측 `temporal.code` → `tx`(코드 없으면 `로고형`), `axial` 코드 → `ax[]`, `fittingHeight` → `f`, `index` → `i`, `material` → `m`. 값 추측·보간 0
+     - **제조사 표기 정규화 (PR #32 규칙 준수)**: `merge.py`의 `brand_norm()` + 기존 다른 출처의 정규 표기를 적용 — `Carl Zeiss` → `CARL ZEISS`(341) · `MEGA OPTIC` → `Mega Optic`(154) · `OPTISWISS` → `Optiswiss`(275) · `OPHTALMIC` → `Ophtalmic`(155). 신규 제조사 15곳은 원문 표기 그대로
+     - **중복 접기 (v78 규칙 준수)**: 제조사·제품명·굴절률·비측각인이 모두 같은 `RODENSTOCK MyCon 2` 4건(1.50·1.60·1.67·1.74)이 Grez Optic과 Clic-Optic 양쪽에 있어, Grez 쪽 4행을 접고 Clic 행에 `src: ["Grez Optic"]` 기록. 기존에 접혀 있던 `MyCon` 4행의 `src`도 그대로 이어받아 Clic-Optic 교차 출처 **8행**(누적 접힘 8건)
+     - 국내 3,883건 리터럴·`OPTICIAN_MARKINGS_OFFICIAL` 697키 리터럴은 v80과 **바이트 동일**, 다른 해외 출처 행(Grez·EPIC·OptoGrid·ABDO 2020·ABDO 2018·Varilux)은 접힌 4행 외 값·순서 그대로
+  2. **화면 숫자 동기화** — `mark/index.html`의 정적 메타 설명·부제·데이터 주석을 `14,446건 · 96개 제조사 · 국내 3,899 + 해외 10,547 · 공식 확인 697 / 확인 필요 13,749`로 맞춤(동적 계산은 원래 데이터에서 바로 셈)
+  3. **`sw.js` `v80 → v81`** — 프리캐시 목록 변경 없음(`mark/markings.js`·`mark/index.html` 이미 포함)
+  4. **문서 갱신** — `AI/CURRENT_TASK.md`(PR #34 항목) · `AI/MARK_COLLECTION.md`(건수·규칙·재생성 경로) · `AI/MASTER.md` · `AI/TECHNICAL.md` · `AI/UX.md`의 `/mark/` 수치
+- **데이터 변화**:
+  | 항목 | v80 | 이번 PR (v81) |
+  | --- | --- | --- |
+  | 화면 총 건수 | 11,130 | **14,446** |
+  | 국내(화면) | 3,899 (원문 3,883 + 호야 카탈로그 16) | **3,899 그대로** |
+  | 해외 | 7,231 | **10,547** (Clic-Optic 2,100 → 5,420 · Grez 4,344 → 4,340) |
+  | `mark/markings.js` 행 수 | 11,114 (3,883 + 7,231) | **14,430 (3,883 + 10,547)** |
+  | 제조사 칩 | 81 | **96** (+`제조사 미상` 7건 별도) |
+  | `공식 확인` | 697 | **697 그대로** (Clic-Optic 승격 0) |
+  | `카탈로그 확인 필요` | 10,433 | **13,749** |
+  - 출처별 해외: Clic-Optic 5,420 · Grez Optic 4,340 · EPIC 2020 465 · ABDO 2020 156 · OptoGrid 90 · ABDO 2018 56 · Varilux 2026 20
+  - Clic-Optic 신규 제조사 15곳: MONT-ROYAL(228) · CODIR(121) · INDO OPTICAL France(200) · HEPHILENS - PRATS FRANCE(110) · OPTIC 2000(92) · VOLCANE(51) · VERRES KODAK(36) · LEICA EYECARE(28) · ADN OPTIS(26) · DIVEL FRANCE(25) · LESA FRANCE(21) · GREICHE & SCAFF(12) · KRYS(9) · OPTICAL CENTER(8) · optovision(87)
+- **변경 파일**: `mark/markings.js`(1.34MB → 1.87MB), `mark/index.html`(정적 숫자 3곳), `sw.js`(v81), `AI/CHANGELOG.md`, `AI/CURRENT_TASK.md`, `AI/MARK_COLLECTION.md`, `AI/MASTER.md`, `AI/TECHNICAL.md`, `AI/UX.md`
+- **변경 이유**: Clic-Optic 공개 카탈로그 추가 수집분 5,420건을 `/mark/`에 반영해 해외 렌즈 각인 검색 범위를 넓히되, PR #32·#33에서 정립한 제조사 정규화·분류·중복 제거·공식 확인 규칙을 깨지 않도록 병합
+- **테스트 결과** (로컬 Playwright Chromium, `work/kkabi-mark-v5/verify.py`): **151검사 · 실패 0**
+  | 항목 | 결과 |
+  | --- | --- |
+  | 데이터 불변식 | 국내 3,883 리터럴·공식 697키 리터럴 v80과 바이트 동일 · 해외 10,547 · 출처별 건수 일치 · MyCon 2 4행 접힘 · Clic-Optic 승격 0 · sw v81 |
+  | `/mark/` 390×844 · 1440×900 × KO/EN/中文 | 콘솔·페이지 오류 **0**, 가로 넘침 **0px**, 외부 요청 **0건**, 카드 24건, 자리표시자 0 |
+  | 화면 숫자 | 부제 14,446건 · 96개 제조사 · 국내/해외 3,899+10,547 · 공식 확인 697 / 확인 필요 13,749 |
+  | Clic-Optic 반영 | 제조사 칩 97개(96+미상) · 신규 15곳 칩 숫자=데이터 · 대표 칩 클릭 결과 일치(228/121/296/87/200) · 고유 코드 `K2F T67` 1건(SHAMIR KEYLENS FULL FIT · `Clic-Optic` · `카탈로그 확인 필요`) · `J2P` → MyCon 2 1건 출처 배지 `Clic-Optic · Grez Optic` |
+  | 도형 패드 9종 | 검색어 없음/`P`/`1.60`/`니콘`/`ZEISS` → 버튼 숫자 = 누른 뒤 결과 건수 (검색어 없음: ○1 △2 □5 ◇0 ☆0 *2,044 +459 /755 -335) |
+  | 필터 | 굴절률 6종(1.50 3,185 · 1.53 687 · 1.55~1.60 4,425 · 1.67 2,891 · 1.74+ 1,945 · 미기재 1,313) · MFH 5종(le 3,155 · mid 4,114 · ge 567 · none 6,610) 칩 숫자=결과 건수 · 공식 확인 필터 697건 |
+  | 제조사 짝 9쌍 | 국내↔영문 양방향 일치(니콘 102/441 · 호야 126/1,374 · 에실로 220/762 · 로덴스톡 298/1,259 · 세이코 124/447 · 펜탁스 241/181 · 토카이 190/200 · 소모 240/4 · 자이스 314/882) · `니콘·NIKON`·`자이스·CARL ZEISS` 칩 하나 · 제조사 미상 7건 |
+  | 복사·카메라 | 복사 버튼 토스트 `복사했어요` · 카메라 미연결 폴백 안내 정상(오류 0) · 패널 닫힘 |
+  | 호야 카탈로그 유지 | `APX13` 1건(350,000) · `APP13` 1건(320,000원+450,000 이력 Ver. 20260401) |
+  | 회귀 검색 | `P` 10,637 · `DEM50` 3 · `65 60` 913 · `니콘` 543 · `*` 2,044 · `APP` 14 · `ZEISS` 1,196 · `KODAK` 88 · `Optiswiss` 296 |
+  | 스크린샷 | `work/kkabi-mark-v5-shots/mark-v81-{mobile-390,desktop-1440}-{ko,en,zh}.png`, `…mobile-390-ko-{top,pad,brandchips,clic-card,filter}.png` |
+- **주의사항**: ① 이 PR은 **PR 제출까지만**이며 병합·배포는 까비·주민균 몫입니다. ② Clic-Optic은 2차 DB이므로 `OFFICIAL_VERIFIED` 승격 대상이 아닙니다. ③ 재생성 스크립트는 `work/kkabi-mark-v5/build_markings_v5.py`이며, 입력 `work/clic-optic/markings.json`이 이후 더 늘면 다시 실행하면 됩니다(국내 리터럴 무변경 재사용). ④ Clic-Optic 카탈로그 커버리지는 6,908건 중 5,420건(78.5%)으로 아직 일부 브랜드·제품이 남아 있습니다.
+
+---
+
 ## 2026-12-16 (`/mark/` PR #33 — 호야 앰플리튜드 카탈로그 이식 + PR #32 후속 3건, `sw.js` v80)
 - **날짜**: 2026-12-16
 - **작업 내용** (까바 `@kkaba1` · PR 만 제출, `main` 직접 푸시·자동 merge 없음 · 브랜치 `feat/mark-hoya-amplitude-and-followup`, 기준 `main` `a814105`):
