@@ -4,6 +4,37 @@
 
 ---
 
+## Task (2026-12-17, PR #35) — `/mark/` **HOYA 69건 · Shamir/KODAK 149건 공식 확인 승격** (PR 제출)
+담당 **까바(`@kkaba1`)** 구현 → 까비·주민균 검수·배포(PR 만, `main` 직접 푸시 금지). 기준 `main` `674c751` · 브랜치 `feat/mark-pr35-hoya-shamir-kodak`
+
+### Goal
+주민균(`@joomingyun7`) 님 피클로 받은 `[Muse]` 누진 마킹 v3 핵심 문서 5종을 현재 `/mark/` 데이터와 교차 확인해, 검증을 통과한 공식 확인 승격분을 반영한다(까바 2026-12-17 "확인하고 데이터 교차 확인해서 적용해봐").
+
+### Data
+- HOYA: `0-hoya-apply-patch.md` 57키(69건) 전수 일치 — Clic-Optic 47키/47건 · Grez Optic 10키/22건(Sync III 6키×3건) · 불일치 10건 미포함 · 마크 미기재 3건 기존 EPIC 유지
+- Shamir/KODAK: 후보 151건(SHAMIR 140 · Signet Armorlite 3 · VERRES KODAK 8) 전원 현재 데이터와 일치 → **보수 제외 2건**(Clic-Optic Driver Intelligence Sun/Moon PAL, 비측 `DI*PC`, MFH 11 vs 공식 18) → **149건 반영**(Shamir 138건/122키 · KODAK 11건/11키) · 불일치 38건 제외 유지 · Autograph InTouch 접두 허용 54건 포함
+- 키는 실제 `vkey`와 같은 `출처|제조사|제품명|ns[0]` 형식(HOYA·Shamir 검증 문서가 적은 `ns` 전체 이어붙이기 아님 — 다중 `ns` 15행 누락 방지)
+- `OPTICIAN_MARKINGS_OFFICIAL` 697 → **887키** · `공식 확인` 697 → **915건** · `카탈로그 확인 필요` 13,749 → **13,531건** · 근거 4 → **7종**(HOYA 69 · Shamir 138 · KODAK 11 추가) · 화면 14,446건·96개 제조사 불변
+- 한미스위스광학 C3 차트 6종·제품명 16개(2017년 이미지 PDF 육안 판독)와 JIC VISION 다비치PB 20건(제목만)은 현재 데이터에 없음 → 교차 결과만 정리, 데이터 미반영
+- `sw.js` `v81 → v82`
+
+### Acceptance Criteria
+- [x] HOYA 57키 = 실데이터 69건, 기존 697키와 겹침 0, 불일치 10건 미승격
+- [x] Shamir/KODAK 149건 승격 · 보수 제외 2건 `카탈로그 확인 필요` 유지 · 불일치 38건 미승격
+- [x] 정적 HTML·머리말 숫자 14,446 · 96 · 3,899+10,547 · 915/13,531 · 공식 PDF 7종 · KO/EN/中文 근거 문구
+- [x] 390×844 · 1440×900 × KO/EN/中文 오류 0 · 가로 넘침 0px · 외부 요청 0 · 도형 패드 9종 · 필터·제조사 짝·복사·카메라·호야 카탈로그 회귀 0
+- [x] `sw.js` `v82` · `AI/` 문서 갱신 · PR #35 제출
+
+### Test Result (2026-12-17, 로컬 Playwright Chromium · `work/kkabi-mark-v6/verify.py`)
+- **204검사 · 실패 0** — 상세 수치는 `AI/CHANGELOG.md` 2026-12-17 PR #35 항목
+- 스크린샷 `work/kkabi-mark-v6-shots/mark-v82-{mobile-390,desktop-1440}-{ko,en,zh}.png`, `mark-v82-mobile-390-ko-{top,pad,brandchips,clic-card,filter}.png`
+
+### Final Result
+- PR #35 제출본입니다(까바 구현, 병합은 상대 몫). `sw.js` `v81 → v82`, 공식 확인 697 → **915건** · 근거 4 → **7종** · 키 697 → **887개**
+- 다음 단계: 보수 제외 2건(Clic-Optic Driver Intelligence Sun/Moon PAL MFH 불일치)과 KODAK Unique Infinite MFH 14 vs 13 확인 · 한미스위스광학·JIC VISION 원문 확보 시 반영
+
+---
+
 ## Task (2026-12-16, PR #34) — `/mark/` **Clic-Optic 5,420건 반영 · 화면 14,446건** (PR 제출)
 담당 **까바(`@kkaba1`)** 구현 → 까비·주민균 검수·배포(PR 만, `main` 직접 푸시 금지). 기준 `main` `6ee5ea0` · 브랜치 `feat/mark-clic-optic-5420`
 

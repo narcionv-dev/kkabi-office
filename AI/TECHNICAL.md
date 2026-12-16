@@ -37,7 +37,7 @@ kkabi-office/
 │   └── manifest.webmanifest  # /dinner/ 전용 PWA 매니페스트 (start_url "./", display standalone)
 ├── mark/
 │   ├── index.html            # 누진 마크 검색기 — 카메라 확대경·도형 패드·각인 도식·KO/EN/中文
-│   ├── markings.js           # window.OPTICIAN_MARKINGS_KR(국내 3,883행) + window.OPTICIAN_MARKINGS(해외 10,547행) + window.OPTICIAN_MARKINGS_OFFICIAL(공식 확인 697키), 약 1.9MB
+│   ├── markings.js           # window.OPTICIAN_MARKINGS_KR(국내 3,883행) + window.OPTICIAN_MARKINGS(해외 10,547행) + window.OPTICIAN_MARKINGS_OFFICIAL(공식 확인 887키), 약 1.9MB
 │   ├── hoya-amplitude-20260401.js  # 호야 앰플리튜드 카탈로그 16건(화면에서만 합침)
 │   └── varilux-symbols/      # Varilux 2026 심볼 PNG 25컷
 └── AI/                       # AI 협업 공통 문서 폴더
@@ -93,10 +93,10 @@ kkabi-office/
 6. **GitHub App 권한 제약**: Pickle의 GitHub 연동 앱에는 `.github/workflows/*.yml` 푸시(`workflows`) 권한이 없습니다. 추후 GitHub Actions 워크플로우를 추가할 때는 GitHub 웹 편집기나 저장소 소유자 계정으로 직접 커밋해야 합니다.
 7. **대용량 인라인 파일 주의**: `fx/index.html`이 약 12,300줄대(약 710KB)이므로 수정 시 정확한 구간 탐색과 문법 검증(JS 파싱·콘솔 에러 0건 확인)이 필수입니다.
 8. **`/dinner/` 검색엔진 차단**: `dinner/index.html`의 `<meta name="robots" content="noindex, nofollow, noarchive">`와 루트 `robots.txt`(`Disallow: /kkabi-office/dinner/`)로 색인을 막습니다. 직원 실명·휴무표가 공개 저장소·공개 URL에 들어 있으므로 이 두 줄을 지우지 않습니다.
-9. **`/mark/` 데이터·카메라 (v81, 2026-12-16 PR #34)**:
-   - `mark/markings.js` 는 세 전역을 그대로 씁니다 — `window.OPTICIAN_MARKINGS_KR = {b:[21개 제조사], n:[302개 제품명], r:[[제조사idx, 제품명idx, 굴절률, 소비자가, 누진대, 누진마크], …3,883행]}`, `window.OPTICIAN_MARKINGS = [{b,n,ns[],tx,tp,i,m,f,ax?,src?,img?}, …10,547]`, `window.OPTICIAN_MARKINGS_OFFICIAL = {키: 근거}`(697키). 국내 행의 누진대가 `-` 면 자료에 값이 없다는 표기이므로 화면에는 `미기재`로 보입니다(값을 지우거나 0으로 바꾸지 않음).
+9. **`/mark/` 데이터·카메라 (v82, 2026-12-17 PR #35)**:
+   - `mark/markings.js` 는 세 전역을 그대로 씁니다 — `window.OPTICIAN_MARKINGS_KR = {b:[21개 제조사], n:[302개 제품명], r:[[제조사idx, 제품명idx, 굴절률, 소비자가, 누진대, 누진마크], …3,883행]}`, `window.OPTICIAN_MARKINGS = [{b,n,ns[],tx,tp,i,m,f,ax?,src?,img?}, …10,547]`, `window.OPTICIAN_MARKINGS_OFFICIAL = {키: 근거}`(887키). 국내 행의 누진대가 `-` 면 자료에 값이 없다는 표기이므로 화면에는 `미기재`로 보입니다(값을 지우거나 0으로 바꾸지 않음).
    - 국내 3,883행은 2026-12-15 재수신 엑셀 `누진마크 전체` 6열(제조사·제품명·굴절률·소비자가·누진대·누진마크) 원문 그대로이며, 엑셀에 MFH·피팅 크로스·도식 열은 없습니다. MFH 값은 해외 행의 `f` 필드에서 옵니다. 해외 10,547행 = Clic-Optic 5,420 · Grez Optic 4,340 · EPIC 2020 465 · ABDO 2020 156 · OptoGrid 90 · ABDO 2018 56 · Varilux 2026 20 (Clic-Optic↔Grez 같은 제품 8건 접음).
    - 화면(`buildAll()` + `attachHoyaCatalog()`)은 호야 앰플리튜드 카탈로그 16건(`mark/hoya-amplitude-20260401.js`)까지 합쳐 **14,446건**을 만들고, 제조사 칩은 국내·해외 짝 9쌍을 화면에서만 묶어 **96개(+제조사 미상 7건)** 입니다.
-   - 검증 배지는 `mark/index.html` 의 `OFFICIAL_VERIFIED`(`OPTICIAN_MARKINGS_OFFICIAL` 로드)에 `출처|제조사|제품명|비측각인` 키가 있을 때만 `공식 확인`으로 바뀝니다 — 공식 PDF 4종(Varilux 2026 20 · EPIC 2020 465 · ABDO 2020 156 · ABDO 2018 56) 697건만 승격, Grez Optic·OptoGrid·Clic-Optic 2차 DB는 승격하지 않습니다.
-   - 데이터 재생성은 `work/kkabi-mark-v5/build_markings_v5.py`(국내 리터럴 무변경 · Clic-Optic 5,420건 반영 · `brand_norm()` 정규화 · 중복 접기).
+   - 검증 배지는 `mark/index.html` 의 `OFFICIAL_VERIFIED`(`OPTICIAN_MARKINGS_OFFICIAL` 로드)에 `출처|제조사|제품명|비측각인(ns[0])` 키가 있을 때만 `공식 확인`으로 바뀝니다 — 공식 PDF 7종(Varilux 2026 20 · EPIC 2020 465 · ABDO 2020 156 · ABDO 2018 56 · HOYA Centration Chart Book 2023 69 · Shamir SHA-REF-MAR-032725 PDF 138 · KODAK Semi-Visible Marks PDF 11) **915건**만 승격합니다. `STATS.ev`의 HOYA/Shamir/KODAK은 키 출처가 Grez Optic·Clic-Optic이라 근거값을 가진 항목 수로 셉니다(키 57/122/11개 → 항목 69/138/11건). 나머지 Grez Optic·OptoGrid·Clic-Optic 2차 DB는 승격하지 않습니다.
+   - 데이터 재생성은 `work/kkabi-mark-v5/build_markings_v5.py`(국내 리터럴 무변경 · Clic-Optic 5,420건 반영 · `brand_norm()` 정규화 · 중복 접기). 공식 확인 승격 키는 `work/kkabi-mark-v6/build_promotion.py`·`apply_patch.py`(PR #35 — HOYA 57키 + Shamir/KODAK 133키, 보수 제외 2건)로 생성합니다. 새 키는 반드시 `ns` 전체가 아니라 첫 번째 비측각인 `ns[0]`을 씁니다.
    - 카메라는 `getUserMedia({video:{facingMode:{ideal:'environment'}}})` 로만 열고 영상을 서버로 보내지 않으며 저장하지 않습니다. 접기·`pagehide`·`beforeunload`·`visibilitychange=hidden` 에서 `track.stop()`으로 해제하고, 기기에 `zoom`·`torch` 능력이 없으면 각각 CSS `scale`·버튼 비활성으로 대체합니다.

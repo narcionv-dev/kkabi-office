@@ -12,6 +12,28 @@
 
 ---
 
+## 2026-12-17 (`/mark/` PR #35 — HOYA 69건 · Shamir/KODAK 149건 공식 확인 승격, `sw.js` v82)
+- **날짜**: 2026-12-17
+- **작업 내용** (까바 `@kkaba1` · PR 만 제출, `main` 직접 푸시·자동 merge 없음 · 브랜치 `feat/mark-pr35-hoya-shamir-kodak`, 기준 `main` `674c751`):
+  1. **HOYA 공식 확인 69건 승격** — 근거 `HOYA Centration Chart Book 2023`. Muse v3 `0-hoya-apply-patch.md`의 57키를 현재 `main` 해외 10,547행과 전수 대조해 **누락 0 · 기존 공식 키 697개와 겹침 0 · 새 키가 맞히는 항목 정확히 69건(딸린 승격 0)** 확인. 구성: Clic-Optic 47키/47건 · Grez Optic 10키/22건(Grez `Sync III` 6키가 이측 5/9/13 각 3건 = 18건 승격). 불일치 10건(`Grez Optic|HOYA|Amplitude Mini BKS|A` 5건 · `Grez Optic|HOYA|Tact 40 BKS / Tact 60 BKS|T` 5건)은 미포함, 마크 미기재 3건은 이미 EPIC 2020 공식 확인 상태라 기존 근거 유지. 키 형식은 `출처|제조사|제품명|비측각인(ns[0])`(57키 모두 실데이터 키와 100% 일치).
+  2. **Shamir/KODAK 공식 확인 149건 승격** — 근거 `Shamir SHA-REF-MAR-032725 PDF` 138건(122키) · `KODAK Semi-Visible Marks PDF` 11건(11키: Signet Armorlite 3 + VERRES KODAK 8). 후보 151건(SHAMIR 140 · Signet Armorlite 3 · VERRES KODAK 8)을 현재 데이터와 전수 대조해 전원 존재·제품명·건수 일치 확인. **보수 제외 2건**: Clic-Optic `Driver Intelligence Sun`/`Moon` PAL 1.59(비측 `DI*PC`, 기존 MFH 11 vs 공식 18 불일치) → 151건 중 149건 반영. 불일치 38건·확인 필요 341건·표에 없음 154건은 미승격 유지. `Autograph InTouch` 접두 허용 54건 포함.
+     - **키 형식 교정**: 검증 문서가 제시한 `ns` 배열 전체를 `; `로 이은 키는 실제 `vkey`(첫 번째 비측각인 `ns[0]`)와 맞지 않아 다중 `ns` 15행이 누락될 수 있어, HOYA 패치안과 같은 `출처|제조사|제품명|ns[0]` 형식으로 생성했습니다.
+     - `Grez Optic|SHAMIR|Duo`는 같은 제품명 7행 중 공식 픽토그램과 문자 그대로 일치하는 `♫` 1행만 승격했습니다.
+  3. **`STATS`·근거 문구 3개 언어** — `ev`에 `hoya`·`shamir`·`kodak` 추가, 키 출처가 Grez/Clic인 승격분은 **항목 수**로 집계(HOYA 57키 69건 · Shamir 122키 138건 · KODAK 11키 11건). `sourceStat` KO/EN/中文과 정적 `dataNote`·`markings.js` 머리말·`index.html` 주석을 공식 PDF 7종으로 갱신.
+- **데이터 변화**:
+  | 항목 | v81 | 이번 PR (v82) |
+  | --- | --- | --- |
+  | 화면 총 건수 | 14,446 | 14,446 (변동 없음) |
+  | `OPTICIAN_MARKINGS_OFFICIAL` 키 | 697 | **887 (+190)** |
+  | `공식 확인` | 697 | **915 (+218)** |
+  | `카탈로그 확인 필요` | 13,749 | **13,531** |
+  | 공식 확인 근거 | 4종 | **7종** (HOYA 69 · Shamir 138 · KODAK 11 추가) |
+- **변경 파일**: `mark/markings.js`(공식 키 190개 꼬리 추가 + 머리말), `mark/index.html`(STATS·statVars·sourceStat 3개 언어·정적 dataNote·주석), `sw.js`(v82), `AI/CHANGELOG.md`, `AI/CURRENT_TASK.md`, `AI/TECHNICAL.md`, `AI/MARK_COLLECTION.md`, `AI/MASTER.md`, `AI/UX.md`
+- **변경 이유**: Muse v3 공식 차트북·각인표 대조분 중 현재 데이터와 정확히 일치하는 승격분을 `/mark/`에 반영(2026-12-17 까바 "확인하고 데이터 교차 확인해서 적용해봐").
+- **테스트 결과**: 로컬 Playwright Chromium(`work/kkabi-mark-v6/verify.py`) **204검사 · 실패 0** — 데이터 불변식(국내 3,883 리터럴·기존 697키 리터럴 보존, 새 키 190개·218건) · 390×844/1440×900 × KO/EN/中文 콘솔·페이지 오류 0 · 가로 넘침 0px · 외부 요청 0 · 동적/정적 숫자 915/13,531/7종 · HOYA·Shamir·KODAK 승격/미승격 카드 검증 · 보수 제외 2건 확인 필요 유지 · 도형 패드 9종 · 필터·제조사 짝 9쌍·복사·카메라 폴백·호야 카탈로그 16건 회귀 0
+- **주의사항**: `sw.js` v82. 새 키는 `출처|제조사|제품명|비측각인(ns[0])` 형식이며 `ns` 전체를 이은 키는 쓰지 않습니다. 한미스위스광학 C3 차트(2017년 이미지형 PDF 육안 판독)와 JIC VISION 다비치PB 게시판 20건(제목만 있어 굴절률·재질·MFH 없음)은 교차 검증 결과만 정리하고 데이터에는 넣지 않았습니다. Clic-Optic `KODAK Unique Infinite` 4건은 MFH 14mm(기존) vs 13mm(보조 기술표) 차이가 있으나 각인 코드 `KUI` 일치로 승격을 유지했습니다.
+- **스크린샷**: `work/kkabi-mark-v6-shots/mark-v82-{mobile-390,desktop-1440}-{ko,en,zh}.png`, `mark-v82-mobile-390-ko-{top,pad,brandchips,clic-card,filter}.png`
+
 ## 2026-12-16 (`/mark/` PR #34 — Clic-Optic 5,420건 반영 · 화면 14,446건, `sw.js` v81)
 - **날짜**: 2026-12-16
 - **작업 내용** (까바 `@kkaba1` · PR 만 제출, `main` 직접 푸시·자동 merge 없음 · 브랜치 `feat/mark-clic-optic-5420`, 기준 `main` `6ee5ea0`):
