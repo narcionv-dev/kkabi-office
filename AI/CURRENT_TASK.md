@@ -4,6 +4,38 @@
 
 ---
 
+## Task (2026-12-16, PR #34) — `/mark/` **Clic-Optic 5,420건 반영 · 화면 14,446건** (PR 제출)
+담당 **까바(`@kkaba1`)** 구현 → 까비·주민균 검수·배포(PR 만, `main` 직접 푸시 금지). 기준 `main` `6ee5ea0` · 브랜치 `feat/mark-clic-optic-5420`
+
+### Goal
+Clic-Optic 공개 카탈로그 추가 수집분을 `/mark/` 누진 마크 검색기에 반영해 **Clic-Optic 2,100 → 5,420건**, 화면 **11,130 → 14,446건**으로 넓히고, PR #32·#33의 제조사 정규화·분류·중복 제거·공식 확인 규칙을 그대로 지킨다.
+
+### Data
+- 입력 `work/clic-optic/markings.json` (총 5,420건 · 30개 브랜드 · 커버리지 78.5% · 2026-12-16 13:55 수집)
+- 기존 v78 Clic-Optic 2,100건은 새 5,420건에 **전부 값 변경 없이 포함** → **신규 +3,320건**
+- **제조사 표기 정규화(PR #32 `brand_norm`)**: `Carl Zeiss → CARL ZEISS`(341) · `MEGA OPTIC → Mega Optic`(154) · `OPTISWISS → Optiswiss`(275) · `OPHTALMIC → Ophtalmic`(155)
+- **중복 접기(v78 규칙)**: `RODENSTOCK MyCon 2` 4건(Grez ↔ Clic) Grez 행 접고 Clic 행에 `src:["Grez Optic"]` · 기존 MyCon 4건 src 유지 → Clic 교차 출처 8행, 누적 접힘 8건(Grez 4,344 → 4,340)
+- `markings.js` 행 수 = **14,430건(국내 3,883 + 해외 10,547)** — 호야 카탈로그 16건은 화면에서만 합쳐 **14,446건(국내 3,899)**
+- 제조사 칩 **81 → 96개**(+`제조사 미상` 7건) — Clic 신규 15곳(MONT-ROYAL · CODIR · INDO OPTICAL France · HEPHILENS - PRATS FRANCE · OPTIC 2000 · VOLCANE · VERRES KODAK · LEICA EYECARE · ADN OPTIS · DIVEL FRANCE · LESA FRANCE · GREICHE & SCAFF · KRYS · OPTICAL CENTER · optovision)
+- `공식 확인` **697 그대로** (Clic-Optic 2차 DB 승격 0) / `카탈로그 확인 필요` **13,749**
+
+### Acceptance Criteria
+- [x] 국내 3,883건 리터럴·공식 확인 697키 리터럴 v80과 바이트 동일 · Grez/EPIC/OptoGrid/ABDO/Varilux 행 값·순서 유지(접힌 MyCon 2 4행 제외)
+- [x] Clic-Optic 5,420건 반영 · 신규 15개 제조사 칩·검색·카드 정상 · Clic-Optic 승격 0
+- [x] 정적 HTML·`markings.js` 머리말 숫자 14,446건 · 96개 제조사 · 3,899+10,547 · 697/13,749 일치
+- [x] 390×844 · 1440×900 × KO/EN/中文 콘솔·페이지 오류 0 · 가로 넘침 0px · 외부 요청 0 · 도형 패드 9종 일치 · 필터·제조사 짝 9쌍·복사·카메라 폴백 정상
+- [x] `sw.js` `v80 → v81` · `AI/` 문서 갱신 · PR #34 제출
+
+### Test Result (2026-12-16, 로컬 Playwright Chromium · `work/kkabi-mark-v5/verify.py`)
+- **151검사 · 실패 0** — 상세 수치는 `AI/CHANGELOG.md` 2026-12-16 PR #34 항목
+- 스크린샷 `work/kkabi-mark-v5-shots/mark-v81-{mobile-390,desktop-1440}-{ko,en,zh}.png`, `mark-v81-mobile-390-ko-{top,pad,brandchips,clic-card,filter}.png`
+
+### Final Result
+- PR #34 제출본입니다(까바 구현, 병합은 상대 몫). `sw.js` `v80 → v81`, 화면 11,130 → **14,446건** · 제조사 칩 81 → **96개**
+- 다음 단계: Clic-Optic 카탈로그 잔여분 추가 수집(6,908건 중 5,420건 수집) · ABDO 2020 이미지 페이지 OCR · 호야 카탈로그 위치·가격 단위 확인
+
+---
+
 ## Task (2026-12-16, PR #33) — `/mark/` **호야 앰플리튜드 카탈로그 이식 + PR #32 후속 3건** (PR 제출)
 담당 **까바(`@kkaba1`)** 구현 → 까비·주민균 검수·배포(PR 만, `main` 직접 푸시 금지). 기준 `main` `a814105` · 브랜치 `feat/mark-hoya-amplitude-and-followup`
 
