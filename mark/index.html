@@ -842,7 +842,7 @@
   }
 
   /* ── 에실로·바리락스·니콘 2026 소비자가격표 G2~G4(p62~64) ──────────
-     `mark/essilor-nikon-2026-kr.js` — 2026 PDF에만 있는 국내 제품마크 169건을 국내(k) 행으로
+     `mark/essilor-nikon-2026-kr.js` — 2026 PDF에만 있는 국내 제품마크 154건을 국내(k) 행으로
      넣습니다. 같은 제품·같은 마크가 이미 국내 또는 이 모듈에 있으면 건너뜁니다(중복 카드 0). */
   function attachEssilorNikon2026(out){
     var b = window.OPTICIAN_ESSILOR_NIKON_2026;
@@ -944,7 +944,7 @@
   function idxTokens(v){ var m = String(v || '').match(/\d+(?:\.\d+)?/g); return m || []; }
   function price26For(it){
     if (it.catalogPrices) return null;   /* 호야 앰플리튜드 카탈로그 카드는 이미 카탈로그 가격 이력이 있음 */
-    if (!/^\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)?$/.test(String(it.idx || ''))) return null;
+    if (!/^\d+(?:\.\d+)?(?:\([^)]*\))?(?:\/\d+(?:\.\d+)?)?$/.test(String(it.idx || ''))) return null;
     var bk = brandKey(it.b), toks = idxTokens(it.idx);
     for (var i = 0; i < PRICE26.length; i++){
       var p = PRICE26[i];
