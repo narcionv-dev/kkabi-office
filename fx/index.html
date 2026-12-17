@@ -1561,8 +1561,9 @@
     .myo-lens img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
     .myo-soft {
       position: absolute; inset: 0; pointer-events: none;
-      -webkit-mask-image: radial-gradient(closest-side at 50% 50%, rgba(0, 0, 0, 0) 19%, rgba(0, 0, 0, 0.28) 40%, rgba(0, 0, 0, 1) 74%);
-      mask-image: radial-gradient(closest-side at 50% 50%, rgba(0, 0, 0, 0) 19%, rgba(0, 0, 0, 0.28) 40%, rgba(0, 0, 0, 1) 74%);
+      /* 클리어 존 Ø9.4 mm : D.I.M.S. 존 Ø33 mm 비율(약 28%)을 반영해 중심만 또렷하게 */
+      -webkit-mask-image: radial-gradient(closest-side at 50% 50%, rgba(0, 0, 0, 0) 26%, rgba(0, 0, 0, 0.28) 40%, rgba(0, 0, 0, 1) 92%);
+      mask-image: radial-gradient(closest-side at 50% 50%, rgba(0, 0, 0, 0) 26%, rgba(0, 0, 0, 0.28) 40%, rgba(0, 0, 0, 1) 92%);
     }
     .myo-soft img { filter: blur(var(--myo-blur, 3.2px)) saturate(0.96); }
     .myo-pane[data-pane="control"] .myo-soft img { filter: blur(var(--myo-blur2, 1.6px)) saturate(1.02); }
@@ -1607,6 +1608,135 @@
     .myo-cline--c { stroke: #10b981; }
     .myo-caregion { fill: #10b981; fill-opacity: 0.1; }
     .myo-note { margin: 10px 0 0; font-size: 10.5px; line-height: 1.55; color: var(--text-sub); word-break: keep-all; }
+
+    /* 4 · 대표 근시억제 렌즈 비교 — 호야 마이오스마트(D.I.M.S.) · 에실로 스텔리스트(H.A.L.T.) */
+    .myo-brands { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: start; }
+    @media (min-width: 860px) { .myo-brands { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .myo-hoya {
+      margin-top: 4px; padding: 11px 11px 10px; border-radius: 14px;
+      background: var(--card-sub); border: 1px solid var(--border);
+      min-width: 0; overflow-wrap: anywhere;
+    }
+    .myo-hoya-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 8px; margin-bottom: 8px; }
+    .myo-hoya-brand { font-size: 10.5px; font-weight: 800; letter-spacing: 0.05em; color: var(--accent-text); }
+    .myo-hoya-brand b { font-size: 14px; letter-spacing: 0; }
+    .myo-hoya-tag { min-width: 0; font-size: 10px; font-weight: 700; color: var(--text-sub); word-break: keep-all; line-height: 1.4; }
+    .myo-hoya-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .myo-hoya-chip {
+      min-width: 0; padding: 7px 8px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border);
+    }
+    .myo-hoya-chip b {
+      display: block; font-size: 9.5px; font-weight: 800; color: var(--text-sub);
+      line-height: 1.3; word-break: keep-all;
+    }
+    .myo-hoya-chip i {
+      display: block; margin-top: 2px; font-style: normal;
+      font-size: clamp(10.5px, 2.8vw, 12.5px); font-weight: 900; color: var(--accent-text);
+      line-height: 1.3; font-variant-numeric: tabular-nums; word-break: keep-all;
+    }
+    .myo-hoya-sub {
+      margin: 12px 0 6px; padding-top: 9px; border-top: 1px dashed var(--border);
+      font-size: 11px; font-weight: 800; color: var(--text); word-break: keep-all; line-height: 1.35;
+    }
+
+    /* D.I.M.S. 구조 도해 — 클리어 존 9.4 mm · D.I.M.S. 존 33 mm(+3.50 D) */
+    .myo-dims { display: grid; grid-template-columns: minmax(128px, 164px) minmax(0, 1fr); gap: 10px; align-items: center; }
+    .myo-dims-svg { display: block; width: 100%; height: auto; }
+    .myo-dims-zone { fill: rgba(37, 99, 235, 0.08); stroke: var(--accent); stroke-width: 1.5; }
+    .myo-dims-dots { fill: url(#myoDimsDots); }
+    .myo-dims-clear { fill: var(--card-sub); stroke: var(--accent); stroke-width: 1.5; }
+    .myo-dims-ring { fill: none; stroke: var(--accent); stroke-opacity: 0.45; stroke-width: 0.8; stroke-dasharray: 2 2.4; }
+    .myo-dims-txt {
+      fill: var(--text); font-size: 8.4px; font-weight: 800; font-family: inherit;
+      paint-order: stroke; stroke: var(--card-sub); stroke-width: 2.6px; stroke-linejoin: round;
+    }
+    .myo-dims-txt--val { fill: var(--accent-text); font-size: 9px; font-weight: 900; }
+    .myo-dims-dl { margin: 0; display: grid; gap: 6px; }
+    .myo-dims-dl > div { min-width: 0; }
+    .myo-dims-dl dt { font-size: 9.5px; font-weight: 800; color: var(--text-sub); line-height: 1.3; }
+    .myo-dims-dl dd { margin: 1px 0 0; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+    .myo-dims-dl dd span { overflow-wrap: anywhere; }
+    .myo-dims-dl dd b {
+      display: inline-block; margin-right: 5px; font-size: clamp(11.5px, 3vw, 13px);
+      font-weight: 900; color: var(--accent-text); font-variant-numeric: tabular-nums;
+    }
+    .myo-dims-dl dd span { font-size: 10px; font-weight: 700; color: var(--text-sub); }
+
+    /* 제품 라인업 4종 */
+    .myo-prods { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px; }
+    .myo-prod {
+      min-width: 0; padding: 9px 10px; border-radius: 11px;
+      background: var(--card); border: 1px solid var(--border);
+    }
+    .myo-prod-top { display: flex; align-items: baseline; justify-content: space-between; gap: 2px 8px; flex-wrap: wrap; }
+    .myo-prod-name { min-width: 0; font-size: clamp(11.5px, 3vw, 13px); font-weight: 800; color: var(--text); word-break: keep-all; line-height: 1.3; }
+    .myo-prod-price {
+      font-size: clamp(12.5px, 3.3vw, 14.5px); font-weight: 900; color: var(--accent-text);
+      white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .myo-prod-coat {
+      display: inline-block; margin-top: 4px; padding: 2px 7px; border-radius: 999px;
+      font-size: 9.5px; font-weight: 800; line-height: 1.35; color: var(--accent-text);
+      background: var(--accent-soft); word-break: keep-all;
+    }
+    .myo-prod-desc { margin: 4px 0 0; font-size: 10px; font-weight: 600; line-height: 1.45; color: var(--text-sub); word-break: keep-all; }
+
+    /* 주문 도수 · 직경 범위 */
+    .myo-ranges { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 6px; }
+    .myo-range {
+      min-width: 0; padding: 9px 10px; border-radius: 11px;
+      background: var(--card); border: 1px solid var(--border);
+    }
+    .myo-range-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 7px; margin-bottom: 6px; }
+    .myo-range-head b { font-size: 12px; font-weight: 800; color: var(--text); }
+    .myo-range-head span { font-size: 10px; font-weight: 700; color: var(--text-sub); word-break: keep-all; }
+    .myo-range-dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 8px; }
+    .myo-range-dl > div { min-width: 0; }
+    .myo-range-dl dt { font-size: 9.5px; font-weight: 800; color: var(--text-sub); line-height: 1.3; }
+    .myo-range-dl dd {
+      margin: 1px 0 0; font-size: clamp(10px, 2.7vw, 11.5px); font-weight: 800; color: var(--text);
+      line-height: 1.3; font-variant-numeric: tabular-nums; word-break: keep-all;
+    }
+    .myo-diam { margin-top: 7px; padding-top: 6px; border-top: 1px dashed var(--border); }
+    .myo-diam-k { display: block; margin-bottom: 4px; font-size: 9.5px; font-weight: 800; color: var(--text-sub); }
+    .myo-diam-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 6px; }
+    .myo-diam-grid span {
+      display: flex; flex-direction: column; min-width: 0; padding: 4px 6px; border-radius: 8px;
+      background: var(--card-sub); font-size: clamp(9px, 2.5vw, 10.5px); font-weight: 700; color: var(--text);
+      line-height: 1.35; font-variant-numeric: tabular-nums; word-break: keep-all;
+    }
+    .myo-diam-grid b { font-size: 9px; font-weight: 800; color: var(--accent-text); }
+    .myo-diam-note {
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; padding: 5px 7px;
+      border-radius: 8px; background: var(--card-sub); font-size: clamp(9.5px, 2.6vw, 10.5px);
+      font-weight: 700; color: var(--text-sub); line-height: 1.4; word-break: keep-all;
+    }
+    .myo-diam-note b { font-weight: 800; color: var(--accent-text); }
+
+    /* 허가 · 임상 근거 */
+    .myo-evs { display: grid; grid-template-columns: repeat(auto-fit, minmax(146px, 1fr)); gap: 6px; }
+    .myo-ev {
+      min-width: 0; padding: 8px 9px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border);
+    }
+    .myo-ev b {
+      display: block; font-size: clamp(12px, 3vw, 14px); font-weight: 900; color: var(--text);
+      line-height: 1.25; font-variant-numeric: tabular-nums; word-break: keep-all;
+    }
+    .myo-ev span {
+      display: block; margin-top: 2px; font-size: 10px; font-weight: 700; line-height: 1.4;
+      color: var(--text-sub); word-break: keep-all;
+    }
+    .myo-ev--hl b { color: var(--accent-text); }
+    .myo-hoya-src { margin: 8px 0 0; font-size: 9.5px; line-height: 1.5; color: var(--text-sub); word-break: keep-all; }
+    @media (max-width: 560px) {
+      .myo-hoya-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 359px) {
+      .myo-dims { grid-template-columns: 1fr; }
+      .myo-dims-svg { max-width: 164px; margin: 0 auto; }
+    }
 
     /* ───────── 📖 착용 가이드 · 렌즈 관리 (렌즈 탭 · FAQ와 같은 결) ───────── */
     .care-card { grid-column: 1 / -1; }
@@ -4754,8 +4884,8 @@
             <div class="myo-ctls">
               <label class="myo-ctl">
                 <span data-i18n="myoAddLabel">주변부 부가</span>
-                <input type="range" id="myoAdd" min="1" max="4" step="0.25" value="2" aria-label="" data-i18n-aria="myoAddAria" />
-                <b id="myoAddVal">−2.00D</b>
+                <input type="range" id="myoAdd" min="1" max="4" step="0.25" value="3.5" aria-label="" data-i18n-aria="myoAddAria" />
+                <b id="myoAddVal">−3.50D</b>
               </label>
               <button class="myo-toggle on" id="myoRingBtn" type="button" aria-pressed="true" data-i18n="myoRing" data-i18n-aria="myoRingAria">미세렌즈 링</button>
             </div>
@@ -4773,6 +4903,195 @@
               <p class="myo-chart-cap" id="myoChartCap"></p>
             </div>
             <p class="myo-note" data-i18n="myoProgNote">예시 모델 — 시작 나이에 따라 연간 진행량을 −0.75D부터 −0.45D까지 줄여 잡고, 근시억제 설계는 그 절반으로 가정했어요. 실제 진행은 아이마다 차이가 큽니다.</p>
+
+            <h3 class="myo-h" data-i18n="myoHoyaTitle">4 · 대표 근시억제 렌즈 비교 — 마이오스마트(D.I.M.S.) · 스텔리스트(H.A.L.T.)</h3>
+            <div class="myo-brands">
+            <div class="myo-hoya">
+              <div class="myo-hoya-head">
+                <span class="myo-hoya-brand">HOYA <b>MyoSmart</b></span>
+                <span class="myo-hoya-tag" data-i18n="myoHoyaTag">D.I.M.S. 근시억제 렌즈 · 소비자 권장가</span>
+              </div>
+              <div class="myo-hoya-chips">
+                <div class="myo-hoya-chip"><b data-i18n="myoHoyaChipClearK">중심 클리어 존</b><i>Ø 9.4 mm</i></div>
+                <div class="myo-hoya-chip"><b data-i18n="myoHoyaChipDimsK">D.I.M.S. 존</b><i>Ø 33 mm · +3.50 D</i></div>
+                <div class="myo-hoya-chip"><b data-i18n="myoHoyaChipRangeK">최대 주문 도수</b><i>−13.00 D</i></div>
+                <div class="myo-hoya-chip"><b data-i18n="myoHoyaChipMfdsK">식약처 수입허가</b><i data-i18n="myoHoyaChipMfdsV">수허 21-265호</i></div>
+              </div>
+
+              <p class="myo-hoya-sub" data-i18n="myoDimsHead">D.I.M.S. 구조 — 중심은 선명, 주변은 +3.50 D 디포커스</p>
+              <div class="myo-dims">
+                <svg class="myo-dims-svg" viewBox="0 0 200 200" role="img" aria-labelledby="myoDimsSvgTitle">
+                  <title id="myoDimsSvgTitle" data-i18n="myoDimsSvgTitle">마이오스마트 D.I.M.S. 렌즈 구조 — 중심 클리어 존 Ø 9.4 mm, D.I.M.S. 존 Ø 33 mm, 디포커스 +3.50 D</title>
+                  <defs>
+                    <pattern id="myoDimsDots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+                      <circle cx="2.2" cy="2.2" r="1.45" fill="#3b82f6" fill-opacity="0.42" />
+                      <circle cx="6.7" cy="6.7" r="1.45" fill="#3b82f6" fill-opacity="0.42" />
+                    </pattern>
+                  </defs>
+                  <circle class="myo-dims-zone" cx="100" cy="100" r="84" />
+                  <circle class="myo-dims-dots" cx="100" cy="100" r="82" />
+                  <circle class="myo-dims-clear" cx="100" cy="100" r="24" />
+                  <circle class="myo-dims-ring" cx="100" cy="100" r="24" />
+                  <text class="myo-dims-txt" x="100" y="33" text-anchor="middle">D.I.M.S.</text>
+                  <text class="myo-dims-txt myo-dims-txt--val" x="100" y="103" text-anchor="middle">9.4 mm</text>
+                  <text class="myo-dims-txt" x="100" y="170" text-anchor="middle">Ø 33 mm · +3.50 D</text>
+                </svg>
+                <dl class="myo-dims-dl">
+                  <div><dt data-i18n="myoDimsClearT">중심 클리어 존</dt><dd><b>Ø 9.4 mm</b><span data-i18n="myoDimsClearD">원용·근시 교정 선명 시야</span></dd></div>
+                  <div><dt data-i18n="myoDimsZoneT">D.I.M.S. 존</dt><dd><b>Ø 33 mm</b><span data-i18n="myoDimsZoneD">벌집 모양 멀티 근시성 디포커스 존 · +3.50 D</span></dd></div>
+                  <div><dt data-i18n="myoDimsPowT">D.I.M.S. 광학 원리</dt><dd><span data-i18n="myoDimsPowD">Defocus Incorporated Multiple Segments — 중심 선명 영역 밖에 작은 디포커스 존을 배치한 근시억제 설계</span></dd></div>
+                </dl>
+              </div>
+
+              <p class="myo-hoya-sub" data-i18n="myoProdTitle">제품 라인업 · 소비자 권장가 (4종)</p>
+              <div class="myo-prods">
+                <div class="myo-prod">
+                  <div class="myo-prod-top"><b class="myo-prod-name" data-i18n="myoProd1Name">마이오스마트</b><span class="myo-prod-price" data-i18n="myoProd1Price">52만 원</span></div>
+                  <span class="myo-prod-coat" data-i18n="myoProd1Coat">MS코팅</span>
+                  <p class="myo-prod-desc" data-i18n="myoProdDims">D.I.M.S. 근시억제 설계</p>
+                </div>
+                <div class="myo-prod">
+                  <div class="myo-prod-top"><b class="myo-prod-name" data-i18n="myoProd2Name">마이오스마트 풀컨트롤</b><span class="myo-prod-price" data-i18n="myoProd2Price">57만 원</span></div>
+                  <span class="myo-prod-coat" data-i18n="myoProd2Coat">풀컨트롤 코팅</span>
+                  <p class="myo-prod-desc" data-i18n="myoProd2Desc">내구성 강화 · 블루라이트 차단 · 전면 항균 · 99.9% UVA/UVB 차단</p>
+                </div>
+                <div class="myo-prod">
+                  <div class="myo-prod-top"><b class="myo-prod-name" data-i18n="myoProd3Name">마이오스마트 카멜레온</b><span class="myo-prod-price" data-i18n="myoProd3Price">57만 원</span></div>
+                  <span class="myo-prod-coat" data-i18n="myoProd3Coat">Gray 변색</span>
+                  <p class="myo-prod-desc" data-i18n="myoProd3Desc">Gray 변색 + 풀컨트롤 코팅</p>
+                </div>
+                <div class="myo-prod">
+                  <div class="myo-prod-top"><b class="myo-prod-name" data-i18n="myoProd4Name">마이오스마트 선버드</b><span class="myo-prod-price" data-i18n="myoProd4Price">57만 원</span></div>
+                  <span class="myo-prod-coat" data-i18n="myoProd4Coat">Gray 편광</span>
+                  <p class="myo-prod-desc" data-i18n="myoProd4Desc">Gray 편광 + MS코팅</p>
+                </div>
+              </div>
+
+              <p class="myo-hoya-sub" data-i18n="myoRangeTitle">주문 도수 · 직경 범위</p>
+              <div class="myo-ranges">
+                <div class="myo-range">
+                  <div class="myo-range-head"><b data-i18n="myoRangeClearT">클리어</b><span data-i18n="myoRangeClearS">일반 · 풀컨트롤</span></div>
+                  <dl class="myo-range-dl">
+                    <div><dt data-i18n="myoRangeSph">구면</dt><dd>0.00 ~ −13.00 D</dd></div>
+                    <div><dt data-i18n="myoRangeCyl">난시</dt><dd>0.00 ~ −4.00 D</dd></div>
+                    <div><dt data-i18n="myoRangeSum">합도수</dt><dd data-i18n="myoRangeSumClearV">−13.00 D까지</dd></div>
+                    <div><dt data-i18n="myoRangePrism">프리즘(단안)</dt><dd>3△</dd></div>
+                  </dl>
+                  <div class="myo-diam">
+                    <span class="myo-diam-k" data-i18n="myoRangeDiam">직경별 도수</span>
+                    <div class="myo-diam-grid">
+                      <span><b>Ø 75 mm</b>Plano ~ −8.00 D</span>
+                      <span><b>Ø 70 mm</b>−8.25 ~ −10.00 D</span>
+                      <span><b>Ø 65 mm</b>−10.25 ~ −11.50 D</span>
+                      <span><b>Ø 60 mm</b>−11.75 ~ −13.00 D</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="myo-range">
+                  <div class="myo-range-head"><b data-i18n="myoRangeSunT">선케어</b><span data-i18n="myoRangeSunS">카멜레온 변색 · 선버드 편광</span></div>
+                  <dl class="myo-range-dl">
+                    <div><dt data-i18n="myoRangeSph">구면</dt><dd>0.00 ~ −10.00 D</dd></div>
+                    <div><dt data-i18n="myoRangeCyl">난시</dt><dd>0.00 ~ −4.00 D</dd></div>
+                    <div><dt data-i18n="myoRangeSum">합도수</dt><dd data-i18n="myoRangeSumSunV">−10.00 D까지</dd></div>
+                    <div><dt data-i18n="myoRangePrism">프리즘(단안)</dt><dd>3△</dd></div>
+                  </dl>
+                  <div class="myo-diam">
+                    <span class="myo-diam-k" data-i18n="myoRangeDiam">직경별 도수</span>
+                    <div class="myo-diam-grid">
+                      <span><b>Ø 75 mm</b>Plano ~ −6.00 D</span>
+                      <span><b>Ø 70 mm</b>−6.25 ~ −7.50 D</span>
+                      <span><b>Ø 65 mm</b>−7.75 ~ −8.50 D</span>
+                      <span><b>Ø 60 mm</b>−8.75 ~ −10.00 D</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="myo-hoya-sub" data-i18n="myoEvTitle">허가 · 임상 근거</p>
+              <div class="myo-evs">
+                <div class="myo-ev"><b data-i18n="myoEvMfdsV">수허 21-265호</b><span data-i18n="myoEvMfdsK">식약처 수입허가</span></div>
+                <div class="myo-ev"><b>US 2017/0131567 A1</b><span data-i18n="myoEvPatK">특허 기술</span></div>
+                <div class="myo-ev"><b data-i18n="myoEvClinV">8년 임상</b><span data-i18n="myoEvClinK">IMC 2024 · 근시 억제 효과 지속</span></div>
+                <div class="myo-ev myo-ev--hl"><b>97%</b><span data-i18n="myoEvKorK">국내 어린이 착용자 근시 관리 효과성 (HOLK sales data · 3단계 이상 시력변화 3%)</span></div>
+                <div class="myo-ev myo-ev--hl"><b data-i18n="myoEvSoldV">1천만 장+</b><span data-i18n="myoEvSoldK">전 세계 판매 (2024 ISRA data)</span></div>
+              </div>
+              <p class="myo-hoya-src" data-i18n="myoHoyaSrc">출처: 한국호야렌즈 공식 『마이오스마트 가격표 시안 R3』 PDF · 가격은 소비자 권장가(안경원 공급가 제외).</p>
+            </div>
+
+            <!-- 에실로 스텔리스트(H.A.L.T.) — 『에실로코리아 2026년 10월 소비자가격표』 PDF -->
+            <div class="myo-hoya">
+              <div class="myo-hoya-head">
+                <span class="myo-hoya-brand">ESSILOR <b>Stellest</b></span>
+                <span class="myo-hoya-tag" data-i18n="myoEssTag">H.A.L.T. 근시억제 렌즈 · 소비자 가격</span>
+              </div>
+              <div class="myo-hoya-chips">
+                <div class="myo-hoya-chip"><b data-i18n="myoEssChipClearK">중심 선명 영역</b><i>Ø 9 mm</i></div>
+                <div class="myo-hoya-chip"><b data-i18n="myoEssChipZoneK">H.A.L.T. 존</b><i>Ø 57.1 mm</i></div>
+                <div class="myo-hoya-chip"><b data-i18n="myoEssChipLensK">마이크로렌즈</b><i data-i18n="myoEssChipLensV">1,021개 · 11링</i></div>
+                <div class="myo-hoya-chip"><b data-i18n="myoHoyaChipRangeK">최대 주문 도수</b><i>−12.00 D</i></div>
+              </div>
+
+              <p class="myo-hoya-sub" data-i18n="myoEssDimsHead">H.A.L.T. 구조 — 중심은 선명, 주변은 마이크로렌즈 11개 링</p>
+              <div class="myo-dims">
+                <svg class="myo-dims-svg" viewBox="0 0 200 200" role="img" aria-labelledby="myoEssDimsSvgTitle">
+                  <title id="myoEssDimsSvgTitle" data-i18n="myoEssDimsSvgTitle">스텔리스트 H.A.L.T. 렌즈 구조 — 중심 선명 영역 Ø 9 mm, H.A.L.T. 존 Ø 57.1 mm, 마이크로렌즈 1,021개·11링</title>
+                  <defs>
+                    <pattern id="myoEssDots" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+                      <circle cx="2.4" cy="2.4" r="1.5" fill="#7c3aed" fill-opacity="0.42" />
+                      <circle cx="7.4" cy="7.4" r="1.5" fill="#7c3aed" fill-opacity="0.42" />
+                    </pattern>
+                  </defs>
+                  <circle class="myo-dims-zone" cx="100" cy="100" r="84" />
+                  <circle class="myo-dims-dots" cx="100" cy="100" r="82" style="fill:url(#myoEssDots)" />
+                  <circle class="myo-dims-clear" cx="100" cy="100" r="13.2" />
+                  <circle class="myo-dims-ring" cx="100" cy="100" r="13.2" />
+                  <text class="myo-dims-txt" x="100" y="33" text-anchor="middle">H.A.L.T.</text>
+                  <text class="myo-dims-txt myo-dims-txt--val" x="100" y="103" text-anchor="middle">9 mm</text>
+                  <text class="myo-dims-txt" x="100" y="172" text-anchor="middle">Ø 57.1 mm</text>
+                </svg>
+                <dl class="myo-dims-dl">
+                  <div><dt data-i18n="myoEssClearT">중심 선명 영역</dt><dd><b>Ø 9 mm</b><span data-i18n="myoEssClearD">단초점 선명 시야</span></dd></div>
+                  <div><dt data-i18n="myoEssZoneT">H.A.L.T. 근시 억제 존</dt><dd><b>Ø 57.1 mm</b><span data-i18n="myoEssZoneD">고도화 비구면 마이크로렌즈 1,021개가 11개 링 형태로 분포</span></dd></div>
+                  <div><dt data-i18n="myoEssPowT">H.A.L.T. 광학 원리</dt><dd><span data-i18n="myoEssPowD">Highly Aspherical Lenslet Target — 중심부 단초점 선명 영역 밖에 고도화 비구면 마이크로렌즈를 고리 형태로 배치한 근시 억제 설계</span></dd></div>
+                </dl>
+              </div>
+
+              <p class="myo-hoya-sub" data-i18n="myoEssProdTitle">제품 · 소재 · 가격</p>
+              <div class="myo-prods">
+                <div class="myo-prod">
+                  <div class="myo-prod-top"><b class="myo-prod-name" data-i18n="myoEssProdName">에실로 스텔리스트 (Rx)</b><span class="myo-prod-price" data-i18n="myoEssProdPrice">52만 원</span></div>
+                  <span class="myo-prod-coat" data-i18n="myoEssProdCoat">PC 소재 · Crizal Rock 코팅</span>
+                  <p class="myo-prod-desc" data-i18n="myoEssProdDesc">폴리카보네이트(PC) · Blue-violet 400~455nm 보호 · H.A.L.T. 근시억제 설계</p>
+                </div>
+              </div>
+
+              <p class="myo-hoya-sub" data-i18n="myoEssRangeTitle">주문 도수 범위</p>
+              <div class="myo-ranges">
+                <div class="myo-range">
+                  <div class="myo-range-head"><b data-i18n="myoEssRangeHead">스텔리스트 (Rx)</b><span data-i18n="myoEssProdCoat">PC 소재 · Crizal Rock 코팅</span></div>
+                  <dl class="myo-range-dl">
+                    <div><dt data-i18n="myoRangeSph">구면</dt><dd>0.00 ~ −12.00 D</dd></div>
+                    <div><dt data-i18n="myoRangeCyl">난시</dt><dd>0.00 ~ −4.00 D</dd></div>
+                    <div><dt data-i18n="myoRangeSum">합도수</dt><dd data-i18n="myoEssRangeSumV">−12.00 D까지</dd></div>
+                    <div><dt data-i18n="myoEssMatK">소재</dt><dd data-i18n="myoEssMatV">폴리카보네이트(PC)</dd></div>
+                  </dl>
+                  <div class="myo-diam">
+                    <span class="myo-diam-k" data-i18n="myoEssCoatK">코팅</span>
+                    <div class="myo-diam-note"><b data-i18n="myoEssCoatName">Crizal Rock</b><span data-i18n="myoEssCoatDesc">Blue-violet 400~455nm 보호</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="myo-hoya-sub" data-i18n="myoEvTitle">허가 · 임상 근거</p>
+              <div class="myo-evs">
+                <div class="myo-ev"><b data-i18n="myoEssEvFdaV">미국 FDA 승인</b><span data-i18n="myoEssEvFdaK">인증</span></div>
+                <div class="myo-ev"><b data-i18n="myoEssEvMfdsV">조협-2026-19-053</b><span data-i18n="myoEssEvMfdsK">식약처 임상자료 심사 완료</span></div>
+                <div class="myo-ev myo-ev--hl"><b>71%</b><span data-i18n="myoEssEvClinK">근시 진행 2년 평균 71% 억제 (미국 9개 클리닉 · 6~12세 2년 임상)</span></div>
+                <div class="myo-ev"><b data-i18n="myoEssEvTechV">1,021개 · 11링</b><span data-i18n="myoEssEvTechK">H.A.L.T. 고도화 비구면 마이크로렌즈</span></div>
+              </div>
+              <p class="myo-hoya-src" data-i18n="myoEssSrc">출처: 에실로코리아 『2026년 10월 소비자가격표』 PDF · 가격은 소비자 가격(Rx).</p>
+            </div>
+            </div>
 
             <details class="faq-wrap" id="myoFaq">
               <summary class="faq-summary">
@@ -8862,7 +9181,95 @@
       myoFaqQ2: "중심 시력은 왜 그대로인가요?",
       myoFaqA2: "중심 광학존은 도수를 바꾸지 않기 때문에 중심 시력은 일반 단초점과 같습니다. 정면을 볼 때 쓰는 영역이라, 달라지는 것은 중심 바깥으로 지나가는 빛의 초점 위치입니다.",
       myoFaqQ3: "미세렌즈 영역은 어떤 구조인가요?",
-      myoFaqA3: "중심 광학존 바깥에 지름 1mm 안팎의 작은 렌즈들이 고리 모양으로 배열되거나, 연속된 비구면 존으로 설계됩니다. 작은 렌즈마다 도수가 더해져 주변부 빛을 망막 앞으로 보내고, 렌즈 사이 틈으로는 원래 도수의 빛이 지나갑니다."
+      myoFaqA3: "중심 광학존 바깥에 지름 1mm 안팎의 작은 렌즈들이 고리 모양으로 배열되거나, 연속된 비구면 존으로 설계됩니다. 작은 렌즈마다 도수가 더해져 주변부 빛을 망막 앞으로 보내고, 렌즈 사이 틈으로는 원래 도수의 빛이 지나갑니다.",
+      myoHoyaTitle: "4 · 대표 근시억제 렌즈 비교 — 마이오스마트(D.I.M.S.) · 스텔리스트(H.A.L.T.)",
+      myoHoyaTag: "D.I.M.S. 근시억제 렌즈 · 소비자 권장가",
+      myoHoyaChipClearK: "중심 클리어 존",
+      myoHoyaChipDimsK: "D.I.M.S. 존",
+      myoHoyaChipRangeK: "최대 주문 도수",
+      myoHoyaChipMfdsK: "식약처 수입허가",
+      myoHoyaChipMfdsV: "수허 21-265호",
+      myoDimsHead: "D.I.M.S. 구조 — 중심은 선명, 주변은 +3.50 D 디포커스",
+      myoDimsSvgTitle: "마이오스마트 D.I.M.S. 렌즈 구조 — 중심 클리어 존 Ø 9.4 mm, D.I.M.S. 존 Ø 33 mm, 디포커스 +3.50 D",
+      myoDimsClearT: "중심 클리어 존",
+      myoDimsClearD: "원용·근시 교정 선명 시야",
+      myoDimsZoneT: "D.I.M.S. 존",
+      myoDimsZoneD: "벌집 모양 멀티 근시성 디포커스 존 · +3.50 D",
+      myoDimsPowT: "D.I.M.S. 광학 원리",
+      myoDimsPowD: "Defocus Incorporated Multiple Segments — 중심 선명 영역 밖에 작은 디포커스 존을 배치한 근시억제 설계",
+      myoProdTitle: "제품 라인업 · 소비자 권장가 (4종)",
+      myoProd1Name: "마이오스마트",
+      myoProd1Price: "52만 원",
+      myoProd1Coat: "MS코팅",
+      myoProdDims: "D.I.M.S. 근시억제 설계",
+      myoProd2Name: "마이오스마트 풀컨트롤",
+      myoProd2Price: "57만 원",
+      myoProd2Coat: "풀컨트롤 코팅",
+      myoProd2Desc: "내구성 강화 · 블루라이트 차단 · 전면 항균 · 99.9% UVA/UVB 차단",
+      myoProd3Name: "마이오스마트 카멜레온",
+      myoProd3Price: "57만 원",
+      myoProd3Coat: "Gray 변색",
+      myoProd3Desc: "Gray 변색 + 풀컨트롤 코팅",
+      myoProd4Name: "마이오스마트 선버드",
+      myoProd4Price: "57만 원",
+      myoProd4Coat: "Gray 편광",
+      myoProd4Desc: "Gray 편광 + MS코팅",
+      myoRangeTitle: "주문 도수 · 직경 범위",
+      myoRangeClearT: "클리어",
+      myoRangeClearS: "일반 · 풀컨트롤",
+      myoRangeSunT: "선케어",
+      myoRangeSunS: "카멜레온 변색 · 선버드 편광",
+      myoRangeSph: "구면",
+      myoRangeCyl: "난시",
+      myoRangeSum: "합도수",
+      myoRangePrism: "프리즘(단안)",
+      myoRangeSumClearV: "−13.00 D까지",
+      myoRangeSumSunV: "−10.00 D까지",
+      myoRangeDiam: "직경별 도수",
+      myoEvTitle: "허가 · 임상 근거",
+      myoEvMfdsV: "수허 21-265호",
+      myoEvMfdsK: "식약처 수입허가",
+      myoEvPatK: "특허 기술",
+      myoEvClinV: "8년 임상",
+      myoEvClinK: "IMC 2024 · 근시 억제 효과 지속",
+      myoEvKorK: "국내 어린이 착용자 근시 관리 효과성 (HOLK sales data · 3단계 이상 시력변화 3%)",
+      myoEvSoldV: "1천만 장+",
+      myoEvSoldK: "전 세계 판매 (2024 ISRA data)",
+      myoHoyaSrc: "출처: 한국호야렌즈 공식 『마이오스마트 가격표 시안 R3』 PDF · 가격은 소비자 권장가(안경원 공급가 제외).",
+      myoEssTag: "H.A.L.T. 근시억제 렌즈 · 소비자 가격",
+      myoEssChipClearK: "중심 선명 영역",
+      myoEssChipZoneK: "H.A.L.T. 존",
+      myoEssChipLensK: "마이크로렌즈",
+      myoEssChipLensV: "1,021개 · 11링",
+      myoEssDimsHead: "H.A.L.T. 구조 — 중심은 선명, 주변은 마이크로렌즈 11개 링",
+      myoEssDimsSvgTitle: "스텔리스트 H.A.L.T. 렌즈 구조 — 중심 선명 영역 Ø 9 mm, H.A.L.T. 존 Ø 57.1 mm, 마이크로렌즈 1,021개·11링",
+      myoEssClearT: "중심 선명 영역",
+      myoEssClearD: "단초점 선명 시야",
+      myoEssZoneT: "H.A.L.T. 근시 억제 존",
+      myoEssZoneD: "고도화 비구면 마이크로렌즈 1,021개가 11개 링 형태로 분포",
+      myoEssPowT: "H.A.L.T. 광학 원리",
+      myoEssPowD: "Highly Aspherical Lenslet Target — 중심부 단초점 선명 영역 밖에 고도화 비구면 마이크로렌즈를 고리 형태로 배치한 근시 억제 설계",
+      myoEssProdTitle: "제품 · 소재 · 가격",
+      myoEssProdName: "에실로 스텔리스트 (Rx)",
+      myoEssProdPrice: "52만 원",
+      myoEssProdCoat: "PC 소재 · Crizal Rock 코팅",
+      myoEssProdDesc: "폴리카보네이트(PC) · Blue-violet 400~455nm 보호 · H.A.L.T. 근시억제 설계",
+      myoEssRangeTitle: "주문 도수 범위",
+      myoEssRangeHead: "스텔리스트 (Rx)",
+      myoEssRangeSumV: "−12.00 D까지",
+      myoEssMatK: "소재",
+      myoEssMatV: "폴리카보네이트(PC)",
+      myoEssCoatK: "코팅",
+      myoEssCoatName: "Crizal Rock",
+      myoEssCoatDesc: "Blue-violet 400~455nm 보호",
+      myoEssEvFdaV: "미국 FDA 승인",
+      myoEssEvFdaK: "인증",
+      myoEssEvMfdsV: "조협-2026-19-053",
+      myoEssEvMfdsK: "식약처 임상자료 심사 완료",
+      myoEssEvClinK: "근시 진행 2년 평균 71% 억제 (미국 9개 클리닉 · 6~12세 2년 임상)",
+      myoEssEvTechV: "1,021개 · 11링",
+      myoEssEvTechK: "H.A.L.T. 고도화 비구면 마이크로렌즈",
+      myoEssSrc: "출처: 에실로코리아 『2026년 10월 소비자가격표』 PDF · 가격은 소비자 가격(Rx)."
     });
     Object.assign(I18N.en, {
       myoTitle: "👶 Child myopia control",
@@ -8918,7 +9325,95 @@
       myoFaqQ2: "Why does central vision stay the same?",
       myoFaqA2: "The central optical zone keeps its power, so central vision matches a single-vision lens. That is the area the eye uses looking straight ahead; what changes is where light passing outside the centre comes to focus.",
       myoFaqQ3: "What is the micro-lens zone made of?",
-      myoFaqA3: "Outside the central zone, small lenses about 1 mm across are arranged in rings, or a continuous aspheric zone is used. Each lenslet adds power and sends peripheral light in front of the retina, while light passing between them keeps the original power."
+      myoFaqA3: "Outside the central zone, small lenses about 1 mm across are arranged in rings, or a continuous aspheric zone is used. Each lenslet adds power and sends peripheral light in front of the retina, while light passing between them keeps the original power.",
+      myoHoyaTitle: "4 · Leading myopia-control lenses — MyoSmart (D.I.M.S.) · Stellest (H.A.L.T.)",
+      myoHoyaTag: "D.I.M.S. myopia-control lens · recommended retail price",
+      myoHoyaChipClearK: "Central clear zone",
+      myoHoyaChipDimsK: "D.I.M.S. zone",
+      myoHoyaChipRangeK: "Max. order power",
+      myoHoyaChipMfdsK: "KMFDS import approval",
+      myoHoyaChipMfdsV: "Import licence 21-265",
+      myoDimsHead: "D.I.M.S. design — sharp centre, +3.50 D defocus around it",
+      myoDimsSvgTitle: "MyoSmart D.I.M.S. lens design — central clear zone Ø 9.4 mm, D.I.M.S. zone Ø 33 mm, defocus +3.50 D",
+      myoDimsClearT: "Central clear zone",
+      myoDimsClearD: "Sharp distance and myopia-corrected vision",
+      myoDimsZoneT: "D.I.M.S. zone",
+      myoDimsZoneD: "Honeycomb multi-segment myopic defocus zone · +3.50 D",
+      myoDimsPowT: "D.I.M.S. optics",
+      myoDimsPowD: "Defocus Incorporated Multiple Segments — small defocus segments outside the sharp central zone for myopia control",
+      myoProdTitle: "Product line-up · recommended retail price (4)",
+      myoProd1Name: "MyoSmart",
+      myoProd1Price: "₩520,000",
+      myoProd1Coat: "MS coating",
+      myoProdDims: "D.I.M.S. myopia-control design",
+      myoProd2Name: "MyoSmart Full Control",
+      myoProd2Price: "₩570,000",
+      myoProd2Coat: "Full Control coating",
+      myoProd2Desc: "Reinforced durability · blue-light blocking · full-surface antibacterial · 99.9% UVA/UVB blocking",
+      myoProd3Name: "MyoSmart Chameleon",
+      myoProd3Price: "₩570,000",
+      myoProd3Coat: "Gray photochromic",
+      myoProd3Desc: "Gray photochromic + Full Control coating",
+      myoProd4Name: "MyoSmart Sunbird",
+      myoProd4Price: "₩570,000",
+      myoProd4Coat: "Gray polarised",
+      myoProd4Desc: "Gray polarised + MS coating",
+      myoRangeTitle: "Order power & diameter range",
+      myoRangeClearT: "Clear",
+      myoRangeClearS: "Standard · Full Control",
+      myoRangeSunT: "Sun care",
+      myoRangeSunS: "Chameleon photochromic · Sunbird polarised",
+      myoRangeSph: "Sphere",
+      myoRangeCyl: "Cylinder",
+      myoRangeSum: "Combined power",
+      myoRangePrism: "Prism (monocular)",
+      myoRangeSumClearV: "up to −13.00 D",
+      myoRangeSumSunV: "up to −10.00 D",
+      myoRangeDiam: "Power by diameter",
+      myoEvTitle: "Approval & clinical evidence",
+      myoEvMfdsV: "Import licence 21-265",
+      myoEvMfdsK: "KMFDS import approval",
+      myoEvPatK: "Patented technology",
+      myoEvClinV: "8-year clinical",
+      myoEvClinK: "IMC 2024 · myopia-control effect sustained",
+      myoEvKorK: "of Korean child wearers — myopia management effectiveness (HOLK sales data · 3-step or greater vision change 3%)",
+      myoEvSoldV: "10M+ lenses",
+      myoEvSoldK: "sold worldwide (2024 ISRA data)",
+      myoHoyaSrc: "Source: HOYA Korea official 「MyoSmart Price List Draft R3」 PDF · prices are recommended retail prices (optician supply price excluded).",
+      myoEssTag: "H.A.L.T. myopia-control lens · retail price",
+      myoEssChipClearK: "Central clear zone",
+      myoEssChipZoneK: "H.A.L.T. zone",
+      myoEssChipLensK: "Micro-lenslets",
+      myoEssChipLensV: "1,021 · 11 rings",
+      myoEssDimsHead: "H.A.L.T. design — sharp centre, 11 rings of micro-lenslets around it",
+      myoEssDimsSvgTitle: "Stellest H.A.L.T. lens design — central clear zone Ø 9 mm, H.A.L.T. zone Ø 57.1 mm, 1,021 micro-lenslets in 11 rings",
+      myoEssClearT: "Central clear zone",
+      myoEssClearD: "Sharp single-vision centre",
+      myoEssZoneT: "H.A.L.T. myopia-control zone",
+      myoEssZoneD: "1,021 highly aspherical micro-lenslets arranged in 11 rings",
+      myoEssPowT: "H.A.L.T. optics",
+      myoEssPowD: "Highly Aspherical Lenslet Target — highly aspherical micro-lenslets arranged in rings outside the sharp central single-vision zone for myopia control",
+      myoEssProdTitle: "Product · material · price",
+      myoEssProdName: "Essilor Stellest (Rx)",
+      myoEssProdPrice: "₩520,000",
+      myoEssProdCoat: "PC · Crizal Rock coating",
+      myoEssProdDesc: "Polycarbonate (PC) · Blue-violet 400–455 nm protection · H.A.L.T. myopia-control design",
+      myoEssRangeTitle: "Order power range",
+      myoEssRangeHead: "Stellest (Rx)",
+      myoEssRangeSumV: "up to −12.00 D",
+      myoEssMatK: "Material",
+      myoEssMatV: "Polycarbonate (PC)",
+      myoEssCoatK: "Coating",
+      myoEssCoatName: "Crizal Rock",
+      myoEssCoatDesc: "Blue-violet 400–455 nm protection",
+      myoEssEvFdaV: "U.S. FDA approval",
+      myoEssEvFdaK: "Approval",
+      myoEssEvMfdsV: "조협-2026-19-053",
+      myoEssEvMfdsK: "KMFDS clinical data review completed",
+      myoEssEvClinK: "average 71% reduction in myopia progression over 2 years (9 U.S. clinics, ages 6–12, 2-year study)",
+      myoEssEvTechV: "1,021 · 11 rings",
+      myoEssEvTechK: "H.A.L.T. highly aspherical micro-lenslets",
+      myoEssSrc: "Source: Essilor Korea 「October 2026 Retail Price List」 PDF · retail price (Rx)."
     });
     Object.assign(I18N.zh, {
       myoTitle: "👶 儿童近视控制",
@@ -8974,7 +9469,95 @@
       myoFaqQ2: "为什么中心视力保持不变？",
       myoFaqA2: "中心光学区度数不变，所以中心视力与普通单焦点相同。这是眼睛正视前方时使用的区域，改变的是从中心以外通过的光线聚焦位置。",
       myoFaqQ3: "微透镜区是什么结构？",
-      myoFaqA3: "在中心光学区之外，直径约1毫米的小透镜呈环状排列，或采用连续的非球面区域。每个小透镜增加屈光力，把周边光线送到视网膜前方；透镜之间的缝隙仍按原度数通过。"
+      myoFaqA3: "在中心光学区之外，直径约1毫米的小透镜呈环状排列，或采用连续的非球面区域。每个小透镜增加屈光力，把周边光线送到视网膜前方；透镜之间的缝隙仍按原度数通过。",
+      myoHoyaTitle: "4 · 代表性近视控制镜片对比 — MyoSmart（D.I.M.S.）· Stellest（H.A.L.T.）",
+      myoHoyaTag: "D.I.M.S. 近视控制镜片 · 消费者建议价",
+      myoHoyaChipClearK: "中心清晰区",
+      myoHoyaChipDimsK: "D.I.M.S. 区",
+      myoHoyaChipRangeK: "最高订购度数",
+      myoHoyaChipMfdsK: "食药处进口许可",
+      myoHoyaChipMfdsV: "进口许可 第21-265号",
+      myoDimsHead: "D.I.M.S. 结构 — 中心清晰，周边 +3.50 D 离焦",
+      myoDimsSvgTitle: "MyoSmart D.I.M.S. 镜片结构 — 中心清晰区 Ø 9.4 mm，D.I.M.S. 区 Ø 33 mm，离焦 +3.50 D",
+      myoDimsClearT: "中心清晰区",
+      myoDimsClearD: "远用·近视矫正的清晰视野",
+      myoDimsZoneT: "D.I.M.S. 区",
+      myoDimsZoneD: "蜂窝状多区近视性离焦 · +3.50 D",
+      myoDimsPowT: "D.I.M.S. 光学原理",
+      myoDimsPowD: "Defocus Incorporated Multiple Segments — 在清晰中心区外围布置微型离焦区，用于延缓近视进展",
+      myoProdTitle: "产品系列 · 消费者建议价（4款）",
+      myoProd1Name: "MyoSmart",
+      myoProd1Price: "52万韩元",
+      myoProd1Coat: "MS 镀膜",
+      myoProdDims: "D.I.M.S. 近视控制设计",
+      myoProd2Name: "MyoSmart Full Control",
+      myoProd2Price: "57万韩元",
+      myoProd2Coat: "Full Control 镀膜",
+      myoProd2Desc: "强化耐用 · 防蓝光 · 全面抗菌 · 阻隔 99.9% UVA/UVB",
+      myoProd3Name: "MyoSmart Chameleon",
+      myoProd3Price: "57万韩元",
+      myoProd3Coat: "Gray 变色",
+      myoProd3Desc: "Gray 变色 + Full Control 镀膜",
+      myoProd4Name: "MyoSmart Sunbird",
+      myoProd4Price: "57万韩元",
+      myoProd4Coat: "Gray 偏光",
+      myoProd4Desc: "Gray 偏光 + MS 镀膜",
+      myoRangeTitle: "订购度数 · 直径范围",
+      myoRangeClearT: "透明款",
+      myoRangeClearS: "普通 · Full Control",
+      myoRangeSunT: "光护款",
+      myoRangeSunS: "Chameleon 变色 · Sunbird 偏光",
+      myoRangeSph: "球镜",
+      myoRangeCyl: "柱镜",
+      myoRangeSum: "联合光度",
+      myoRangePrism: "棱镜（单眼）",
+      myoRangeSumClearV: "最高 −13.00 D",
+      myoRangeSumSunV: "最高 −10.00 D",
+      myoRangeDiam: "按直径度数范围",
+      myoEvTitle: "许可 · 临床依据",
+      myoEvMfdsV: "进口许可 第21-265号",
+      myoEvMfdsK: "食药处进口许可",
+      myoEvPatK: "专利技术",
+      myoEvClinV: "8年临床",
+      myoEvClinK: "IMC 2024 · 近视抑制效果持续",
+      myoEvKorK: "韩国儿童佩戴者近视管理有效性（HOLK sales data · 视力变化3级及以上 3%）",
+      myoEvSoldV: "1000万片+",
+      myoEvSoldK: "全球销量（2024 ISRA data）",
+      myoHoyaSrc: "来源：韩国豪雅官方《MyoSmart 价格表 方案 R3》PDF · 价格为消费者建议价（不含眼镜店供货价）。",
+      myoEssTag: "H.A.L.T. 近视控制镜片 · 消费者价格",
+      myoEssChipClearK: "中心清晰区",
+      myoEssChipZoneK: "H.A.L.T. 区",
+      myoEssChipLensK: "微透镜",
+      myoEssChipLensV: "1,021个 · 11环",
+      myoEssDimsHead: "H.A.L.T. 结构 — 中心清晰，周边为11环微透镜",
+      myoEssDimsSvgTitle: "Stellest H.A.L.T. 镜片结构 — 中心清晰区 Ø 9 mm，H.A.L.T. 区 Ø 57.1 mm，1,021个微透镜·11环",
+      myoEssClearT: "中心清晰区",
+      myoEssClearD: "单焦点清晰视野",
+      myoEssZoneT: "H.A.L.T. 近视抑制区",
+      myoEssZoneD: "1,021个高非球面微透镜分布于11个环",
+      myoEssPowT: "H.A.L.T. 光学原理",
+      myoEssPowD: "Highly Aspherical Lenslet Target — 在中心单焦点清晰区外围以环状布置高非球面微透镜的近视抑制设计",
+      myoEssProdTitle: "产品 · 材料 · 价格",
+      myoEssProdName: "Essilor Stellest（Rx）",
+      myoEssProdPrice: "52万韩元",
+      myoEssProdCoat: "PC 材料 · Crizal Rock 镀膜",
+      myoEssProdDesc: "聚碳酸酯（PC）· Blue-violet 400~455nm 防护 · H.A.L.T. 近视抑制设计",
+      myoEssRangeTitle: "订购度数范围",
+      myoEssRangeHead: "Stellest（Rx）",
+      myoEssRangeSumV: "最高 −12.00 D",
+      myoEssMatK: "材料",
+      myoEssMatV: "聚碳酸酯（PC）",
+      myoEssCoatK: "镀膜",
+      myoEssCoatName: "Crizal Rock",
+      myoEssCoatDesc: "Blue-violet 400~455nm 防护",
+      myoEssEvFdaV: "美国 FDA 批准",
+      myoEssEvFdaK: "认证",
+      myoEssEvMfdsV: "조협-2026-19-053",
+      myoEssEvMfdsK: "食药处临床资料审查完成",
+      myoEssEvClinK: "2年平均延缓近视进展 71%（美国9家诊所 · 6~12岁 2年临床）",
+      myoEssEvTechV: "1,021个 · 11环",
+      myoEssEvTechK: "H.A.L.T. 高非球面微透镜",
+      myoEssSrc: "来源：Essilor Korea《2026年10月消费者价格表》PDF · 价格为消费者价格（Rx）。"
     });
 
     /* ───────── 📖 착용 가이드 · 렌즈 관리 + 🛡️ 코팅 FAQ 제목 (KO/EN/中文) ─────────
@@ -12107,7 +12690,7 @@
     const myoLegendEl = document.getElementById("myoLegend");
     const myoFaqListEl = document.getElementById("myoFaqList");
     let myoMode = "single";   /* single | control */
-    let myoAdd = 2;           /* 주변부 부가 도수(D) 1.00~4.00 */
+    let myoAdd = 3.5;         /* 주변부 부가 도수(D) 1.00~4.00 — 기본값은 마이오스마트 D.I.M.S. 실측 +3.50D */
     let myoAge = 8;           /* 근시 시작 나이 */
     let myoRingOn = true;     /* 미세렌즈 링 표시 */
     /* 눈걸이 단면 기준점 — 각막 왼쪽, 망막 오른쪽 끝 = 중심와 */
@@ -12193,13 +12776,15 @@
         + escapeHtml(control ? t("myoStatDesignVControl") : t("myoStatDesignVSingle")) + '</i></span>';
     }
 
-    /* 미세렌즈 링 — 중심 광학존(r26) 바깥에 작은 렌즈를 고리로 늘어놓은 모습 */
+    /* 미세렌즈 링 — 중심 클리어 존(Ø9.4 mm)과 D.I.M.S. 존(Ø33 mm) 비율(약 28%)에 맞춰
+       중심 반지름 r13.2 안쪽은 비우고 바깥 r47까지 작은 렌즈를 고리로 늘어놓은 모습 */
     function myoRingsMarkup() {
-      let s = '<circle cx="50" cy="50" r="26" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="0.55" stroke-dasharray="2 2.4" />';
-      const bands = [32, 37.5, 43, 48];
+      let s = '<circle cx="50" cy="50" r="46" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.55" stroke-dasharray="2 2.4" />'
+        + '<circle cx="50" cy="50" r="13.2" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="0.55" stroke-dasharray="2 2.4" />';
+      const bands = [17, 22, 27, 32, 37, 42, 47];
       bands.forEach((rr, i) => {
-        const n = 22 + i * 8;
-        const size = 2.0 - i * 0.16;
+        const n = Math.round(rr * 1.4) + (i % 2);
+        const size = 1.35 - i * 0.05;
         for (let k = 0; k < n; k++) {
           const a = (k / n) * Math.PI * 2 + i * 0.24;
           s += '<circle cx="' + (50 + Math.cos(a) * rr).toFixed(2) + '" cy="' + (50 + Math.sin(a) * rr).toFixed(2)
