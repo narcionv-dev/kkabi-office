@@ -4,6 +4,36 @@
 
 ---
 
+## Task (2026-12-17, `/mark/` PR #38) — **카드 판매가 단일 표시 정리** (PR 제출)
+담당 **까바(@kkaba1)** · 기준 `main` `6fa8a7a` · 브랜치 `fix/mark-pr38-single-price` · `main` 직접 푸시·merge 없음 (`/fx/` 무수정)
+
+### Goal
+PR #37까지 카드 한 장에 `2026 권장소비자가`와 `기존 자료 가격`이 나란히 서 있던 것을 정리합니다. 2026 판매가(`price26`)나 카탈로그 가격(`catalogPrices`)이 있는 카드는 **최신 판매가 1개만**, 둘 다 없는 기존 브랜드 행은 `it.price` 1개만 표시합니다. 가격 데이터는 지우지 않습니다.
+
+### Data / Change
+- `mark/index.html` `card()` — 기존 자료 가격 행을 `!p26 && !it.catalogPrices`일 때만 출력하고 라벨은 `specPrice` 하나로 통일(`t((it.catalogPrices || p26) ? 'legacyPrice' : 'specPrice')` 제거).
+- i18n 3언어에서 `legacyPrice` 키 제거(KO `기존 자료 가격` · EN `Legacy dataset price` · 中文 `原数据价格`). 화면에 남는 가격 라벨은 `specPrice`(소비자가) · `price26`(2026 권장소비자가) · `catalogPrice`(카탈로그 권장 소비자가)뿐입니다.
+- 화면에서 감춘 기존 자료 가격 **125건** = 2026 가격과 겹친 국내 행 121 + 호야 앰플리튜드 카탈로그 이력 4(APP15/APP13/APP45/APP43). 값(`it.price`)은 데이터에 그대로 남습니다.
+- 판매가 행이 있는 카드 **4,485건**(2026 권장소비자가 727 + 기존 브랜드 `it.price` 3,758) + 카탈로그 가격 블록 20건. 화면 총 14,645건 · 96개 제조사 · 공식 확인 1,670 / 확인 필요 12,975 는 변동 없음.
+- `sw.js` `v86 → v87`.
+
+### Acceptance Criteria
+- [x] `p26`·`catalogPrices` 카드는 기존 자료 가격 미노출 · 2026/카탈로그 판매가만 표시
+- [x] `p26`·`catalogPrices`가 없는 기존 브랜드 행은 `it.price` 1개(`소비자가`) 표시 유지
+- [x] 라벨 3언어 정리 · 공급가·원가·할인가 노출 0건 · 가격 데이터 삭제 0건
+- [x] `sw.js` v87 · `AI/CURRENT_TASK.md`·`TECHNICAL.md`·`CHANGELOG.md`·`MARK_COLLECTION.md`·`MASTER.md` 갱신
+- [x] 390×844·1440×900 × KO/EN/中文 콘솔·페이지 오류 0 · 가로 넘침 0px · 외부 요청 0 · 카드당 판매가 행 1개 이하
+- [x] `fix/mark-pr38-single-price` 푸시 → PR #38 제출 (merge 안 함)
+
+### Test Result (2026-12-17, 로컬 Playwright Chromium · `work/mark-pr38/verify.py`)
+- **170검사 · 실패 0** — 정적(`sw.js` v87 · `legacyPrice`·기존 자료 가격 문자열 0 · 데이터 모듈·`/fx/` 무수정 · 주석 밖 공급가/원가/할인가 0) / 6개 뷰포트×언어(콘솔·페이지 오류 0 · 넘침 0px · 외부 요청 0 · 카드당 판매가 행 ≤1 · 14,645 · 1,670/12,975 · 화면에 기존 자료 가격 0) / 14,645 카드 전수 렌더(기존 자료 가격 0 · 판매가 행 4,485 · 카드당 최대 1) / 가격 검색(SULZ 2,100,000 · MY15 2,300,000 · SS3D 250,000+VPB/SFT · LOHAS N40R 600,000만(550,000 숨김) · 프레지오 무브 INF 300,000(250,000 숨김) · E15 550,000 · 컴포트 맥스 580,000 · 클라비스 GL 420,000 소비자가 유지 · APP15 500,000/550,000 카탈로그만) / 도형 패드 9종 · 복사 버튼.
+- 스크린샷 `work/mark-pr38/shots/`: `card-{mobile-390,desktop-1440}-{ko,en,zh}-{lohas,app15,sulz,clavis}.png`, `{before,after}-{lohas,app15}.png`, `{mobile-390,desktop-1440}-{ko,en,zh}-top.png`
+
+### Final Result
+- PR #38 제출본(까바 구현, merge는 까비·주민균 몫). `sw.js` **v87**, 화면 **14,645건 · 96개 제조사 · 공식 확인 1,670건 · 공식 PDF 9종**, 카드 판매가는 최신 1개만.
+
+---
+
 ## Task (2026-12-17, `/mark/` PR #37) — **에실로·바리락스·니콘 2026 각인 추가 + 호야/에실로·니콘 2026 소비자가 반영** (PR 제출)
 담당 **까바(@kkaba1)** · 기준 `main` `6061b89` · 브랜치 `feat/mark-pr37-essilor-nikon-2026` · `main` 직접 푸시·merge 없음 (`/fx/` 무수정)
 
