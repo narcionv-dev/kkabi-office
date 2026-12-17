@@ -22,7 +22,7 @@ kkabi-office/
 ├── robots.txt                # 검색엔진 수집 차단 (/kkabi-office/dinner/)
 ├── index.html                # 까비 비서실 메인 페이지 (1,280줄)
 ├── manifest.webmanifest      # PWA 매니페스트(비서실 홈)
-├── sw.js                     # 전체 경로 공용 오프라인 캐시 서비스워커 (현재 v85)
+├── sw.js                     # 전체 경로 공용 오프라인 캐시 서비스워커 (현재 v86)
 ├── favicon.svg               # 빨간 'ㄱ' SVG 파비콘
 ├── icons/                    # PWA PNG 아이콘 4종 (32, 192, 512, maskable-512)
 ├── fx/
@@ -37,9 +37,11 @@ kkabi-office/
 │   └── manifest.webmanifest  # /dinner/ 전용 PWA 매니페스트 (start_url "./", display standalone)
 ├── mark/
 │   ├── index.html            # 누진 마크 검색기 — 카메라 확대경·도형 패드·각인 도식·KO/EN/中文
-│   ├── markings.js           # window.OPTICIAN_MARKINGS_KR(국내 3,883행) + window.OPTICIAN_MARKINGS(해외 10,547행) + window.OPTICIAN_MARKINGS_OFFICIAL(공식 확인 1,147키), 약 1.9MB
+│   ├── markings.js           # window.OPTICIAN_MARKINGS_KR(국내 3,883행) + window.OPTICIAN_MARKINGS(해외 10,547행) + window.OPTICIAN_MARKINGS_OFFICIAL(공식 확인 1,349키), 약 1.9MB
 │   ├── hoya-amplitude-20260401.js  # 호야 앰플리튜드 카탈로그 16건(화면에서만 합침)
 │   ├── hoya-2026-kr.js       # HOYA 2026 소비자 가격표(Ver.20260401) — 국내 신규 각인 45건 + 레이아웃 기준(33~39쪽) + 국내 표기 별칭
+│   ├── hoya-2026-price.js    # HOYA 2026 소비자 가격표(39쪽) 클리어 권장소비자가 35묶음 (PR #37)
+│   ├── essilor-nikon-2026-kr.js  # 에실로·바리락스·니콘 2026.10 가격표 G2~G6 — 신규 국내 각인 154건 + 2026 권장소비자가 38묶음 + 레이아웃 (PR #37)
 │   └── varilux-symbols/      # Varilux 2026 심볼 PNG 25컷
 └── AI/                       # AI 협업 공통 문서 폴더
     ├── MASTER.md
@@ -94,14 +96,17 @@ kkabi-office/
 6. **GitHub App 권한 제약**: Pickle의 GitHub 연동 앱에는 `.github/workflows/*.yml` 푸시(`workflows`) 권한이 없습니다. 추후 GitHub Actions 워크플로우를 추가할 때는 GitHub 웹 편집기나 저장소 소유자 계정으로 직접 커밋해야 합니다.
 7. **대용량 인라인 파일 주의**: `fx/index.html`이 약 12,300줄대(약 710KB)이므로 수정 시 정확한 구간 탐색과 문법 검증(JS 파싱·콘솔 에러 0건 확인)이 필수입니다.
 8. **`/dinner/` 검색엔진 차단**: `dinner/index.html`의 `<meta name="robots" content="noindex, nofollow, noarchive">`와 루트 `robots.txt`(`Disallow: /kkabi-office/dinner/`)로 색인을 막습니다. 직원 실명·휴무표가 공개 저장소·공개 URL에 들어 있으므로 이 두 줄을 지우지 않습니다.
-9. **`/mark/` 데이터·카메라 (v85, 2026-12-17 PR #36 — HOYA 2026 소비자 가격표)**:
-   - `mark/markings.js` 는 세 전역을 그대로 씁니다 — `window.OPTICIAN_MARKINGS_KR = {b:[21개 제조사], n:[302개 제품명], r:[[제조사idx, 제품명idx, 굴절률, 소비자가, 누진대, 누진마크], …3,883행]}`, `window.OPTICIAN_MARKINGS = [{b,n,ns[],tx,tp,i,m,f,ax?,src?,img?}, …10,547]`, `window.OPTICIAN_MARKINGS_OFFICIAL = {키: 근거}`(1,147키). 국내 행의 누진대가 `-` 면 자료에 값이 없다는 표기이므로 화면에는 `미기재`로 보입니다(값을 지우거나 0으로 바꾸지 않음).
+9. **`/mark/` 데이터·카메라 (v86, 2026-12-17 PR #37 — 에실로·바리락스·니콘 2026 각인·소비자가 + 호야 2026 소비자가)**:
+   - `mark/markings.js` 는 세 전역을 그대로 씁니다 — `window.OPTICIAN_MARKINGS_KR = {b:[21개 제조사], n:[302개 제품명], r:[[제조사idx, 제품명idx, 굴절률, 소비자가, 누진대, 누진마크], …3,883행]}`, `window.OPTICIAN_MARKINGS = [{b,n,ns[],tx,tp,i,m,f,ax?,src?,img?}, …10,547]`, `window.OPTICIAN_MARKINGS_OFFICIAL = {키: 근거}`(1,349키). 국내 행의 누진대가 `-` 면 자료에 값이 없다는 표기이므로 화면에는 `미기재`로 보입니다(값을 지우거나 0으로 바꾸지 않음).
    - 국내 3,883행은 2026-12-15 재수신 엑셀 `누진마크 전체` 6열(제조사·제품명·굴절률·소비자가·누진대·누진마크) 원문 그대로이며, 엑셀에 MFH·피팅 크로스·도식 열은 없습니다. MFH 값은 해외 행의 `f` 필드에서 옵니다. 해외 10,547행 = Clic-Optic 5,420 · Grez Optic 4,340 · EPIC 2020 465 · ABDO 2020 156 · OptoGrid 90 · ABDO 2018 56 · Varilux 2026 20 (Clic-Optic↔Grez 같은 제품 8건 접음).
-   - 화면(`buildAll()` + `attachHoyaCatalog()` + `attachHoya2026()`)은 호야 앰플리튜드 카탈로그 16건(`mark/hoya-amplitude-20260401.js`)과 HOYA 2026 가격표 국내 신규 45건(`mark/hoya-2026-kr.js`)까지 합쳐 **14,491건**(국내 3,944 + 해외 10,547)을 만들고, 제조사 칩은 국내·해외 짝 9쌍을 화면에서만 묶어 **96개(+제조사 미상 7건)** 입니다.
-   - 검증 배지는 `mark/index.html` 의 `OFFICIAL_VERIFIED`(`OPTICIAN_MARKINGS_OFFICIAL` 로드)에 `출처|제조사|제품명|비측각인(ns[0])` 키가 있을 때만 `공식 확인`으로 바뀝니다 — 공식 PDF 8종(Varilux 2026 20 · EPIC 2020 465 · ABDO 2020 156 · ABDO 2018 56 · HOYA Centration Chart Book 2023 69 · **HOYA 2026 소비자 가격표 504** · Shamir SHA-REF-MAR-032725 PDF 138 · KODAK Semi-Visible Marks PDF 11) **1,419건**만 승격합니다. `STATS.ev`의 HOYA/Shamir/KODAK/HOYA 2026은 키 출처가 Grez Optic·Clic-Optic·국내여도 **근거값을 가진 항목 수**로 셉니다(키 57/122/11/260개 → 항목 69/138/11/504건).
+   - 화면(`buildAll()` + `attachHoyaCatalog()` + `attachHoya2026()` + `attachEssilorNikon2026()`)은 호야 앰플리튜드 카탈로그 16건(`mark/hoya-amplitude-20260401.js`), HOYA 2026 가격표 국내 신규 45건(`mark/hoya-2026-kr.js`), 에실로·바리락스·니콘 2026 국내 신규 154건(`mark/essilor-nikon-2026-kr.js`)까지 합쳐 **14,645건**(국내 4,098 + 해외 10,547)을 만들고, 제조사 칩은 국내·해외 짝 9쌍을 화면에서만 묶어 **96개(+제조사 미상 7건)** 입니다.
+   - 검증 배지는 `mark/index.html` 의 `OFFICIAL_VERIFIED`(`OPTICIAN_MARKINGS_OFFICIAL` 로드)에 `출처|제조사|제품명|비측각인(ns[0])` 키가 있을 때만 `공식 확인`으로 바뀝니다 — 공식 PDF 9종(Varilux 2026 20 · EPIC 2020 465 · ABDO 2020 156 · ABDO 2018 56 · HOYA Centration Chart Book 2023 69 · **HOYA 2026 소비자 가격표 504** · **에실로·바리락스·니콘 2026 소비자가격표 251** · Shamir SHA-REF-MAR-032725 PDF 138 · KODAK Semi-Visible Marks PDF 11) **1,670건**만 승격합니다. `STATS.ev`의 HOYA/Shamir/KODAK/HOYA 2026/에실로·니콘 2026은 키 출처가 Grez Optic·Clic-Optic·국내여도 **근거값을 가진 항목 수**로 셉니다(HOYA 57키 69건 · Shamir 122키 138건 · KODAK 11키 11건 · HOYA 2026 260키 504건 · 에실로·니콘 2026 134키 251건).
    - **PR #36 승격 방식**: 2차 DB 행이라도 제조사가 공식 문서에 인쇄한 각인과 정확히 일치하면 근거값을 남기고 승격합니다(PR #35부터의 운영 규칙 — HOYA Centration Chart 69건이 첫 사례). 이번 504건 = 해외 행 427(마이셀프 30+30 · 라이프스타일4 90 · 워크스타일3 5 · 워크스타일 비즈니스 5 · 워크스마트 5 · 슈퍼리더 4 · 싱크3 프로 5 · 누릭스 V+ 5 · 언루트 4 · 앰플리튜드 12 등) + 국내 원문 행 32(발란시스 KR 8 · 라이프스타일 발란시스 8 · 언루트 4 · 앰플리튜드 12) + 신규 45. 제품명·각인 자리숫자(7/5/3/1L)·굴절률이 어긋나는 행은 넣지 않습니다(승격 스크립트가 mismatch로 제외).
    - 데이터 재생성은 `work/kkabi-mark-v5/build_markings_v5.py`(국내 리터럴 무변경 · Clic-Optic 5,420건 반영 · `brand_norm()` 정규화 · 중복 접기). 공식 확인 승격 키는 `work/kkabi-mark-v6/build_promotion.py`·`apply_patch.py`(PR #35)와 `work/hoya2026/build.py`(PR #36 — 2026 가격표 260키 + 45행, `--apply`로 `markings.js`·`hoya-2026-kr.js` 생성)로 만듭니다. 새 키는 반드시 `ns` 전체가 아니라 첫 번째 비측각인 `ns[0]`을 씁니다.
    - **레이아웃 패널**(`#layoutPanel`, 2026 가격표 33~39쪽): 누진대별 EP 기준 상·하부림 최소 조건(16mm 12/20 · 15mm 12/19 · 14mm 12/18 · 13mm 12/17 · 12mm 11/15 · 11mm 11/14), 워크스타일3 18~24mm(F·N·최소 EP 높이·최소 B), 제품별 EP 조건(워크스타일 비즈니스·워크스마트 400 12/18 · 슈퍼리더 18/10 · 싱크3·누릭스 V+·비쥬프로 10/16), 가입도 코드(0.75D 07 ~ 3.50D 35 · F/B/W · 1.75D F=17F · +2.00=200), 디자인 타입(마이셀프 프로파일 M/A/S/D/E · 라이프스타일4 I/U/O), 각인 위치(제품마크 이측 · 가입도 비측 · 숨김마크 음각 · 프리즘점 EP 4mm 아래). 표는 `hoya-2026-kr.js`의 `layout`에서 그리고 HTML에 숫자를 복제하지 않습니다.
+   - **PR #37 (v86)**: `mark/essilor-nikon-2026-kr.js` — 에실로코리아 2026년 10월 가격표 G2~G4(p62~64)에서 기존 데이터에 없는 국내 각인 154건(에실로 72: 바리락스 XR/피지오 익스텐시/아이젠/이머시아, 니콘 82: Z 5시리즈/LOHAS 홈/홈&오피스 프로/솔테스 와이드 프로)을 `kind:'k'` 카드로 추가. 같은 제품·마크·누진대·이측표기 조합이 이미 있으면 건너뜁니다. 기존 국내 행 97건(에실로 46·니콘 51)은 공식 확인으로 승격(키 68). 니콘 퍼스트·엔트리는 PDF `Π` 표기, 국내 원문 `N` 표기라 원문 유지 + `Π10` 검색 별칭. PR #36이 잘못 적은 호야 1.55/1.50 비쥬프로 마크 4행(E11 등 → **E1L**·E1i1L·E21L·E2i1L)도 정정.
+   - **2026 권장소비자가 `price26`**: `essilor-nikon-2026-kr.js`의 `prices` 38묶음 + `hoya-2026-price.js`의 `prices` 35묶음을 이름·굴절률·마크(스텔리파이 단초점)·페이지로 매칭해 카드 727건(에실로 118·니콘 133·호야 476 = 국내 69 + 해외 Grez 호야 407)에 붙입니다. 굴절률은 `1.59(PC)` 같은 접미 표기도 허용합니다. 카드에는 `2026 권장소비자가` spec 행과 `.p26` 근거 줄(PDF·쪽·코팅 기준)이 붙고 기존 국내 가격은 `기존 자료 가격`으로 남습니다. 호야 앰플리튜드 카탈로그 카드(이미 `catalogPrices`)는 중복하지 않습니다. **공급가·원가·할인가는 데이터에 없습니다.**
+   - **에실로·바리락스·니콘 2026 레이아웃 패널** `#enLayoutPanel`(KO/EN/中文) — G2 바리락스 11제품·G3 아이젠/리버티/이머시아 9제품·G4 니콘 14제품 사양표(굴절률·기본 코팅·음각마크 코쪽/귀쪽 또는 귀쪽/코쪽·도수범위·가입도·누진대) + G6 솔테스 처방 가이드. 숫자·행은 모듈 `layout`에서만 그립니다.
    - 카드는 근거가 이 PDF인 항목에만 `.h26` 블록을 붙입니다 — 국내 표기 별칭 · 누진대별 또는 제품별 최소 조건 · 디자인 타입. 신규 45행은 도식에서 제품마크를 **이측**, ★타입·가입도를 비측에 둡니다(국내 원문 행이 제품마크를 비측에 두는 기존 규칙과 다름).
    - 카메라는 `getUserMedia({video:{facingMode:{ideal:'environment'}}})` 로만 열고 영상을 서버로 보내지 않으며 저장하지 않습니다. 접기·`pagehide`·`beforeunload`·`visibilitychange=hidden` 에서 `track.stop()`으로 해제하고, 기기에 `zoom`·`torch` 능력이 없으면 각각 CSS `scale`·버튼 비활성으로 대체합니다.
 10. **`/fx/` 어린이 근시억제 카드 실데이터 (v83, 2026-12-17)**:
