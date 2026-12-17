@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#2563eb" />
-<meta name="description" content="누진렌즈 제품마크 14,446건 검색 — 카메라 확대경·도형 패드·제조사/굴절률/MFH 필터·각인 도식 (매장 실무용)" />
+<meta name="description" content="누진렌즈 제품마크 14,491건 검색 — 카메라 확대경·도형 패드·제조사/굴절률/MFH 필터·각인 도식 (매장 실무용)" />
 <title>🔍 누진 마크 검색기 — 까비오피스</title>
 <link rel="icon" href="../favicon.svg" />
 <style>
@@ -243,6 +243,32 @@
   }
   .toast.show{opacity:1; transform:translate(-50%,0);}
   @media (prefers-color-scheme:dark){ .toast{background:rgba(226,232,240,.95); color:#0f172a;} }
+
+  /* ── HOYA 2026 레이아웃 기준 패널 ── */
+  .layout{margin:0 0 12px; overflow:hidden;}
+  .layout-head{
+    display:flex; align-items:center; gap:8px; min-height:44px; padding:8px 12px; cursor:pointer;
+    font-size:13.5px; font-weight:800; color:var(--text); list-style:none;
+  }
+  .layout-head::-webkit-details-marker{display:none;}
+  .layout-head .caret{margin-left:auto; color:var(--text-sub); font-size:12px; transition:transform .15s ease;}
+  .layout[open] .layout-head .caret{transform:rotate(180deg);}
+  .layout-body{padding:2px 12px 12px;}
+  .layout-body h3{margin:12px 0 6px; font-size:12.5px; font-weight:800; color:var(--accent-text);}
+  .layout-body h3:first-child{margin-top:2px;}
+  .layout-body p.note{margin:4px 0 0; font-size:11.5px; color:var(--text-sub); line-height:1.5;}
+  .ltable{width:100%; border-collapse:collapse; table-layout:fixed; font-size:11px;}
+  .ltable caption{caption-side:top; text-align:left; font-size:11px; color:var(--text-sub); padding-bottom:4px;}
+  .ltable th,.ltable td{border:1px solid var(--border); padding:4px 3px; text-align:center; word-break:break-word; overflow-wrap:anywhere;}
+  .ltable th{background:var(--card-sub); font-weight:700; color:var(--text-sub); font-size:10px; line-height:1.3;}
+  .ltable td.lbl{font-weight:700;}
+  .lscroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 -2px;}
+  .dgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:6px;}
+  .dgrid div{border:1px solid var(--border); border-radius:10px; padding:6px 8px; font-size:11.5px;}
+  .dgrid b{color:var(--accent-text);}
+  .h26{font-size:11.5px; line-height:1.55; color:var(--text-sub); border-top:1px dashed var(--border); margin:8px 0 0; padding-top:7px;}
+  .h26 b{color:var(--text); font-weight:800;}
+  .h26 .row{display:block;}
 </style>
 </head>
 <body>
@@ -253,7 +279,7 @@
       <span class="brand-ico" aria-hidden="true">🔍</span>
       <div>
         <h1 data-i18n="title">누진 마크 검색기</h1>
-        <p data-i18n="subtitle">누진렌즈 제품마크 대조 · 14,446건 · 96개 제조사</p>
+        <p data-i18n="subtitle">누진렌즈 제품마크 대조 · 14,491건 · 96개 제조사</p>
       </div>
     </div>
     <div class="tools">
@@ -269,12 +295,21 @@
   <p class="data-note" role="note">
     <span aria-hidden="true">⚠️</span>
     <span>
-      <span data-i18n="dataNote">국내 3,899 + 해외 10,547 = 14,446건. 공식 PDF 7종으로 대조한 915건만 ‘공식 확인’, 나머지 13,531건은 ‘카탈로그 확인 필요’입니다 — 매장에서 실제 렌즈 각인과 한 번 더 대조하세요.</span>
+      <span data-i18n="dataNote">국내 3,944 + 해외 10,547 = 14,491건. 공식 PDF 8종으로 대조한 1,419건만 ‘공식 확인’, 나머지 13,072건은 ‘카탈로그 확인 필요’입니다 — 매장에서 실제 렌즈 각인과 한 번 더 대조하세요.</span>
       <span class="stat" id="verifyStat"></span>
       <span class="stat" id="sourceStat"></span>
     </span>
   </p>
 
+  <!-- ── HOYA 2026 레이아웃·최소 가공 조건 (2026 소비자 가격표 33~39쪽) ── -->
+  <details class="card layout" id="layoutPanel">
+    <summary class="layout-head">
+      <span aria-hidden="true">📐</span>
+      <span data-i18n="h26Panel">HOYA 2026 레이아웃 · 최소 가공 조건</span>
+      <span class="caret" aria-hidden="true">▾</span>
+    </summary>
+    <div class="layout-body" id="layoutBody"></div>
+  </details>
   <!-- ── 카메라 확대경 ── -->
   <section class="card cam" id="camCard" aria-labelledby="camToggle">
     <div class="cam-head">
@@ -368,6 +403,7 @@
 
 <script src="./markings.js"></script>
 <script src="./hoya-amplitude-20260401.js"></script>
+<script src="./hoya-2026-kr.js"></script>
 <script>
 (function(){
   'use strict';
@@ -382,7 +418,7 @@
       dataNote:'국내 {kr} + 해외 {intl} = {total}건. 공식 PDF {pdfs}종으로 대조한 {official}건만 ‘공식 확인’, 나머지 {need}건은 ‘카탈로그 확인 필요’입니다 — 매장에서 실제 각인과 한 번 더 대조하세요.',
       productMark:'제품마크', markPositionUnknown:'위치 미확인', catalogPrice:'카탈로그 권장 소비자가', legacyPrice:'기존 자료 가격', qtyUnknown:'한 장/한 쌍 단위 미기재', catalogRef:'호야 카탈로그 원문', catalogBadge:'국내 · 호야 카탈로그', catalogNeed:'제품마크와 가격은 카탈로그 대조, 각인 위치는 미확인입니다.',
       verifyStat:'공식 확인 {v}건 · 카탈로그 확인 필요 {u}건',
-      sourceStat:'공식 확인 근거: Varilux 2026 PDF {varilux} · EPIC 2020 PDF {epic} · ABDO 2020 PDF {abdo20} · ABDO 2018 PDF {abdo18} · HOYA Centration Chart Book 2023 {hoya} · Shamir SHA-REF-MAR-032725 PDF {shamir} · KODAK Semi-Visible Marks PDF {kodak}. 그 외 Grez Optic·OptoGrid·Clic-Optic 항목은 2차 DB라 ‘확인 필요’.',
+      sourceStat:'공식 확인 근거: Varilux 2026 PDF {varilux} · EPIC 2020 PDF {epic} · ABDO 2020 PDF {abdo20} · ABDO 2018 PDF {abdo18} · HOYA Centration Chart Book 2023 {hoya} · HOYA 2026 소비자 가격표 33~39쪽 {hoya26} · Shamir SHA-REF-MAR-032725 PDF {shamir} · KODAK Semi-Visible Marks PDF {kodak}. 그 외 Grez Optic·OptoGrid·Clic-Optic 항목은 2차 DB라 ‘확인 필요’.',
       srcKCheck:'국내 유통 · 원문 대조', srcCTitle:'해외 수집 자료 — 출처는 카드 배지 참고', symSingle:'심볼',
       officialEvidence:'근거 {e}',
       needTitle:'제조사 공식 카탈로그와 대조하지 않은 항목입니다', officialTitle:'제조사 공식 카탈로그 대조 완료',
@@ -415,6 +451,20 @@
       codesLabel:'각인', codesMore:'외 {n}개',
       diagramNote:'도식은 각인 위치 이해용 · 실제 크기 아님',
       copy:'📋 마킹 텍스트 복사', copied:'복사했어요', copyFail:'복사가 막혀 있어요 — 길게 눌러 선택해 주세요',
+      h26Panel:'HOYA 2026 레이아웃 · 최소 가공 조건',
+      h26PanelNote:'2026 소비자 가격표(Ver. 20260401) 33~39쪽 레이아웃 차트 — 누진대별 프레임 최소 조건, 가입도 코드, 디자인 타입, 각인 위치.',
+      h26CorrTitle:'누진대별 프레임 최소 조건 (EP 기준)',
+      h26Corr:'누진대', h26Top:'EP부터 상부림', h26Bottom:'EP부터 하부림', h26Min:'최소', h26More:'이상',
+      h26FitTitle:'가입도 코드', h26FitItem:'가입도', h26FitMark:'마크',
+      h26FitNote:'F 외면 측정방식 · B 내면 측정방식 · W 착용자 측정방식. 가입도 1.75D F방식은 17F, 그 외는 정상표기(+2.00 → 200).',
+      h26DesignTitle:'◆ 디자인 타입', h26DesignMyself:'마이셀프 프로파일', h26DesignLife:'라이프스타일4',
+      h26WsTitle:'워크스타일3 (누진대 18~24mm)',
+      h26WsFar:'F(원용)', h26WsNear:'N(근용)', h26WsEp:'EP 상부 확보', h26WsEpMin:'권장 최소 EP 높이', h26WsB:'프레임 최소 B',
+      h26FrameTitle:'제품별 EP 최소 조건',
+      h26FrameBiz:'워크스타일 비즈니스 · 워크스마트 400', h26FrameReader:'슈퍼리더', h26FrameSync:'싱크3 · 누릭스 V+ · 비쥬프로',
+      h26PosTitle:'각인 위치', h26PosNote:'제품마크는 이측(관자쪽), 가입도는 비측(코쪽), 숨김마크는 설계기준·수평점의 미세 음각입니다. 프리즘 측정점은 원용 아이포인트(EP) 4mm 아래에 있습니다.',
+      h26PrismTitle:'누진대별 비측 기준점 (프리즘 측정점 아래)',
+      h26KrName:'국내 표기', h26Frame:'프레임 최소', h26Design:'디자인 타입',
       unitMm:'mm', won:'원'
     },
     en: {
@@ -423,7 +473,7 @@
       dataNote:'{kr} domestic rows + {intl} overseas rows = {total}. Only the {official} rows checked against the {pdfs} official PDFs are “Official confirmed”; the other {need} are “Catalog check needed” — verify against the real lens in store.',
       productMark:'Product mark', markPositionUnknown:'Position unconfirmed', catalogPrice:'Catalog recommended retail price', legacyPrice:'Legacy dataset price', qtyUnknown:'Per lens/pair not stated', catalogRef:'HOYA catalog source', catalogBadge:'Domestic · HOYA catalog', catalogNeed:'Catalog product mark and price; engraving position unconfirmed.',
       verifyStat:'Official confirmed {v} · Catalog check needed {u}',
-      sourceStat:'Official sources: Varilux 2026 PDF {varilux} · EPIC 2020 PDF {epic} · ABDO 2020 PDF {abdo20} · ABDO 2018 PDF {abdo18} · HOYA Centration Chart Book 2023 {hoya} · Shamir SHA-REF-MAR-032725 PDF {shamir} · KODAK Semi-Visible Marks PDF {kodak}. Other Grez Optic, OptoGrid and Clic-Optic rows are secondary databases (“check needed”).',
+      sourceStat:'Official sources: Varilux 2026 PDF {varilux} · EPIC 2020 PDF {epic} · ABDO 2020 PDF {abdo20} · ABDO 2018 PDF {abdo18} · HOYA Centration Chart Book 2023 {hoya} · HOYA 2026 consumer price list (p.33~39) {hoya26} · Shamir SHA-REF-MAR-032725 PDF {shamir} · KODAK Semi-Visible Marks PDF {kodak}. Other Grez Optic, OptoGrid and Clic-Optic rows are secondary databases (“check needed”).',
       srcKCheck:'Domestic · source-checked', srcCTitle:'Collected overseas source — see the badge on each card', symSingle:'Symbol',
       officialEvidence:'Source {e}',
       needTitle:'Not yet checked against the maker’s official catalog', officialTitle:'Checked against the maker’s official catalog',
@@ -456,6 +506,20 @@
       codesLabel:'Marks', codesMore:'+{n} more',
       diagramNote:'Diagram for position reference · not to scale',
       copy:'📋 Copy marking text', copied:'Copied', copyFail:'Copy blocked — press and hold to select',
+      h26Panel:'HOYA 2026 layout & minimum fitting',
+      h26PanelNote:'2026 consumer price list (Ver. 20260401) p.33~39 layout charts — minimum rim heights by corridor, fitting-height codes, design types and engraving positions.',
+      h26CorrTitle:'Minimum rim height by corridor (from EP)',
+      h26Corr:'Corridor', h26Top:'Rim above EP', h26Bottom:'Rim below EP', h26Min:'min.', h26More:'or more',
+      h26FitTitle:'Fitting-height code', h26FitItem:'ADD', h26FitMark:'Mark',
+      h26FitNote:'F front-surface, B back-surface, W wearer measurement. 1.75D front-surface reads 17F; otherwise plain (+2.00 → 200).',
+      h26DesignTitle:'◆ Design type', h26DesignMyself:'MySelf Profile', h26DesignLife:'LifeStyle 4',
+      h26WsTitle:'WorkStyle 3 (corridor 18~24mm)',
+      h26WsFar:'F (far)', h26WsNear:'N (near)', h26WsEp:'Rim above EP', h26WsEpMin:'Min. EP height', h26WsB:'Min. frame B',
+      h26FrameTitle:'Minimum EP clearance by product',
+      h26FrameBiz:'WorkStyle Business · WorkSmart 400', h26FrameReader:'SupeReader', h26FrameSync:'Sync 3 · Nulux V+ · VisuPro',
+      h26PosTitle:'Engraving positions', h26PosNote:'Product mark on the temporal side, fitting-height code on the nasal side, hidden marks (design reference and horizontal points) are faint engravings. The prism reference point sits 4 mm below the distance eye point (EP).',
+      h26PrismTitle:'Nasal reference by corridor (below prism point)',
+      h26KrName:'Korean name', h26Frame:'Min. frame', h26Design:'Design type',
       unitMm:'mm', won:'KRW'
     },
     zh: {
@@ -464,7 +528,7 @@
       dataNote:'国内流通 {kr} 条 + 海外 {intl} 条 = {total} 条。只有与 {pdfs} 种官方 PDF 核对过的 {official} 条为“官方确认”，其余 {need} 条为“需核对目录”——请与店内实物镜片再次核对。',
       productMark:'产品标记', markPositionUnknown:'位置未确认', catalogPrice:'目录建议零售价', legacyPrice:'原数据价格', qtyUnknown:'未注明单片/一对', catalogRef:'HOYA 目录原文', catalogBadge:'韩国 · HOYA 目录', catalogNeed:'产品标记和价格已与目录对照；刻印位置未确认。',
       verifyStat:'官方确认 {v} 条 · 需核对目录 {u} 条',
-      sourceStat:'官方来源：Varilux 2026 PDF {varilux} · EPIC 2020 PDF {epic} · ABDO 2020 PDF {abdo20} · ABDO 2018 PDF {abdo18} · HOYA Centration Chart Book 2023 {hoya} · Shamir SHA-REF-MAR-032725 PDF {shamir} · KODAK Semi-Visible Marks PDF {kodak}。其余 Grez Optic、OptoGrid、Clic-Optic 为二手资料（需核对）。',
+      sourceStat:'官方来源：Varilux 2026 PDF {varilux} · EPIC 2020 PDF {epic} · ABDO 2020 PDF {abdo20} · ABDO 2018 PDF {abdo18} · HOYA Centration Chart Book 2023 {hoya} · HOYA 2026 消费者价格表 33~39 页 {hoya26} · Shamir SHA-REF-MAR-032725 PDF {shamir} · KODAK Semi-Visible Marks PDF {kodak}。其余 Grez Optic、OptoGrid、Clic-Optic 为二手资料（需核对）。',
       srcKCheck:'国内流通 · 原文核对', srcCTitle:'海外收集资料 — 详见卡片徽章', symSingle:'符号',
       officialEvidence:'来源 {e}',
       needTitle:'尚未与厂商官方目录核对', officialTitle:'已与厂商官方目录核对',
@@ -497,6 +561,20 @@
       codesLabel:'刻印', codesMore:'另 {n} 个',
       diagramNote:'示意图仅说明刻印位置 · 非实际尺寸',
       copy:'📋 复制标记文本', copied:'已复制', copyFail:'无法复制 — 请长按选择',
+      h26Panel:'HOYA 2026 布局 · 最小加工条件',
+      h26PanelNote:'2026 消费者价格表（Ver. 20260401）33~39 页布局图——按渐进带的最小镜框条件、加入度代码、设计类型与刻印位置。',
+      h26CorrTitle:'按渐进带的最小镜框条件（以 EP 为基准）',
+      h26Corr:'渐进带', h26Top:'EP 至上部镜框', h26Bottom:'EP 至下部镜框', h26Min:'最少', h26More:'以上',
+      h26FitTitle:'加入度代码', h26FitItem:'加入度', h26FitMark:'标记',
+      h26FitNote:'F 外表面测量 · B 内表面测量 · W 佩戴者测量。加入度 1.75D 外表面测量记为 17F，其余正常标记（+2.00 → 200）。',
+      h26DesignTitle:'◆ 设计类型', h26DesignMyself:'MySelf Profile', h26DesignLife:'LifeStyle 4',
+      h26WsTitle:'WorkStyle 3（渐进带 18~24mm）',
+      h26WsFar:'F（远用）', h26WsNear:'N（近用）', h26WsEp:'EP 上部余量', h26WsEpMin:'建议最小 EP 高度', h26WsB:'最小镜框 B',
+      h26FrameTitle:'各产品 EP 最小条件',
+      h26FrameBiz:'WorkStyle Business · WorkSmart 400', h26FrameReader:'SupeReader', h26FrameSync:'Sync 3 · Nulux V+ · VisuPro',
+      h26PosTitle:'刻印位置', h26PosNote:'产品标记在颞侧，加入度在鼻侧，隐藏标记为设计基准·水平点的微细刻印。棱镜测量点在远用眼点（EP）下方 4mm。',
+      h26PrismTitle:'按渐进带的鼻侧基准点（棱镜点下方）',
+      h26KrName:'韩国名称', h26Frame:'最小镜框', h26Design:'设计类型',
       unitMm:'mm', won:'韩元'
     }
   };
@@ -674,8 +752,6 @@
       var item = makeItem({ kind:'k', b:key[0], n:key[1], idx:key[2], corr:key[3], mk:key[4] });
       item.catalogNew = true;
       item.catalogPrices = row.prices;
-      item.verified = false;
-      item.evidence = '';
       pending.push(item);
     }
     batch.history.forEach(function(row){
@@ -683,6 +759,27 @@
       if (matches && matches.length === 1 && matches[0].price === row.legacy) matches[0].catalogPrices = row.prices;
     });
     pending.forEach(function(item){ out.push(item); });
+  }
+
+  /* ── HOYA 2026 소비자 가격표(Ver. 20260401) ─────────────────────────
+     `mark/hoya-2026-kr.js` — 2026 가격표에만 있는 국내 제품마크(발란시스 KR·다이나믹 KR·
+     비쥬프로·스텔리파이 등 61건)를 국내(k) 행으로 넣습니다. 같은 제품·같은 마크가 이미
+     국내 행에 있으면 그 행을 그대로 쓰고(중복 생성 0) 해외 DB 행과는 시장이 다르므로 그대로 둡니다. */
+  function attachHoya2026(out){
+    var b = window.OPTICIAN_HOYA_2026;
+    if (!b || !Array.isArray(b.rows)) return;
+    var have = Object.create(null);
+    out.forEach(function(it){
+      if (it.src !== 'k') return;
+      have[norm(it.mk) + '|' + norm(it.n)] = 1;
+    });
+    b.rows.forEach(function(r){
+      var mk = (r.ns || [])[0];
+      if (!mk || have[norm(mk) + '|' + norm(r.n)]) return;
+      var item = makeItem({ kind:'k', b:r.b, n:r.n, idx:r.i, corr:(r.f == null ? '' : r.f), mk:mk, tx:r.tx || '' });
+      item.h26 = true;
+      out.push(item);
+    });
   }
 
   function buildAll(){
@@ -704,12 +801,29 @@
         corr:d.corr || '', img:d.img || [] }));
     }
     attachHoyaCatalog(out);
+    attachHoya2026(out);
     return out;
   }
 
   var ALL = buildAll();
 
+  /* 국내 표기 별칭 — 해외 DB 행의 제품명을 매장에서 쓰는 한국어 이름으로도 찾게 한다
+     (예: Grez 'Sync IIIi' → ‘싱크3 프로’, 'Hoyalux iD MySelf' → ‘마이셀프’). */
+  (function(){
+    var b = window.OPTICIAN_HOYA_2026;
+    if (!b || !b.aliases) return;
+    for (var i = 0; i < ALL.length; i++){
+      var it = ALL[i], al = b.aliases[it.n];
+      if (!al || !al.length) continue;
+      it.alias = al.slice();
+      it.hay = norm(it.hay + ' ' + al.join(' '));
+      it.hayC = compact(it.hay);
+      it.nn = norm(it.n + ' ' + al.join(' '));
+    }
+  })();
+
   /* 화면 문구에 박아 두지 않고 데이터에서 바로 센 숫자(원본 수치) */
+  var H26_EVID = (window.OPTICIAN_HOYA_2026 || {}).evidence || '';
   var STATS = (function(){
     var kr = 0, official = 0, brandSet = Object.create(null);
     for (var i = 0; i < ALL.length; i++){
@@ -717,7 +831,7 @@
       if (ALL[i].verified) official++;
       if (ALL[i].bk) brandSet[ALL[i].bk] = 1;
     }
-    var ev = { varilux:0, epic:0, abdo20:0, abdo18:0, hoya:0, shamir:0, kodak:0 };
+    var ev = { varilux:0, epic:0, abdo20:0, abdo18:0, hoya:0, hoya26:0, shamir:0, kodak:0 };
     for (var k in OFFICIAL_VERIFIED){
       if (!Object.prototype.hasOwnProperty.call(OFFICIAL_VERIFIED, k)) continue;
       var s = k.split('|')[0];
@@ -733,6 +847,7 @@
       if (evd === 'HOYA Centration Chart Book 2023') ev.hoya++;
       else if (evd === 'Shamir SHA-REF-MAR-032725 PDF') ev.shamir++;
       else if (evd === 'KODAK Semi-Visible Marks PDF') ev.kodak++;
+      else if (H26_EVID && evd === H26_EVID) ev.hoya26++;
     }
     var pdfs = 0;
     for (var e in ev){ if (ev[e]) pdfs++; }
@@ -744,7 +859,7 @@
              official:num(STATS.official), need:num(STATS.need), pdfs:num(STATS.pdfs),
              varilux:num(STATS.ev.varilux), epic:num(STATS.ev.epic),
              abdo20:num(STATS.ev.abdo20), abdo18:num(STATS.ev.abdo18),
-             hoya:num(STATS.ev.hoya), shamir:num(STATS.ev.shamir), kodak:num(STATS.ev.kodak) };
+             hoya:num(STATS.ev.hoya), hoya26:num(STATS.ev.hoya26), shamir:num(STATS.ev.shamir), kodak:num(STATS.ev.kodak) };
   }
 
   /* ══════════════════════════════════════════════════════════
@@ -1047,8 +1162,9 @@
 
   function diagram(it){
     if (it.catalogNew) return '<p class="codes">' + esc(productMarkText(it)) + '</p>';
-    var nasal = it.src === 'k' ? it.mk : (it.ns[0] || '');
-    var temp = it.tx || '';
+    /* HOYA 2026 가격표 항목은 카탈로그 그대로 제품마크를 이측, 타입 각인(★)·가입도를 비측에 둔다 */
+    var nasal = it.h26 ? (it.tx || '') : (it.src === 'k' ? it.mk : (it.ns[0] || ''));
+    var temp = it.h26 ? it.mk : (it.tx || '');
     var nShort = clip(nasal, 14) || '—';
     var tShort = clip(temp, 12) || '—';
     var nNone = !nasal, tNone = !temp;
@@ -1101,6 +1217,58 @@
     return '<p class="codes"><b>' + esc(label) + '</b><br>' + entries.join('<br>') + '<br>' + source + '</p>';
   }
 
+  /* HOYA 2026 가격표(33~39쪽) 레이아웃·최소 가공 조건 — 근거가 이 PDF인 항목에만 붙는다 */
+  function h26Rule(n){
+    if (/WorkStyle 3|워크스타일3/i.test(n)) return 'ws';
+    if (/WorkStyle Business|워크스타일 비즈니스|WorkSmart|워크스마트/i.test(n)) return 'biz';
+    if (/SupeReader|슈퍼리더/i.test(n)) return 'reader';
+    if (/Sync|싱크3|Nulux|누릭스|VisuPro|비쥬프로/i.test(n)) return 'sync';
+    return 'corridor';
+  }
+  function h26Corridor(c){
+    var L = (window.OPTICIAN_HOYA_2026 || {}).layout;
+    if (!L || !L.corridor) return null;
+    for (var i = 0; i < L.corridor.length; i++) if (+L.corridor[i].c === c) return L.corridor[i];
+    return null;
+  }
+  function h26DesignNote(n){
+    if (/MySelf Profile|마이셀프 프로파일/i.test(n)) return '◆ M / A / S / D / E';
+    if (/LifeStyle 4|라이프스타일4/i.test(n)) return '◆ I / U / O';
+    return '';
+  }
+  function h26Block(it){
+    var b = window.OPTICIAN_HOYA_2026;
+    if (!b || !b.layout || !it.evidence || it.evidence !== b.evidence) return '';
+    var L = b.layout, rows = [];
+    var c = parseInt(String(it.corr || it.mfh || ''), 10);
+    var rule = h26Rule(it.n);
+    var mm = function(v){ return v + ' ' + t('unitMm'); };
+    var more = esc(t('h26More'));
+    if (it.alias && it.alias.length){
+      rows.push('<span class="row"><b>' + esc(t('h26KrName')) + '</b> ' + esc(it.alias.join(' · ')) + '</span>');
+    }
+    if (rule === 'ws' && c >= 18 && c <= 24){
+      var w = null;
+      for (var i = 0; i < L.workstyle.length; i++) if (+L.workstyle[i].c === c) w = L.workstyle[i];
+      if (w) rows.push('<span class="row"><b>' + esc(t('h26Frame')) + '</b> ' + esc(t('h26WsFar')) + ' ' + mm(w.far)
+        + ' · ' + esc(t('h26WsNear')) + ' ' + mm(w.near) + ' · ' + esc(t('h26WsEpMin')) + ' ' + mm(w.epMin)
+        + ' · ' + esc(t('h26WsB')) + ' ' + mm(w.bsize) + '</span>');
+    } else if (rule === 'biz' || rule === 'reader' || rule === 'sync'){
+      var f = L.frameMin[rule];
+      if (f) rows.push('<span class="row"><b>' + esc(t('h26Frame')) + '</b> ' + esc(t('h26Top')) + ' ' + esc(t('h26Min')) + ' ' + mm(f.top) + ' ' + more
+        + ' · ' + esc(t('h26Bottom')) + ' ' + esc(t('h26Min')) + ' ' + mm(f.bottom) + ' ' + more + '</span>');
+    }
+    if (rule !== 'ws' && c >= 11 && c <= 16){
+      var cr = h26Corridor(c);
+      if (cr) rows.push('<span class="row"><b>' + esc(t('h26Corr')) + ' ' + mm(c) + '</b> ' + esc(t('h26Top')) + ' ' + mm(cr.top) + ' ' + more
+        + ' · ' + esc(t('h26Bottom')) + ' ' + mm(cr.bottom) + ' ' + more + '</span>');
+    }
+    var dsg = h26DesignNote(it.n);
+    if (dsg) rows.push('<span class="row"><b>' + esc(t('h26Design')) + '</b> ' + esc(dsg) + '</span>');
+    if (!rows.length) return '';
+    return '<p class="h26">' + rows.join('') + '</p>';
+  }
+
   function card(it){
     var idxTxt = it.idx ? esc(it.idx) : '—';
     var srcBadge = it.catalogNew
@@ -1130,8 +1298,10 @@
     }
     if (it.ax.length) codesAll = codesAll.concat(it.ax.slice(0, 3));
     var codesMore = it.ns.length > 6 ? tf('codesMore', { n:it.ns.length - 6 }) : '';
-    var copyLines = [it.b + ' ' + it.n, it.catalogNew ? productMarkText(it) : t('nasal') + ' ' + (it.markRaw || '—')];
-    if (it.tx) copyLines.push(t('temporal') + ' ' + it.tx);
+    var copyLines = [it.b + ' ' + it.n,
+      it.catalogNew ? productMarkText(it)
+        : (it.h26 ? t('temporal') + ' ' + (it.mk || '—') : t('nasal') + ' ' + (it.markRaw || '—'))];
+    if (it.tx) copyLines.push((it.h26 ? t('nasal') + ' ' : t('temporal') + ' ') + it.tx);
     if (!corrMissing) copyLines.push(t('specCorr') + ' ' + it.corr + t('unitMm'));
     if (it.mfh) copyLines.push(t('specMfh') + ' ' + it.mfh + t('unitMm'));
     if (it.idx) copyLines.push(t('specIdx') + ' ' + it.idx);
@@ -1159,6 +1329,7 @@
       +     (price ? '<li class="spec"><span class="spec-k">' + esc(t(it.catalogPrices ? 'legacyPrice' : 'specPrice')) + '</span><span class="spec-v">' + esc(price) + '</span></li>' : '')
       +   '</ul>'
       +   catalogPriceBlock(it)
+      +   h26Block(it)
       +   (!it.catalogNew && codesAll.length ? '<p class="codes"><b>' + esc(t('codesLabel')) + '</b> ' + esc(codesAll.join(' · ')) + (codesMore ? ' <span>(' + esc(codesMore) + ')</span>' : '') + '</p>' : '')
       +   '<button class="copy-btn" type="button" data-copy="' + esc(copyText) + '">' + esc(t('copy')) + '</button>'
       + '</article>';
@@ -1435,6 +1606,72 @@
   /* ══════════════════════════════════════════════════════════
      8. 언어 적용
      ══════════════════════════════════════════════════════════ */
+  /* HOYA 2026 레이아웃 패널 — 데이터 파일에서 표를 그린다(숫자를 HTML에 복제하지 않음) */
+  function renderLayout(){
+    var b = window.OPTICIAN_HOYA_2026, el = $('layoutBody');
+    if (!b || !b.layout || !el) return;
+    var L = b.layout, h = '', i;
+    var mm = t('unitMm');
+    h += '<p class="note">' + esc(t('h26PanelNote')) + '</p>';
+
+    h += '<h3>' + esc(t('h26CorrTitle')) + '</h3><div class="lscroll"><table class="ltable"><thead><tr><th>'
+      + esc(t('h26Corr')) + '</th><th>' + esc(t('h26Top')) + '</th><th>' + esc(t('h26Bottom')) + '</th></tr></thead><tbody>';
+    for (i = 0; i < L.corridor.length; i++){
+      var c = L.corridor[i];
+      h += '<tr><td class="lbl">' + c.c + ' ' + esc(mm) + '</td><td>' + esc(t('h26Min')) + ' ' + c.top + ' ' + esc(mm)
+        + '</td><td>' + esc(t('h26Min')) + ' ' + c.bottom + ' ' + esc(mm) + '</td></tr>';
+    }
+    h += '</tbody></table></div>';
+
+    h += '<h3>' + esc(t('h26WsTitle')) + '</h3><div class="lscroll"><table class="ltable"><thead><tr><th>'
+      + esc(t('h26Corr')) + '</th><th>' + esc(t('h26WsFar')) + '</th><th>' + esc(t('h26WsNear')) + '</th><th>'
+      + esc(t('h26WsEpMin')) + '</th><th>' + esc(t('h26WsB')) + '</th></tr></thead><tbody>';
+    for (i = 0; i < L.workstyle.length; i++){
+      var w = L.workstyle[i];
+      h += '<tr><td class="lbl">' + w.c + ' ' + esc(mm) + '</td><td>' + w.far + '</td><td>' + w.near + '</td><td>'
+        + w.epMin + '</td><td>' + w.bsize + '</td></tr>';
+    }
+    h += '</tbody></table></div>';
+
+    h += '<h3>' + esc(t('h26FrameTitle')) + '</h3><div class="lscroll"><table class="ltable"><thead><tr><th>'
+      + esc(t('h26Frame')) + '</th><th>' + esc(t('h26Top')) + '</th><th>' + esc(t('h26Bottom')) + '</th></tr></thead><tbody>';
+    [['biz', 'h26FrameBiz'], ['reader', 'h26FrameReader'], ['sync', 'h26FrameSync']].forEach(function(p){
+      var f = L.frameMin[p[0]];
+      if (!f) return;
+      h += '<tr><td class="lbl">' + esc(t(p[1])) + '</td><td>' + esc(t('h26Min')) + ' ' + f.top + ' ' + esc(mm)
+        + '</td><td>' + esc(t('h26Min')) + ' ' + f.bottom + ' ' + esc(mm) + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+
+    h += '<h3>' + esc(t('h26FitTitle')) + '</h3><div class="lscroll"><table class="ltable"><thead><tr><th>'
+      + esc(t('h26FitItem')) + '</th><th>' + esc(t('h26FitMark')) + '</th><th>' + esc(t('h26FitItem')) + '</th><th>'
+      + esc(t('h26FitMark')) + '</th></tr></thead><tbody>';
+    var fc = L.fitCodes;
+    for (i = 0; i < fc.length; i += 2){
+      h += '<tr><td>' + esc(fc[i][0]) + 'D</td><td class="lbl">' + esc(fc[i][1]) + '</td>';
+      if (fc[i + 1]) h += '<td>' + esc(fc[i + 1][0]) + 'D</td><td class="lbl">' + esc(fc[i + 1][1]) + '</td>';
+      else h += '<td></td><td></td>';
+      h += '</tr>';
+    }
+    h += '</tbody></table></div><p class="note">' + esc(t('h26FitNote')) + '</p>';
+
+    h += '<h3>' + esc(t('h26DesignTitle')) + '</h3><div class="dgrid">';
+    [['h26DesignMyself', L.design.myself], ['h26DesignLife', L.design.lifestyle]].forEach(function(p){
+      h += '<div><b>' + esc(t(p[0])) + '</b><br>' + p[1].map(function(d){
+        return esc(d[0]) + ' ' + esc(d[1]) + ' <span class="dim">(' + esc(d[2]) + ')</span>';
+      }).join('<br>') + '</div>';
+    });
+    h += '</div>';
+
+    h += '<h3>' + esc(t('h26PosTitle')) + '</h3><p class="note">' + esc(t('h26PosNote')) + '</p>';
+    h += '<h3>' + esc(t('h26PrismTitle')) + '</h3><div class="lscroll"><table class="ltable"><thead><tr>';
+    for (i = 0; i < L.positions.length; i++) h += '<th>' + L.positions[i].c + ' ' + esc(mm) + '</th>';
+    h += '</tr></thead><tbody><tr>';
+    for (i = 0; i < L.positions.length; i++) h += '<td>' + L.positions[i].prism + ' ' + esc(mm) + '</td>';
+    h += '</tr></tbody></table></div>';
+    el.innerHTML = h;
+  }
+
   function applyLang(){
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
     document.title = '🔍 ' + t('title') + ' — 까비오피스';
@@ -1459,6 +1696,7 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     renderChips();
+    renderLayout();
     paint(true);
   }
 
