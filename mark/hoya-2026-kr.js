@@ -303,7 +303,7 @@ window.OPTICIAN_HOYA_2026 = {
    "i": "1.50",
    "f": null,
    "ns": [
-    "E11"
+    "E1L"
    ],
    "tx": "★ 1/3/5"
   },
@@ -313,7 +313,7 @@ window.OPTICIAN_HOYA_2026 = {
    "i": "1.50",
    "f": null,
    "ns": [
-    "E1i1"
+    "E1i1L"
    ],
    "tx": "★ 1/3/5"
   },
@@ -323,7 +323,7 @@ window.OPTICIAN_HOYA_2026 = {
    "i": "1.50",
    "f": null,
    "ns": [
-    "E21"
+    "E21L"
    ],
    "tx": "★ 1/2/3/4"
   },
@@ -333,7 +333,7 @@ window.OPTICIAN_HOYA_2026 = {
    "i": "1.50",
    "f": null,
    "ns": [
-    "E2i1"
+    "E2i1L"
    ],
    "tx": "★ 1/2/3/4"
   },

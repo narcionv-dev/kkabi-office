@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#2563eb" />
-<meta name="description" content="누진렌즈 제품마크 14,491건 검색 — 카메라 확대경·도형 패드·제조사/굴절률/MFH 필터·각인 도식 (매장 실무용)" />
+<meta name="description" content="누진렌즈 제품마크 14,645건 검색 — 카메라 확대경·도형 패드·제조사/굴절률/MFH 필터·각인 도식 (매장 실무용)" />
 <title>🔍 누진 마크 검색기 — 까비오피스</title>
 <link rel="icon" href="../favicon.svg" />
 <style>
@@ -279,7 +279,7 @@
       <span class="brand-ico" aria-hidden="true">🔍</span>
       <div>
         <h1 data-i18n="title">누진 마크 검색기</h1>
-        <p data-i18n="subtitle">누진렌즈 제품마크 대조 · 14,491건 · 96개 제조사</p>
+        <p data-i18n="subtitle">누진렌즈 제품마크 대조 · 14,645건 · 96개 제조사</p>
       </div>
     </div>
     <div class="tools">
@@ -295,7 +295,7 @@
   <p class="data-note" role="note">
     <span aria-hidden="true">⚠️</span>
     <span>
-      <span data-i18n="dataNote">국내 3,944 + 해외 10,547 = 14,491건. 공식 PDF 8종으로 대조한 1,419건만 ‘공식 확인’, 나머지 13,072건은 ‘카탈로그 확인 필요’입니다 — 매장에서 실제 렌즈 각인과 한 번 더 대조하세요.</span>
+      <span data-i18n="dataNote">국내 4,098 + 해외 10,547 = 14,645건. 공식 PDF 9종으로 대조한 1,670건만 ‘공식 확인’, 나머지 12,975건은 ‘카탈로그 확인 필요’입니다 — 매장에서 실제 렌즈 각인과 한 번 더 대조하세요.</span>
       <span class="stat" id="verifyStat"></span>
       <span class="stat" id="sourceStat"></span>
     </span>
@@ -309,6 +309,15 @@
       <span class="caret" aria-hidden="true">▾</span>
     </summary>
     <div class="layout-body" id="layoutBody"></div>
+  </details>
+  <!-- ── 에실로·바리락스·니콘 2026 레이아웃·각인 안내 (2026년 10월 소비자가격표 G2~G6) ── -->
+  <details class="card layout" id="enLayoutPanel">
+    <summary class="layout-head">
+      <span aria-hidden="true">📐</span>
+      <span data-i18n="en26Panel">에실로·바리락스·니콘 2026 레이아웃 · 각인 안내</span>
+      <span class="caret" aria-hidden="true">▾</span>
+    </summary>
+    <div class="layout-body" id="enLayoutBody"></div>
   </details>
   <!-- ── 카메라 확대경 ── -->
   <section class="card cam" id="camCard" aria-labelledby="camToggle">
@@ -404,6 +413,8 @@
 <script src="./markings.js"></script>
 <script src="./hoya-amplitude-20260401.js"></script>
 <script src="./hoya-2026-kr.js"></script>
+<script src="./hoya-2026-price.js"></script>
+<script src="./essilor-nikon-2026-kr.js"></script>
 <script>
 (function(){
   'use strict';
@@ -418,7 +429,7 @@
       dataNote:'국내 {kr} + 해외 {intl} = {total}건. 공식 PDF {pdfs}종으로 대조한 {official}건만 ‘공식 확인’, 나머지 {need}건은 ‘카탈로그 확인 필요’입니다 — 매장에서 실제 각인과 한 번 더 대조하세요.',
       productMark:'제품마크', markPositionUnknown:'위치 미확인', catalogPrice:'카탈로그 권장 소비자가', legacyPrice:'기존 자료 가격', qtyUnknown:'한 장/한 쌍 단위 미기재', catalogRef:'호야 카탈로그 원문', catalogBadge:'국내 · 호야 카탈로그', catalogNeed:'제품마크와 가격은 카탈로그 대조, 각인 위치는 미확인입니다.',
       verifyStat:'공식 확인 {v}건 · 카탈로그 확인 필요 {u}건',
-      sourceStat:'공식 확인 근거: Varilux 2026 PDF {varilux} · EPIC 2020 PDF {epic} · ABDO 2020 PDF {abdo20} · ABDO 2018 PDF {abdo18} · HOYA Centration Chart Book 2023 {hoya} · HOYA 2026 소비자 가격표 33~39쪽 {hoya26} · Shamir SHA-REF-MAR-032725 PDF {shamir} · KODAK Semi-Visible Marks PDF {kodak}. 그 외 Grez Optic·OptoGrid·Clic-Optic 항목은 2차 DB라 ‘확인 필요’.',
+      sourceStat:'공식 확인 근거: Varilux 2026 PDF {varilux} · EPIC 2020 PDF {epic} · ABDO 2020 PDF {abdo20} · ABDO 2018 PDF {abdo18} · HOYA Centration Chart Book 2023 {hoya} · HOYA 2026 소비자 가격표 33~39쪽 {hoya26} · 에실로·바리락스·니콘 2026 소비자가격표 {en26} · Shamir SHA-REF-MAR-032725 PDF {shamir} · KODAK Semi-Visible Marks PDF {kodak}. 그 외 Grez Optic·OptoGrid·Clic-Optic 항목은 2차 DB라 ‘확인 필요’.',
       srcKCheck:'국내 유통 · 원문 대조', srcCTitle:'해외 수집 자료 — 출처는 카드 배지 참고', symSingle:'심볼',
       officialEvidence:'근거 {e}',
       needTitle:'제조사 공식 카탈로그와 대조하지 않은 항목입니다', officialTitle:'제조사 공식 카탈로그 대조 완료',
@@ -446,7 +457,7 @@
       emptyTitle:'조건에 맞는 항목이 없습니다', emptyBody:'검색어를 지우거나 필터를 초기화해 보세요.', reset:'조건 초기화', more:'더 보기',
       moreBrands:'더 보기', lessBrands:'접기',
       specCross:'피팅 크로스', crossVal:'중심(+) · 표준', specCorr:'누진대 길이', specMfh:'최소 피팅 높이(MFH)',
-      specIdx:'굴절률', specMat:'재질', specType:'유형 · 이측 표기', specPrice:'소비자가',
+      specIdx:'굴절률', specMat:'재질', specType:'유형 · 이측 표기', specPrice:'소비자가', price26:'2026 권장소비자가',
       notrec:'미기재', nasal:'비측', temporal:'이측', cross:'피팅 크로스',
       codesLabel:'각인', codesMore:'외 {n}개',
       diagramNote:'도식은 각인 위치 이해용 · 실제 크기 아님',
@@ -469,6 +480,18 @@
       h26PosTitle:'각인 위치', h26PosNote:'제품마크는 이측(관자쪽), 가입도는 비측(코쪽), 숨김마크는 설계기준·수평점의 미세 음각입니다. 프리즘 측정점은 원용 아이포인트(EP) 4mm 아래에 있습니다.',
       h26PrismTitle:'누진대별 비측 기준점 (프리즘 측정점 아래)',
       h26KrName:'국내 표기', h26Frame:'프레임 최소', h26Design:'디자인 타입',
+      en26Panel:'에실로·바리락스·니콘 2026 레이아웃 · 각인 안내',
+      en26PanelNote:'2026년 10월 에실로코리아 권장소비자가격표 G2~G6(p62~65) 사양표 — 제품별 굴절률·음각마크·도수범위·가입도·누진대와 니콘 솔테스 처방 가이드.',
+      en26VarTitle:'에실로·바리락스 사양표 (G2, p62)',
+      en26EyTitle:'아이젠·리버티·이머시아 사양표 (G3, p63)',
+      en26NiTitle:'니콘 사양표 (G4·G5, p64)',
+      en26SoltesTitle:'니콘 솔테스 시리즈 처방 가이드 (G6, p65)',
+      en26Prod:'제품', en26Idx:'굴절률', en26Coat:'기본 코팅', en26MarkNE:'음각마크 (코쪽/귀쪽)', en26MarkEN:'음각마크 (귀쪽/코쪽)',
+      en26Power:'도수범위(D) 원시/근시 합 도수(난시)', en26Add:'가입도 범위(D)', en26Corr:'누진대(mm)',
+      en26Type:'처방 타입', en26Dose:'처방 가입도', en26Far:'상부 최대 도수변화량', en26Vp:'가상 원용아이포인트 도수변화량',
+      en26LayoutTitle:'렌즈 레이아웃 기준점', en26SoltesNote:'스크린 거리 지정 시 Near·Mid 타입의 최대 도수변화량은 지정한 거리에 따라 변동됩니다(Room 타입 예외).',
+      en26FitNote:'원용 동공중심에 가상 원용아이포인트(+)를 일치시키고 원용 PD·OH를 사용하며, 십자포인트(+)는 사용하지 않습니다.',
+      en26PosNote:'에실로·바리락스(G2·G3)는 음각마크를 (코쪽/귀쪽) 순서로, 니콘(G4)은 (귀쪽/코쪽) 순서로 인쇄합니다. 카드 도식의 비측·이측 표기는 각 자료의 순서를 그대로 따른 것입니다. 코팅 옵션·추가 비용은 별도입니다.',
       unitMm:'mm', won:'원'
     },
     en: {
@@ -477,7 +500,7 @@
       dataNote:'{kr} domestic rows + {intl} overseas rows = {total}. Only the {official} rows checked against the {pdfs} official PDFs are “Official confirmed”; the other {need} are “Catalog check needed” — verify against the real lens in store.',
       productMark:'Product mark', markPositionUnknown:'Position unconfirmed', catalogPrice:'Catalog recommended retail price', legacyPrice:'Legacy dataset price', qtyUnknown:'Per lens/pair not stated', catalogRef:'HOYA catalog source', catalogBadge:'Domestic · HOYA catalog', catalogNeed:'Catalog product mark and price; engraving position unconfirmed.',
       verifyStat:'Official confirmed {v} · Catalog check needed {u}',
-      sourceStat:'Official sources: Varilux 2026 PDF {varilux} · EPIC 2020 PDF {epic} · ABDO 2020 PDF {abdo20} · ABDO 2018 PDF {abdo18} · HOYA Centration Chart Book 2023 {hoya} · HOYA 2026 consumer price list (p.33~39) {hoya26} · Shamir SHA-REF-MAR-032725 PDF {shamir} · KODAK Semi-Visible Marks PDF {kodak}. Other Grez Optic, OptoGrid and Clic-Optic rows are secondary databases (“check needed”).',
+      sourceStat:'Official sources: Varilux 2026 PDF {varilux} · EPIC 2020 PDF {epic} · ABDO 2020 PDF {abdo20} · ABDO 2018 PDF {abdo18} · HOYA Centration Chart Book 2023 {hoya} · HOYA 2026 consumer price list (p.33~39) {hoya26} · Essilor · Varilux · Nikon 2026 consumer price list {en26} · Shamir SHA-REF-MAR-032725 PDF {shamir} · KODAK Semi-Visible Marks PDF {kodak}. Other Grez Optic, OptoGrid and Clic-Optic rows are secondary databases (“check needed”).',
       srcKCheck:'Domestic · source-checked', srcCTitle:'Collected overseas source — see the badge on each card', symSingle:'Symbol',
       officialEvidence:'Source {e}',
       needTitle:'Not yet checked against the maker’s official catalog', officialTitle:'Checked against the maker’s official catalog',
@@ -505,7 +528,7 @@
       emptyTitle:'No lens matches these conditions', emptyBody:'Clear the search or reset the filters.', reset:'Reset filters', more:'Show more',
       moreBrands:'More', lessBrands:'Less',
       specCross:'Fitting cross', crossVal:'Centre (+) · standard', specCorr:'Corridor length', specMfh:'Min. fitting height (MFH)',
-      specIdx:'Index', specMat:'Material', specType:'Type · temporal mark', specPrice:'Retail price',
+      specIdx:'Index', specMat:'Material', specType:'Type · temporal mark', specPrice:'Retail price', price26:'2026 recommended retail price',
       notrec:'Not listed', nasal:'Nasal', temporal:'Temporal', cross:'Fitting cross',
       codesLabel:'Marks', codesMore:'+{n} more',
       diagramNote:'Diagram for position reference · not to scale',
@@ -528,6 +551,18 @@
       h26PosTitle:'Engraving positions', h26PosNote:'Product mark on the temporal side, fitting-height code on the nasal side, hidden marks (design reference and horizontal points) are faint engravings. The prism reference point sits 4 mm below the distance eye point (EP).',
       h26PrismTitle:'Nasal reference by corridor (below prism point)',
       h26KrName:'Korean name', h26Frame:'Min. frame', h26Design:'Design type',
+      en26Panel:'Essilor · Varilux · Nikon 2026 layout & marks',
+      en26PanelNote:'Essilor Korea October 2026 recommended retail price list, spec tables G2–G6 (p.62–65) — index, engraving marks, power range, add range and corridor by product, plus the Nikon Soltes prescription guide.',
+      en26VarTitle:'Essilor · Varilux specification table (G2, p.62)',
+      en26EyTitle:'Eyezen · Liberty · Immersia specification table (G3, p.63)',
+      en26NiTitle:'Nikon specification table (G4–G5, p.64)',
+      en26SoltesTitle:'Nikon Soltes series prescription guide (G6, p.65)',
+      en26Prod:'Product', en26Idx:'Index', en26Coat:'Base coating', en26MarkNE:'Engraving (nasal / temporal)', en26MarkEN:'Engraving (temporal / nasal)',
+      en26Power:'Power range (D) sphere/cylinder combined (cyl)', en26Add:'ADD range (D)', en26Corr:'Corridor (mm)',
+      en26Type:'Rx type', en26Dose:'Rx change', en26Far:'Max. power change at upper lens', en26Vp:'Power change at virtual distance point',
+      en26LayoutTitle:'Lens layout reference points', en26SoltesNote:'When a screen distance is specified, the max. power change of Near/Mid types varies with that distance (except Room).',
+      en26FitNote:'Align the virtual distance point (+) with the centre of the distance pupil, use distance PD and OH, and do not use the cross point (+).',
+      en26PosNote:'Essilor/Varilux (G2–G3) print engraving marks as (nasal / temporal); Nikon (G4) prints them as (temporal / nasal). Card diagram sides follow each source\u2019s own order. Coating options and extras are priced separately.',
       unitMm:'mm', won:'KRW'
     },
     zh: {
@@ -536,7 +571,7 @@
       dataNote:'国内流通 {kr} 条 + 海外 {intl} 条 = {total} 条。只有与 {pdfs} 种官方 PDF 核对过的 {official} 条为“官方确认”，其余 {need} 条为“需核对目录”——请与店内实物镜片再次核对。',
       productMark:'产品标记', markPositionUnknown:'位置未确认', catalogPrice:'目录建议零售价', legacyPrice:'原数据价格', qtyUnknown:'未注明单片/一对', catalogRef:'HOYA 目录原文', catalogBadge:'韩国 · HOYA 目录', catalogNeed:'产品标记和价格已与目录对照；刻印位置未确认。',
       verifyStat:'官方确认 {v} 条 · 需核对目录 {u} 条',
-      sourceStat:'官方来源：Varilux 2026 PDF {varilux} · EPIC 2020 PDF {epic} · ABDO 2020 PDF {abdo20} · ABDO 2018 PDF {abdo18} · HOYA Centration Chart Book 2023 {hoya} · HOYA 2026 消费者价格表 33~39 页 {hoya26} · Shamir SHA-REF-MAR-032725 PDF {shamir} · KODAK Semi-Visible Marks PDF {kodak}。其余 Grez Optic、OptoGrid、Clic-Optic 为二手资料（需核对）。',
+      sourceStat:'官方来源：Varilux 2026 PDF {varilux} · EPIC 2020 PDF {epic} · ABDO 2020 PDF {abdo20} · ABDO 2018 PDF {abdo18} · HOYA Centration Chart Book 2023 {hoya} · HOYA 2026 消费者价格表 33~39 页 {hoya26} · 依视路·万里路·尼康 2026 消费者价格表 {en26} · Shamir SHA-REF-MAR-032725 PDF {shamir} · KODAK Semi-Visible Marks PDF {kodak}。其余 Grez Optic、OptoGrid、Clic-Optic 为二手资料（需核对）。',
       srcKCheck:'国内流通 · 原文核对', srcCTitle:'海外收集资料 — 详见卡片徽章', symSingle:'符号',
       officialEvidence:'来源 {e}',
       needTitle:'尚未与厂商官方目录核对', officialTitle:'已与厂商官方目录核对',
@@ -564,7 +599,7 @@
       emptyTitle:'没有符合条件的条目', emptyBody:'请清除搜索词或重置筛选条件。', reset:'重置条件', more:'显示更多',
       moreBrands:'更多', lessBrands:'收起',
       specCross:'配适十字', crossVal:'中心(+) · 标准', specCorr:'通道长度', specMfh:'最小配适高度(MFH)',
-      specIdx:'折射率', specMat:'材质', specType:'类型 · 颞侧标记', specPrice:'零售价',
+      specIdx:'折射率', specMat:'材质', specType:'类型 · 颞侧标记', specPrice:'零售价', price26:'2026 建议零售价',
       notrec:'未记载', nasal:'鼻侧', temporal:'颞侧', cross:'配适十字',
       codesLabel:'刻印', codesMore:'另 {n} 个',
       diagramNote:'示意图仅说明刻印位置 · 非实际尺寸',
@@ -587,6 +622,18 @@
       h26PosTitle:'刻印位置', h26PosNote:'产品标记在颞侧，加入度在鼻侧，隐藏标记为设计基准·水平点的微细刻印。棱镜测量点在远用眼点（EP）下方 4mm。',
       h26PrismTitle:'按渐进带的鼻侧基准点（棱镜点下方）',
       h26KrName:'韩国名称', h26Frame:'最小镜框', h26Design:'设计类型',
+      en26Panel:'依视路·万里路·尼康 2026 布局 · 刻印说明',
+      en26PanelNote:'依视路韩国 2026 年 10 月建议零售价目表 G2~G6（p62~65）规格表——各产品的折射率、刻印、度数范围、加入度与渐进带，以及尼康 Soltes 处方指南。',
+      en26VarTitle:'依视路·万里路 规格表（G2，p62）',
+      en26EyTitle:'Eyezen·Liberty·Immersia 规格表（G3，p63）',
+      en26NiTitle:'尼康 规格表（G4·G5，p64）',
+      en26SoltesTitle:'尼康 Soltes 系列处方指南（G6，p65）',
+      en26Prod:'产品', en26Idx:'折射率', en26Coat:'基础膜层', en26MarkNE:'刻印（鼻侧/颞侧）', en26MarkEN:'刻印（颞侧/鼻侧）',
+      en26Power:'度数范围(D) 球镜/柱镜合计(散光)', en26Add:'加入度范围(D)', en26Corr:'渐进带(mm)',
+      en26Type:'处方类型', en26Dose:'处方加入度', en26Far:'镜片上部最大度数变化量', en26Vp:'虚拟远用眼点度数变化量',
+      en26LayoutTitle:'镜片布局基准点', en26SoltesNote:'指定屏幕距离时，Near·Mid 类型的最大度数变化量会随距离变化（Room 类型除外）。',
+      en26FitNote:'将虚拟远用眼点(+)对准远用瞳孔中心，使用远用 PD 与 OH，不要使用十字点(+)。',
+      en26PosNote:'依视路·万里路（G2~G3）按（鼻侧/颞侧）顺序标注刻印，尼康（G4）按（颞侧/鼻侧）顺序。卡片示意图的鼻侧·颞侧按原资料顺序。膜层选项与附加费用另计。',
       unitMm:'mm', won:'韩元'
     }
   };
@@ -794,6 +841,36 @@
     });
   }
 
+  /* ── 에실로·바리락스·니콘 2026 소비자가격표 G2~G4(p62~64) ──────────
+     `mark/essilor-nikon-2026-kr.js` — 2026 PDF에만 있는 국내 제품마크 169건을 국내(k) 행으로
+     넣습니다. 같은 제품·같은 마크가 이미 국내 또는 이 모듈에 있으면 건너뜁니다(중복 카드 0). */
+  function attachEssilorNikon2026(out){
+    var b = window.OPTICIAN_ESSILOR_NIKON_2026;
+    if (!b || !Array.isArray(b.rows)) return;
+    var have = Object.create(null);
+    out.forEach(function(it){
+      var bk = brandKey(it.b);
+      if (bk === brandKey('에실로') || bk === brandKey('니콘')) {
+        have[bk + '|' + norm(it.n) + '|' + norm(it.markRaw || it.mk || '') + '|' + norm(it.corr || '') + '|' + norm(it.tx || '')] = 1;
+      }
+    });
+    b.rows.forEach(function(r){
+      var mk = (r.ns || [])[0];
+      if (!mk) return;
+      var hk = brandKey(r.b) + '|' + norm(r.n) + '|' + norm(mk) + '|' + norm(r.f == null ? '' : r.f) + '|' + norm(r.tx || '');
+      if (have[hk]) return;
+      have[hk] = 1;
+      var item = makeItem({ kind:'k', b:r.b, n:r.n, idx:r.i, corr:(r.f == null ? '' : r.f), mk:mk, tx:r.tx || '' });
+      item.en26 = true;
+      item.note26 = r.note || '';
+      if (item.tx) {
+        item.hay = norm(item.hay + ' ' + item.tx + '/' + item.mk + ' ' + item.mk + '/' + item.tx);
+        item.hayC = compact(item.hay);
+      }
+      out.push(item);
+    });
+  }
+
   function buildAll(){
     var out = [];
     var KR = window.OPTICIAN_MARKINGS_KR;
@@ -814,6 +891,7 @@
     }
     attachHoyaCatalog(out);
     attachHoya2026(out);
+    attachEssilorNikon2026(out);
     return out;
   }
 
@@ -834,8 +912,71 @@
     }
   })();
 
+  /* 니콘 프레지오 퍼스트·엔트리: 국내 원문은 N 표기, 2026 PDF G4는 Π 표기(p64) —
+     원문 값은 그대로 두고 검색만 Π 표기로도 찾게 한다. */
+  (function(){
+    for (var i = 0; i < ALL.length; i++){
+      var it = ALL[i];
+      if (brandKey(it.b) !== 'NIKON' || !/^프레지오 (퍼스트|엔트리)$/.test(it.n)) continue;
+      var alt = String(it.markRaw || '').replace(/ (N)(\d+)/, ' Π$2');
+      if (alt && alt !== it.markRaw) {
+        it.hay = norm(it.hay + ' ' + alt);
+        it.hayC = compact(it.hay);
+      }
+    }
+  })();
+
+  /* ══════════════════════════════════════════════════════════
+     1-b. 2026 권장소비자가 연결 (호야 39쪽 PDF · 에실로·바리락스·니콘 71쪽 PDF)
+     공급가·원가는 데이터에 없고, 권장소비자가만 카드 가격 필드에 붙입니다. */
+  var PRICE26 = (function(){
+    var out = [];
+    var en = window.OPTICIAN_ESSILOR_NIKON_2026;
+    var hp = window.OPTICIAN_HOYA_2026_PRICE;
+    if (en && Array.isArray(en.prices)) en.prices.forEach(function(p){
+      out.push({ b:p.b, names:p.names || [], amounts:p.amounts || {}, note:p.note || '', page:p.page || '', edition:en.edition || '', evidence:en.evidence || '', mk:p.mk || '' });
+    });
+    if (hp && Array.isArray(hp.prices)) hp.prices.forEach(function(p){
+      out.push({ b:'호야', names:p.names || [], amounts:p.amounts || {}, note:p.note || '', page:p.page || '', edition:hp.edition || '', evidence:hp.evidence || '', mk:p.mk || '' });
+    });
+    return out;
+  })();
+  function idxTokens(v){ var m = String(v || '').match(/\d+(?:\.\d+)?/g); return m || []; }
+  function price26For(it){
+    if (it.catalogPrices) return null;   /* 호야 앰플리튜드 카탈로그 카드는 이미 카탈로그 가격 이력이 있음 */
+    if (!/^\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)?$/.test(String(it.idx || ''))) return null;
+    var bk = brandKey(it.b), toks = idxTokens(it.idx);
+    for (var i = 0; i < PRICE26.length; i++){
+      var p = PRICE26[i];
+      if (brandKey(p.b) !== bk) continue;
+      if (p.names.indexOf(it.n) < 0) continue;
+      if (p.mk && norm(p.mk) !== norm(it.markRaw || it.mk || '')) continue;
+      var hitKey = null;
+      for (var k in p.amounts){
+        if (!Object.prototype.hasOwnProperty.call(p.amounts, k)) continue;
+        if (k === it.idx || (/^\d/.test(k) && toks.indexOf(k) >= 0)) { hitKey = k; break; }
+      }
+      if (!hitKey) continue;
+      var val = p.amounts[hitKey], entries;
+      if (Object.prototype.toString.call(val) === '[object Array]') {
+        entries = val.map(function(e){ return { label:e[0] || '', amount:Number(e[1]) }; });
+      } else {
+        entries = [{ label:'', amount:Number(val) }];
+      }
+      return { entries:entries, note:p.note || '', page:p.page || '', edition:p.edition || '', evidence:p.evidence || '' };
+    }
+    return null;
+  }
+  (function(){
+    for (var i = 0; i < ALL.length; i++){
+      var p = price26For(ALL[i]);
+      if (p) ALL[i].price26 = p;
+    }
+  })();
+
   /* 화면 문구에 박아 두지 않고 데이터에서 바로 센 숫자(원본 수치) */
   var H26_EVID = (window.OPTICIAN_HOYA_2026 || {}).evidence || '';
+  var EN26_EVID = (window.OPTICIAN_ESSILOR_NIKON_2026 || {}).evidence || '';
   var STATS = (function(){
     var kr = 0, official = 0, brandSet = Object.create(null);
     for (var i = 0; i < ALL.length; i++){
@@ -843,7 +984,7 @@
       if (ALL[i].verified) official++;
       if (ALL[i].bk) brandSet[ALL[i].bk] = 1;
     }
-    var ev = { varilux:0, epic:0, abdo20:0, abdo18:0, hoya:0, hoya26:0, shamir:0, kodak:0 };
+    var ev = { varilux:0, epic:0, abdo20:0, abdo18:0, hoya:0, hoya26:0, en26:0, shamir:0, kodak:0 };
     for (var k in OFFICIAL_VERIFIED){
       if (!Object.prototype.hasOwnProperty.call(OFFICIAL_VERIFIED, k)) continue;
       var s = k.split('|')[0];
@@ -860,6 +1001,7 @@
       else if (evd === 'Shamir SHA-REF-MAR-032725 PDF') ev.shamir++;
       else if (evd === 'KODAK Semi-Visible Marks PDF') ev.kodak++;
       else if (H26_EVID && evd === H26_EVID) ev.hoya26++;
+      else if (EN26_EVID && evd === EN26_EVID) ev.en26++;
     }
     var pdfs = 0;
     for (var e in ev){ if (ev[e]) pdfs++; }
@@ -871,7 +1013,7 @@
              official:num(STATS.official), need:num(STATS.need), pdfs:num(STATS.pdfs),
              varilux:num(STATS.ev.varilux), epic:num(STATS.ev.epic),
              abdo20:num(STATS.ev.abdo20), abdo18:num(STATS.ev.abdo18),
-             hoya:num(STATS.ev.hoya), hoya26:num(STATS.ev.hoya26), shamir:num(STATS.ev.shamir), kodak:num(STATS.ev.kodak) };
+             hoya:num(STATS.ev.hoya), hoya26:num(STATS.ev.hoya26), en26:num(STATS.ev.en26), shamir:num(STATS.ev.shamir), kodak:num(STATS.ev.kodak) };
   }
 
   /* ══════════════════════════════════════════════════════════
@@ -1136,7 +1278,7 @@
   }
 
   function runSearch(){
-    var tokens = norm(state.query).split(' ').filter(Boolean);
+    var tokens = norm(state.query).split(' ').filter(function(t){ return t && t !== '/'; });
     var symOnly = isSymbolQuery(tokens);
     var res = [];
     for (var i = 0; i < ALL.length; i++){
@@ -1217,6 +1359,15 @@
   function symBlock(it){
     if (!it.img || !it.img.length) return '';
     return '<div class="syms">' + it.img.map(symImg).join('') + '</div>';
+  }
+
+  /* 2026 권장소비자가 — 근거 PDF·쪽·코팅 기준을 함께 적는다(공급가·원가 없음) */
+  function price26Block(it){
+    var p = it.price26;
+    if (!p) return '';
+    var pg = p.page ? (/^p/i.test(p.page) ? p.page : 'p.' + p.page) : '';
+    var meta = [p.evidence, pg].filter(Boolean).join(' · ');
+    return '<p class="codes p26"><b>' + esc(t('price26')) + '</b> · ' + esc(meta) + (p.note ? ' · ' + esc(p.note) : '') + '</p>';
   }
 
   /* 카탈로그 권장 소비자가 — 단위(한 장/한 쌍)가 카탈로그에 적혀 있지 않아 그 사실을 같이 적는다 */
@@ -1301,6 +1452,8 @@
     var mat = it.mat || '';
     var type = [it.tp, it.tx].filter(Boolean).join(' · ');
     var price = it.src === 'k' && it.price ? num(it.price) + t('won') : '';
+    var p26 = it.price26 || null;
+    var p26txt = p26 ? p26.entries.map(function(e){ return (e.label ? e.label + ' ' : '') + num(e.amount) + t('won'); }).join(' · ') : '';
 
     var codesAll = [];
     if (it.src === 'k'){ if (it.mk) codesAll.push(it.mk); }
@@ -1317,6 +1470,7 @@
     if (!corrMissing) copyLines.push(t('specCorr') + ' ' + it.corr + t('unitMm'));
     if (it.mfh) copyLines.push(t('specMfh') + ' ' + it.mfh + t('unitMm'));
     if (it.idx) copyLines.push(t('specIdx') + ' ' + it.idx);
+    if (p26) copyLines.push(t('price26') + ' ' + p26txt);
     var copyText = copyLines.join(' · ');
 
     return ''
@@ -1330,6 +1484,7 @@
       +   '</div>'
       +   '<p class="item-name">' + esc(it.n || '—') + '</p>'
       +   diagram(it)
+      +   (it.note26 ? '<p class="codes p26note">' + esc(it.note26) + '</p>' : '')
       +   symBlock(it)
       +   '<ul class="specs">'
       +   (it.catalogNew ? '' : '<li class="spec"><span class="spec-k">' + esc(t('specCross')) + '</span><span class="spec-v">' + esc(t('crossVal')) + '</span></li>')
@@ -1338,9 +1493,11 @@
       +     '<li class="spec"><span class="spec-k">' + esc(t('specIdx')) + '</span>' + val(it.idx) + '</li>'
       +     '<li class="spec"><span class="spec-k">' + esc(t('specMat')) + '</span>' + val(mat) + '</li>'
       +   (it.catalogNew ? '' : '<li class="spec"><span class="spec-k">' + esc(t('specType')) + '</span>' + val(type) + '</li>')
-      +     (price ? '<li class="spec"><span class="spec-k">' + esc(t(it.catalogPrices ? 'legacyPrice' : 'specPrice')) + '</span><span class="spec-v">' + esc(price) + '</span></li>' : '')
+      +     (p26 ? '<li class="spec"><span class="spec-k">' + esc(t('price26')) + '</span><span class="spec-v">' + esc(p26txt) + '</span></li>' : '')
+      +     (price ? '<li class="spec"><span class="spec-k">' + esc(t((it.catalogPrices || p26) ? 'legacyPrice' : 'specPrice')) + '</span><span class="spec-v">' + esc(price) + '</span></li>' : '')
       +   '</ul>'
       +   catalogPriceBlock(it)
+      +   price26Block(it)
       +   h26Block(it)
       +   (!it.catalogNew && codesAll.length ? '<p class="codes"><b>' + esc(t('codesLabel')) + '</b> ' + esc(codesAll.join(' · ')) + (codesMore ? ' <span>(' + esc(codesMore) + ')</span>' : '') + '</p>' : '')
       +   '<button class="copy-btn" type="button" data-copy="' + esc(copyText) + '">' + esc(t('copy')) + '</button>'
@@ -1372,7 +1529,7 @@
 
   /* 도형 패드 — 지금 검색어·필터 결과 중 각인 필드에 그 기호가 들어간 항목 수를 함께 보여 준다(0건이면 흐리게).
      검색어가 있으면 그 결과와의 교집합만 세고, 버튼 건수·기호 검색·결과 건수가 같은 기준(matches+symHit)을 쓴다. */
-  function queryTokens(){ return norm(state.query).split(' ').filter(Boolean); }
+  function queryTokens(){ return norm(state.query).split(' ').filter(function(t){ return t && t !== '/'; }); }
   function shapeCount(sym){
     var tokens = queryTokens(), symOnly = isSymbolQuery(tokens);
     var n = 0;
@@ -1692,6 +1849,42 @@
     el.innerHTML = h;
   }
 
+  /* 에실로·바리락스·니콘 2026 레이아웃 패널 — 모듈 데이터에서 표를 그린다 */
+  function renderEnLayout(){
+    var b = window.OPTICIAN_ESSILOR_NIKON_2026, el = $('enLayoutBody');
+    if (!b || !b.layout || !el) return;
+    var L = b.layout, h = '';
+    h += '<p class="note">' + esc(t('en26PanelNote')) + '</p>';
+    function tbl(title, list, markKey){
+      var s = '<h3>' + esc(t(title)) + '</h3><div class="lscroll"><table class="ltable"><thead><tr>'
+        + '<th>' + esc(t('en26Prod')) + '</th><th>' + esc(t('en26Idx')) + '</th><th>' + esc(t('en26Coat')) + '</th><th>' + esc(t(markKey)) + '</th><th>' + esc(t('en26Power')) + '</th><th>' + esc(t('en26Add')) + '</th><th>' + esc(t('en26Corr')) + '</th></tr></thead><tbody>';
+      list.forEach(function(p){
+        var n = p.rows.length;
+        p.rows.forEach(function(r, i){
+          s += '<tr>';
+          if (i === 0) s += '<td class="lbl" rowspan="' + n + '">' + esc(p.n) + '</td>';
+          s += '<td>' + esc(r.i) + '</td><td>' + esc(r.c) + '</td><td>' + esc(r.m) + '</td><td>' + esc(r.p) + '</td>';
+          if (i === 0) s += '<td rowspan="' + n + '">' + esc(p.add) + '</td><td rowspan="' + n + '">' + esc(p.corr) + '</td>';
+          s += '</tr>';
+        });
+      });
+      return s + '</tbody></table></div>';
+    }
+    h += tbl('en26VarTitle', L.varilux, 'en26MarkNE');
+    h += tbl('en26EyTitle', L.eyzen, 'en26MarkNE');
+    h += tbl('en26NiTitle', L.nikon, 'en26MarkEN');
+    h += '<h3>' + esc(t('en26SoltesTitle')) + '</h3><div class="lscroll"><table class="ltable"><thead><tr>'
+      + '<th>' + esc(t('en26Type')) + '</th><th>' + esc(t('en26Dose')) + '</th><th>' + esc(t('en26Far')) + '</th><th>' + esc(t('en26Vp')) + '</th></tr></thead><tbody>';
+    L.soltes.types.forEach(function(x){
+      h += '<tr><td class="lbl">' + esc(x.n) + '</td><td>' + esc(x.d) + '</td><td>' + esc(x.far) + '</td><td>' + esc(x.vp) + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+    h += '<h3>' + esc(t('en26LayoutTitle')) + '</h3><p class="note">' + esc(L.soltes.layout.join(' · ')) + '</p>';
+    h += '<p class="note">' + esc(t('en26SoltesNote')) + '</p><p class="note">' + esc(t('en26FitNote')) + '</p>';
+    h += '<p class="note">' + esc(t('en26PosNote')) + '</p>';
+    el.innerHTML = h;
+  }
+
   function applyLang(){
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
     document.title = '🔍 ' + t('title') + ' — 까비오피스';
@@ -1717,6 +1910,7 @@
     });
     renderChips();
     renderLayout();
+    renderEnLayout();
     paint(true);
   }
 

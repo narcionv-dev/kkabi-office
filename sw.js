@@ -1,5 +1,5 @@
 /* 까비 비서실 - 오프라인 캐시 */
-const CACHE = 'kkabi-office-v85';
+const CACHE = 'kkabi-office-v86';
 const ASSETS = [
   './',
   './index.html',
@@ -20,6 +20,8 @@ const ASSETS = [
   './mark/markings.js',
   './mark/hoya-amplitude-20260401.js',
   './mark/hoya-2026-kr.js',
+  './mark/hoya-2026-price.js',
+  './mark/essilor-nikon-2026-kr.js',
   './mark/varilux-symbols/varilux-comfort-drx.png',
   './mark/varilux-symbols/varilux-comfort-max-fit.png',
   './mark/varilux-symbols/varilux-comfort-max.png',
