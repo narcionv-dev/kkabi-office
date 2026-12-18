@@ -4,6 +4,38 @@
 
 ---
 
+## Task (2026-12-18, 6차 `/contact/`) — **무사진 22라인 공식 제품 패키지 사진 보강 (PR #41)** (PR 제출)
+담당 **까바(@kkaba1)** 구현 → 까비 검수·병합·배포(PR 만, `main` 직접 푸시 금지) · 기준 `main` `58b71e1` · 브랜치 `feat/contact-official-photos` · `sw.js` **v92 → v93**
+
+### Goal
+`/contact/`에서 사진이 비어 있던 **22개 라인(26행)**(인터로조 · 다비치렌즈 · 바슈롬)에 제조사 공식 제품 패키지 사진을 확보해 반영한다. 공식 사이트에서 찾을 수 없는 라인은 억지로 다른 이미지를 넣지 않고 기존 플레이스홀더(`사진 없음`)로 남기고 사유를 기록한다.
+
+### Change (`contact/index.html`, `sw.js` v93)
+- **공식 사진 19라인 추가 (63 → 82장, 가격표 111/114행)** — `LINE_PHOTO`에 19개 매핑 추가, `contact/assets/`에 800×800 WebP(품질 80) 19장 추가:
+  - **바슈롬 5** (`bauschlomb.co.kr` 공식 제품 페이지): `bl:LACELLE` ← `lacelle-daily.webp` · `bl:LACELLE Monthly` ← `lacelle-monthly.webp` · `bl:Optima 3-Month` ← `optima-fw.webp` · `bl:ULTRA 1-Day Multifocal` ← `ultra-1day-multifocal.webp` · `bl:ULTRA Monthly Multifocal` ← `ultra-monthly-multifocal.webp`
+  - **인터로조 7** (`clalen.com` 공식 제품 이미지): `interojo:Clalen O2O2` ← `clalen-o2o2.webp` · `interojo:Jazz Black` ← `clalen-jazz-black.webp` · `interojo:Rhapsody` ← `clalen-rhapsody.webp` · `interojo:Soul Brown` ← `clalen-soul-brown.webp` · `interojo:Suzy Gray` ← `clalen-suzy-gray.webp` · `interojo:Clalen Halo Toric` ← `clalen-halo-toric.webp`(헤일로 브라운 대표) · `interojo:Clalen O2O2 Toric` ← `clalen-o2o2-toric.webp`
+  - **다비치렌즈 7** (`davichmarket.com` 공식 판매처 제품 상세 패키지 image): `davich:Aqua` ← `davich-aqua.webp` · `davich:Aqua Toric` ← `davich-aqua-toric.webp` · `davich:Diary` ← `davich-diary.webp`(데이어리 초코 대표) · `davich:Doublelic Mix` ← `davich-lovelymix.webp` · `davich:Grace / Dear B` ← `davich-dearb.webp`(디어비 브라운 대표) · `davich:New Starry / Aurora` ← `davich-new-starry.webp`(뉴스타리 나이트 블랙 대표) · `davich:Routine` ← `davich-routine.webp`(아쿠아루틴)
+- **미확보 3라인 — 플레이스홀더 유지**: `davich:Miracle / Lovely` · `davich:Reve / Dewy` · `davich:Rosy D / Dear Day`. 공식 사이트에서 현재 판매 상품·패키지 사진을 확인할 수 없어 다른 제품 사진으로 대체하지 않음.
+- **`sw.js` v92 → v93** — `ASSETS` 프리캐시에 신규 19장 추가.
+- 기존 63장 매핑·파일명, `LINES`·`ITEMS`·`LINE_ALIAS`, 플레이스홀더 로직·멀티포컬 가이드·심플 모드·빠른 필터·요약 복사·EN 유지. KRW만 표기, 공급가·USD 없음.
+
+### Acceptance Criteria
+- [x] `contact/assets/`에 공식 패키지 사진 19장 추가(800×800 WebP) · `LINE_PHOTO` 63 → 82
+- [x] 바슈롬 5 · 인터로조 7 · 다비치렌즈 7 공식 출처 확인 · 실제 제품 패키지 사진만 사용
+- [x] 미확보 3라인은 플레이스홀더 유지 + 사유 기록
+- [x] `sw.js` v93(+신규 19장 프리캐시) · `AI/CHANGELOG.md`·`AI/CURRENT_TASK.md`·`AI/TECHNICAL.md`·`AI/MASTER.md` 갱신
+- [x] 390×844·1440×900 × KO/EN 콘솔·페이지 오류 0 · 외부 요청 0 · 가로 넘침 0 · 82장 전부 로드(`naturalWidth>0`) · 깨진 이미지 0
+- [x] `feat/contact-official-photos` 푸시 → PR #41 제출(merge 안 함)
+
+### Test Result (2026-12-18, 로컬 http Playwright Chromium · `work/contact-verify/verify_official_photos.py`)
+- **183검사 · 실패 0** — 정적: LINES 85/ITEMS 114/LINE_PHOTO 82/파일 82/미확보 3라인 정확히 일치, 19장 800×800 WebP·`sw.js` v93·프리캐시 포함. 동적 390×844·1440×900 × KO/EN: 콘솔·페이지 오류 0, 외부 요청 0, 가로 넘침 0, 구면 카드 54(사진 51·플레이스홀더 3), 토릭 20(20·0), 멀티포컬 11(11·0), 가격표 114행(사진 111·플레이스홀더 3), 전 이미지 `naturalWidth>0`·`.imgfail` 0, 미확보 3라인 `사진 없음`/`No photo` 표시, 브랜드 3사(바슈롬·인터로조·다비치렌즈) 로드 정상, 신규 19장 전부 DOM 등장 확인. 스크린샷 `work/contact-verify/shots-official/`.
+
+### Final Result
+- PR #41 제출본(까바 구현, 병합은 까비·주민균 몫). `sw.js` **v93**, 사진 **82/85 라인(가격표 111/114행)**.
+- 참고(기존 매핑): PR #39의 `davich:Aqua Spherical`(`davich-aqua-spherical.webp`)은 실제로 아쿠아 클리어 난시 30P 패키지이고, `davich:Palette / Lovely Mix`(`davich-palette-lovelymix.webp`)는 실제로 러블리믹스 클리어 30P 패키지다 — 이번 PR에서는 기존 라인을 건드리지 않고 기록만 남김.
+
+---
+
 ## Task (2026-12-18, 5차 `/contact/`) — **매장 가격표(사진) 기준 제품명·가격 전수 대조 + PR #39 P1 수정 (PR #40)** (PR 제출)
 담당 **까바(@kkaba1)** 구현 → 까비 검수·병합·배포(PR 만, `main` 직접 푸시 금지) · 기준 `main` `73a9bbd` · 브랜치 `feat/contact-store-names` · `sw.js` **v91 → v92**
 

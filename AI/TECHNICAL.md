@@ -22,7 +22,7 @@ kkabi-office/
 ├── robots.txt                # 검색엔진 수집 차단 (/kkabi-office/dinner/, /kkabi-office/contact/)
 ├── index.html                # 까비 비서실 메인 페이지 (1,280줄)
 ├── manifest.webmanifest      # PWA 매니페스트(비서실 홈)
-├── sw.js                     # 전체 경로 공용 오프라인 캐시 서비스워커 (현재 v91)
+├── sw.js                     # 전체 경로 공용 오프라인 캐시 서비스워커 (현재 v93)
 ├── favicon.svg               # 빨간 'ㄱ' SVG 파비콘
 ├── icons/                    # PWA PNG 아이콘 4종 (32, 192, 512, maskable-512)
 ├── fx/
@@ -36,9 +36,9 @@ kkabi-office/
 │   ├── index.html            # 명동점 저녁식사 체크 (1,356줄, 외부 에셋 없음)
 │   └── manifest.webmanifest  # /dinner/ 전용 PWA 매니페스트 (start_url "./", display standalone)
 ├── contact/
-│   ├── index.html            # 콘택트렌즈 도수 변환기 · 매장 판매가 · 제품 사진 · 멀티포컬 피팅 가이드 (미니앱 기반, 외부 요청 없음, v91)
+│   ├── index.html            # 콘택트렌즈 도수 변환기 · 매장 판매가 · 제품 사진 · 멀티포컬 피팅 가이드 (미니앱 기반, 외부 요청 없음, v93)
 │   ├── manifest.webmanifest  # /contact/ 전용 PWA 매니페스트 (start_url "./", scope "./", theme #0f62fe)
-│   └── assets/               # 제품 패키지 사진 WebP 63컷 (v88 PPTX 12컷 + v89 공식·판매처 51컷)
+│   └── assets/               # 제품 패키지 사진 WebP 82컷 (v88 PPTX 12컷 + v89 공식·판매처 51컷 + v93 공식 19컷)
 ├── mark/
 │   ├── index.html            # 누진 마크 검색기 — 카메라 확대경·도형 패드·각인 도식·KO/EN/中文
 │   ├── markings.js           # window.OPTICIAN_MARKINGS_KR(국내 3,883행) + window.OPTICIAN_MARKINGS(해외 10,547행) + window.OPTICIAN_MARKINGS_OFFICIAL(공식 확인 1,349키), 약 1.9MB
@@ -101,7 +101,7 @@ kkabi-office/
 6. **GitHub App 권한 제약**: Pickle의 GitHub 연동 앱에는 `.github/workflows/*.yml` 푸시(`workflows`) 권한이 없습니다. 추후 GitHub Actions 워크플로우를 추가할 때는 GitHub 웹 편집기나 저장소 소유자 계정으로 직접 커밋해야 합니다.
 7. **대용량 인라인 파일 주의**: `fx/index.html`이 약 12,300줄대(약 710KB)이므로 수정 시 정확한 구간 탐색과 문법 검증(JS 파싱·콘솔 에러 0건 확인)이 필수입니다.
 8. **`/dinner/`·`/contact/` 검색엔진 차단**: `dinner/index.html`의 `<meta name="robots" content="noindex, nofollow, noarchive">`와 루트 `robots.txt`(`Disallow: /kkabi-office/dinner/`)로 색인을 막습니다. 직원 실명·휴무표가 공개 저장소·공개 URL에 들어 있으므로 이 두 줄을 지우지 않습니다. `contact/index.html`도 `<meta name="robots" content="noindex, nofollow">`와 `robots.txt`(`Disallow: /kkabi-office/contact/`·`/contact/`)로 색인을 막습니다.
-   - **`/contact/` 제품 사진(v89)**: `LINE_PHOTO` 맵이 제품 라인 id → `assets/*.webp` 63장을 1:1로 잇습니다 — v88 PPTX 12컷(CooperVision 6·Alcon 6) + v89에서 공식 브랜드 사이트(acuvue.co.kr 11·coopervision.co.kr 3·myalcon.com 5)와 공식 판매처(다비치마켓·렌즈오더·렌즈링크·렌즈고고)에서 받아 WebP(품질 80·최대 800px)로 줄인 51컷. 커버리지 63/85 라인(구면 37·토릭 17·멀티포컬 9), 가격표 114행 중 88행. 사진이 없는 22개 라인(구면 17·토릭 3·멀티포컬 2)·가격표 26행은 v91부터 같은 16:9 `.prod-photo` / 58×46 `.pi-thumb` 박스에 점선 플레이스홀더(`.ph` + 렌즈 SVG + `사진 없음`/`No photo`)를 그려 정렬을 맞춥니다(이미지 `onerror` 시에도 박스를 지우지 않고 `.imgfail` 플레이스홀더로 대체). 새 사진을 넣을 때는 `contact/assets/`·`mini-apps/contact-lens-converter/assets/` 두 곳에 파일을 두고 `LINE_PHOTO`에 추가한 뒤 `sw.js` 버전과 `ASSETS`를 갱신합니다.
+   - **`/contact/` 제품 사진(v89 · v93)**: `LINE_PHOTO` 맵이 제품 라인 id → `assets/*.webp` **82장**을 1:1로 잇습니다 — v88 PPTX 12컷(CooperVision 6·Alcon 6) + v89에서 공식 브랜드 사이트(acuvue.co.kr 11·coopervision.co.kr 3·myalcon.com 5)와 공식 판매처(다비치마켓·렌즈오더·렌즈링크·렌즈고고)에서 받아 WebP(품질 80·최대 800px)로 줄인 51컷 + **v93에서 무사진 22라인 중 19라인에 공식 패키지 사진 추가**(바슈롬 5: `bauschlomb.co.kr` 레이셀 데일리·레이셀 먼슬리·옵티마FW·울트라 원데이 멀티포컬·울트라 멀티포컬 / 인터로조 7: `clalen.com` 클라렌 O2O2·제즈블랙·랩소디·소울브라운·수지그레이·헤일로 토릭·O2O2 토릭 / 다비치렌즈 7: `davichmarket.com` 아쿠아·아쿠아 난시·데이어리·러블리믹스·디어비·뉴스타리·아쿠아루틴, 모두 800×800 WebP 품질 80). 커버리지 **82/85 라인**(구면 51·토릭 20·멀티포컬 11), 가격표 114행 중 **111행**. 사진이 없는 **3개 라인**(구면 3: 다비치렌즈 미라클/러블리·레브/듀우이·로시디/디어데이)·가격표 3행은 v91부터 같은 16:9 `.prod-photo` / 58×46 `.pi-thumb` 박스에 점선 플레이스홀더(`.ph` + 렌즈 SVG + `사진 없음`/`No photo`)를 그려 정렬을 맞춥니다(이미지 `onerror` 시에도 박스를 지우지 않고 `.imgfail` 플레이스홀더로 대체). 새 사진을 넣을 때는 `contact/assets/`·`mini-apps/contact-lens-converter/assets/` 두 곳에 파일을 두고 `LINE_PHOTO`에 추가한 뒤 `sw.js` 버전과 `ASSETS`를 갱신합니다.
    - **`/contact/` 매장 상담 UX·멀티포컬 추천(v91)**: `#simpleModeBtn` → `body.simple`(+`requestFullscreen()`)으로 내비·설정·입력·메모/기록·각주·적합 배지/규격·가격표 검색/유형 탭·멀티포컬 가이드를 숨기고 도수·사진·제품명·가격·1알 단가만 크게 표시(`#regNotice` 규제 안내는 유지). `#quickFilters`는 사이클(`state.cyc`: `all`/`1DAY`/`SHORT`=`2WEEK`+`WEEKLY`/`1MONTH`)와 유형(`state.mode`·`state.cat` 동기화) 칩. 카드/팩 행/가격표 행 클릭 → `state.selected` → `#selectedOut` + `요약 복사`(`#copySummaryBtn`: `[도수]`, 멀티포컬 `[가입도]`, `[제품]` 텍스트를 클립보드 복사, 실패 시 textarea fallback). 멀티포컬 모드 `#mfGuide`는 우위안(`state.dominant`, `cl_conv_dominant`)과 `MF_GUIDE`(아큐브·알콘·쿠퍼비전·바슈롬 공개 피팅 가이드 요약)로 4사 추천 카드·트러블슈팅을 그립니다(ADD 미입력/ +2.50D 초과 경고).
    - **`/contact/` 매장 가격표 기준 이름·가격(v92 · PR #40)**: 2026-12-18 매장 가격표 사진(`work/contact-sheet-upright.jpg`, 114행) 전수 대조 결과로 `LINES.ko`·`ITEMS.ko`를 매장 표기로 맞췄습니다(`아큐브 NEW 디파인`, `알콘 T30 근시용(한달)`, `알콘 프리시전7 근시(일주일)`, `바슈롬 소프렌`, `다비치렌즈 로시디 / 디어데이` 등 85라인 — 브랜드 접두 유지, 팩 수량은 기존 `30p`/`6p`/`2팩` 자동 표시). `bl:SofLens` 30p 가격 43,000 → **37,000원**. 이전 표기·다비치 PB 시리즈명(원더투명·뜨레뷰 1일/3일 투명·컬러·3주/1달 등)은 `LINE_ALIAS`(라인 id → 별칭 문자열)로 가격표 검색 haystack에만 추가합니다. `id`·`en`·`LINE_PHOTO` 키는 불변(63장). `.pill-bar` 클릭 시 `state.view === "pricelist"`면 `renderPriceList()`·`applySelectionClasses()`를 다시 호출하고, `[hidden]{display:none !important}`로 `hidden` 속성이 `.rec-grid`/`.price-list`/`.price-controls`의 `display`에 덮어쓰이지 않게 했습니다.
 9. **`/mark/` 데이터·카메라 (v87, 2026-12-17 PR #38 — 카드 판매가 단일 표시 정리)**:
