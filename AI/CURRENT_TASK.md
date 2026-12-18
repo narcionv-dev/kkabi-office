@@ -4,6 +4,40 @@
 
 ---
 
+## Task (2026-12-18, 7차 `/contact/`) — **다비치마켓 박스·사이즈 재확인 + 매핑 2건 교정 (PR #42)** (PR 제출)
+담당 **까바(@kkaba1)** 구현 → 까비 검수·병합·배포(PR 만, `main` 직접 푸시 금지) · 기준 `main` `ef3cb7d` · 브랜치 `feat/contact-davich-market` · `sw.js` **v93 → v94**
+
+### Goal
+PR #41에서 남긴 미확보 3라인(`미라클/러블리`·`레브/듀우이`·`로시디/디어데이`)과 기존 매핑 의심 2건(`아쿠아 근시`·`팔레트/러블리믹스`)을 `davichmarket.com`에서 재확인하고, 다비치렌즈 24라인의 사이즈(BC·DIA·G.DIA·함수율 등)를 상세 페이지에서 확인 가능한 만큼 `LINES.spec`에 반영한다. 확인 결과 매핑이 틀린 2건은 교정하고, 공식 판매 페이지가 없는 라인은 플레이스홀더로 둔다.
+
+### Change (`contact/index.html`, `sw.js` v94)
+- **다비치마켓 전수 재조사**: DAVICH LENS 브랜드관(`/brand/12?rootCategoryId=3`) **117개 제품** 전수(카테고리 3 콘택트렌즈 351개 중) + 검색어 변형(미라클·러블리·레브·듀우이·듀이·로시디·디어데이·팔레트·뜨레뷰·영문).
+  - `davich:Miracle / Lovely` · `davich:Reve / Dewy` · `davich:Rosy D / Dear Day` · `davich:Palette / Lovely Mix` → **현재 `davichmarket.com`에 판매 제품·패키지 사진 없음**(검색 0건, 2024~2025년 출시 라인으로 현재 브랜드관 목록에서 제외). 플레이스홀더 유지.
+  - 참고(비공식): 지점 블로그상 레브 1DAY 10P G.DIA 13.0·BC 8.7, 듀우이 1DAY 10P G.DIA 12.7, 디어데이 1DAY 10P G.DIA 13.3, 로시디 1DAY 10P G.DIA 13.2 — 공식 상세 페이지가 아니어서 `LINES.spec`에는 넣지 않음.
+- **`davich:Aqua Spherical` 매핑 교정**: 기존 `davich-aqua-spherical.webp`는 `davich-aqua-toric.webp`와 같은 파일(아쿠아 클리어 난시 30P astigmatism 3DAY 30PCS)이었음 → 공식 상품 `아쿠아 투명렌즈 근시 (2P)`(`G2303241630_9861`, 1MONTH 2개입 15,000원) 상세 이미지의 **`AQUA 1MONTH · 2PCS` 박스**(B.C 8.7mm · DIA 14.2mm)를 흰 배경 800×800 WebP(품질 80)로 만들어 `davich-aqua-spherical-2p.webp`로 매핑. 기존 `davich-aqua-spherical.webp` 삭제.
+- **`davich:Palette / Lovely Mix` 매핑 제거**: 기존 `davich-palette-lovelymix.webp`는 `davich-lovelymix.webp`와 같은 파일(러블리믹스 클리어 30P·3DAY 투명)이었고, 이 라인은 가격표상 뜨레뷰 3일 컬러 20P(26,000원)라 잘못된 매핑 → 매핑·파일 삭제(플레이스홀더). `davich:Doublelic Mix`의 러블리믹스 클리어 30P(`davich-lovelymix.webp`)는 유지.
+- **다비치렌즈 20라인 `LINES.spec` 추가** (`davichmarket.com` 상세 속성 기준): Air Routine · Air Routine Toric · Aqua · Aqua Spherical · Aqua Toric · Balancy · Belle / Like You · Cloud · Diary · Doublelic Mix · Forea Fixing 1-Day · Grace / Dear B · Merci / Scotch · Mute / New Rich · New Miracle / Dolce Ring · New Starry / Aurora · Pure Ring / Objet · Routine · Selene · Wooju. G.DIA·함수율·팩·사이클은 `noteKo`/`noteEn`에 표기, `minSph`·`maxSph`·`cyls`·`bc`·`dia` 반영. 4라인(`Miracle / Lovely`·`Palette / Lovely Mix`·`Reve / Dewy`·`Rosy D / Dear Day`)은 `spec: null`.
+- **`sw.js` v93 → v94**: `ASSETS` 81장 — `davich-aqua-spherical.webp`·`davich-palette-lovelymix.webp` 삭제, `davich-aqua-spherical-2p.webp` 추가.
+- 기존 유지: `LINES` 85 · `ITEMS` 114 · `LINE_ALIAS` 85 · `LINES.cyc` 기존 값 · 멀티포컬 가이드·심플 모드·빠른 필터·요약 복사·EN·오프라인 PWA. KRW만 표기.
+
+### Acceptance Criteria
+- [x] `davichmarket.com` DAVICH LENS 117제품 전수 + 검색 변형으로 미확보 3라인·팔레트 재확인 → 4라인 공식 페이지 없음 확인
+- [x] `davich:Aqua Spherical` → 공식 `AQUA 1MONTH·2PCS` 박스(`davich-aqua-spherical-2p.webp`) 교체, 기존 오매핑 파일 삭제
+- [x] `davich:Palette / Lovely Mix` 오매핑(러블리믹스 클리어 30P) 제거 → 플레이스홀더
+- [x] 다비치 20라인 BC·DIA·G.DIA·SPH·CYL·함수율(`LINES.spec`) 반영 · 4라인 null 유지
+- [x] `sw.js` v94(+81장 프리캐시) · `AI/CHANGELOG.md`·`AI/CURRENT_TASK.md`·`AI/TECHNICAL.md`·`AI/MASTER.md` 갱신
+- [x] 390×844·1440×900 × KO/EN 콘솔·페이지 오류 0 · 외부 요청 0 · 가로 넘침 0 · 81장 전부 로드 · 깨진 이미지 0
+- [x] `feat/contact-davich-market` 푸시 → PR #42 제출(merge 안 함)
+
+### Test Result (2026-12-18, 로컬 http Playwright Chromium · `work/contact-verify/verify_davich_recheck.py`)
+- **301검사 · 실패 0** — 정적: LINES 85/ITEMS 114/LINE_PHOTO 81/파일 81/미확보 4라인 정확히 일치, `davich-aqua-spherical-2p.webp` 800×800 WebP·`sw.js` v94·프리캐시 81장 일치, 20라인 spec 값·노트 존재, 오매핑 파일 2종 삭제 확인. 동적 390×844·1440×900 × KO/EN: 콘솔·페이지 오류 0, 외부 요청 0, 가로 넘침 0, 구면 카드 54(사진 50·플레이스홀더 4), 토릭 20(20·0), 멀티포컬 11(11·0), 가격표 114행(사진 110·플레이스홀더 4), 전 이미지 `naturalWidth>0`·`.imgfail` 0, 다비치 브랜드 카드 22구면+2토릭 스펙 문구 확인(`SPH -8.00~-0.50 · BC 8.7 · DIA 14.2`·`1MONTH 2P`, `CYL -0.75 / -1.25 / -1.75 / -2.25` 등), 4라인 `사진 없음`/`No photo` 표시. 스크린샷 `work/contact-verify/shots-davich/`.
+
+### Final Result
+- PR #42 제출본(까바 구현, 병합은 까비·주민균 몫). `sw.js` **v94**, 사진 **81/85 라인(가격표 110/114행)**, 다비치렌즈 20/24 라인 스펙 반영.
+- 원자료: `work/davich-recheck/brand12_products.json`(117제품), `details_summary.json`(40개 상세 속성), `davich-aqua-spherical-2p_preview.png`(교체 박스).
+
+---
+
 ## Task (2026-12-18, 6차 `/contact/`) — **무사진 22라인 공식 제품 패키지 사진 보강 (PR #41)** (PR 제출)
 담당 **까바(@kkaba1)** 구현 → 까비 검수·병합·배포(PR 만, `main` 직접 푸시 금지) · 기준 `main` `58b71e1` · 브랜치 `feat/contact-official-photos` · `sw.js` **v92 → v93**
 
