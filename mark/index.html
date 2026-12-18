@@ -16,6 +16,7 @@
   }
   @media (prefers-color-scheme:dark){
     :root{
+      color-scheme:dark;
       --bg:#0f172a; --card:#1e293b; --card-sub:#162032; --text:#f8fafc; --text-sub:#94a3b8;
       --border:#334155; --accent:#3b82f6; --accent-soft:rgba(59,130,246,.16); --accent-text:#60a5fa;
       --chip-bg:#273449; --chip-hover:#334155; --good:#34d399; --warn:#fde68a; --warn-bg:#3a2a10; --warn-line:#92400e;
@@ -43,7 +44,7 @@
   .lang-switch{display:inline-flex; gap:2px; padding:3px; background:var(--chip-bg); border-radius:11px;}
   .lang-btn{
     border:0; background:transparent; color:var(--text-sub); font-family:inherit; font-size:12px; font-weight:800;
-    padding:6px 9px; border-radius:8px; cursor:pointer; white-space:nowrap; min-height:32px; touch-action:manipulation;
+    padding:8px 10px; border-radius:8px; cursor:pointer; white-space:nowrap; min-height:40px; min-width:40px; display:inline-flex; align-items:center; justify-content:center; touch-action:manipulation;
   }
   .lang-btn.on{background:var(--card); color:var(--accent-text); box-shadow:var(--shadow);}
   .nav-btn{
@@ -131,12 +132,14 @@
     padding:13px 46px 13px 42px; min-height:52px;
   }
   #q::placeholder{color:var(--text-sub); font-weight:500;}
-  #q:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft);}
+  #q:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft);}
+  #q:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  button:focus-visible, a:focus-visible, summary:focus-visible, [role="button"]:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
   .q-ico{position:absolute; left:13px; font-size:16px; color:var(--text-sub); pointer-events:none;}
   .q-clear{
-    position:absolute; right:8px; width:34px; height:34px; border-radius:50%; border:0;
+    position:absolute; right:6px; width:40px; height:40px; border-radius:50%; border:0;
     background:var(--chip-bg); color:var(--text-sub); font-size:16px; font-weight:800; cursor:pointer;
-    display:none; align-items:center; justify-content:center; line-height:1;
+    display:none; align-items:center; justify-content:center; line-height:1; touch-action:manipulation;
   }
   .q-clear.show{display:flex;}
   .pad{margin-top:11px;}
@@ -168,8 +171,9 @@
   .chips{display:flex; flex-wrap:wrap; gap:6px;}
   .chip{
     border:1px solid var(--border); background:var(--card); color:var(--text-sub);
-    font-family:inherit; font-size:12px; font-weight:700; padding:7px 11px; border-radius:999px;
-    min-height:36px; cursor:pointer; touch-action:manipulation; max-width:100%;
+    font-family:inherit; font-size:12px; font-weight:700; padding:8px 12px; border-radius:999px;
+    min-height:44px; cursor:pointer; touch-action:manipulation; max-width:100%;
+    display:inline-flex; align-items:center;
   }
   .chip .cnt{opacity:.62; font-weight:700; margin-left:3px;}
   .chip.on{background:var(--accent); border-color:var(--accent); color:#fff;}
@@ -183,7 +187,7 @@
   .res-count{font-size:12px; font-weight:800; color:var(--text-sub); font-variant-numeric:tabular-nums;}
   .list{display:grid; grid-template-columns:minmax(0,1fr); gap:10px;}
   @media (min-width:900px){ .list{grid-template-columns:repeat(2,minmax(0,1fr));} }
-  .item{background:var(--card); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); padding:12px 13px; min-width:0;}
+  .item{background:var(--card); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); padding:12px 13px; min-width:0; content-visibility:auto; contain-intrinsic-size:auto 340px;}
   .item-top{display:flex; gap:8px; align-items:flex-start; justify-content:space-between;}
   .item-tags{display:flex; flex-wrap:wrap; gap:5px; align-items:center; min-width:0;}
   .item-brand{font-size:11px; font-weight:800; color:var(--accent-text); background:var(--accent-soft); border-radius:6px; padding:2px 6px; max-width:100%; overflow-wrap:anywhere;}
@@ -237,12 +241,15 @@
   }
   .more:hover{border-color:var(--accent); color:var(--accent-text);}
   .toast{
-    position:fixed; left:50%; bottom:24px; transform:translate(-50%,16px); opacity:0; pointer-events:none;
+    position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translate(-50%,16px); opacity:0; pointer-events:none;
     background:rgba(17,24,39,.94); color:#fff; font-size:12.5px; font-weight:700; padding:10px 16px; border-radius:999px;
     transition:opacity .18s ease, transform .18s ease; z-index:60; max-width:calc(100% - 32px); text-align:center;
   }
   .toast.show{opacity:1; transform:translate(-50%,0);}
   @media (prefers-color-scheme:dark){ .toast{background:rgba(226,232,240,.95); color:#0f172a;} }
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important;}
+  }
 
   /* ── HOYA 2026 레이아웃 기준 패널 ── */
   .layout{margin:0 0 12px; overflow:hidden;}
@@ -283,7 +290,7 @@
       </div>
     </div>
     <div class="tools">
-      <div class="lang-switch" role="group" aria-label="Language">
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="langSwitch">
         <button class="lang-btn on" type="button" data-lang="ko" aria-pressed="true">🇰🇷 KO</button>
         <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">🇺🇸 EN</button>
         <button class="lang-btn" type="button" data-lang="zh" aria-pressed="false">🇨🇳 中文</button>
@@ -342,7 +349,7 @@
         <button class="tg" type="button" id="tgTorch" aria-pressed="false" data-i18n="camTorch">플래시</button>
         <div class="zoom-row">
           <span data-i18n="camZoom">확대</span>
-          <input type="range" id="camZoom" min="1" max="3" step="0.1" value="1" aria-label="Zoom" />
+          <input type="range" id="camZoom" min="1" max="3" step="0.1" value="1" aria-label="Zoom" data-i18n-aria="camZoom" />
           <span class="zoom-val" id="camZoomVal">1.0×</span>
         </div>
       </div>
@@ -356,8 +363,8 @@
     <form class="search-field" id="searchForm" role="search" autocomplete="off" onsubmit="return false;">
       <span class="q-ico" aria-hidden="true">🔍</span>
       <input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"
-             data-i18n-ph="searchPh" placeholder="각인·제품명·제조사 검색" aria-label="Search" />
-      <button class="q-clear" id="qClear" type="button" aria-label="Clear">×</button>
+             data-i18n-ph="searchPh" placeholder="각인·제품명·제조사 검색" aria-label="Search" data-i18n-aria="searchAria" />
+      <button class="q-clear" id="qClear" type="button" aria-label="Clear" data-i18n-aria="clearAria">×</button>
     </form>
 
     <div class="pad">
@@ -398,7 +405,7 @@
   <!-- ── 결과 ── -->
   <div class="res-head">
     <h2 id="resTitle" data-i18n="results">검색 결과</h2>
-    <span class="res-count" id="resCount">0</span>
+    <span class="res-count" id="resCount" aria-live="polite">0</span>
   </div>
   <div class="list" id="list"></div>
   <div class="empty" id="empty" hidden>
@@ -442,6 +449,7 @@
       camNoticeErr:'카메라를 켜지 못했습니다 — 아래 검색을 사용하세요',
       camNoticeTorch:'이 기기는 플래시를 지원하지 않습니다',
       camHc:'고대비', camNeg:'색반전', camTorch:'플래시', camZoom:'확대',
+      langSwitch:'언어', searchAria:'검색', clearAria:'검색어 지우기',
       camPrivacy:'🔒 카메라 영상은 이 기기 안에서만 처리되며 서버로 전송되거나 저장되지 않습니다.',
       camGuide:'각인 위 10~20cm에서 빛을 비스듬히 비추면 비측 코드가 잘 보입니다. 보인 코드를 아래 검색창에 옮겨 적으세요.',
       searchPh:'각인·제품명·제조사 검색',
@@ -513,6 +521,7 @@
       camNoticeErr:'Could not start the camera — use the search below',
       camNoticeTorch:'This device has no flash',
       camHc:'High contrast', camNeg:'Invert', camTorch:'Flash', camZoom:'Zoom',
+      langSwitch:'Language', searchAria:'Search', clearAria:'Clear search',
       camPrivacy:'🔒 The camera image is processed on this device only — never sent or stored.',
       camGuide:'Hold 10–20 cm from the lens and light it at an angle; the nasal mark shows best. Then type the code below.',
       searchPh:'Search marking, lens name or maker',
@@ -584,6 +593,7 @@
       camNoticeErr:'相机无法启动 — 请使用下方搜索',
       camNoticeTorch:'此设备不支持闪光灯',
       camHc:'高对比', camNeg:'反色', camTorch:'闪光灯', camZoom:'放大',
+      langSwitch:'语言', searchAria:'搜索', clearAria:'清除搜索词',
       camPrivacy:'🔒 相机画面仅在本机处理，不会上传或保存。',
       camGuide:'距镜片 10~20cm 斜向打光，鼻侧代码最清晰。然后把代码输入下方搜索框。',
       searchPh:'搜索标记·镜片名·厂商',
@@ -1104,7 +1114,7 @@
     var html = '<button class="chip' + (state.brand === 'ALL' ? ' on' : '') + '" type="button" data-k="brand" data-v="ALL">'
       + esc(t('all')) + '<span class="cnt">' + num(bc.total) + '</span></button>';
     html += shown.map(function(b){
-      return '<button class="chip chip-brand' + (state.brand === b ? ' on' : '') + '" type="button" data-k="brand" data-v="' + esc(b) + '">'
+      return '<button class="chip chip-brand' + (state.brand === b ? ' on' : '') + '" type="button" translate="no" data-k="brand" data-v="' + esc(b) + '">'
         + esc(brandLabel(b)) + '<span class="cnt">' + num(bc.c[b]) + '</span></button>';
     }).join('');
     if (list.length > BRAND_CAP){
@@ -1333,12 +1343,12 @@
       +   '<ellipse cx="150" cy="50" rx="140" ry="43" fill="none" stroke="currentColor" stroke-opacity=".26" stroke-width="1.3"/>'
       +   '<line x1="12" y1="50" x2="288" y2="50" stroke="currentColor" stroke-opacity=".16" stroke-dasharray="4 4"/>'
       +   '<rect x="' + (58 - nW / 2) + '" y="30" width="' + nW + '" height="20" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity=".5"/>'
-      +   '<text class="dg-code' + (nNone ? ' none' : '') + '" x="58" y="44" text-anchor="middle">' + esc(nShort) + '</text>'
+      +   '<text class="dg-code' + (nNone ? ' none' : '') + '" x="58" y="44" text-anchor="middle" translate="no">' + esc(nShort) + '</text>'
       +   '<circle cx="150" cy="50" r="9" fill="none" stroke="currentColor" stroke-opacity=".65" stroke-width="1.5"/>'
       +   '<line x1="150" y1="41" x2="150" y2="59" stroke="currentColor" stroke-opacity=".65" stroke-width="1.5"/>'
       +   '<line x1="141" y1="50" x2="159" y2="50" stroke="currentColor" stroke-opacity=".65" stroke-width="1.5"/>'
       +   '<rect x="' + (242 - tW / 2) + '" y="30" width="' + tW + '" height="20" rx="6" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-dasharray="3 2"/>'
-      +   '<text class="dg-code' + (tNone ? ' none' : '') + '" x="242" y="44" text-anchor="middle">' + esc(tShort) + '</text>'
+      +   '<text class="dg-code' + (tNone ? ' none' : '') + '" x="242" y="44" text-anchor="middle" translate="no">' + esc(tShort) + '</text>'
       +   '<text class="dg-lbl" x="58" y="72" text-anchor="middle">' + esc(t('nasal')) + '</text>'
       +   '<text class="dg-lbl" x="150" y="72" text-anchor="middle">' + esc(t('cross')) + '</text>'
       +   '<text class="dg-lbl" x="242" y="72" text-anchor="middle">' + esc(t('temporal')) + '</text>'
@@ -1483,12 +1493,12 @@
       + '<article class="item">'
       +   '<div class="item-top">'
       +     '<div class="item-tags">'
-      +       '<span class="item-brand">' + esc(it.b || '—') + '</span>'
+      +       '<span class="item-brand" translate="no">' + esc(it.b || '—') + '</span>'
       +       srcBadge + vBadge + evBadge
       +     '</div>'
-      +     '<span class="item-idx">' + idxTxt + '</span>'
+      +     '<span class="item-idx" translate="no">' + idxTxt + '</span>'
       +   '</div>'
-      +   '<p class="item-name">' + esc(it.n || '—') + '</p>'
+      +   '<p class="item-name" translate="no">' + esc(it.n || '—') + '</p>'
       +   diagram(it)
       +   (it.note26 ? '<p class="codes p26note">' + esc(it.note26) + '</p>' : '')
       +   symBlock(it)
@@ -1514,7 +1524,15 @@
     var total = lastResults.length;
     if (reset) state.shown = Math.min(state.shown || PAGE, total);
     var slice = lastResults.slice(0, state.shown);
-    listEl.innerHTML = slice.map(card).join('');
+    if (reset){
+      listEl.innerHTML = slice.map(card).join('');
+    } else {
+      var already = listEl.children.length;
+      if (state.shown > already){
+        var addHtml = lastResults.slice(already, state.shown).map(card).join('');
+        if (addHtml) listEl.insertAdjacentHTML('beforeend', addHtml);
+      }
+    }
     resCount.textContent = total
       ? (total > slice.length ? tf('shown', { n:num(total), m:num(slice.length) }) : tf('count', { n:num(total) }))
       : tf('count', { n:'0' });
@@ -1529,26 +1547,36 @@
      ══════════════════════════════════════════════════════════ */
   var timer = null;
 
-  qEl.addEventListener('input', function(){ state.query = qEl.value; runSearch(); });
-  qEl.addEventListener('search', function(){ state.query = qEl.value; runSearch(); });
-  qClear.addEventListener('click', function(){ qEl.value = ''; state.query = ''; runSearch(); qEl.focus(); });
+  qEl.addEventListener('input', function(){
+    state.query = qEl.value;
+    clearTimeout(timer);
+    timer = setTimeout(function(){ timer = null; runSearch(); }, 140);
+  });
+  qEl.addEventListener('search', function(){ clearTimeout(timer); timer = null; state.query = qEl.value; runSearch(); });
+  qClear.addEventListener('click', function(){ clearTimeout(timer); timer = null; qEl.value = ''; state.query = ''; runSearch(); qEl.focus(); });
 
   /* 도형 패드 — 지금 검색어·필터 결과 중 각인 필드에 그 기호가 들어간 항목 수를 함께 보여 준다(0건이면 흐리게).
      검색어가 있으면 그 결과와의 교집합만 세고, 버튼 건수·기호 검색·결과 건수가 같은 기준(matches+symHit)을 쓴다. */
   function queryTokens(){ return norm(state.query).split(' ').filter(function(t){ return t && t !== '/'; }); }
-  function shapeCount(sym){
+  /* 도형 패드 건수 — ALL을 한 번만 돌며 9종 기호를 함께 센다(기존: 기호마다 9번 재순회) */
+  function shapeCounts(){
     var tokens = queryTokens(), symOnly = isSymbolQuery(tokens);
-    var n = 0;
+    var counts = {};
+    for (var s = 0; s < SHAPES.length; s++) counts[SHAPES[s]] = 0;
     for (var i = 0; i < ALL.length; i++){
       var it = ALL[i];
       if (!matches(it, tokens, symOnly)) continue;   /* 지금 검색어 + 출처·제조사·굴절률·MFH·검증 필터 */
-      if (symHit(it.markHay, sym)) n++;
+      var mh = it.markHay;
+      for (var k = 0; k < SHAPES.length; k++){
+        if (symHit(mh, SHAPES[k])) counts[SHAPES[k]]++;
+      }
     }
-    return n;
+    return counts;
   }
   function renderPad(){
+    var counts = shapeCounts();
     $('padBtns').innerHTML = SHAPES.map(function(s){
-      var n = shapeCount(s);
+      var n = counts[s];
       return '<button class="shape' + (n ? '' : ' zero') + '" type="button" data-shape="' + esc(s) + '" aria-label="' + esc(s) + ' (' + num(n) + ')' + '">'
         + '<span aria-hidden="true">' + esc(s) + '</span><span class="n" aria-hidden="true">' + num(n) + '</span></button>';
     }).join('');
@@ -1556,6 +1584,7 @@
   $('padBtns').addEventListener('click', function(e){
     var b = e.target.closest('[data-shape]');
     if (!b) return;
+    clearTimeout(timer); timer = null;
     var sym = b.getAttribute('data-shape');
     var cur = qEl.value.replace(/\s+$/, '');
     qEl.value = cur ? (cur + ' ' + sym) : sym;
@@ -1577,6 +1606,7 @@
   });
 
   $('resetBtn').addEventListener('click', function(){
+    clearTimeout(timer); timer = null;
     state.query = ''; qEl.value = '';
     state.src = 'ALL'; state.brand = 'ALL'; state.idx = 'ALL'; state.mfh = 'ALL'; state.verify = 'ALL';
     renderChips(); runSearch();
@@ -1905,6 +1935,8 @@
     if (ssEl) ssEl.textContent = tf('sourceStat', vars);
     var ph = document.querySelectorAll('[data-i18n-ph]');
     for (var j = 0; j < ph.length; j++) ph[j].setAttribute('placeholder', t(ph[j].getAttribute('data-i18n-ph')));
+    var ar = document.querySelectorAll('[data-i18n-aria]');
+    for (var m = 0; m < ar.length; m++) ar[m].setAttribute('aria-label', t(ar[m].getAttribute('data-i18n-aria')));
     camEls.label.textContent = camEls.toggle.getAttribute('aria-expanded') === 'true' ? t('camClose') : t('camOpen');
     camSetBadge(cam.live);
     if (cam.noticeKind) camSetNotice(cam.noticeKind);

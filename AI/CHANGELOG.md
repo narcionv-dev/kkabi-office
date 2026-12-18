@@ -12,6 +12,25 @@
 
 ---
 
+## 2026-12-19 (`/contact/`·`/mark/` web-design-guidelines 성능·접근성·보안 개선, `sw.js` v97)
+
+- **날짜**: 2026-12-19
+- **작업 내용**:
+  1. **`contact/index.html` — 검색 디바운스·스테퍼 부분 갱신·렌더 비용 절감** — `priceSearch` 입력에 140ms 디바운스(native `search` 이벤트는 즉시 반영). 스테퍼 `±` 변경은 `updateFitOnly()`로 결과 박스(`#res-rx`)·`#summaryOut`·`#mfGuide`와 `.prod-fit` 배지만 부분 갱신해 85개 카드(이미지 포함)를 통째로 재생성하지 않음. `.prod-item`·`.price-item`에 `content-visibility: auto; contain-intrinsic-size: auto 320px`.
+  2. **자동번역 깨짐 방지 `translate="no"`** — `.prod-brand`·`.prod-name`·`.prod-spec`(CYL 포함)·`.pack-pcs/price/unit`·`.pi-name`·`.pi-price`·`.pi-unit`·`.res-main`·`#vdVal` 등 브랜드·제품명·단위 노드.
+  3. **키보드·접근성·터치/포커스** — `.prod-item`·`.price-item` `role="button" tabindex="0"` + Enter/Space 선택, `.pack-row`는 `<button type="button">`로 분리(기존 클릭 동작·레이아웃 유지). 스테퍼 `<label for>`↔`<input id>` 연결, AXIS `inputMode="numeric"`, `#memoInput` `name="memo"`·`autocomplete="off"`·`<label class="sr-only">`. `outline: none` 3곳 제거 → `:focus-visible` 2px accent outline 통일, `button, a, [role="button"]` `touch-action: manipulation` + `:active` 터치 피드백. `.pill-bar`/`#viewTabs` 탭 버튼 `role="tab"`+`aria-selected`(`syncTabs()`), 기호 전용 버튼(`-`/`+`/`✕`)에 KO/EN `aria-label`.
+  4. **기록 삭제 보호·XSS·토스트/다크모드** — 기록 `✕` 삭제 시 토스트 `되돌리기`(undo) 버튼으로 복원(4.5초), 히스토리 렌더 `summary`·`memo`·`time`에 `escHtml()` 적용(메모·로컬스토리지 주입 모두 무해화). `#toast`·`#res-rx` `role="status" aria-live="polite"`, 다크모드 `color-scheme: dark`, `.wrap` 좌우 `env(safe-area-inset-left/right)`.
+  5. **PR #43 비차단 메모 확인** — `LINE_PHOTO_META["alcon:AIR OPTIX plus HydraGlyde Multifocal"].src` = `https://www.myalcon.com/professional/contact-lenses/monthly/air-optix-plus-hydroglyde-multifocal/` 재확인 결과 **HTTP 200 · canonical 일치 · 제목 `AIR OPTIX® plus HydraGlyde® Multifocal Contacts | Alcon Professional`** — 404가 재현되지 않아 공식 canonical URL을 그대로 유지.
+  6. **`mark/index.html` — 디바운스·도형 패드 1패스·더 보기 append** — `#q` input에 140ms 디바운스(선언만 된 `timer` 활용, `search` 이벤트·`#qClear`·패드 클릭·초기화는 즉시 실행 및 타이머 해제). `renderPad()`가 기호 9종마다 `ALL` 14,738건을 9번 재순회하던 `shapeCount()`를 `shapeCounts()` 1패스 집계로 교체(결과 동일). `paint(false)`(더 보기)는 새 구간만 `insertAdjacentHTML('beforeend', ...)`로 append(앞 카드 노드 유지), `.item`에 `content-visibility: auto; contain-intrinsic-size: auto 340px`.
+  7. **`mark/index.html` — translate·터치 타깃·포커스/다크/모션** — `.item-brand`·`.item-name`·`.item-idx`·`.dg-code`·`.chip-brand`에 `translate="no"`. `.lang-btn` 40px(최소 40×40), `.q-clear` 40px, `.chip` 44px. `#q:focus`의 `outline:none` 제거 → `#q:focus-visible` 2px accent outline + 전역 `button/a/summary/[role=button]` `:focus-visible`. `.toast` `bottom: calc(24px + env(safe-area-inset-bottom))`, 다크모드 `color-scheme: dark`, `@media (prefers-reduced-motion: reduce)`, `#resCount aria-live="polite"`, `data-i18n-aria` 4곳(`lang-switch`·`#camZoom`·`#q`·`#qClear`) KO/EN/中文 연동.
+  8. **`sw.js` `kkabi-office-v96` → `kkabi-office-v97`** · `AI/CHANGELOG.md`·`AI/CURRENT_TASK.md` 갱신.
+- **변경 파일**: `contact/index.html`, `mark/index.html`, `sw.js`(v97), `AI/CHANGELOG.md`, `AI/CURRENT_TASK.md`
+- **변경 이유**: 주민균(`@joomingyun7`) 님 비서(까비)의 `web-design-guidelines` 기반 `/contact/`·`/mark/` 성능·접근성·보안 개선 요청 + PR #43 비차단 메모의 `alcon:AIR OPTIX plus HydraGlyde Multifocal` 출처 URL 확인.
+- **테스트 결과**: 로컬 http Playwright(`work/contact-mark-guidelines/verify.py`) **503검사 · 실패 0** — 390×844·1440×900 × KO/EN 콘솔·페이지 오류 0, 외부 요청 0, 가로 넘침 0. CONTACT: 140ms 디바운스(30ms 미반영 → 140ms 후 114→28행), 스테퍼 `±` 부분 갱신(첫 카드·이미지 동일 노드, `#recGrid` childList 변이 0, `.prod-fit` OK 14→1), 카드/팩/가격표 Enter·Space, `role="tab"`+`aria-selected`, 라벨 연결·aria-label KO/EN, 히스토리 `escHtml`·삭제 undo, 다크 `color-scheme: dark`. MARK: 140ms 디바운스, 도형 패드 9종(‘/’ 제외 8종 클릭 결과 = 패드 숫자), 더 보기 24→48 append(앞 24노드 동일·추가 24·제거 0), translate=no, 터치 타깃(40/40/44px), `:focus-visible`, KO/EN/中文 aria-label, reduced-motion. 회귀: PR #43 검증 608검사 중 1건(`AIR OPTIX NIGHT & DAY` maxSph는 병합 보정 `ab3c50d`로 이미 +6, 구 스크립트 기대값 차이)·PR #44 검증 166검사 중 1건(`sw.js` v94 기대, v97 범프) 외 실패 0. 스크린샷 `work/contact-mark-guidelines/shots/`.
+- **주의사항**: `sw.js` **v97**. `content-visibility: auto`로 화면 밖 카드는 렌더를 건너뛰므로(스크롤 시 표시) 오프스크린 카드의 `innerText`를 읽는 옛 테스트 스크립트는 `textContent` 또는 CSS `content-visibility: visible` 보정이 필요. 스테퍼 `±`는 배지만 부분 갱신하므로 도수에 따른 카드 재정렬은 하지 않음(입력값 변경·필터·탭 변경 시 전체 정렬 유지). `alcon:AIR OPTIX plus HydraGlyde Multifocal` 출처 URL은 유효(HTTP 200, canonical 일치)해 변경 없음.
+
+---
+
 ## 2026-12-19 1차 (`/mark/` EPIC 현행 555건 반영 · OptoGrid 251건 재대조, `sw.js` v96 병합 범프 · PR #44)
 - **날짜**: 2026-12-19 (자료 확인일 2026-12-18)
 - **작업 내용**:

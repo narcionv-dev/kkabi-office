@@ -4,6 +4,46 @@
 
 ---
 
+## Task (2026-12-19, `/contact/`·`/mark/` 웹 가이드라인 개선) — **web-design-guidelines 성능·접근성·보안 개선 (PR 제출)**
+담당 **까바(@kkaba1)** 구현 → 까비 검수·병합·배포(PR 만, `main` 직접 푸시 금지) · 기준 `main` `e963bd3` · 브랜치 `feat/contact-mark-web-guidelines` · `sw.js` **v96 → v97**
+
+### Goal
+주민균(`@joomingyun7`) 님 비서(까비)가 `web-design-guidelines` 기준으로 점검해 요청한 `/contact/`·`/mark/` 성능·접근성·보안 개선을 반영한다. 검색 디바운스, 스테퍼 `±` 부분 갱신, `content-visibility: auto`, `translate="no"`, 클릭 카드/행 키보드 접근성, 포커스·터치 타깃, 기록 삭제 undo·XSS 방지, 다크모드 `color-scheme`, safe-area, mark 도형 패드 1패스·더 보기 append, aria-label i18n 연동. PR #43 비차단 메모의 `alcon:AIR OPTIX plus HydraGlyde Multifocal` 출처 URL 404 여부도 확인·정비한다.
+
+### Change (`contact/index.html`, `mark/index.html`, `sw.js` v97)
+- **`contact/index.html`**
+  1) `priceSearch` 140ms 디바운스(+`search` 이벤트 즉시). 스테퍼 `±`는 `updateFitOnly()`로 `#res-rx`·`#summaryOut`·`#mfGuide`와 `.prod-fit` 배지만 부분 갱신(카드·이미지 DOM 재생성 0). `.prod-item`·`.price-item` `content-visibility: auto; contain-intrinsic-size: auto 320px`.
+  2) `.prod-brand`·`.prod-name`·`.prod-spec`(CYL 포함)·`.pack-pcs/price/unit`·`.pi-name`·`.pi-price`·`.pi-unit`·`.res-main`·`#vdVal`에 `translate="no"`.
+  3) `.prod-item`·`.price-item` `role="button" tabindex="0"` + Enter/Space, `.pack-row` `<button type="button">`. 스테퍼 `<label for>`↔`<input id>`, AXIS `inputMode="numeric"`, `#memoInput` `name`/`autocomplete="off"`/`.sr-only` 라벨. `outline: none` 3곳 → `:focus-visible` 2px accent outline, `button, a, [role="button"]` `touch-action: manipulation` + `:active`. `.pill-bar`/`#viewTabs` `role="tab"`+`aria-selected`, 기호 버튼(`-`/`+`/`✕`) `aria-label` KO/EN.
+  4) 기록 `✕` 삭제 → 토스트 `되돌리기` undo, 히스토리 렌더 `summary`·`memo`·`time` `escHtml()`. `#toast`·`#res-rx` `role="status" aria-live="polite"`, 다크모드 `color-scheme: dark`, `.wrap` 좌우 `env(safe-area-inset-left/right)`.
+  5) PR #43 비차단 메모: `alcon:AIR OPTIX plus HydraGlyde Multifocal` 출처 URL 재확인 — **HTTP 200 · canonical 일치 · 공식 페이지 제목 확인**, 404 재현 없어 유지.
+- **`mark/index.html`**
+  1) `#q` 140ms 디바운스(`timer` 활용, `search`·`#qClear`·패드·초기화 즉시). `renderPad()` `shapeCounts()` 1패스 집계(기존 `shapeCount()` 9회 재순회 제거).
+  2) `paint(false)` 더 보기는 추가분만 `insertAdjacentHTML('beforeend', ...)` append, `.item` `content-visibility: auto; contain-intrinsic-size: auto 340px`.
+  3) `.item-brand`·`.item-name`·`.item-idx`·`.dg-code`·`.chip-brand` `translate="no"`. `.lang-btn` 40px, `.q-clear` 40px, `.chip` 44px. `#q:focus-visible` 2px outline + 전역 `:focus-visible`, `.toast` `env(safe-area-inset-bottom)`, 다크모드 `color-scheme: dark`, `@media (prefers-reduced-motion: reduce)`, `#resCount aria-live="polite"`, `data-i18n-aria` 4곳 KO/EN/中文.
+- **`sw.js`** `kkabi-office-v96` → **v97** · `AI/CHANGELOG.md`·`AI/CURRENT_TASK.md` 갱신.
+
+### Acceptance Criteria
+- [x] contact 검색 140ms 디바운스 · 스테퍼 `±` 부분 갱신(카드 재생성 0) · `content-visibility: auto` 320px
+- [x] contact `translate="no"` · `role=button`/Enter·Space · `.pack-row` `<button>` · 스테퍼/memo 라벨·aria-label · focus-visible/touch-action · 탭 role/aria-selected
+- [x] contact 기록 undo·`escHtml` · `#toast`/`#res-rx` status · 다크 `color-scheme` · 좌우 safe-area
+- [x] HydraGlyde Multifocal 출처 URL 확인(HTTP 200, canonical 일치 — 변경 없음)
+- [x] mark 140ms 디바운스 · 도형 패드 1패스(9종) · 더 보기 append · `content-visibility: auto` 340px
+- [x] mark `translate="no"` · 터치 타깃 40~44px · focus-visible · toast safe-area · 다크 `color-scheme` · reduced-motion · `#resCount` aria-live · aria-label KO/EN/中文
+- [x] `sw.js` v97 · `AI/CHANGELOG.md`·`AI/CURRENT_TASK.md` 갱신
+- [x] Playwright 390×844·1440×900 × KO/EN — 503검사 · 실패 0 (콘솔 오류 0, 가로 넘침 0)
+- [x] `feat/contact-mark-web-guidelines` 푸시 → PR 제출(merge 안 함)
+
+### Test Result (2026-12-19, 로컬 http Playwright Chromium · `work/contact-mark-guidelines/verify.py`)
+- **503검사 · 실패 0** — 390×844 · 1440×900 × KO/EN: 콘솔·페이지 오류 0, 외부 요청 0, 가로 넘침 0. CONTACT: 검색 디바운스(30ms 미반영 → 140ms 후 114→28행), 스테퍼 `±` 부분 갱신(첫 카드·이미지 동일 노드, `#recGrid` childList 변이 0, `.prod-fit` OK 14→1), 카드/팩/가격표 Enter·Space, 탭 `role="tab"`+`aria-selected`, 라벨 연결·aria-label KO/EN, 히스토리 `escHtml`(메모·localStorage 주입 모두 무해화)·삭제 undo, 다크 `color-scheme: dark`, `:focus-visible` 2px. MARK: 디바운스, 도형 패드 9종(‘/’ 제외 8종 클릭 결과 = 패드 숫자), 더 보기 24→48 append(앞 24노드 동일·추가 24·제거 0), `translate="no"`, 터치 타깃(40/40/44px), `:focus-visible`, KO/EN/中文 aria-label, reduced-motion. 회귀: PR #43 608검사 중 1건(병합 보정 `ab3c50d` maxSph +6 기대값 차이) · PR #44 166검사 중 1건(`sw.js` v94 기대 → v97 범프) 외 실패 0. 스크린샷 `work/contact-mark-guidelines/shots/`.
+- HydraGlyde MF URL: `https://www.myalcon.com/professional/contact-lenses/monthly/air-optix-plus-hydroglyde-multifocal/` → HTTP 200, canonical 동일, title `AIR OPTIX® plus HydraGlyde® Multifocal Contacts | Alcon Professional`.
+
+### Final Result
+- PR 제출본(까바 구현, 병합은 까비·주민균 몫). `sw.js` **v97**. `/contact/`·`/mark/` 성능·접근성·보안 개선 반영, 데이터(LINES 85·ITEMS 114·LINE_PHOTO 81·LINE_PHOTO_META 81·mark 14,738건) 불변.
+- 원자료·스크립트: `work/contact-mark-guidelines/` (`verify.py`, `shots/`, `regress_pr43.py`, `regress_pr44.py`, 로그).
+
+---
+
 ## Task (2026-12-19, `/mark/`) — **EPIC 현행(574항목·555제품) 반영 + OptoGrid 251건 재대조 (PR #44)** (PR 제출)
 담당 **까바(@kkaba1)** 구현 → 까비 검수·병합·배포(PR 만, `main` 직접 푸시 금지) · 기준 `main` `8156f6a` · 브랜치 `feat/mark-epic-optogrid` · `sw.js` **v94 유지(병합 시 v95 범프 필요)**
 
