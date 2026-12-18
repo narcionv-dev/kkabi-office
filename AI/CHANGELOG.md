@@ -14,6 +14,21 @@
 
 ---
 
+## 2026-12-18 3차 (12월 휴무표 최신본 갱신 — `/dinner/`·미니앱 2종, `sw.js` v90)
+- **날짜**: 2026-12-18
+- **작업 내용**:
+  1. **규현 병가 12/15~12/31** — 사용자 `"12/15부터 월말까지 규현 님 병가 제외 ㅇㅇ"`. 12/15 `규현(병가시작)` 추가, 12/16·20·24·25·30의 `규현 휴무` 삭제하고 12/15~31 매일 `규현:병가`로 출근·저녁식사 대상에서 제외. `dinner/index.html` `DEFAULT_SCHEDULE`·`mini-apps/dinner-check/index.html`·`mini-apps/myeongdong-work-spanish/index.html`(병가는 `leave`에 `규현(병가)`/`규현(병가시작)`) 세 곳 동일.
+  2. **12/18(금) 가빈 휴무 추가** — 휴무 종원·준호·호년·동희·대원·가빈(6명), 조퇴 현석, 출근 14명(규현 병가).
+  3. **12/23(수) 석현 조퇴 삭제**.
+  4. **반차·연차·메모** — 12/11 가빈 연차(휴무→연차)·현석 반차(12일→)·석현 반차, 12/13 용준·준섭 반차·가빈 반차(4개남음), 12/14 가빈 07:30·규현 반차, 12/17 가빈 07:30, 12/22 메모 `매장회식 · 하이스터 브랜드 담당자 방문(본사 브랜드)`.
+  5. **`sw.js` v89 → v90** · 미니앱 2종 `mini-app update` · `AI/CURRENT_TASK.md`·`AI/CHANGELOG.md` 갱신.
+- **변경 파일**: `dinner/index.html`, `sw.js`(v90), `AI/CURRENT_TASK.md`, `AI/CHANGELOG.md`, `mini-apps/dinner-check/index.html`, `mini-apps/myeongdong-work-spanish/index.html`
+- **변경 이유**: 사용자가 2026-12-18 최신 12월 휴무표 사진을 보내며 `"갱신할때 저녁도 같이"`라고 해 근무표·저녁식사 체크 기본 배포본을 함께 맞춤.
+- **테스트 결과**: esprima 구문 검사 3/3 통과 · `schedules/2026-12-off-schedule.md` 31일 전수 대조 불일치 0 · dinner-check와 `/dinner/` 휴무·조퇴·메모 완전 일치 · 라이브 `https://narcionv-dev.github.io/kkabi-office/dinner/` HTTP 200 확인. (로컬 Chromium은 환경에 `libnspr4.so`가 없어 미실행.)
+- **주의사항**: `sw.js` **v90**(공유 캐시). `/dinner/`는 기기 `localStorage`의 `dinner_sched_v1` 수정값이 있으면 기본본보다 우선하니, 직접 고친 날이 있으면 ⚙️ 근무표 관리에서 확인 필요. 규현은 12월 말까지 병가(새 달 표가 오면 정상 복귀 여부 반영).
+
+---
+
 ## 2026-12-18 2차 (`/contact/` 단일 처방 입력 통합 + 제품 패키지 사진 51컷 보강, `sw.js` v89)
 - **날짜**: 2026-12-18
 - **작업 내용**:
