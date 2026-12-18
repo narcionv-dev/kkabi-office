@@ -14,6 +14,22 @@
 
 ---
 
+## 2026-12-18 (`/contact/` 공개 페이지 신설 — 콘택트렌즈 도수 변환기·제품별 사진 12컷, `sw.js` v88)
+- **날짜**: 2026-12-18
+- **작업 내용**:
+  1. **`/contact/` 공개 페이지 신설** — 매장용 콘택트렌즈 도수 변환기 미니앱(`mini-apps/contact-lens-converter/index.html`)을 `contact/index.html`로 배포. 정점간거리(VD) 보정, 구면·토릭·멀티포컬 모드, 추천 상품·규격 매칭, 전체 가격표(114행·85라인), KO/EN, 기록 저장, 오프라인(PWA) 그대로.
+  2. **PPTX 제품 사진 전수 추출(슬라이드 1~46, `ppt/media` 14개)** — 제품 패키지 사진은 `image3`~`image14` **12컷**뿐이며 제품 상세 슬라이드 8·9·11·12·14·15·17·18·20·21·23·24에 1:1로 대응. `image1`(전 슬라이드 배경 연출)·`image2`(제품 상세 배경 `CONTACT LENSES` 연출)는 장식용이라 제외. 12컷을 WebP(품질 80·최대 800px·합계 192KB)로 `contact/assets/`에 저장.
+  3. **제품 라인 1:1 매칭** — CooperVision 6라인(MyDay Spherical·MyDay Toric·Clariti 1 day·Clariti 1 day Toric·Biofinity·Biofinity Toric) + Alcon 6라인(Dailies Total One·Dailies Total One Toric·Total 30 Spherical·Total 30 Toric·Precision 1 Spherical·Precision 1 Toric). 추천 카드 12/85 라인(구면 6·토릭 6·멀티포컬 0)에 `.prod-photo`(16:9 흰 타일, `object-fit:contain`, `loading="lazy"`, `decoding="async"`, `alt`), 전체 가격표 20/114행에 `.pi-thumb`(58×46). 같은 라인의 30p/90p 행은 그 라인 사진 1장을 공유. 원본 PPTX에 사진이 없는 73개 라인(ACUVUE·Bausch + Lomb·Interojo·Davich Lens 전체 + 쿠퍼비전·알콘의 멀티포컬·Proclear·AIR OPTIX·PRECISION7·Biofinity Energys/XR 등)은 사진 영역을 만들지 않아 깨진 이미지 0.
+  4. **페이지 구성** — 상단 `← 까비오피스 홈`(`../`)·`렌즈 도구`(`../fx/`) 링크, `<meta name="robots" content="noindex, nofollow">`, `robots.txt`에 `/kkabi-office/contact/`·`/contact/` Disallow, `contact/manifest.webmanifest` 신규(테마 `#0f62fe`), `../sw.js` 등록. 공개 저장소 안전: **매장 판매가만** 표시(원가·공급가·API 키·개인 연락처 없음). KO/EN 각주에 "제품 사진은 제공된 가격표 자료에 수록된 품목만 표시" 추가.
+  5. **`sw.js` v87 → v88** — `/contact/`·`contact/index.html`·`contact/manifest.webmanifest`·WebP 12장 프리캐시 추가, `fallbackFor`에 `/contact/` → `./contact/index.html`.
+  6. **미니앱 동기화** — `mini-apps/contact-lens-converter/index.html`에 같은 사진 표시 반영, `assets/` 12장 추가 후 `mini-app update 9d18cca5-dec7-48eb-928e-1ba44533e495`.
+- **변경 파일**: `contact/index.html`(신규), `contact/manifest.webmanifest`(신규), `contact/assets/*.webp`(신규 12장), `sw.js`(v88), `robots.txt`, `AI/CURRENT_TASK.md`, `AI/CHANGELOG.md`, `AI/MASTER.md`, `AI/TECHNICAL.md`, `mini-apps/contact-lens-converter/index.html`·`assets/`
+- **변경 이유**: 사용자 지시 `"이거 사이트화해서"`·`"사진도 첨부해"`·`"제품마다"` — 매장에서 쓰던 도수 변환기를 공개 사이트로도 열 수 있게 하고, 가격표 PPTX에 든 제품마다의 패키지 사진을 브랜드 대표컷이 아니라 제품 카드·가격 행에 1:1로 보여 주기 위해.
+- **테스트 결과**: 로컬 http Playwright(`work/contact-verify/verify.py`) **39검사 · 실패 0** — 390×844·1440×900 콘솔·페이지 오류 0, 가로 넘침 0px, 외부 요청 0, `noindex, nofollow`·manifest·홈/`/fx/` 링크, 구면 6·토릭 6·멀티포컬 0 사진 카드(이미지 로드·`loading=lazy`·`alt`), 가격표 114행 중 20행 사진(12개 라인), EN 각주/alt, 서비스워커 사전 캐시 후 **오프라인 재로드 정상**. 스크린샷 `work/contact-verify/shots/`.
+- **주의사항**: 원본 PPTX에 제품 사진이 있는 라인은 12개뿐이라 나머지 73개 라인은 사진 없음이 정상입니다(새 제품 사진이 생기면 `contact/assets/`에 추가하고 `LINE_PHOTO`에 한 줄 추가 → `sw.js` 버전 상향). `sw.js` **v88**(공유 캐시).
+
+---
+
 ## 2026-12-17 (`/mark/` PR #38 — 카드 판매가 단일 표시 정리, `sw.js` v87)
 - **날짜**: 2026-12-17
 - **작업 내용** (까바 `@kkaba1` · PR 만 제출, `main` 직접 푸시·merge 없음 · 브랜치 `fix/mark-pr38-single-price`, 기준 `main` `6fa8a7a`):

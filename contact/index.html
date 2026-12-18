@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f62fe">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="콘택트렌즈">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>콘택트렌즈 도수 변환기 · 매장 가격표</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-2: #eef2f7;
+    --border: #dde3ec;
+    --text: #111827;
+    --muted: #5b6577;
+    --accent: #0f62fe;
+    --accent-soft: #e8f0ff;
+    --od: #0f62fe;
+    --os: #0d9488;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --radius: 14px;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c1118;
+      --surface: #151c26;
+      --surface-2: #1c2533;
+      --border: #273244;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #4c8dff;
+      --accent-soft: rgba(76, 141, 255, 0.16);
+      --od: #60a5fa;
+      --os: #2dd4bf;
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.14);
+      --ok: #4ade80;
+      --ok-bg: rgba(74, 222, 128, 0.14);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 14px 14px calc(24px + env(safe-area-inset-bottom));
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .title-box { min-width: 0; }
+  .title-box h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .title-box p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .header-btns {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .pill-bar {
+    display: flex;
+    gap: 6px;
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .pill-bar button {
+    flex: 1;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px 6px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .pill-bar button.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  .settings-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  .vd-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .vd-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .vd-val {
+    font-family: var(--mono);
+    font-weight: 700;
+    min-width: 50px;
+    text-align: center;
+    color: var(--accent);
+  }
+  .step-toggle {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    cursor: pointer;
+    user-select: none;
+    min-height: 36px;
+  }
+  .step-toggle input { accent-color: var(--accent); width: 16px; height: 16px; }
+
+  .eyes-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  @media (min-width: 700px) {
+    .eyes-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .eye-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    min-width: 0;
+  }
+  .eye-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+  .eye-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot.od { background: var(--od); }
+  .dot.os { background: var(--os); }
+  .mini-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 10px;
+    min-height: 36px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  .left-hint { font-size: 11px; color: var(--muted); }
+
+  .inputs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .field {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 8px;
+    min-width: 0;
+  }
+  .field label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .stepper {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .stepper button {
+    width: 34px;
+    height: 36px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 7px;
+    font-weight: 800;
+    font-size: 16px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .stepper input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    outline: none;
+  }
+
+  .result-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(15, 98, 254, 0.22);
+  }
+  .result-box.os-box {
+    border-color: rgba(13, 148, 136, 0.25);
+  }
+  .res-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .res-main {
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .res-sub {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+  .tip-badge {
+    margin-top: 6px;
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--warn-bg);
+    color: var(--warn);
+  }
+  .tip-badge.ok {
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+
+  .action-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .copy-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .memo-input {
+    flex: 1;
+    min-width: 150px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 10px;
+    font-family: var(--sans);
+    font-size: 13px;
+    outline: none;
+    min-height: 44px;
+  }
+  .primary-btn {
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 10px 16px;
+    min-height: 44px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  .toast {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--ok);
+    font-weight: 700;
+    min-height: 16px;
+  }
+
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .history-item .h-main {
+    font-family: var(--mono);
+    font-weight: 700;
+    word-break: break-all;
+  }
+  .history-item .h-meta {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .h-del {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 15px;
+    cursor: pointer;
+    padding: 8px 10px;
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .rec-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+  }
+  .view-tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .view-tabs button {
+    flex: 1;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px 8px;
+    border-radius: 9px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .view-tabs button.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .view-tabs .cnt {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .rec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .rec-head h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .brand-tabs {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .brand-tabs button {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 11px;
+    min-height: 40px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .brand-tabs button.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .price-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .search-input {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: var(--sans);
+    font-size: 14px;
+    outline: none;
+    min-height: 44px;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  .cat-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .cat-tabs button {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 12px;
+    min-height: 40px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .cat-tabs button.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .price-result-count {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+  .rec-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 700px) {
+    .rec-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .prod-item {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    border-radius: 11px;
+    padding: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    min-width: 0;
+  }
+  .prod-item:active { border-color: var(--accent); }
+  .prod-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .prod-brand {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .prod-fit {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--ok-bg);
+    color: var(--ok);
+    white-space: nowrap;
+  }
+  .prod-fit.warn {
+    background: var(--warn-bg);
+    color: var(--warn);
+  }
+  .prod-fit.unknown {
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .prod-name {
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 3px;
+    word-break: break-word;
+  }
+  .prod-spec {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+  .pack-list {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .pack-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 9px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .pack-row.best {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .pack-pcs {
+    font-weight: 800;
+    font-family: var(--mono);
+    min-width: 30px;
+  }
+  .pack-price {
+    font-family: var(--mono);
+    font-weight: 800;
+  }
+  .pack-unit {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    margin-left: auto;
+  }
+  .best-tag {
+    font-size: 10px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--accent);
+    padding: 2px 6px;
+    border-radius: 999px;
+  }
+  .prod-note {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--text);
+  }
+  .prod-note.save {
+    color: var(--ok);
+    font-weight: 700;
+  }
+  .price-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .price-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    border-radius: 11px;
+    cursor: pointer;
+    min-width: 0;
+  }
+  .price-item:active { border-color: var(--accent); }
+  .pi-main { min-width: 0; flex: 1; }
+  .pi-name {
+    font-size: 13px;
+    font-weight: 700;
+    word-break: break-word;
+  }
+  .pi-meta {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .pi-right {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .pi-price {
+    font-family: var(--mono);
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .pi-unit {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: var(--mono);
+    margin-top: 2px;
+  }
+  .empty-msg {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 18px 10px;
+  }
+  .foot-note {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* ---- 제품 사진 (PPTX 12개 라인 1:1 매칭) ---- */
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 6px 11px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .site-nav a:active { border-color: var(--accent); color: var(--accent); }
+  .prod-photo {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .prod-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .pi-thumb {
+    width: 58px;
+    height: 46px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .pi-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="site-nav" aria-label="까비오피스">
+    <a href="../">← 까비오피스 홈</a>
+    <a href="../fx/">렌즈 도구</a>
+  </nav>
+  <header>
+    <div class="title-box">
+      <h1 data-i18n="title"></h1>
+      <p data-i18n="subtitle"></p>
+    </div>
+    <div class="header-btns">
+      <button type="button" class="mini-btn" id="langBtn"></button>
+      <button type="button" class="mini-btn" id="resetBtn" data-i18n="reset"></button>
+    </div>
+  </header>
+
+  <div class="pill-bar" role="tablist">
+    <button type="button" class="active" data-mode="sphere" data-i18n="mode_sphere"></button>
+    <button type="button" data-mode="toric" data-i18n="mode_toric"></button>
+    <button type="button" data-mode="multifocal" data-i18n="mode_multifocal"></button>
+  </div>
+
+  <div class="settings-row">
+    <div class="vd-group">
+      <span data-i18n="vdLabel"></span>
+      <button type="button" class="vd-btn" id="vdMinus">-</button>
+      <span class="vd-val" id="vdVal">12 mm</span>
+      <button type="button" class="vd-btn" id="vdPlus">+</button>
+    </div>
+    <label class="step-toggle">
+      <input type="checkbox" id="highStepChk" checked>
+      <span data-i18n="highStep"></span>
+    </label>
+  </div>
+
+  <div class="eyes-grid">
+    <!-- OD (우안) -->
+    <section class="eye-card">
+      <div class="eye-head">
+        <span class="eye-badge"><span class="dot od"></span><span data-i18n="rightEye"></span></span>
+        <button type="button" class="mini-btn" id="copyRtoL" data-i18n="copyRL"></button>
+      </div>
+      <div class="inputs-grid" id="inputs-R"></div>
+      <div class="result-box" id="res-R"></div>
+    </section>
+
+    <!-- OS (좌안) -->
+    <section class="eye-card">
+      <div class="eye-head">
+        <span class="eye-badge"><span class="dot os"></span><span data-i18n="leftEye"></span></span>
+        <span class="left-hint" data-i18n="leftHint"></span>
+      </div>
+      <div class="inputs-grid" id="inputs-L"></div>
+      <div class="result-box os-box" id="res-L"></div>
+    </section>
+  </div>
+
+  <section class="action-card">
+    <div id="summaryOut" style="font-family:var(--mono);font-size:13px;font-weight:700;padding:8px 10px;border-radius:9px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:8px;user-select:text;-webkit-user-select:text;"></div>
+    <div class="copy-row">
+      <input type="text" class="memo-input" id="memoInput" data-i18n-ph="memoPh">
+      <button type="button" class="primary-btn" id="copyResultBtn" data-i18n="saveBtn"></button>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="history-list" id="historyList"></div>
+  </section>
+
+  <section class="rec-card">
+    <div class="view-tabs" role="tablist" id="viewTabs">
+      <button type="button" class="active" data-view="recommend" data-i18n="tabRecommend"></button>
+      <button type="button" data-view="pricelist"><span data-i18n="tabPriceList"></span><span class="cnt" id="priceCount">114</span></button>
+    </div>
+    <div class="rec-head">
+      <h2 id="recTitle"></h2>
+      <div class="brand-tabs" id="brandTabs"></div>
+    </div>
+    <div class="price-controls" id="priceControls" hidden>
+      <input type="search" class="search-input" id="priceSearch" data-i18n-ph="searchPh" autocomplete="off">
+      <div class="cat-tabs" id="catTabs"></div>
+      <div class="price-result-count" id="priceResultCount"></div>
+    </div>
+    <div class="rec-grid" id="recGrid"></div>
+    <div class="price-list" id="priceList" hidden></div>
+    <div class="empty-msg" id="emptyMsg" hidden></div>
+    <div class="foot-note" data-i18n="footnote"></div>
+  </section>
+</div>
+
+<script>
+(function () {
+  const LS_PREFIX = "cl_conv_";
+  const LANG_KEY = "cl_conv_lang";
+
+  const BRANDS = [
+    { id: "acuvue", ko: "아큐브", en: "ACUVUE", match: "acuvue" },
+    { id: "cooper", ko: "쿠퍼비전", en: "CooperVision", match: "coopervision" },
+    { id: "alcon", ko: "알콘", en: "Alcon", match: "alcon" },
+    { id: "bl", ko: "바슈롬", en: "Bausch + Lomb", match: "bausch" },
+    { id: "interojo", ko: "인터로조", en: "Interojo", match: "interojo" },
+    { id: "davich", ko: "다비치렌즈", en: "Davich Lens", match: "davich" }
+  ];
+  const BRAND_ORDER = BRANDS.map(b => b.id);
+  const BRAND_BY_ID = {};
+  BRANDS.forEach(b => { BRAND_BY_ID[b.id] = b; });
+
+  // Price data extracted from downloads/09_Contact_Lens_unlocked.pptx (114 rows / 85 product lines)
+  const LINES = [{"id": "acuvue:1-Day ACUVUE DEFINE New", "b": "acuvue", "en": "1-Day ACUVUE DEFINE New", "ko": "1-Day 아큐브 디파인 뉴", "cat": "sphere", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 41000, "raw": "1-Day ACUVUE DEFINE New 30 pcs"}, {"pcs": 90, "price": 100000, "raw": "1-Day ACUVUE DEFINE New 90 pcs"}], "spec": null}, {"id": "acuvue:1-Day ACUVUE DEFINE Young", "b": "acuvue", "en": "1-Day ACUVUE DEFINE Young", "ko": "1-Day 아큐브 디파인 영", "cat": "sphere", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 41000, "raw": "1-Day ACUVUE DEFINE Young 30 pcs"}, {"pcs": 90, "price": 100000, "raw": "1-Day ACUVUE DEFINE Young 90 pcs"}], "spec": null}, {"id": "acuvue:1-Day ACUVUE Moist", "b": "acuvue", "en": "1-Day ACUVUE Moist", "ko": "1-Day 아큐브 모이스트", "cat": "sphere", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 26000, "raw": "1-Day ACUVUE Moist 30 pcs"}, {"pcs": 90, "price": 68000, "raw": "1-Day ACUVUE Moist 90 pcs"}], "spec": null}, {"id": "acuvue:ACUVUE Oasys 1-Day", "b": "acuvue", "en": "ACUVUE Oasys 1-Day", "ko": "아큐브 오아시스 1-Day", "cat": "sphere", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 36000, "raw": "ACUVUE Oasys 1-Day 30 pcs"}, {"pcs": 90, "price": 94000, "raw": "ACUVUE Oasys 1-Day 90 pcs"}], "spec": {"minSph": -12, "maxSph": 8, "bc": "8.5 / 9.0", "dia": "14.3", "noteKo": "건조감 완화 대표 라인 · 자외선 1등급", "noteEn": "Flagship comfort line · Class 1 UV protection"}}, {"id": "acuvue:ACUVUE Oasys 2-Week", "b": "acuvue", "en": "ACUVUE Oasys 2-Week", "ko": "아큐브 오아시스 2주용", "cat": "sphere", "cyc": "2WEEK", "packs": [{"pcs": 6, "price": 25000, "raw": "ACUVUE Oasys 2-Week 6 pcs"}, {"pcs": 12, "price": 46000, "raw": "ACUVUE Oasys 2-Week 12 pcs"}], "spec": null}, {"id": "acuvue:ACUVUE Oasys Max 1-Day", "b": "acuvue", "en": "ACUVUE Oasys Max 1-Day", "ko": "아큐브 오아시스 맥스 1-Day", "cat": "sphere", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 42000, "raw": "ACUVUE Oasys Max 1-Day 30 pcs"}, {"pcs": 90, "price": 108000, "raw": "ACUVUE Oasys Max 1-Day 90 pcs"}], "spec": {"minSph": -12, "maxSph": 8, "bc": "8.5 / 9.0", "dia": "14.3", "noteKo": "옵티블루(블루라이트 55% 차단) · 실리콘 하이드로겔", "noteEn": "OptiBlue (filters 55% blue light) · silicone hydrogel"}}, {"id": "acuvue:ACUVUE Vita Spherical", "b": "acuvue", "en": "ACUVUE Vita Spherical", "ko": "아큐브 비타 (구면)", "cat": "sphere", "cyc": "1MONTH", "packs": [{"pcs": 6, "price": 32000, "raw": "ACUVUE Vita Spherical 6 pcs"}], "spec": null}, {"id": "acuvue:1-Day ACUVUE Moist Toric", "b": "acuvue", "en": "1-Day ACUVUE Moist Toric", "ko": "1-Day 아큐브 모이스트 난시", "cat": "toric", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 31000, "raw": "1-Day ACUVUE Moist Toric 30 pcs"}, {"pcs": 90, "price": 85000, "raw": "1-Day ACUVUE Moist Toric 90 pcs"}], "spec": null}, {"id": "acuvue:ACUVUE Oasys 1-Day Toric", "b": "acuvue", "en": "ACUVUE Oasys 1-Day Toric", "ko": "아큐브 오아시스 1-Day 난시", "cat": "toric", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 41000, "raw": "ACUVUE Oasys 1-Day Toric 30 pcs"}, {"pcs": 90, "price": 103000, "raw": "ACUVUE Oasys 1-Day Toric 90 pcs"}], "spec": {"minSph": -9, "maxSph": 4, "cyls": [-0.75, -1.25, -1.75, -2.25], "bc": "8.5", "dia": "14.3", "noteKo": "빠른 축 복원 · CYL -0.75~-2.25", "noteEn": "Fast axis recovery · CYL -0.75~-2.25"}}, {"id": "acuvue:ACUVUE Oasys 2-Week Toric", "b": "acuvue", "en": "ACUVUE Oasys 2-Week Toric", "ko": "아큐브 오아시스 2주용 난시", "cat": "toric", "cyc": "2WEEK", "packs": [{"pcs": 6, "price": 30000, "raw": "ACUVUE Oasys 2-Week Toric"}], "spec": null}, {"id": "acuvue:ACUVUE Oasys Max 1-Day Toric", "b": "acuvue", "en": "ACUVUE Oasys Max 1-Day Toric", "ko": "아큐브 오아시스 맥스 1-Day 난시", "cat": "toric", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 47000, "raw": "ACUVUE Oasys Max 1-Day Toric 30 pcs"}], "spec": {"minSph": -9, "maxSph": 4, "cyls": [-0.75, -1.25, -1.75, -2.25], "bc": "8.5", "dia": "14.3", "noteKo": "옵티블루 + ASD 4존 축 안정화", "noteEn": "OptiBlue + ASD 4-zone stabilization"}}, {"id": "acuvue:ACUVUE Vita Toric", "b": "acuvue", "en": "ACUVUE Vita Toric", "ko": "아큐브 비타 난시", "cat": "toric", "cyc": "1MONTH", "packs": [{"pcs": 6, "price": 42000, "raw": "ACUVUE Vita Toric 6 pcs"}], "spec": null}, {"id": "acuvue:1-Day ACUVUE Moist Multifocal", "b": "acuvue", "en": "1-Day ACUVUE Moist Multifocal", "ko": "1-Day 아큐브 모이스트 멀티포컬", "cat": "multifocal", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 35000, "raw": "1-Day ACUVUE Moist Multifocal 30 pcs"}], "spec": null}, {"id": "acuvue:ACUVUE Oasys Max 1-Day Multifocal", "b": "acuvue", "en": "ACUVUE Oasys Max 1-Day Multifocal", "ko": "아큐브 오아시스 맥스 1-Day 멀티포컬", "cat": "multifocal", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 47000, "raw": "ACUVUE Oasys Max 1-Day Multifocal 30 pcs"}, {"pcs": 90, "price": 125000, "raw": "ACUVUE Oasys Max 1-Day Multifocal 90 pcs"}], "spec": {"minSph": -9, "maxSph": 6, "bc": "8.4", "dia": "14.3", "noteKo": "183개 동공 맞춤 · ADD LOW/MID/HIGH", "noteEn": "183 pupil profiles · ADD LOW/MID/HIGH"}}, {"id": "acuvue:ACUVUE Oasys Max Multifocal Toric", "b": "acuvue", "en": "ACUVUE Oasys Max Multifocal Toric", "ko": "아큐브 오아시스 맥스 멀티포컬 난시", "cat": "multifocal", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 52000, "raw": "ACUVUE Oasys Max Multifocal Toric 30 pcs"}], "spec": {"minSph": -9, "maxSph": 6, "bc": "8.5", "dia": "14.3", "noteKo": "국내 노안+난시 동시 교정 원데이 · ADD LOW/MID/HIGH", "noteEn": "Presbyopia + astigmatism 1-day · ADD LOW/MID/HIGH"}}, {"id": "cooper:Biofinity", "b": "cooper", "en": "Biofinity", "ko": "쿠퍼비전 바이오피니티", "cat": "sphere", "cyc": "1MONTH", "packs": [{"pcs": 6, "price": 35000, "raw": "Biofinity"}], "spec": null}, {"id": "cooper:Biofinity Energys", "b": "cooper", "en": "Biofinity Energys", "ko": "쿠퍼비전 바이오피니티 에너지스", "cat": "sphere", "cyc": "1MONTH", "packs": [{"pcs": null, "price": 63000, "raw": "Biofinity Energys"}], "spec": null}, {"id": "cooper:Biofinity XR", "b": "cooper", "en": "Biofinity XR", "ko": "쿠퍼비전 바이오피니티 XR", "cat": "sphere", "cyc": "1MONTH", "packs": [{"pcs": null, "price": 47000, "raw": "Biofinity XR"}], "spec": {"minSph": -20, "maxSph": 15, "bc": "8.6", "dia": "14.0", "noteKo": "고도근시·원시 XR(-20.00~+15.00) 대응 · Dk/t 171", "noteEn": "High myopia/hyperopia XR (-20.00~+15.00) · Dk/t 171"}}, {"id": "cooper:Clariti 1 day", "b": "cooper", "en": "Clariti 1 day", "ko": "쿠퍼비전 클래리티 원데이", "cat": "sphere", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 23000, "raw": "Clariti 1 day 30 pcs"}, {"pcs": 90, "price": 58000, "raw": "Clariti 1 day 90 pcs"}], "spec": {"minSph": -10, "maxSph": 8, "bc": "8.6", "dia": "14.1", "noteKo": "실리콘 하이드로겔 가성비 입문용 (WetLoc)", "noteEn": "Value silicone hydrogel (WetLoc)"}}, {"id": "cooper:MyDay Spherical", "b": "cooper", "en": "MyDay Spherical", "ko": "쿠퍼비전 마이데이 (구면)", "cat": "sphere", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 34000, "raw": "MyDay Spherical 30 pcs"}, {"pcs": 90, "price": 90000, "raw": "MyDay Spherical 90 pcs"}], "spec": {"minSph": -12, "maxSph": 8, "bc": "8.4", "dia": "14.2", "noteKo": "Dk/t 100 · 함수율 54% 부드러운 착용감 (Aquaform)", "noteEn": "Dk/t 100 · 54% water · Aquaform comfort"}}, {"id": "cooper:Proclear", "b": "cooper", "en": "Proclear", "ko": "쿠퍼비전 프로클리어", "cat": "sphere", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 24000, "raw": "Proclear 30 pcs"}, {"pcs": 90, "price": 54000, "raw": "Proclear 90 pcs"}], "spec": null}, {"id": "cooper:Biofinity Toric", "b": "cooper", "en": "Biofinity Toric", "ko": "쿠퍼비전 바이오피니티 난시", "cat": "toric", "cyc": "1MONTH", "packs": [{"pcs": 6, "price": 43000, "raw": "Biofinity Toric"}], "spec": {"minSph": -10, "maxSph": 8, "cyls": [-0.75, -1.25, -1.75, -2.25], "bc": "8.7", "dia": "14.5", "noteKo": "한달용 · 난시 축 안정성 우수", "noteEn": "Monthly · stable axis"}}, {"id": "cooper:Clariti 1 day Toric", "b": "cooper", "en": "Clariti 1 day Toric", "ko": "쿠퍼비전 클래리티 원데이 난시", "cat": "toric", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 29000, "raw": "Clariti 1 day Toric 30 pcs"}, {"pcs": 90, "price": 79000, "raw": "Clariti 1 day Toric 90 pcs"}], "spec": null}, {"id": "cooper:MyDay Toric", "b": "cooper", "en": "MyDay Toric", "ko": "쿠퍼비전 마이데이 난시", "cat": "toric", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 39000, "raw": "MyDay Toric 30 pcs"}, {"pcs": 90, "price": 103000, "raw": "MyDay Toric 90 pcs"}], "spec": {"minSph": -10, "maxSph": 8, "cyls": [-0.75, -1.25, -1.75, -2.25], "bc": "8.6", "dia": "14.5", "noteKo": "Dk/t 80 · 고도근시(-10.00)/원시(+8.00) 난시 폭넓음", "noteEn": "Dk/t 80 · wide range to -10.00/+8.00"}}, {"id": "cooper:MyDay Multifocal", "b": "cooper", "en": "MyDay Multifocal", "ko": "쿠퍼비전 마이데이 멀티포컬", "cat": "multifocal", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 45000, "raw": "MyDay Multifocal 30 pcs"}], "spec": {"minSph": -12, "maxSph": 8, "bc": "8.4", "dia": "14.2", "noteKo": "Dk/t 109 · 원·중·근거리 자연스러운 전환 (신제품)", "noteEn": "Dk/t 109 · smooth distance/intermediate/near transition"}}, {"id": "cooper:Proclear Multifocal", "b": "cooper", "en": "Proclear Multifocal", "ko": "쿠퍼비전 프로클리어 멀티포컬", "cat": "multifocal", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 31000, "raw": "Proclear Multifocal 30 pcs"}], "spec": null}, {"id": "alcon:AIR OPTIX NIGHT & DAY", "b": "alcon", "en": "AIR OPTIX NIGHT & DAY", "ko": "알콘 에어옵틱스 나이트&데이", "cat": "sphere", "cyc": "1MONTH", "packs": [{"pcs": null, "price": 46000, "raw": "AIR OPTIX NIGHT & DAY"}], "spec": null}, {"id": "alcon:AIR OPTIX plus HydraGlyde", "b": "alcon", "en": "AIR OPTIX plus HydraGlyde", "ko": "알콘 에어옵틱스 플러스 하이드라글라이드", "cat": "sphere", "cyc": "1MONTH", "packs": [{"pcs": null, "price": 30800, "raw": "AIR OPTIX plus HydraGlyde"}], "spec": null}, {"id": "alcon:Dailies Total One", "b": "alcon", "en": "Dailies Total One", "ko": "알콘 데일리스 토탈원", "cat": "sphere", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 40000, "raw": "Dailies Total One 30 pcs"}, {"pcs": 90, "price": 101000, "raw": "Dailies Total One 90 pcs"}], "spec": {"minSph": -12, "maxSph": 6, "bc": "8.5", "dia": "14.1", "noteKo": "표면 함수율 80%+ 워터그라디언트 프리미엄", "noteEn": "~100% surface water · Water Gradient premium"}}, {"id": "alcon:PRECISION7 Spherical", "b": "alcon", "en": "PRECISION7 Spherical", "ko": "알콘 프리시전7 (구면)", "cat": "sphere", "cyc": "WEEKLY", "packs": [{"pcs": null, "price": 39000, "raw": "PRECISION7 Spherical(Weekly)"}], "spec": null}, {"id": "alcon:Precision 1 Spherical", "b": "alcon", "en": "Precision 1 Spherical", "ko": "알콘 프리시전 1 (구면)", "cat": "sphere", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 30000, "raw": "Precision 1 Spherical 30 pcs"}, {"pcs": 90, "price": 74000, "raw": "Precision 1 Spherical 90 pcs"}], "spec": {"minSph": -12, "maxSph": 8, "bc": "8.3", "dia": "14.2", "noteKo": "스마트서페이스 수분층 · 첫 착용 추천", "noteEn": "SmartSurface moisture layer · great for first-timers"}}, {"id": "alcon:Total 30 Spherical", "b": "alcon", "en": "Total 30 Spherical", "ko": "알콘 토탈 30 (구면)", "cat": "sphere", "cyc": "1MONTH", "packs": [{"pcs": 6, "price": 49000, "raw": "Total 30 Spherical(Monthly)"}], "spec": null}, {"id": "alcon:Dailies Total One Toric", "b": "alcon", "en": "Dailies Total One Toric", "ko": "알콘 데일리스 토탈원 난시", "cat": "toric", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 48000, "raw": "Dailies Total One Toric 30 pcs"}, {"pcs": 90, "price": 128000, "raw": "Dailies Total One Toric 90 pcs"}], "spec": {"minSph": -8, "maxSph": 4, "cyls": [-0.75, -1.25, -1.75, -2.25], "bc": "8.6", "dia": "14.5", "noteKo": "워터렌즈 8시 방향 프리즘 밸러스트", "noteEn": "Water Gradient · Precision Balance 8|4 design"}}, {"id": "alcon:PRECISION7 Toric", "b": "alcon", "en": "PRECISION7 Toric", "ko": "알콘 프리시전7 난시", "cat": "toric", "cyc": "WEEKLY", "packs": [{"pcs": null, "price": 47000, "raw": "PRECISION7 Toric(Weekly)"}], "spec": null}, {"id": "alcon:Precision 1 Toric", "b": "alcon", "en": "Precision 1 Toric", "ko": "알콘 프리시전 1 난시", "cat": "toric", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 40000, "raw": "Precision 1 Toric 30 pcs"}, {"pcs": 90, "price": 94000, "raw": "Precision 1 Toric 90 pcs"}], "spec": {"minSph": -8, "maxSph": 0, "cyls": [-0.75, -1.25, -1.75, -2.25], "bc": "8.6", "dia": "14.5", "noteKo": "근시+난시(0.00~-8.00) 전용 · 편안한 착용감", "noteEn": "Myopia + astigmatism (0.00~-8.00)"}}, {"id": "alcon:Total 30 Toric", "b": "alcon", "en": "Total 30 Toric", "ko": "알콘 토탈 30 난시", "cat": "toric", "cyc": "1MONTH", "packs": [{"pcs": 6, "price": 59000, "raw": "Total 30 Toric(Monthly)"}], "spec": null}, {"id": "alcon:AIR OPTIX plus HydraGlyde Multifocal", "b": "alcon", "en": "AIR OPTIX plus HydraGlyde Multifocal", "ko": "알콘 에어옵틱스 하이드라글라이드 멀티포컬", "cat": "multifocal", "cyc": "1MONTH", "packs": [{"pcs": null, "price": 64000, "raw": "AIR OPTIX plus HydraGlyde Multifocal"}], "spec": {"minSph": -10, "maxSph": 6, "bc": "8.6", "dia": "14.2", "noteKo": "한달용 · ADD LOW/MED/HIGH", "noteEn": "Monthly · ADD LOW/MED/HIGH"}}, {"id": "alcon:Dailies Total One Multifocal", "b": "alcon", "en": "Dailies Total One Multifocal", "ko": "알콘 데일리스 토탈원 멀티포컬", "cat": "multifocal", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 56000, "raw": "Dailies Total One Multifocal 30 pcs"}], "spec": {"minSph": -10, "maxSph": 6, "bc": "8.5", "dia": "14.1", "noteKo": "워터렌즈 · ADD LOW/MID/HIGH", "noteEn": "Water Gradient · ADD LOW/MID/HIGH"}}, {"id": "alcon:Total 30 Multifocal", "b": "alcon", "en": "Total 30 Multifocal", "ko": "알콘 토탈 30 멀티포컬", "cat": "multifocal", "cyc": "1MONTH", "packs": [{"pcs": null, "price": 85000, "raw": "Total 30 Multifocal"}], "spec": null}, {"id": "bl:Biotrue ONEday Spherical", "b": "bl", "en": "Biotrue ONEday Spherical", "ko": "바슈롬 바이오트루 원데이 (구면)", "cat": "sphere", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 26500, "raw": "Biotrue ONEday Spherical 30 pcs"}, {"pcs": 90, "price": 69500, "raw": "Biotrue ONEday Spherical 90 pcs"}], "spec": null}, {"id": "bl:LACELLE", "b": "bl", "en": "LACELLE", "ko": "바슈롬 라셀", "cat": "sphere", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 33000, "raw": "LACELLE 30 pcs"}], "spec": null}, {"id": "bl:LACELLE Monthly", "b": "bl", "en": "LACELLE Monthly", "ko": "바슈롬 라셀 한달용", "cat": "sphere", "cyc": "1MONTH", "packs": [{"pcs": 6, "price": 66000, "raw": "LACELLE Monthly 6 pcs"}], "spec": null}, {"id": "bl:Naturelle", "b": "bl", "en": "Naturelle", "ko": "바슈롬 네추렐", "cat": "sphere", "cyc": "", "packs": [{"pcs": 30, "price": 59000, "raw": "Naturelle 30 pcs"}, {"pcs": 90, "price": 85000, "raw": "Naturelle 90 pcs"}], "spec": null}, {"id": "bl:Optima 3-Month", "b": "bl", "en": "Optima 3-Month", "ko": "바슈롬 옵티마 3개월용", "cat": "sphere", "cyc": "3MONTH", "packs": [{"pcs": 4, "price": 60000, "raw": "Optima 3-Month 4 pcs"}], "spec": null}, {"id": "bl:SofLens", "b": "bl", "en": "SofLens", "ko": "바슈롬 소프렌", "cat": "sphere", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 43000, "raw": "SofLens 30 pcs"}, {"pcs": 90, "price": 110000, "raw": "SofLens 90 pcs"}], "spec": null}, {"id": "bl:ULTRA", "b": "bl", "en": "ULTRA", "ko": "바슈롬 울트라", "cat": "sphere", "cyc": "", "packs": [{"pcs": 30, "price": 67000, "raw": "ULTRA 30 pcs"}, {"pcs": 90, "price": 180000, "raw": "ULTRA 90 pcs"}], "spec": null}, {"id": "bl:ULTRA Monthly Spherical", "b": "bl", "en": "ULTRA Monthly Spherical", "ko": "바슈롬 울트라 한달용 (구면)", "cat": "sphere", "cyc": "1MONTH", "packs": [{"pcs": null, "price": 69000, "raw": "ULTRA Monthly Spherical"}], "spec": null}, {"id": "bl:Biotrue ONEday Toric", "b": "bl", "en": "Biotrue ONEday Toric", "ko": "바슈롬 바이오트루 원데이 난시", "cat": "toric", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 33000, "raw": "Biotrue ONEday Toric 30 pcs"}], "spec": null}, {"id": "bl:SofLens Toric", "b": "bl", "en": "SofLens Toric", "ko": "바슈롬 소프렌 난시", "cat": "toric", "cyc": "2WEEK", "packs": [{"pcs": null, "price": 49000, "raw": "SofLens Toric"}], "spec": null}, {"id": "bl:ULTRA Monthly Toric", "b": "bl", "en": "ULTRA Monthly Toric", "ko": "바슈롬 울트라 한달용 난시", "cat": "toric", "cyc": "1MONTH", "packs": [{"pcs": null, "price": 96000, "raw": "ULTRA Monthly Toric"}], "spec": null}, {"id": "bl:Biotrue ONEday Multifocal", "b": "bl", "en": "Biotrue ONEday Multifocal", "ko": "바슈롬 바이오트루 원데이 멀티포컬", "cat": "multifocal", "cyc": "1DAY", "packs": [{"pcs": null, "price": 35000, "raw": "Biotrue ONEday Multifocal"}], "spec": null}, {"id": "bl:ULTRA 1-Day Multifocal", "b": "bl", "en": "ULTRA 1-Day Multifocal", "ko": "바슈롬 울트라 1-Day 멀티포컬", "cat": "multifocal", "cyc": "1DAY", "packs": [{"pcs": null, "price": 85000, "raw": "ULTRA 1-Day Multifocal"}], "spec": null}, {"id": "bl:ULTRA Monthly Multifocal", "b": "bl", "en": "ULTRA Monthly Multifocal", "ko": "바슈롬 울트라 한달용 멀티포컬", "cat": "multifocal", "cyc": "1MONTH", "packs": [{"pcs": null, "price": 125000, "raw": "ULTRA Monthly Multifocal"}], "spec": null}, {"id": "interojo:Clalen O2O2", "b": "interojo", "en": "Clalen O2O2", "ko": "인터로조 클라렌 오투오투", "cat": "sphere", "cyc": "", "packs": [{"pcs": 30, "price": 37000, "raw": "Clalen O2O2 30 pcs"}], "spec": null}, {"id": "interojo:Jazz Black", "b": "interojo", "en": "Jazz Black", "ko": "인터로조 재즈 블랙", "cat": "sphere", "cyc": "", "packs": [{"pcs": 30, "price": 35000, "raw": "Jazz Black 30 pcs"}], "spec": null}, {"id": "interojo:Rhapsody", "b": "interojo", "en": "Rhapsody", "ko": "인터로조 랩소디", "cat": "sphere", "cyc": "", "packs": [{"pcs": 30, "price": 35000, "raw": "Rhapsody 30 pcs"}], "spec": null}, {"id": "interojo:Soul Brown", "b": "interojo", "en": "Soul Brown", "ko": "인터로조 소울 브라운", "cat": "sphere", "cyc": "", "packs": [{"pcs": 30, "price": 35000, "raw": "Soul Brown 30 pcs"}, {"pcs": 90, "price": 64000, "raw": "Soul Brown 90 pcs"}], "spec": null}, {"id": "interojo:Suzy Gray", "b": "interojo", "en": "Suzy Gray", "ko": "인터로조 수지 그레이", "cat": "sphere", "cyc": "", "packs": [{"pcs": 30, "price": 30000, "raw": "Suzy Gray 30 pcs"}, {"pcs": 90, "price": 76000, "raw": "Suzy Gray 90 pcs"}], "spec": null}, {"id": "interojo:Clalen Alicia Toric", "b": "interojo", "en": "Clalen Alicia Toric", "ko": "인터로조 클라렌 알리시아 난시", "cat": "toric", "cyc": "", "packs": [{"pcs": 30, "price": 69000, "raw": "Clalen Alicia Toric 30 pcs"}], "spec": null}, {"id": "interojo:Clalen Halo Toric", "b": "interojo", "en": "Clalen Halo Toric", "ko": "인터로조 클라렌 할로 난시", "cat": "toric", "cyc": "", "packs": [{"pcs": 30, "price": 50000, "raw": "Clalen Halo Toric 30 pcs"}], "spec": null}, {"id": "interojo:Clalen O2O2 Toric", "b": "interojo", "en": "Clalen O2O2 Toric", "ko": "인터로조 클라렌 오투오투 난시", "cat": "toric", "cyc": "", "packs": [{"pcs": 30, "price": 38000, "raw": "Clalen O2O2 Toric 30 pcs"}], "spec": null}, {"id": "davich:Air Routine", "b": "davich", "en": "Air Routine", "ko": "다비치렌즈 에어 루틴", "cat": "sphere", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 23000, "raw": "Air Routine 30 pcs"}], "spec": null}, {"id": "davich:Aqua", "b": "davich", "en": "Aqua", "ko": "다비치렌즈 아쿠아", "cat": "sphere", "cyc": "", "packs": [{"pcs": 30, "price": 32000, "raw": "Aqua 30 pcs"}], "spec": null}, {"id": "davich:Aqua Spherical", "b": "davich", "en": "Aqua Spherical", "ko": "다비치렌즈 아쿠아 (구면)", "cat": "sphere", "cyc": "1MONTH", "packs": [{"pcs": null, "price": 15000, "raw": "Aqua Spherical2 Packs"}], "spec": null}, {"id": "davich:Balancy", "b": "davich", "en": "Balancy", "ko": "다비치렌즈 밸런시", "cat": "sphere", "cyc": "", "packs": [{"pcs": 10, "price": 15000, "raw": "Balancy 10 pcs"}, {"pcs": 30, "price": 39000, "raw": "Balancy 30 pcs"}], "spec": null}, {"id": "davich:Belle / Like You", "b": "davich", "en": "Belle / Like You", "ko": "다비치렌즈 벨 / 라이크유", "cat": "sphere", "cyc": "", "packs": [{"pcs": 20, "price": 25000, "raw": "Belle 20 pcs / Like You 20 pcs"}], "spec": null}, {"id": "davich:Cloud", "b": "davich", "en": "Cloud", "ko": "다비치렌즈 클라우드", "cat": "sphere", "cyc": "", "packs": [{"pcs": 20, "price": 20000, "raw": "Cloud 20 pcs"}, {"pcs": 80, "price": 75000, "raw": "Cloud 80 pcs"}, {"pcs": 10, "price": 19000, "raw": "Cloud 10 pcs"}], "spec": null}, {"id": "davich:Diary", "b": "davich", "en": "Diary", "ko": "다비치렌즈 다이어리", "cat": "sphere", "cyc": "", "packs": [{"pcs": 20, "price": 28000, "raw": "Diary 20 pcs"}], "spec": null}, {"id": "davich:Doublelic Mix", "b": "davich", "en": "Doublelic Mix", "ko": "다비치렌즈 더블릭 믹스", "cat": "sphere", "cyc": "", "packs": [{"pcs": 30, "price": 27000, "raw": "Doublelic Mix 30 pcs"}], "spec": null}, {"id": "davich:Forea Fixing 1-Day", "b": "davich", "en": "Forea Fixing 1-Day", "ko": "다비치렌즈 포레아 픽싱 1-Day", "cat": "sphere", "cyc": "1DAY", "packs": [{"pcs": null, "price": 25000, "raw": "Forea Fixing 1-Day"}], "spec": null}, {"id": "davich:Grace / Dear B", "b": "davich", "en": "Grace / Dear B", "ko": "다비치렌즈 그레이스 / 디어비", "cat": "sphere", "cyc": "", "packs": [{"pcs": 30, "price": 29000, "raw": "Grace 30 pcs / Dear B 30 pcs"}], "spec": null}, {"id": "davich:Merci / Scotch", "b": "davich", "en": "Merci / Scotch", "ko": "다비치렌즈 메르시 / 스카치", "cat": "sphere", "cyc": "", "packs": [{"pcs": 10, "price": 20000, "raw": "Merci / Scotch 10 pcs"}], "spec": null}, {"id": "davich:Miracle / Lovely", "b": "davich", "en": "Miracle / Lovely", "ko": "다비치렌즈 미라클 / 러블리", "cat": "sphere", "cyc": "", "packs": [{"pcs": 10, "price": 20000, "raw": "Miracle / Lovely 10 pcs"}], "spec": null}, {"id": "davich:Mute / New Rich", "b": "davich", "en": "Mute / New Rich", "ko": "다비치렌즈 뮤트 / 뉴리치", "cat": "sphere", "cyc": "", "packs": [{"pcs": 10, "price": 18000, "raw": "Mute 10 pcs / New Rich 10 pcs"}], "spec": null}, {"id": "davich:New Miracle / Dolce Ring", "b": "davich", "en": "New Miracle / Dolce Ring", "ko": "다비치렌즈 뉴미라클 / 돌체링", "cat": "sphere", "cyc": "", "packs": [{"pcs": 20, "price": 28000, "raw": "New Miracle / Dolce Ring 20 pcs"}], "spec": null}, {"id": "davich:New Starry / Aurora", "b": "davich", "en": "New Starry / Aurora", "ko": "다비치렌즈 뉴스타리 / 오로라", "cat": "sphere", "cyc": "", "packs": [{"pcs": 20, "price": 28000, "raw": "New Starry / Aurora 20 pcs"}], "spec": null}, {"id": "davich:Palette / Lovely Mix", "b": "davich", "en": "Palette / Lovely Mix", "ko": "다비치렌즈 팔레트 / 러블리믹스", "cat": "sphere", "cyc": "", "packs": [{"pcs": 20, "price": 26000, "raw": "Palette / Lovely Mix 20 pcs"}], "spec": null}, {"id": "davich:Pure Ring / Objet", "b": "davich", "en": "Pure Ring / Objet", "ko": "다비치렌즈 퓨어링 / 오브제", "cat": "sphere", "cyc": "", "packs": [{"pcs": 30, "price": 29000, "raw": "Pure Ring 30 pcs / Objet 30 pcs"}], "spec": null}, {"id": "davich:Reve / Dewy", "b": "davich", "en": "Reve / Dewy", "ko": "다비치렌즈 레브 / 듀우이", "cat": "sphere", "cyc": "", "packs": [{"pcs": 10, "price": 15000, "raw": "Reve / Dewy 10 pcs"}], "spec": null}, {"id": "davich:Rosy D / Dear Day", "b": "davich", "en": "Rosy D / Dear Day", "ko": "다비치렌즈 로시디 / 디어데이", "cat": "sphere", "cyc": "", "packs": [{"pcs": 10, "price": 15000, "raw": "Rosy D / Dear Day 10 pcs"}], "spec": null}, {"id": "davich:Routine", "b": "davich", "en": "Routine", "ko": "다비치렌즈 루틴", "cat": "sphere", "cyc": "", "packs": [{"pcs": 30, "price": 27000, "raw": "Routine 30 pcs"}, {"pcs": 90, "price": 79000, "raw": "Routine 90 pcs"}], "spec": null}, {"id": "davich:Selene", "b": "davich", "en": "Selene", "ko": "다비치렌즈 셀레네", "cat": "sphere", "cyc": "", "packs": [{"pcs": 20, "price": 28000, "raw": "Selene 20 pcs"}], "spec": null}, {"id": "davich:Wooju", "b": "davich", "en": "Wooju", "ko": "다비치렌즈 우쥬", "cat": "sphere", "cyc": "", "packs": [{"pcs": 30, "price": 29000, "raw": "Wooju 30 pcs"}], "spec": null}, {"id": "davich:Air Routine Toric", "b": "davich", "en": "Air Routine Toric", "ko": "다비치렌즈 에어 루틴 난시", "cat": "toric", "cyc": "1DAY", "packs": [{"pcs": 30, "price": 27000, "raw": "Air Routine Toric 30 pcs"}], "spec": null}, {"id": "davich:Aqua Toric", "b": "davich", "en": "Aqua Toric", "ko": "다비치렌즈 아쿠아 난시", "cat": "toric", "cyc": "1MONTH", "packs": [{"pcs": 30, "price": 39000, "raw": "Aqua Toric 30 pcs"}, {"pcs": null, "price": 20000, "raw": "Aqua Toric2 Packs"}], "spec": null}];
+  const ITEMS = [{"b": "acuvue", "n": "1-Day ACUVUE DEFINE New 30 pcs", "ko": "1-Day 아큐브 디파인 뉴", "p": 41000, "pcs": 30, "l": "acuvue:1-Day ACUVUE DEFINE New", "cat": "sphere", "cyc": "1DAY"}, {"b": "acuvue", "n": "1-Day ACUVUE DEFINE New 90 pcs", "ko": "1-Day 아큐브 디파인 뉴", "p": 100000, "pcs": 90, "l": "acuvue:1-Day ACUVUE DEFINE New", "cat": "sphere", "cyc": "1DAY"}, {"b": "acuvue", "n": "1-Day ACUVUE DEFINE Young 30 pcs", "ko": "1-Day 아큐브 디파인 영", "p": 41000, "pcs": 30, "l": "acuvue:1-Day ACUVUE DEFINE Young", "cat": "sphere", "cyc": "1DAY"}, {"b": "acuvue", "n": "1-Day ACUVUE DEFINE Young 90 pcs", "ko": "1-Day 아큐브 디파인 영", "p": 100000, "pcs": 90, "l": "acuvue:1-Day ACUVUE DEFINE Young", "cat": "sphere", "cyc": "1DAY"}, {"b": "acuvue", "n": "1-Day ACUVUE Moist 30 pcs", "ko": "1-Day 아큐브 모이스트", "p": 26000, "pcs": 30, "l": "acuvue:1-Day ACUVUE Moist", "cat": "sphere", "cyc": "1DAY"}, {"b": "acuvue", "n": "1-Day ACUVUE Moist 90 pcs", "ko": "1-Day 아큐브 모이스트", "p": 68000, "pcs": 90, "l": "acuvue:1-Day ACUVUE Moist", "cat": "sphere", "cyc": "1DAY"}, {"b": "acuvue", "n": "1-Day ACUVUE Moist Multifocal 30 pcs", "ko": "1-Day 아큐브 모이스트 멀티포컬", "p": 35000, "pcs": 30, "l": "acuvue:1-Day ACUVUE Moist Multifocal", "cat": "multifocal", "cyc": "1DAY"}, {"b": "acuvue", "n": "1-Day ACUVUE Moist Toric 30 pcs", "ko": "1-Day 아큐브 모이스트 난시", "p": 31000, "pcs": 30, "l": "acuvue:1-Day ACUVUE Moist Toric", "cat": "toric", "cyc": "1DAY"}, {"b": "acuvue", "n": "1-Day ACUVUE Moist Toric 90 pcs", "ko": "1-Day 아큐브 모이스트 난시", "p": 85000, "pcs": 90, "l": "acuvue:1-Day ACUVUE Moist Toric", "cat": "toric", "cyc": "1DAY"}, {"b": "acuvue", "n": "ACUVUE Oasys 1-Day 30 pcs", "ko": "아큐브 오아시스 1-Day", "p": 36000, "pcs": 30, "l": "acuvue:ACUVUE Oasys 1-Day", "cat": "sphere", "cyc": "1DAY"}, {"b": "acuvue", "n": "ACUVUE Oasys 1-Day 90 pcs", "ko": "아큐브 오아시스 1-Day", "p": 94000, "pcs": 90, "l": "acuvue:ACUVUE Oasys 1-Day", "cat": "sphere", "cyc": "1DAY"}, {"b": "acuvue", "n": "ACUVUE Oasys 1-Day Toric 30 pcs", "ko": "아큐브 오아시스 1-Day 난시", "p": 41000, "pcs": 30, "l": "acuvue:ACUVUE Oasys 1-Day Toric", "cat": "toric", "cyc": "1DAY"}, {"b": "acuvue", "n": "ACUVUE Oasys 1-Day Toric 90 pcs", "ko": "아큐브 오아시스 1-Day 난시", "p": 103000, "pcs": 90, "l": "acuvue:ACUVUE Oasys 1-Day Toric", "cat": "toric", "cyc": "1DAY"}, {"b": "acuvue", "n": "ACUVUE Oasys 2-Week 12 pcs", "ko": "아큐브 오아시스 2주용", "p": 46000, "pcs": 12, "l": "acuvue:ACUVUE Oasys 2-Week", "cat": "sphere", "cyc": "2WEEK"}, {"b": "acuvue", "n": "ACUVUE Oasys 2-Week 6 pcs", "ko": "아큐브 오아시스 2주용", "p": 25000, "pcs": 6, "l": "acuvue:ACUVUE Oasys 2-Week", "cat": "sphere", "cyc": "2WEEK"}, {"b": "acuvue", "n": "ACUVUE Oasys 2-Week Toric", "ko": "아큐브 오아시스 2주용 난시", "p": 30000, "pcs": 6, "l": "acuvue:ACUVUE Oasys 2-Week Toric", "cat": "toric", "cyc": "2WEEK"}, {"b": "acuvue", "n": "ACUVUE Oasys Max 1-Day 30 pcs", "ko": "아큐브 오아시스 맥스 1-Day", "p": 42000, "pcs": 30, "l": "acuvue:ACUVUE Oasys Max 1-Day", "cat": "sphere", "cyc": "1DAY"}, {"b": "acuvue", "n": "ACUVUE Oasys Max 1-Day 90 pcs", "ko": "아큐브 오아시스 맥스 1-Day", "p": 108000, "pcs": 90, "l": "acuvue:ACUVUE Oasys Max 1-Day", "cat": "sphere", "cyc": "1DAY"}, {"b": "acuvue", "n": "ACUVUE Oasys Max 1-Day Multifocal 30 pcs", "ko": "아큐브 오아시스 맥스 1-Day 멀티포컬", "p": 47000, "pcs": 30, "l": "acuvue:ACUVUE Oasys Max 1-Day Multifocal", "cat": "multifocal", "cyc": "1DAY"}, {"b": "acuvue", "n": "ACUVUE Oasys Max 1-Day Multifocal 90 pcs", "ko": "아큐브 오아시스 맥스 1-Day 멀티포컬", "p": 125000, "pcs": 90, "l": "acuvue:ACUVUE Oasys Max 1-Day Multifocal", "cat": "multifocal", "cyc": "1DAY"}, {"b": "acuvue", "n": "ACUVUE Oasys Max 1-Day Toric 30 pcs", "ko": "아큐브 오아시스 맥스 1-Day 난시", "p": 47000, "pcs": 30, "l": "acuvue:ACUVUE Oasys Max 1-Day Toric", "cat": "toric", "cyc": "1DAY"}, {"b": "acuvue", "n": "ACUVUE Oasys Max Multifocal Toric 30 pcs", "ko": "아큐브 오아시스 맥스 멀티포컬 난시", "p": 52000, "pcs": 30, "l": "acuvue:ACUVUE Oasys Max Multifocal Toric", "cat": "multifocal", "cyc": "1DAY"}, {"b": "acuvue", "n": "ACUVUE Vita Spherical 6 pcs", "ko": "아큐브 비타 (구면)", "p": 32000, "pcs": 6, "l": "acuvue:ACUVUE Vita Spherical", "cat": "sphere", "cyc": "1MONTH"}, {"b": "acuvue", "n": "ACUVUE Vita Toric 6 pcs", "ko": "아큐브 비타 난시", "p": 42000, "pcs": 6, "l": "acuvue:ACUVUE Vita Toric", "cat": "toric", "cyc": "1MONTH"}, {"b": "cooper", "n": "Biofinity", "ko": "쿠퍼비전 바이오피니티", "p": 35000, "pcs": 6, "l": "cooper:Biofinity", "cat": "sphere", "cyc": "1MONTH"}, {"b": "cooper", "n": "Biofinity Energys", "ko": "쿠퍼비전 바이오피니티 에너지스", "p": 63000, "pcs": null, "l": "cooper:Biofinity Energys", "cat": "sphere", "cyc": "1MONTH"}, {"b": "cooper", "n": "Biofinity Toric", "ko": "쿠퍼비전 바이오피니티 난시", "p": 43000, "pcs": 6, "l": "cooper:Biofinity Toric", "cat": "toric", "cyc": "1MONTH"}, {"b": "cooper", "n": "Biofinity XR", "ko": "쿠퍼비전 바이오피니티 XR", "p": 47000, "pcs": null, "l": "cooper:Biofinity XR", "cat": "sphere", "cyc": "1MONTH"}, {"b": "cooper", "n": "Clariti 1 day 30 pcs", "ko": "쿠퍼비전 클래리티 원데이", "p": 23000, "pcs": 30, "l": "cooper:Clariti 1 day", "cat": "sphere", "cyc": "1DAY"}, {"b": "cooper", "n": "Clariti 1 day 90 pcs", "ko": "쿠퍼비전 클래리티 원데이", "p": 58000, "pcs": 90, "l": "cooper:Clariti 1 day", "cat": "sphere", "cyc": "1DAY"}, {"b": "cooper", "n": "Clariti 1 day Toric 30 pcs", "ko": "쿠퍼비전 클래리티 원데이 난시", "p": 29000, "pcs": 30, "l": "cooper:Clariti 1 day Toric", "cat": "toric", "cyc": "1DAY"}, {"b": "cooper", "n": "Clariti 1 day Toric 90 pcs", "ko": "쿠퍼비전 클래리티 원데이 난시", "p": 79000, "pcs": 90, "l": "cooper:Clariti 1 day Toric", "cat": "toric", "cyc": "1DAY"}, {"b": "cooper", "n": "MyDay Multifocal 30 pcs", "ko": "쿠퍼비전 마이데이 멀티포컬", "p": 45000, "pcs": 30, "l": "cooper:MyDay Multifocal", "cat": "multifocal", "cyc": "1DAY"}, {"b": "cooper", "n": "MyDay Spherical 30 pcs", "ko": "쿠퍼비전 마이데이 (구면)", "p": 34000, "pcs": 30, "l": "cooper:MyDay Spherical", "cat": "sphere", "cyc": "1DAY"}, {"b": "cooper", "n": "MyDay Spherical 90 pcs", "ko": "쿠퍼비전 마이데이 (구면)", "p": 90000, "pcs": 90, "l": "cooper:MyDay Spherical", "cat": "sphere", "cyc": "1DAY"}, {"b": "cooper", "n": "MyDay Toric 30 pcs", "ko": "쿠퍼비전 마이데이 난시", "p": 39000, "pcs": 30, "l": "cooper:MyDay Toric", "cat": "toric", "cyc": "1DAY"}, {"b": "cooper", "n": "MyDay Toric 90 pcs", "ko": "쿠퍼비전 마이데이 난시", "p": 103000, "pcs": 90, "l": "cooper:MyDay Toric", "cat": "toric", "cyc": "1DAY"}, {"b": "cooper", "n": "Proclear 30 pcs", "ko": "쿠퍼비전 프로클리어", "p": 24000, "pcs": 30, "l": "cooper:Proclear", "cat": "sphere", "cyc": "1DAY"}, {"b": "cooper", "n": "Proclear 90 pcs", "ko": "쿠퍼비전 프로클리어", "p": 54000, "pcs": 90, "l": "cooper:Proclear", "cat": "sphere", "cyc": "1DAY"}, {"b": "cooper", "n": "Proclear Multifocal 30 pcs", "ko": "쿠퍼비전 프로클리어 멀티포컬", "p": 31000, "pcs": 30, "l": "cooper:Proclear Multifocal", "cat": "multifocal", "cyc": "1DAY"}, {"b": "alcon", "n": "AIR OPTIX NIGHT & DAY", "ko": "알콘 에어옵틱스 나이트&데이", "p": 46000, "pcs": null, "l": "alcon:AIR OPTIX NIGHT & DAY", "cat": "sphere", "cyc": "1MONTH"}, {"b": "alcon", "n": "AIR OPTIX plus HydraGlyde", "ko": "알콘 에어옵틱스 플러스 하이드라글라이드", "p": 30800, "pcs": null, "l": "alcon:AIR OPTIX plus HydraGlyde", "cat": "sphere", "cyc": "1MONTH"}, {"b": "alcon", "n": "AIR OPTIX plus HydraGlyde Multifocal", "ko": "알콘 에어옵틱스 하이드라글라이드 멀티포컬", "p": 64000, "pcs": null, "l": "alcon:AIR OPTIX plus HydraGlyde Multifocal", "cat": "multifocal", "cyc": "1MONTH"}, {"b": "alcon", "n": "Dailies Total One 30 pcs", "ko": "알콘 데일리스 토탈원", "p": 40000, "pcs": 30, "l": "alcon:Dailies Total One", "cat": "sphere", "cyc": "1DAY"}, {"b": "alcon", "n": "Dailies Total One 90 pcs", "ko": "알콘 데일리스 토탈원", "p": 101000, "pcs": 90, "l": "alcon:Dailies Total One", "cat": "sphere", "cyc": "1DAY"}, {"b": "alcon", "n": "Dailies Total One Multifocal 30 pcs", "ko": "알콘 데일리스 토탈원 멀티포컬", "p": 56000, "pcs": 30, "l": "alcon:Dailies Total One Multifocal", "cat": "multifocal", "cyc": "1DAY"}, {"b": "alcon", "n": "Dailies Total One Toric 30 pcs", "ko": "알콘 데일리스 토탈원 난시", "p": 48000, "pcs": 30, "l": "alcon:Dailies Total One Toric", "cat": "toric", "cyc": "1DAY"}, {"b": "alcon", "n": "Dailies Total One Toric 90 pcs", "ko": "알콘 데일리스 토탈원 난시", "p": 128000, "pcs": 90, "l": "alcon:Dailies Total One Toric", "cat": "toric", "cyc": "1DAY"}, {"b": "alcon", "n": "PRECISION7 Spherical(Weekly)", "ko": "알콘 프리시전7 (구면)", "p": 39000, "pcs": null, "l": "alcon:PRECISION7 Spherical", "cat": "sphere", "cyc": "WEEKLY"}, {"b": "alcon", "n": "PRECISION7 Toric(Weekly)", "ko": "알콘 프리시전7 난시", "p": 47000, "pcs": null, "l": "alcon:PRECISION7 Toric", "cat": "toric", "cyc": "WEEKLY"}, {"b": "alcon", "n": "Precision 1 Spherical 30 pcs", "ko": "알콘 프리시전 1 (구면)", "p": 30000, "pcs": 30, "l": "alcon:Precision 1 Spherical", "cat": "sphere", "cyc": "1DAY"}, {"b": "alcon", "n": "Precision 1 Spherical 90 pcs", "ko": "알콘 프리시전 1 (구면)", "p": 74000, "pcs": 90, "l": "alcon:Precision 1 Spherical", "cat": "sphere", "cyc": "1DAY"}, {"b": "alcon", "n": "Precision 1 Toric 30 pcs", "ko": "알콘 프리시전 1 난시", "p": 40000, "pcs": 30, "l": "alcon:Precision 1 Toric", "cat": "toric", "cyc": "1DAY"}, {"b": "alcon", "n": "Precision 1 Toric 90 pcs", "ko": "알콘 프리시전 1 난시", "p": 94000, "pcs": 90, "l": "alcon:Precision 1 Toric", "cat": "toric", "cyc": "1DAY"}, {"b": "alcon", "n": "Total 30 Multifocal", "ko": "알콘 토탈 30 멀티포컬", "p": 85000, "pcs": null, "l": "alcon:Total 30 Multifocal", "cat": "multifocal", "cyc": "1MONTH"}, {"b": "alcon", "n": "Total 30 Spherical(Monthly)", "ko": "알콘 토탈 30 (구면)", "p": 49000, "pcs": 6, "l": "alcon:Total 30 Spherical", "cat": "sphere", "cyc": "1MONTH"}, {"b": "alcon", "n": "Total 30 Toric(Monthly)", "ko": "알콘 토탈 30 난시", "p": 59000, "pcs": 6, "l": "alcon:Total 30 Toric", "cat": "toric", "cyc": "1MONTH"}, {"b": "bl", "n": "Biotrue ONEday Multifocal", "ko": "바슈롬 바이오트루 원데이 멀티포컬", "p": 35000, "pcs": null, "l": "bl:Biotrue ONEday Multifocal", "cat": "multifocal", "cyc": "1DAY"}, {"b": "bl", "n": "Biotrue ONEday Spherical 30 pcs", "ko": "바슈롬 바이오트루 원데이 (구면)", "p": 26500, "pcs": 30, "l": "bl:Biotrue ONEday Spherical", "cat": "sphere", "cyc": "1DAY"}, {"b": "bl", "n": "Biotrue ONEday Spherical 90 pcs", "ko": "바슈롬 바이오트루 원데이 (구면)", "p": 69500, "pcs": 90, "l": "bl:Biotrue ONEday Spherical", "cat": "sphere", "cyc": "1DAY"}, {"b": "bl", "n": "Biotrue ONEday Toric 30 pcs", "ko": "바슈롬 바이오트루 원데이 난시", "p": 33000, "pcs": 30, "l": "bl:Biotrue ONEday Toric", "cat": "toric", "cyc": "1DAY"}, {"b": "bl", "n": "LACELLE 30 pcs", "ko": "바슈롬 라셀", "p": 33000, "pcs": 30, "l": "bl:LACELLE", "cat": "sphere", "cyc": "1DAY"}, {"b": "bl", "n": "LACELLE Monthly 6 pcs", "ko": "바슈롬 라셀 한달용", "p": 66000, "pcs": 6, "l": "bl:LACELLE Monthly", "cat": "sphere", "cyc": "1MONTH"}, {"b": "bl", "n": "Naturelle 30 pcs", "ko": "바슈롬 네추렐", "p": 59000, "pcs": 30, "l": "bl:Naturelle", "cat": "sphere", "cyc": ""}, {"b": "bl", "n": "Naturelle 90 pcs", "ko": "바슈롬 네추렐", "p": 85000, "pcs": 90, "l": "bl:Naturelle", "cat": "sphere", "cyc": ""}, {"b": "bl", "n": "Optima 3-Month 4 pcs", "ko": "바슈롬 옵티마 3개월용", "p": 60000, "pcs": 4, "l": "bl:Optima 3-Month", "cat": "sphere", "cyc": "3MONTH"}, {"b": "bl", "n": "SofLens 30 pcs", "ko": "바슈롬 소프렌", "p": 43000, "pcs": 30, "l": "bl:SofLens", "cat": "sphere", "cyc": "1DAY"}, {"b": "bl", "n": "SofLens 90 pcs", "ko": "바슈롬 소프렌", "p": 110000, "pcs": 90, "l": "bl:SofLens", "cat": "sphere", "cyc": "1DAY"}, {"b": "bl", "n": "SofLens Toric", "ko": "바슈롬 소프렌 난시", "p": 49000, "pcs": null, "l": "bl:SofLens Toric", "cat": "toric", "cyc": "2WEEK"}, {"b": "bl", "n": "ULTRA 1-Day Multifocal", "ko": "바슈롬 울트라 1-Day 멀티포컬", "p": 85000, "pcs": null, "l": "bl:ULTRA 1-Day Multifocal", "cat": "multifocal", "cyc": "1DAY"}, {"b": "bl", "n": "ULTRA 30 pcs", "ko": "바슈롬 울트라", "p": 67000, "pcs": 30, "l": "bl:ULTRA", "cat": "sphere", "cyc": ""}, {"b": "bl", "n": "ULTRA 90 pcs", "ko": "바슈롬 울트라", "p": 180000, "pcs": 90, "l": "bl:ULTRA", "cat": "sphere", "cyc": ""}, {"b": "bl", "n": "ULTRA Monthly Multifocal", "ko": "바슈롬 울트라 한달용 멀티포컬", "p": 125000, "pcs": null, "l": "bl:ULTRA Monthly Multifocal", "cat": "multifocal", "cyc": "1MONTH"}, {"b": "bl", "n": "ULTRA Monthly Spherical", "ko": "바슈롬 울트라 한달용 (구면)", "p": 69000, "pcs": null, "l": "bl:ULTRA Monthly Spherical", "cat": "sphere", "cyc": "1MONTH"}, {"b": "bl", "n": "ULTRA Monthly Toric", "ko": "바슈롬 울트라 한달용 난시", "p": 96000, "pcs": null, "l": "bl:ULTRA Monthly Toric", "cat": "toric", "cyc": "1MONTH"}, {"b": "interojo", "n": "Clalen Alicia Toric 30 pcs", "ko": "인터로조 클라렌 알리시아 난시", "p": 69000, "pcs": 30, "l": "interojo:Clalen Alicia Toric", "cat": "toric", "cyc": ""}, {"b": "interojo", "n": "Clalen Halo Toric 30 pcs", "ko": "인터로조 클라렌 할로 난시", "p": 50000, "pcs": 30, "l": "interojo:Clalen Halo Toric", "cat": "toric", "cyc": ""}, {"b": "interojo", "n": "Clalen O2O2 30 pcs", "ko": "인터로조 클라렌 오투오투", "p": 37000, "pcs": 30, "l": "interojo:Clalen O2O2", "cat": "sphere", "cyc": ""}, {"b": "interojo", "n": "Clalen O2O2 Toric 30 pcs", "ko": "인터로조 클라렌 오투오투 난시", "p": 38000, "pcs": 30, "l": "interojo:Clalen O2O2 Toric", "cat": "toric", "cyc": ""}, {"b": "interojo", "n": "Jazz Black 30 pcs", "ko": "인터로조 재즈 블랙", "p": 35000, "pcs": 30, "l": "interojo:Jazz Black", "cat": "sphere", "cyc": ""}, {"b": "interojo", "n": "Rhapsody 30 pcs", "ko": "인터로조 랩소디", "p": 35000, "pcs": 30, "l": "interojo:Rhapsody", "cat": "sphere", "cyc": ""}, {"b": "interojo", "n": "Soul Brown 30 pcs", "ko": "인터로조 소울 브라운", "p": 35000, "pcs": 30, "l": "interojo:Soul Brown", "cat": "sphere", "cyc": ""}, {"b": "interojo", "n": "Soul Brown 90 pcs", "ko": "인터로조 소울 브라운", "p": 64000, "pcs": 90, "l": "interojo:Soul Brown", "cat": "sphere", "cyc": ""}, {"b": "interojo", "n": "Suzy Gray 30 pcs", "ko": "인터로조 수지 그레이", "p": 30000, "pcs": 30, "l": "interojo:Suzy Gray", "cat": "sphere", "cyc": ""}, {"b": "interojo", "n": "Suzy Gray 90 pcs", "ko": "인터로조 수지 그레이", "p": 76000, "pcs": 90, "l": "interojo:Suzy Gray", "cat": "sphere", "cyc": ""}, {"b": "davich", "n": "Air Routine 30 pcs", "ko": "다비치렌즈 에어 루틴", "p": 23000, "pcs": 30, "l": "davich:Air Routine", "cat": "sphere", "cyc": "1DAY"}, {"b": "davich", "n": "Air Routine Toric 30 pcs", "ko": "다비치렌즈 에어 루틴 난시", "p": 27000, "pcs": 30, "l": "davich:Air Routine Toric", "cat": "toric", "cyc": "1DAY"}, {"b": "davich", "n": "Aqua 30 pcs", "ko": "다비치렌즈 아쿠아", "p": 32000, "pcs": 30, "l": "davich:Aqua", "cat": "sphere", "cyc": ""}, {"b": "davich", "n": "Aqua Spherical2 Packs", "ko": "다비치렌즈 아쿠아 (구면)", "p": 15000, "pcs": null, "l": "davich:Aqua Spherical", "cat": "sphere", "cyc": "1MONTH"}, {"b": "davich", "n": "Aqua Toric 30 pcs", "ko": "다비치렌즈 아쿠아 난시", "p": 39000, "pcs": 30, "l": "davich:Aqua Toric", "cat": "toric", "cyc": "1MONTH"}, {"b": "davich", "n": "Aqua Toric2 Packs", "ko": "다비치렌즈 아쿠아 난시", "p": 20000, "pcs": null, "l": "davich:Aqua Toric", "cat": "toric", "cyc": "1MONTH"}, {"b": "davich", "n": "Balancy 10 pcs", "ko": "다비치렌즈 밸런시", "p": 15000, "pcs": 10, "l": "davich:Balancy", "cat": "sphere", "cyc": ""}, {"b": "davich", "n": "Balancy 30 pcs", "ko": "다비치렌즈 밸런시", "p": 39000, "pcs": 30, "l": "davich:Balancy", "cat": "sphere", "cyc": ""}, {"b": "davich", "n": "Belle 20 pcs / Like You 20 pcs", "ko": "다비치렌즈 벨 / 라이크유", "p": 25000, "pcs": 20, "l": "davich:Belle / Like You", "cat": "sphere", "cyc": ""}, {"b": "davich", "n": "Cloud 10 pcs", "ko": "다비치렌즈 클라우드", "p": 19000, "pcs": 10, "l": "davich:Cloud", "cat": "sphere", "cyc": ""}, {"b": "davich", "n": "Cloud 20 pcs", "ko": "다비치렌즈 클라우드", "p": 20000, "pcs": 20, "l": "davich:Cloud", "cat": "sphere", "cyc": ""}, {"b": "davich", "n": "Cloud 80 pcs", "ko": "다비치렌즈 클라우드", "p": 75000, "pcs": 80, "l": "davich:Cloud", "cat": "sphere", "cyc": ""}, {"b": "davich", "n": "Diary 20 pcs", "ko": "다비치렌즈 다이어리", "p": 28000, "pcs": 20, "l": "davich:Diary", "cat": "sphere", "cyc": ""}, {"b": "davich", "n": "Doublelic Mix 30 pcs", "ko": "다비치렌즈 더블릭 믹스", "p": 27000, "pcs": 30, "l": "davich:Doublelic Mix", "cat": "sphere", "cyc": ""}, {"b": "davich", "n": "Forea Fixing 1-Day", "ko": "다비치렌즈 포레아 픽싱 1-Day", "p": 25000, "pcs": null, "l": "davich:Forea Fixing 1-Day", "cat": "sphere", "cyc": "1DAY"}, {"b": "davich", "n": "Grace 30 pcs / Dear B 30 pcs", "ko": "다비치렌즈 그레이스 / 디어비", "p": 29000, "pcs": 30, "l": "davich:Grace / Dear B", "cat": "sphere", "cyc": ""}, {"b": "davich", "n": "Merci / Scotch 10 pcs", "ko": "다비치렌즈 메르시 / 스카치", "p": 20000, "pcs": 10, "l": "davich:Merci / Scotch", "cat": "sphere", "cyc": ""}, {"b": "davich", "n": "Miracle / Lovely 10 pcs", "ko": "다비치렌즈 미라클 / 러블리", "p": 20000, "pcs": 10, "l": "davich:Miracle / Lovely", "cat": "sphere", "cyc": ""}, {"b": "davich", "n": "Mute 10 pcs / New Rich 10 pcs", "ko": "다비치렌즈 뮤트 / 뉴리치", "p": 18000, "pcs": 10, "l": "davich:Mute / New Rich", "cat": "sphere", "cyc": ""}, {"b": "davich", "n": "New Miracle / Dolce Ring 20 pcs", "ko": "다비치렌즈 뉴미라클 / 돌체링", "p": 28000, "pcs": 20, "l": "davich:New Miracle / Dolce Ring", "cat": "sphere", "cyc": ""}, {"b": "davich", "n": "New Starry / Aurora 20 pcs", "ko": "다비치렌즈 뉴스타리 / 오로라", "p": 28000, "pcs": 20, "l": "davich:New Starry / Aurora", "cat": "sphere", "cyc": ""}, {"b": "davich", "n": "Palette / Lovely Mix 20 pcs", "ko": "다비치렌즈 팔레트 / 러블리믹스", "p": 26000, "pcs": 20, "l": "davich:Palette / Lovely Mix", "cat": "sphere", "cyc": ""}, {"b": "davich", "n": "Pure Ring 30 pcs / Objet 30 pcs", "ko": "다비치렌즈 퓨어링 / 오브제", "p": 29000, "pcs": 30, "l": "davich:Pure Ring / Objet", "cat": "sphere", "cyc": ""}, {"b": "davich", "n": "Reve / Dewy 10 pcs", "ko": "다비치렌즈 레브 / 듀우이", "p": 15000, "pcs": 10, "l": "davich:Reve / Dewy", "cat": "sphere", "cyc": ""}, {"b": "davich", "n": "Rosy D / Dear Day 10 pcs", "ko": "다비치렌즈 로시디 / 디어데이", "p": 15000, "pcs": 10, "l": "davich:Rosy D / Dear Day", "cat": "sphere", "cyc": ""}, {"b": "davich", "n": "Routine 30 pcs", "ko": "다비치렌즈 루틴", "p": 27000, "pcs": 30, "l": "davich:Routine", "cat": "sphere", "cyc": ""}, {"b": "davich", "n": "Routine 90 pcs", "ko": "다비치렌즈 루틴", "p": 79000, "pcs": 90, "l": "davich:Routine", "cat": "sphere", "cyc": ""}, {"b": "davich", "n": "Selene 20 pcs", "ko": "다비치렌즈 셀레네", "p": 28000, "pcs": 20, "l": "davich:Selene", "cat": "sphere", "cyc": ""}, {"b": "davich", "n": "Wooju 30 pcs", "ko": "다비치렌즈 우쥬", "p": 29000, "pcs": 30, "l": "davich:Wooju", "cat": "sphere", "cyc": ""}];
+
+  // 제품별 패키지 사진 — 09_Contact_Lens_unlocked.pptx 제품 상세 슬라이드(8·9·11·12·14·15·17·18·20·21·23·24)에서
+  // 추출한 12장을 제품 라인에 1:1 매칭. 사진이 없는 라인은 아무것도 그리지 않는다(깨진 이미지 없음).
+  const LINE_PHOTO = {
+    "cooper:MyDay Spherical": "myday-spherical.webp",
+    "cooper:MyDay Toric": "myday-toric.webp",
+    "cooper:Clariti 1 day": "clariti-1-day.webp",
+    "cooper:Clariti 1 day Toric": "clariti-1-day-toric.webp",
+    "cooper:Biofinity": "biofinity.webp",
+    "cooper:Biofinity Toric": "biofinity-toric.webp",
+    "alcon:Dailies Total One": "dailies-total-one.webp",
+    "alcon:Dailies Total One Toric": "dailies-total-one-toric.webp",
+    "alcon:Total 30 Spherical": "total-30-spherical.webp",
+    "alcon:Total 30 Toric": "total-30-toric.webp",
+    "alcon:Precision 1 Spherical": "precision-1-spherical.webp",
+    "alcon:Precision 1 Toric": "precision-1-toric.webp"
+  };
+  function photoFor(lineId) {
+    const f = LINE_PHOTO[lineId];
+    return f ? "assets/" + f : "";
+  }
+  function escHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  const LINE_BY_ID = {};
+  LINES.forEach(l => { LINE_BY_ID[l.id] = l; });
+
+  const STR = {
+    ko: {
+      title: "👁️ 콘택트렌즈 도수 변환기",
+      subtitle: "주경선별 정점간거리(VD) 보정 · 시판 규격 자동 환산",
+      langBtn: "🌐 EN",
+      reset: "초기화",
+      mode_sphere: "구면 (단초점)",
+      mode_toric: "난시 (토릭)",
+      mode_multifocal: "멀티포컬 (노안)",
+      vdLabel: "정점간거리(VD)",
+      highStep: "-6.00D 초과 0.50D 스텝 적용",
+      rightEye: "R (우안 · OD)",
+      leftEye: "L (좌안 · OS)",
+      copyRL: "R → L 복사",
+      leftHint: "좌안 독립 입력",
+      f_sph: "SPH (구면)",
+      f_cyl: "CYL (난시)",
+      f_axis: "AXIS (축)",
+      f_add: "ADD (가입도)",
+      resSphereLabel: "추천 구면 도수 (등가구면 SE)",
+      resToricLabel: "추천 토릭(난시) 규격",
+      resMfLabel: "추천 멀티포컬 (SE 기준 + ADD)",
+      exactWord: "정밀보정",
+      sphereWord: "구면",
+      tipToric: function (cyl) { return "보정 난시 " + cyl + " — 토릭 렌즈 권장"; },
+      tipVdOn: "VD 보정 적용됨",
+      tipVdOff: "±4.00D 미만 (보정 차이 작음)",
+      tipCylSmall: "난시 -0.625D 미만 → 구면(SE) 착용 가능",
+      tipAxis: "시판 축 10° · 난시 0.50D 단위 매칭",
+      tipMf: "원거리 불편 시 우위안 +0.25D 조정 팁",
+      mfSub: function (se, add) { return "원용 SE " + se + " · 안경 ADD " + add; },
+      mf_none: "가입도 없음",
+      sumSphere: "구면",
+      sumToric: "토릭",
+      sumMf: "멀티포컬",
+      memoPh: "손님 메모 (예: 김OO님 아큐브 오아시스)",
+      saveBtn: "기록 저장",
+      toastSaved: function (text) { return "기록 저장 완료: " + text; },
+      toastMemo: function (name) { return '메모란에 "' + name + '" 입력됨 — 저장 누르면 기록돼요'; },
+      tabRecommend: "추천 상품 · 규격 매칭",
+      tabPriceList: "전체 가격표",
+      recTitle: "추천 상품 · 규격 매칭",
+      priceTitle: "전체 가격표 (매장 판매가)",
+      brandAll: "전체",
+      cat_all: "전체 유형",
+      cat_sphere: "구면",
+      cat_toric: "토릭",
+      cat_multifocal: "멀티포컬",
+      searchPh: "상품명 검색 (예: 오아시스, 토릭)",
+      priceCount: function (n, total) { return n + "개 / 전체 " + total + "개"; },
+      footnote: "매장 판매가 기준(KRW) · 재고·도수는 매장에서 확인 · 도수·포장 단위가 표기되지 않은 품목은 매장 확인 필요 · 제품 사진은 제공된 가격표 자료에 수록된 품목만 표시",
+      fit_ok: "✓ 도수 범위 내",
+      fit_warn: "⚠ 도수 범위 확인",
+      fit_unknown: "규격 · 매장 확인",
+      specUnknown: "SPH 범위 · BC · DIA는 매장 확인",
+      cyc: { "1DAY": "원데이", "2WEEK": "2주용", "WEEKLY": "1주용", "1MONTH": "한달용", "3MONTH": "3개월용" },
+      perLens: "1알",
+      bestTag: "1알 최저",
+      qtyNA: "포장 수량 미표기",
+      pack1: "1팩",
+      pack2: "2팩",
+      savingNote: function (best, worst, diff) { return best + "가 " + worst + "보다 1알당 " + diff + " 저렴"; },
+      emptyRec: "이 브랜드에는 해당 유형의 상품이 없어요.",
+      emptyPrice: "검색 결과가 없어요."
+    },
+    en: {
+      title: "👁️ Contact Lens Power Converter",
+      subtitle: "Vertex distance (VD) correction · auto-converted to retail lens specs",
+      langBtn: "🌐 한",
+      reset: "Reset",
+      mode_sphere: "Sphere (single vision)",
+      mode_toric: "Toric (astigmatism)",
+      mode_multifocal: "Multifocal (presbyopia)",
+      vdLabel: "Vertex distance (VD)",
+      highStep: "Use 0.50D steps above -6.00D",
+      rightEye: "R (Right · OD)",
+      leftEye: "L (Left · OS)",
+      copyRL: "Copy R → L",
+      leftHint: "Left eye entered separately",
+      f_sph: "SPH (sphere)",
+      f_cyl: "CYL (cyl)",
+      f_axis: "AXIS",
+      f_add: "ADD",
+      resSphereLabel: "Recommended sphere power (Spherical Equivalent)",
+      resToricLabel: "Recommended toric spec",
+      resMfLabel: "Recommended multifocal (SE + ADD)",
+      exactWord: "Exact",
+      sphereWord: "sphere",
+      tipToric: function (cyl) { return "Corrected cyl " + cyl + " — toric lens recommended"; },
+      tipVdOn: "VD correction applied",
+      tipVdOff: "Under ±4.00D (small VD effect)",
+      tipCylSmall: "Cyl under -0.625D → sphere (SE) is fine",
+      tipAxis: "Retail axis in 10° steps · cyl in 0.50D steps",
+      tipMf: "If distance is blurry, try +0.25D on the dominant eye",
+      mfSub: function (se, add) { return "Distance SE " + se + " · Spectacle ADD " + add; },
+      mf_none: "No ADD",
+      sumSphere: "Sphere",
+      sumToric: "Toric",
+      sumMf: "Multifocal",
+      memoPh: "Customer note (e.g., John — ACUVUE Oasys)",
+      saveBtn: "Save record",
+      toastSaved: function (text) { return "Saved: " + text; },
+      toastMemo: function (name) { return '"' + name + '" added to the note — tap Save to keep it'; },
+      tabRecommend: "Recommended · Rx match",
+      tabPriceList: "Full price list",
+      recTitle: "Recommended · Rx match",
+      priceTitle: "Full price list (store prices)",
+      brandAll: "All",
+      cat_all: "All types",
+      cat_sphere: "Sphere",
+      cat_toric: "Toric",
+      cat_multifocal: "Multifocal",
+      searchPh: "Search products (e.g., Oasys, toric)",
+      priceCount: function (n, total) { return n + " of " + total + " items"; },
+      footnote: "Store prices in KRW · confirm stock and prescription with staff · items without a listed pack qty need staff confirmation · product photos shown only for items included in the supplied price list",
+      fit_ok: "✓ In range",
+      fit_warn: "⚠ Check power range",
+      fit_unknown: "Specs · ask staff",
+      specUnknown: "SPH range · BC · DIA: ask staff",
+      cyc: { "1DAY": "1-DAY", "2WEEK": "2-WEEK", "WEEKLY": "WEEKLY", "1MONTH": "MONTHLY", "3MONTH": "3-MONTH" },
+      perLens: "per lens",
+      bestTag: "Lowest / lens",
+      qtyNA: "pack qty not listed",
+      pack1: "1 pack",
+      pack2: "2 packs",
+      savingNote: function (best, worst, diff) { return best + " is " + diff + " cheaper per lens than " + worst; },
+      emptyRec: "No products for this brand and type.",
+      emptyPrice: "No matches."
+    }
+  };
+
+  const state = {
+    mode: localStorage.getItem(LS_PREFIX + "mode") || "sphere",
+    vd: parseInt(localStorage.getItem(LS_PREFIX + "vd") || "12", 10),
+    highStep: localStorage.getItem(LS_PREFIX + "highStep") !== "false",
+    R: JSON.parse(localStorage.getItem(LS_PREFIX + "R") || '{"sph":-4.50,"cyl":-1.00,"axis":180,"add":0}'),
+    L: JSON.parse(localStorage.getItem(LS_PREFIX + "L") || '{"sph":-4.25,"cyl":-0.75,"axis":180,"add":0}'),
+    history: JSON.parse(localStorage.getItem(LS_PREFIX + "history") || "[]"),
+    lang: sessionStorage.getItem(LANG_KEY) || "ko",
+    view: "recommend",
+    brand: "all",
+    cat: "all",
+    query: ""
+  };
+  if (state.lang !== "en") state.lang = "ko";
+
+  function t(key) { return STR[state.lang][key]; }
+
+  function saveEye(eye) {
+    localStorage.setItem(LS_PREFIX + eye, JSON.stringify(state[eye]));
+  }
+
+  function fmtD(v) {
+    const n = Math.round(v * 100) / 100;
+    if (Math.abs(n) < 0.001) return "0.00";
+    return (n > 0 ? "+" : "") + n.toFixed(2);
+  }
+
+  function fmtKrw(n) {
+    const s = String(Math.round(n));
+    let out = "";
+    for (let i = 0; i < s.length; i++) {
+      if (i > 0 && (s.length - i) % 3 === 0) out += ",";
+      out += s.charAt(i);
+    }
+    return "₩" + out;
+  }
+
+  function vertexCorrect(f, vdMm) {
+    const d = vdMm / 1000;
+    const denom = 1 - d * f;
+    if (Math.abs(denom) < 0.05) return f;
+    return f / denom;
+  }
+
+  function roundCommercialSph(val, useHalfStepOver6) {
+    if (useHalfStepOver6 && val < -6.0) {
+      return Math.round(val * 2) / 2;
+    }
+    return Math.round(val * 4) / 4;
+  }
+
+  function nearestToricCyl(cyl) {
+    if (cyl > -0.625) return 0;
+    const steps = [-0.75, -1.25, -1.75, -2.25, -2.75];
+    let best = steps[0];
+    let minDiff = Math.abs(cyl - best);
+    for (const s of steps) {
+      const diff = Math.abs(cyl - s);
+      if (diff < minDiff) {
+        minDiff = diff;
+        best = s;
+      }
+    }
+    return best;
+  }
+
+  function nearestToricAxis(ax) {
+    let a = Math.round(ax / 10) * 10;
+    if (a <= 0) a += 180;
+    if (a > 180) a -= 180;
+    return a;
+  }
+
+  function mfAddKind(add) {
+    if (add <= 0.25) return "none";
+    if (add <= 1.25) return "low";
+    if (add <= 1.75) return "mid";
+    return "high";
+  }
+
+  function mapMultifocalAdd(add) {
+    const k = mfAddKind(add);
+    if (k === "none") return t("mf_none");
+    if (k === "low") return "LOW (+0.75 ~ +1.25)";
+    if (k === "mid") return "MID (+1.50 ~ +2.00)";
+    return "HIGH (+2.25 ~ +2.50)";
+  }
+
+  function computeEye(eyeData) {
+    const { sph, cyl, axis, add } = eyeData;
+    const f1 = sph;
+    const f2 = sph + cyl;
+    const fc1 = vertexCorrect(f1, state.vd);
+    const fc2 = vertexCorrect(f2, state.vd);
+    const exactSph = fc1;
+    const exactCyl = fc2 - fc1;
+    const seExact = exactSph + exactCyl / 2;
+    const commSphSE = roundCommercialSph(seExact, state.highStep);
+
+    const commToricSph = roundCommercialSph(exactSph, state.highStep);
+    const commToricCyl = nearestToricCyl(exactCyl);
+    const commToricAxis = nearestToricAxis(axis);
+
+    return {
+      exactSph,
+      exactCyl,
+      seExact,
+      commSphSE,
+      commToricSph,
+      commToricCyl,
+      commToricAxis,
+      mfAddLabel: mapMultifocalAdd(add),
+      add
+    };
+  }
+
+  function buildInputs(eye) {
+    const container = document.getElementById("inputs-" + eye);
+    container.innerHTML = "";
+    const fields = [
+      { key: "sph", i18n: "f_sph", step: 0.25, min: -20, max: 15 },
+      { key: "cyl", i18n: "f_cyl", step: 0.25, min: -6, max: 0 },
+      { key: "axis", i18n: "f_axis", step: 5, min: 1, max: 180 },
+      { key: "add", i18n: "f_add", step: 0.25, min: 0, max: 3.5 }
+    ];
+
+    fields.forEach(f => {
+      const box = document.createElement("div");
+      box.className = "field";
+      const lbl = document.createElement("label");
+      lbl.innerHTML = `<span>${t(f.i18n)}</span>`;
+      const row = document.createElement("div");
+      row.className = "stepper";
+
+      const minus = document.createElement("button");
+      minus.type = "button";
+      minus.textContent = "−";
+      const input = document.createElement("input");
+      input.type = "text";
+      input.inputMode = "decimal";
+      input.value = f.key === "axis" ? state[eye][f.key] : fmtD(state[eye][f.key]);
+
+      const plus = document.createElement("button");
+      plus.type = "button";
+      plus.textContent = "+";
+
+      function applyDelta(delta) {
+        let next = state[eye][f.key] + delta;
+        if (f.key === "axis") {
+          if (next > 180) next -= 180;
+          if (next < 1) next += 180;
+        } else {
+          next = Math.max(f.min, Math.min(f.max, Math.round(next * 100) / 100));
+        }
+        state[eye][f.key] = next;
+        saveEye(eye);
+        input.value = f.key === "axis" ? String(next) : fmtD(next);
+        renderResults();
+      }
+
+      minus.addEventListener("click", () => applyDelta(-f.step));
+      plus.addEventListener("click", () => applyDelta(f.step));
+      input.addEventListener("change", () => {
+        const parsed = parseFloat(input.value.replace(/[^0-9.\-+]/g, ""));
+        if (!isNaN(parsed)) {
+          let v = parsed;
+          if (f.key === "axis") {
+            v = Math.max(1, Math.min(180, Math.round(v)));
+          } else {
+            v = Math.max(f.min, Math.min(f.max, Math.round(v * 4) / 4));
+          }
+          state[eye][f.key] = v;
+          saveEye(eye);
+        }
+        input.value = f.key === "axis" ? String(state[eye][f.key]) : fmtD(state[eye][f.key]);
+        renderResults();
+      });
+
+      row.append(minus, input, plus);
+      box.append(lbl, row);
+      container.appendChild(box);
+    });
+  }
+
+  function brandById(id) { return BRAND_BY_ID[id] || { id: id, ko: id, en: id, match: id }; }
+  function brandName(id) { return state.lang === "ko" ? brandById(id).ko : brandById(id).en; }
+  function catLabel(cat) { return t("cat_" + cat); }
+  function cycLabel(cyc) {
+    if (!cyc) return "";
+    return (STR[state.lang].cyc && STR[state.lang].cyc[cyc]) || cyc;
+  }
+
+  function lineName(line) {
+    if (state.lang === "ko") return line.ko;
+    const b = brandById(line.b);
+    return line.en.toLowerCase().indexOf(b.match) >= 0 ? line.en : b.en + " " + line.en;
+  }
+
+  function packLabel(p) {
+    if (p.pcs) return p.pcs + "p";
+    if (/2\s*Packs/i.test(p.raw || "")) return t("pack2");
+    return t("pack1");
+  }
+
+  function itemPackSuffix(it) {
+    if (it.pcs) return it.pcs + "p";
+    if (/2\s*Packs/i.test(it.n)) return t("pack2");
+    return "";
+  }
+
+  function fitLine(line) {
+    const spec = line.spec;
+    if (!spec || spec.minSph == null) return "unknown";
+    const rR = computeEye(state.R);
+    const rL = computeEye(state.L);
+    const sphR = state.mode === "toric" ? rR.commToricSph : rR.commSphSE;
+    const sphL = state.mode === "toric" ? rL.commToricSph : rL.commSphSE;
+    const inSph = sphR >= spec.minSph && sphR <= spec.maxSph && sphL >= spec.minSph && sphL <= spec.maxSph;
+    let inCyl = true;
+    if (spec.cyls) {
+      if (rR.commToricCyl !== 0 && spec.cyls.indexOf(rR.commToricCyl) < 0) inCyl = false;
+      if (rL.commToricCyl !== 0 && spec.cyls.indexOf(rL.commToricCyl) < 0) inCyl = false;
+    }
+    return (inSph && inCyl) ? "ok" : "warn";
+  }
+
+  function setMemo(name) {
+    const memoEl = document.getElementById("memoInput");
+    memoEl.value = name;
+    showToast(t("toastMemo")(name), 2400);
+  }
+
+  let toastTimer = null;
+  function showToast(msg, ms) {
+    const toast = document.getElementById("toast");
+    toast.textContent = msg;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.textContent = ""; }, ms || 2400);
+  }
+
+  function renderProducts() {
+    const grid = document.getElementById("recGrid");
+    const emptyEl = document.getElementById("emptyMsg");
+    if (!grid) return;
+    const list = LINES.filter(l => l.cat === state.mode && (state.brand === "all" || l.b === state.brand));
+    const scored = list.map(l => ({ l: l, fit: fitLine(l) }));
+    const rank = { ok: 0, unknown: 1, warn: 2 };
+    scored.sort((a, b) => {
+      if (rank[a.fit] !== rank[b.fit]) return rank[a.fit] - rank[b.fit];
+      const bi = BRAND_ORDER.indexOf(a.l.b) - BRAND_ORDER.indexOf(b.l.b);
+      if (bi !== 0) return bi;
+      return a.l.en.localeCompare(b.l.en);
+    });
+
+    grid.innerHTML = "";
+    if (scored.length === 0) {
+      emptyEl.hidden = false;
+      emptyEl.textContent = t("emptyRec");
+      return;
+    }
+    emptyEl.hidden = true;
+
+    scored.forEach(({ l, fit }) => {
+      const spec = l.spec;
+      const packs = l.packs;
+      const withPcs = packs.filter(p => p.pcs);
+      let bestPrice = null;
+      if (withPcs.length >= 2) {
+        bestPrice = Math.min.apply(null, withPcs.map(p => p.price / p.pcs));
+      }
+
+      let savingNote = "";
+      if (withPcs.length >= 2) {
+        let bestP = withPcs[0], worstP = withPcs[0];
+        withPcs.forEach(p => {
+          if (p.price / p.pcs < bestP.price / bestP.pcs) bestP = p;
+          if (p.price / p.pcs > worstP.price / worstP.pcs) worstP = p;
+        });
+        const diff = Math.round(worstP.price / worstP.pcs) - Math.round(bestP.price / bestP.pcs);
+        if (diff > 0) savingNote = t("savingNote")(packLabel(bestP), packLabel(worstP), fmtKrw(diff));
+      }
+
+      const fitCls = fit === "ok" ? "" : (fit === "warn" ? "warn" : "unknown");
+      const fitTxt = fit === "ok" ? t("fit_ok") : (fit === "warn" ? t("fit_warn") : t("fit_unknown"));
+
+      const specLine = spec && spec.minSph != null
+        ? `SPH ${fmtD(spec.minSph)}~${fmtD(spec.maxSph)} · BC ${spec.bc} · DIA ${spec.dia}`
+        : t("specUnknown");
+      const cylLine = spec && spec.cyls ? `<div class="prod-spec">CYL ${spec.cyls.map(fmtD).join(" / ")}</div>` : "";
+      const note = spec ? (state.lang === "ko" ? spec.noteKo : spec.noteEn) : "";
+
+      const photo = photoFor(l.id);
+      const photoAlt = lineName(l) + (state.lang === "ko" ? " 제품 사진" : " product photo");
+
+      const card = document.createElement("div");
+      card.className = "prod-item";
+      card.dataset.line = l.id;
+      card.dataset.photo = photo ? "1" : "0";
+      card.innerHTML = `
+        ${photo ? `<div class="prod-photo"><img src="${photo}" alt="${escHtml(photoAlt)}" loading="lazy" decoding="async" onerror="this.closest('.prod-photo').remove()"></div>` : ""}
+        <div class="prod-top">
+          <span class="prod-brand">${brandName(l.b)}${l.cyc ? " · " + cycLabel(l.cyc) : ""} · ${catLabel(l.cat)}</span>
+          <span class="prod-fit ${fitCls}">${fitTxt}</span>
+        </div>
+        <div class="prod-name">${lineName(l)}</div>
+        <div class="prod-spec">${specLine}</div>
+        ${cylLine}
+        <div class="pack-list">
+          ${packs.map(p => {
+            const unit = p.pcs ? Math.round(p.price / p.pcs) : null;
+            const isBest = withPcs.length >= 2 && unit !== null && Math.abs((p.price / p.pcs) - bestPrice) < 0.51;
+            return `<div class="pack-row${isBest ? " best" : ""}">
+              <span class="pack-pcs">${packLabel(p)}</span>
+              <span class="pack-price">${fmtKrw(p.price)}</span>
+              <span class="pack-unit">${unit !== null ? t("perLens") + " " + fmtKrw(unit) : t("qtyNA")}</span>
+              ${isBest ? `<span class="best-tag">${t("bestTag")}</span>` : ""}
+            </div>`;
+          }).join("")}
+        </div>
+        ${savingNote ? `<div class="prod-note save">${savingNote}</div>` : ""}
+        ${note ? `<div class="prod-note">${note}</div>` : ""}
+      `;
+      card.addEventListener("click", () => setMemo(lineName(l)));
+      grid.appendChild(card);
+    });
+  }
+
+  function renderPriceList() {
+    const listEl = document.getElementById("priceList");
+    const emptyEl = document.getElementById("emptyMsg");
+    const countEl = document.getElementById("priceResultCount");
+    if (!listEl) return;
+    const q = state.query.trim().toLowerCase();
+    const filtered = ITEMS.filter(it => {
+      if (state.brand !== "all" && it.b !== state.brand) return false;
+      if (state.cat !== "all" && it.cat !== state.cat) return false;
+      if (!q) return true;
+      const line = LINE_BY_ID[it.l];
+      const hay = [
+        it.n, it.ko, line ? line.en : "", line ? line.ko : "",
+        brandById(it.b).ko, brandById(it.b).en, catLabel(it.cat), cycLabel(it.cyc)
+      ].join(" ").toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+
+    if (countEl) countEl.textContent = t("priceCount")(filtered.length, ITEMS.length);
+    listEl.innerHTML = "";
+    if (filtered.length === 0) {
+      emptyEl.hidden = false;
+      emptyEl.textContent = t("emptyPrice");
+      return;
+    }
+    emptyEl.hidden = true;
+
+    filtered.forEach(it => {
+      const line = LINE_BY_ID[it.l];
+      const displayName = state.lang === "ko"
+        ? (line.ko + (itemPackSuffix(it) ? " " + itemPackSuffix(it) : ""))
+        : it.n;
+      const unit = it.pcs ? Math.round(it.p / it.pcs) : null;
+      const meta = [
+        brandName(it.b),
+        cycLabel(it.cyc),
+        catLabel(it.cat)
+      ].filter(Boolean).join(" · ");
+
+      const photo = photoFor(it.l);
+      const row = document.createElement("div");
+      row.className = "price-item";
+      row.dataset.line = it.l;
+      row.dataset.photo = photo ? "1" : "0";
+      row.innerHTML = `
+        ${photo ? `<div class="pi-thumb"><img src="${photo}" alt="" loading="lazy" decoding="async" onerror="this.closest('.pi-thumb').remove()"></div>` : ""}
+        <div class="pi-main">
+          <div class="pi-name">${displayName}</div>
+          <div class="pi-meta">${meta}</div>
+        </div>
+        <div class="pi-right">
+          <div class="pi-price">${fmtKrw(it.p)}</div>
+          <div class="pi-unit">${unit !== null ? t("perLens") + " " + fmtKrw(unit) : "—"}</div>
+        </div>
+      `;
+      row.addEventListener("click", () => {
+        const memoName = state.lang === "ko"
+          ? line.ko + (itemPackSuffix(it) ? " " + itemPackSuffix(it) : "")
+          : it.n;
+        setMemo(memoName);
+      });
+      listEl.appendChild(row);
+    });
+  }
+
+  function renderView() {
+    const recGrid = document.getElementById("recGrid");
+    const priceList = document.getElementById("priceList");
+    const priceControls = document.getElementById("priceControls");
+    const recTitle = document.getElementById("recTitle");
+    const emptyEl = document.getElementById("emptyMsg");
+    if (!recGrid) return;
+    const isPrice = state.view === "pricelist";
+    recGrid.hidden = isPrice;
+    priceList.hidden = !isPrice;
+    priceControls.hidden = !isPrice;
+    recTitle.textContent = isPrice ? t("priceTitle") : t("recTitle");
+    document.querySelectorAll("#viewTabs button").forEach(b => {
+      b.classList.toggle("active", b.dataset.view === state.view);
+    });
+    emptyEl.hidden = true;
+    if (isPrice) renderPriceList();
+    else renderProducts();
+  }
+
+  function renderBrandTabs() {
+    const box = document.getElementById("brandTabs");
+    if (!box) return;
+    box.innerHTML = "";
+    const mk = (id, label) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      if (state.brand === id) b.classList.add("active");
+      b.addEventListener("click", () => {
+        state.brand = id;
+        renderBrandTabs();
+        if (state.view === "pricelist") renderPriceList();
+        else renderProducts();
+      });
+      box.appendChild(b);
+    };
+    mk("all", t("brandAll"));
+    BRANDS.forEach(b => mk(b.id, brandName(b.id)));
+  }
+
+  function renderCatTabs() {
+    const box = document.getElementById("catTabs");
+    if (!box) return;
+    box.innerHTML = "";
+    [["all", t("cat_all")], ["sphere", t("cat_sphere")], ["toric", t("cat_toric")], ["multifocal", t("cat_multifocal")]].forEach(([id, label]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      if (state.cat === id) b.classList.add("active");
+      b.addEventListener("click", () => {
+        state.cat = id;
+        renderCatTabs();
+        renderPriceList();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function renderResults() {
+    ["R", "L"].forEach(eye => {
+      const r = computeEye(state[eye]);
+      const box = document.getElementById("res-" + eye);
+      const vdNeeded = Math.abs(state[eye].sph) >= 4.0 || Math.abs(state[eye].sph + state[eye].cyl) >= 4.0;
+
+      if (state.mode === "sphere") {
+        const hasModCyl = Math.abs(r.exactCyl) >= 0.75;
+        box.innerHTML = `
+          <div class="res-label">${t("resSphereLabel")}</div>
+          <div class="res-main">${fmtD(r.commSphSE)} D</div>
+          <div class="res-sub">${t("exactWord")} ${fmtD(r.exactSph)} / ${fmtD(r.exactCyl)} (SE ${fmtD(r.seExact)})</div>
+          ${hasModCyl
+            ? `<span class="tip-badge">${t("tipToric")(fmtD(r.exactCyl))}</span>`
+            : `<span class="tip-badge ok">${vdNeeded ? t("tipVdOn") : t("tipVdOff")}</span>`}
+        `;
+      } else if (state.mode === "toric") {
+        const toricStr = r.commToricCyl === 0
+          ? `${fmtD(r.commSphSE)} D (${t("sphereWord")})`
+          : `${fmtD(r.commToricSph)} / ${fmtD(r.commToricCyl)} × ${r.commToricAxis}°`;
+        box.innerHTML = `
+          <div class="res-label">${t("resToricLabel")}</div>
+          <div class="res-main">${toricStr}</div>
+          <div class="res-sub">${t("exactWord")} ${fmtD(r.exactSph)} / ${fmtD(r.exactCyl)} × ${state[eye].axis}°</div>
+          ${r.commToricCyl === 0
+            ? `<span class="tip-badge">${t("tipCylSmall")}</span>`
+            : `<span class="tip-badge ok">${t("tipAxis")}</span>`}
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="res-label">${t("resMfLabel")}</div>
+          <div class="res-main">${fmtD(r.commSphSE)} D · ${r.mfAddLabel}</div>
+          <div class="res-sub">${t("mfSub")(fmtD(r.seExact), fmtD(r.add))}</div>
+          <span class="tip-badge ok">${t("tipMf")}</span>
+        `;
+      }
+    });
+    const sumEl = document.getElementById("summaryOut");
+    if (sumEl) sumEl.textContent = formatSummaryLine();
+    if (state.view === "pricelist") {
+      // fit does not affect the price list
+    } else {
+      renderProducts();
+    }
+  }
+
+  function formatSummaryLine() {
+    const rR = computeEye(state.R);
+    const rL = computeEye(state.L);
+    if (state.mode === "sphere") {
+      return `${t("sumSphere")} R ${fmtD(rR.commSphSE)} / L ${fmtD(rL.commSphSE)} (VD ${state.vd}mm)`;
+    } else if (state.mode === "toric") {
+      const sR = rR.commToricCyl === 0 ? `${fmtD(rR.commSphSE)} ${t("sphereWord")}` : `${fmtD(rR.commToricSph)} ${fmtD(rR.commToricCyl)}×${rR.commToricAxis}`;
+      const sL = rL.commToricCyl === 0 ? `${fmtD(rL.commSphSE)} ${t("sphereWord")}` : `${fmtD(rL.commToricSph)} ${fmtD(rL.commToricCyl)}×${rL.commToricAxis}`;
+      return `${t("sumToric")} R ${sR} / L ${sL}`;
+    } else {
+      return `${t("sumMf")} R ${fmtD(rR.commSphSE)}(${rR.mfAddLabel}) / L ${fmtD(rL.commSphSE)}(${rL.mfAddLabel})`;
+    }
+  }
+
+  function renderHistory() {
+    const list = document.getElementById("historyList");
+    list.innerHTML = "";
+    state.history.forEach((item, idx) => {
+      const row = document.createElement("div");
+      row.className = "history-item";
+      row.innerHTML = `
+        <div>
+          <div class="h-main">${item.summary}</div>
+          <div class="h-meta">${item.memo ? item.memo + " · " : ""}${item.time}</div>
+        </div>
+      `;
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "h-del";
+      del.textContent = "✕";
+      del.addEventListener("click", () => {
+        state.history.splice(idx, 1);
+        localStorage.setItem(LS_PREFIX + "history", JSON.stringify(state.history));
+        renderHistory();
+      });
+      row.appendChild(del);
+      list.appendChild(row);
+    });
+  }
+
+  function applyStaticTexts() {
+    document.documentElement.lang = state.lang;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      el.textContent = t(el.dataset.i18n);
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+      el.placeholder = t(el.dataset.i18nPh);
+    });
+    document.getElementById("langBtn").textContent = t("langBtn");
+  }
+
+  function applyLanguage() {
+    applyStaticTexts();
+    renderBrandTabs();
+    renderCatTabs();
+    buildInputs("R");
+    buildInputs("L");
+    renderResults();
+    renderHistory();
+    renderView();
+  }
+
+  // ---- Event bindings ----
+  document.getElementById("langBtn").addEventListener("click", () => {
+    state.lang = state.lang === "ko" ? "en" : "ko";
+    sessionStorage.setItem(LANG_KEY, state.lang);
+    applyLanguage();
+  });
+
+  document.querySelectorAll(".pill-bar button").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.mode === state.mode);
+    btn.addEventListener("click", () => {
+      state.mode = btn.dataset.mode;
+      localStorage.setItem(LS_PREFIX + "mode", state.mode);
+      document.querySelectorAll(".pill-bar button").forEach(b => b.classList.toggle("active", b === btn));
+      renderResults();
+    });
+  });
+
+  document.querySelectorAll("#viewTabs button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.view = btn.dataset.view;
+      renderView();
+    });
+  });
+
+  const priceSearch = document.getElementById("priceSearch");
+  priceSearch.addEventListener("input", () => {
+    state.query = priceSearch.value;
+    renderPriceList();
+  });
+
+  const vdValEl = document.getElementById("vdVal");
+  vdValEl.textContent = state.vd + " mm";
+  document.getElementById("vdMinus").addEventListener("click", () => {
+    state.vd = Math.max(8, state.vd - 1);
+    localStorage.setItem(LS_PREFIX + "vd", String(state.vd));
+    vdValEl.textContent = state.vd + " mm";
+    renderResults();
+  });
+  document.getElementById("vdPlus").addEventListener("click", () => {
+    state.vd = Math.min(18, state.vd + 1);
+    localStorage.setItem(LS_PREFIX + "vd", String(state.vd));
+    vdValEl.textContent = state.vd + " mm";
+    renderResults();
+  });
+
+  const highStepChk = document.getElementById("highStepChk");
+  highStepChk.checked = state.highStep;
+  highStepChk.addEventListener("change", () => {
+    state.highStep = highStepChk.checked;
+    localStorage.setItem(LS_PREFIX + "highStep", String(state.highStep));
+    renderResults();
+  });
+
+  document.getElementById("copyRtoL").addEventListener("click", () => {
+    state.L = { ...state.R };
+    saveEye("L");
+    buildInputs("L");
+    renderResults();
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    state.R = { sph: -3.00, cyl: 0.00, axis: 180, add: 0 };
+    state.L = { sph: -3.00, cyl: 0.00, axis: 180, add: 0 };
+    saveEye("R");
+    saveEye("L");
+    buildInputs("R");
+    buildInputs("L");
+    renderResults();
+  });
+
+  document.getElementById("copyResultBtn").addEventListener("click", () => {
+    const summary = formatSummaryLine();
+    const memo = document.getElementById("memoInput").value.trim();
+    const text = memo ? `[${memo}] ${summary}` : summary;
+    const now = new Date();
+    const hm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+    state.history.unshift({ summary, memo, time: hm });
+    if (state.history.length > 8) state.history.pop();
+    localStorage.setItem(LS_PREFIX + "history", JSON.stringify(state.history));
+    document.getElementById("memoInput").value = "";
+    renderHistory();
+    showToast(t("toastSaved")(text), 2600);
+  });
+
+  applyLanguage();
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("../sw.js").catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>

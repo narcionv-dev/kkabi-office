@@ -1,5 +1,5 @@
 /* 까비 비서실 - 오프라인 캐시 */
-const CACHE = 'kkabi-office-v87';
+const CACHE = 'kkabi-office-v88';
 const ASSETS = [
   './',
   './index.html',
@@ -15,6 +15,21 @@ const ASSETS = [
   './dinner/',
   './dinner/index.html',
   './dinner/manifest.webmanifest',
+  './contact/',
+  './contact/index.html',
+  './contact/manifest.webmanifest',
+  './contact/assets/myday-spherical.webp',
+  './contact/assets/myday-toric.webp',
+  './contact/assets/clariti-1-day.webp',
+  './contact/assets/clariti-1-day-toric.webp',
+  './contact/assets/biofinity.webp',
+  './contact/assets/biofinity-toric.webp',
+  './contact/assets/dailies-total-one.webp',
+  './contact/assets/dailies-total-one-toric.webp',
+  './contact/assets/total-30-spherical.webp',
+  './contact/assets/total-30-toric.webp',
+  './contact/assets/precision-1-spherical.webp',
+  './contact/assets/precision-1-toric.webp',
   './mark/',
   './mark/index.html',
   './mark/markings.js',
@@ -102,6 +117,7 @@ function fallbackFor(url) {
   if (/\/dinner\/(index\.html)?$/.test(url.pathname)) return './dinner/index.html';
   if (/\/fx\/(index\.html)?$/.test(url.pathname)) return './fx/index.html';
   if (/\/lens\/(index\.html)?$/.test(url.pathname)) return './lens/index.html';
+  if (/\/contact\/(index\.html)?$/.test(url.pathname)) return './contact/index.html';
   if (/\/mark\/(index\.html)?$/.test(url.pathname)) return './mark/index.html';
   return './index.html';
 }

@@ -3,3 +3,6 @@
 User-agent: *
 Disallow: /kkabi-office/dinner/
 Disallow: /dinner/
+# /contact/ 는 매장 판매가 화면이라 색인하지 않습니다(noindex 메타와 함께).
+Disallow: /kkabi-office/contact/
+Disallow: /contact/

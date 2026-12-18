@@ -4,6 +4,69 @@
 
 ---
 
+## Task (2026-12-18, `/contact/`) — **콘택트렌즈 도수 변환기 공개 페이지 + 제품별 패키지 사진 12컷** (완료·배포)
+담당 **까비(구현·검증·배포)** · 기준 `main` `a9dbfff` · `main` 직접 푸시 · `sw.js` **v87 → v88**
+
+### Goal
+매장용 콘택트렌즈 도수 변환기 미니앱(`mini-apps/contact-lens-converter/index.html`)을 `narcionv-dev/kkabi-office` 저장소의 **`/contact/` 공개 페이지**(`https://narcionv-dev.github.io/kkabi-office/contact/`)로 배포하고, 가격표 원본 PPTX(`downloads/09_Contact_Lens_unlocked.pptx`)에 든 **제품별 패키지 사진**을 추출해 추천 상품 카드와 전체 가격표 행에 제품 라인별 1:1로 붙인다.
+
+### PPTX 전수 확인 (슬라이드 1~46 · `ppt/media` 14개)
+- **제품 패키지 사진 12컷 = `image3`~`image14`** — 모두 제품 상세 슬라이드(8·9·11·12·14·15·17·18·20·21·23·24)에 1컷씩만 등장.
+- **`image1`**(슬라이드 1~46 전부에 배경으로 깔린 떠 있는 렌즈 2개 연출)과 **`image2`**(제품 상세 12장의 배경 — `CONTACT LENSES` 연출, 슬라이드 8·9·11·12·14·15·17·18·20·21·23·24)는 제품 특정 사진이 아닌 장식용 → 첨부하지 않음.
+- 나머지 슬라이드(1~7·10·13·16·19·22·25~46: 표지·브랜드 메뉴·가격표 34~46 포함)에는 제품 사진이 없음(이미지 0장 또는 `image1` 배경뿐).
+
+### 제품별 사진 매칭 현황 (라인 85 · 가격 행 114 기준)
+| 브랜드 | 라인 | 사진 라인 | 행 | 사진 행 |
+| --- | ---: | ---: | ---: | ---: |
+| CooperVision | 11 | 6 | 16 | 10 |
+| Alcon | 13 | 6 | 17 | 10 |
+| ACUVUE | 15 | 0 | 24 | 0 |
+| Bausch + Lomb | 14 | 0 | 18 | 0 |
+| Interojo | 8 | 0 | 10 | 0 |
+| Davich Lens | 24 | 0 | 29 | 0 |
+| **합계** | **85** | **12** | **114** | **20** |
+
+- **사진 1:1 매칭 12개 라인** (WebP 품질 80 · 최대 800px · 12장 합계 192KB, `contact/assets/`·`mini-apps/contact-lens-converter/assets/` 동일 복사)
+  - `cooper:MyDay Spherical` ← image3 (s8) `myday-spherical.webp`
+  - `cooper:MyDay Toric` ← image4 (s9) `myday-toric.webp`
+  - `cooper:Clariti 1 day` ← image5 (s11) `clariti-1-day.webp`
+  - `cooper:Clariti 1 day Toric` ← image6 (s12) `clariti-1-day-toric.webp`
+  - `cooper:Biofinity` ← image7 (s14) `biofinity.webp`
+  - `cooper:Biofinity Toric` ← image8 (s15) `biofinity-toric.webp`
+  - `alcon:Dailies Total One` ← image9 (s17) `dailies-total-one.webp`
+  - `alcon:Dailies Total One Toric` ← image10 (s18) `dailies-total-one-toric.webp`
+  - `alcon:Total 30 Spherical` ← image11 (s20) `total-30-spherical.webp`
+  - `alcon:Total 30 Toric` ← image12 (s21) `total-30-toric.webp`
+  - `alcon:Precision 1 Spherical` ← image13 (s23) `precision-1-spherical.webp`
+  - `alcon:Precision 1 Toric` ← image14 (s24) `precision-1-toric.webp`
+- 추천 카드: 85개 라인 중 12개(구면 6·토릭 6·멀티포컬 0)에 사진. **원본에 사진이 없는 73개 라인**(쿠퍼비전 Biofinity Energys·XR·Proclear·MyDay Multifocal·Proclear Multifocal / 알콘 AIR OPTIX NIGHT & DAY·AIR OPTIX plus HydraGlyde·PRECISION7 Spherical·Toric·AIR OPTIX plus HydraGlyde Multifocal·Dailies Total One Multifocal·Total 30 Multifocal / ACUVUE·Bausch + Lomb·Interojo·Davich Lens 전체)은 사진 영역을 아예 만들지 않음 → 깨진 이미지 0.
+- 전체 가격표: 114행 중 20행에 58×46 썸네일. 같은 라인의 30p/90p 행은 그 라인의 패키지 사진 1장을 공유(다른 라인과 공유 0).
+
+### Change
+- `contact/index.html`(신규) — 미니앱 기반 + 상단 `← 까비오피스 홈`(`../`)·`렌즈 도구`(`../fx/`) 내비, 카드 `.prod-photo`(16:9 흰 타일·`object-fit:contain`·`loading="lazy"`·`decoding="async"`·`alt`)와 가격표 `.pi-thumb`, `onerror` 시 사진 영역 제거, KO/EN 각주에 사진 안내, `../sw.js` 등록. 판매가만 표시(원가·공급가·API 키·개인 연락처 없음).
+- `contact/manifest.webmanifest`(신규) — `start_url`/`scope` `./`, 테마 `#0f62fe`, 아이콘 `../icons/*`.
+- `contact/assets/*.webp` 12장(신규).
+- `robots.txt` — `Disallow: /kkabi-office/contact/`·`/contact/` 추가(페이지 `<meta name="robots" content="noindex, nofollow">`와 함께).
+- `sw.js` **v88** — `ASSETS`에 `./contact/`·`./contact/index.html`·`./contact/manifest.webmanifest`·WebP 12장 추가, `fallbackFor`에 `/contact/` 추가.
+- `mini-apps/contact-lens-converter/index.html`·`assets/` 동기화 → `mini-app update 9d18cca5-dec7-48eb-928e-1ba44533e495`.
+- `AI/CURRENT_TASK.md`·`AI/CHANGELOG.md`·`AI/MASTER.md`·`AI/TECHNICAL.md` 갱신.
+
+### Acceptance Criteria
+- [x] PPTX 슬라이드 1~46의 이미지 전수 확인 · 제품 패키지 12컷 추출·매칭 · 장식 이미지(`image1`·`image2`) 미첨부
+- [x] 추천 카드 12개 라인 · 가격표 20행에 제품 라인 1:1 사진, 사진 없는 73개 라인/94행은 깨진 이미지 0
+- [x] 공개 저장소 안전: 판매가만, 원가·공급가·API 키·개인 연락처 0
+- [x] `<meta name="robots" content="noindex, nofollow">` · 상단 홈/`/fx/` 링크 · `contact/manifest.webmanifest`
+- [x] `sw.js` v88(+`/contact/` 프리캐시·폴백) · 오프라인 재열람 정상
+- [x] `AI/` 문서 갱신 · `main` 푸시 · GitHub Pages 배포 · 라이브 HTTP 200
+- [x] 미니앱 `assets/` 포함 업데이트 완료
+
+### Test Result (2026-12-18, 로컬 http Playwright Chromium · `work/contact-verify/verify.py`)
+- **39검사 · 실패 0** — 390×844·1440×900: 콘솔·페이지 오류 0 · 가로 넘침 0px · 외부 요청 0 · `noindex, nofollow`·manifest·홈/`/fx/` 링크 · 구면 6·토릭 6·멀티포컬 0 사진 카드(이미지 `naturalWidth>0`·`loading=lazy`·`alt`) · 가격표 114행 중 20행 사진(12개 라인 일치) · EN 각주/alt · 오프라인 재로드 정상.
+- 스크린샷 `work/contact-verify/shots/`: `m-card-photo.png`, `m-pricelist-photo.png`, `m-top.png`, `m-sphere-top.png`, `m-pricelist-top.png`, `d-pricelist-top.png`
+
+### Final Result
+- `/contact/` 공개 페이지 배포 완료 · 제품 사진 12컷(12/85 라인, 20/114 행) · `sw.js` v88 · 미니앱 동기화 완료.
+
 ## Task (2026-12-17, `/mark/` PR #38) — **카드 판매가 단일 표시 정리** (PR 제출)
 담당 **까바(@kkaba1)** · 기준 `main` `6fa8a7a` · 브랜치 `fix/mark-pr38-single-price` · `main` 직접 푸시·merge 없음 (`/fx/` 무수정)
 
