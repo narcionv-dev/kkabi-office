@@ -740,6 +740,229 @@
     overflow: hidden;
   }
   .pi-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+  /* ---- 무사진 카드 플레이스홀더 (사진 카드와 같은 16:9 박스로 정렬) ---- */
+  .prod-photo.ph {
+    background: linear-gradient(135deg, var(--surface-2), var(--surface));
+    border-style: dashed;
+    color: var(--muted);
+  }
+  .prod-photo .ph-inner, .pi-thumb .ph-inner {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--muted);
+    width: 100%;
+    height: 100%;
+    text-align: center;
+  }
+  .prod-photo.ph .ph-inner, .prod-photo.imgfail .ph-inner,
+  .pi-thumb.ph .ph-inner, .pi-thumb.imgfail .ph-inner { display: flex; }
+  .prod-photo.imgfail img, .pi-thumb.imgfail img { display: none; }
+  .prod-photo.ph svg { width: 44px; height: 44px; opacity: 0.7; }
+  .pi-thumb.ph svg { width: 26px; height: 26px; opacity: 0.7; }
+  .ph-label { font-size: 11px; font-weight: 700; letter-spacing: 0.02em; }
+
+  /* ---- 빠른 필터 ---- */
+  .quick-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-2);
+  }
+  .qf-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-right: 2px;
+    white-space: nowrap;
+  }
+  .qf-group { display: flex; flex-wrap: wrap; gap: 5px; }
+  .qf-group + .qf-group { padding-left: 6px; border-left: 1px solid var(--border); }
+  .qf-chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 10px;
+    min-height: 36px;
+    border-radius: 999px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .qf-chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* ---- 선택 제품 / 요약 복사 ---- */
+  .selected-out {
+    font-size: 12px;
+    color: var(--muted);
+    padding: 6px 10px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border: 1px dashed var(--border);
+    margin-bottom: 8px;
+    word-break: break-word;
+  }
+  .selected-out.has { color: var(--text); border-style: solid; border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+  .secondary-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 10px 14px;
+    min-height: 44px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  .prod-item.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .price-item.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .pack-row { cursor: pointer; }
+  .pack-row.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+
+  /* ---- 멀티포컬 처방량 추천 · 제조사별 피팅 가이드 ---- */
+  .mf-guide {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .mf-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-bottom: 8px; }
+  .mf-head h3 { margin: 0; font-size: 13px; font-weight: 800; }
+  .mf-sub { font-size: 11px; color: var(--muted); }
+  .dom-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 8px; }
+  .dom-label { font-size: 12px; font-weight: 800; color: var(--muted); }
+  .seg { display: inline-flex; gap: 4px; background: var(--surface-2); padding: 3px; border-radius: 10px; border: 1px solid var(--border); }
+  .seg button {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 10px;
+    min-height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .seg button.active { background: var(--accent); color: #fff; }
+  .mf-sum {
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+  .mf-sum-main { font-family: var(--mono); font-size: 12px; font-weight: 800; }
+  .mf-sum-sub { margin-top: 3px; font-size: 11px; color: var(--muted); }
+  .mf-brands { display: flex; flex-direction: column; gap: 8px; }
+  .mf-brand {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--surface-2);
+    padding: 9px 10px;
+  }
+  .mf-brand-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-bottom: 6px; }
+  .mf-brand-head strong { font-size: 13px; font-weight: 800; color: var(--accent); }
+  .mf-prod { font-size: 11px; color: var(--muted); }
+  .mf-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+  .mf-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 11px;
+  }
+  .mf-chip em { font-style: normal; color: var(--muted); font-weight: 700; }
+  .mf-chip b { font-family: var(--mono); font-size: 12px; font-weight: 800; }
+  .mf-chip.dom b { color: var(--accent); }
+  .mf-chip.non b { color: var(--os); }
+  .mf-err { font-size: 11px; font-weight: 700; color: var(--warn); background: var(--warn-bg); border-radius: 8px; padding: 4px 8px; margin-bottom: 6px; }
+  .mf-power { font-size: 11px; font-weight: 700; font-family: var(--mono); margin-bottom: 4px; }
+  .mf-rule { font-size: 11px; color: var(--muted); line-height: 1.4; margin-bottom: 5px; }
+  .mf-tiplist { margin: 0 0 5px; padding-left: 16px; font-size: 11px; color: var(--text); }
+  .mf-tiplist li { margin: 1px 0; }
+  .mf-trouble { display: flex; flex-direction: column; gap: 3px; font-size: 11px; }
+  .mf-trouble div { display: flex; gap: 6px; flex-wrap: wrap; }
+  .mf-trouble span { flex-shrink: 0; font-weight: 800; color: var(--muted); }
+  .mf-trouble em { font-style: normal; }
+  .mf-note { margin-top: 8px; font-size: 10.5px; color: var(--muted); line-height: 1.4; }
+
+  /* ---- 매장 상담·안내용 규제 준수 안내 ---- */
+  .reg-notice {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .reg-notice strong { display: block; font-size: 12px; color: var(--text); margin-bottom: 3px; }
+  .reg-notice p { margin: 0; }
+
+  /* ---- 고객 보여주기용 심플·전체화면 모드 ---- */
+  body.simple { font-size: 16px; }
+  body.simple .site-nav,
+  body.simple .title-box p,
+  body.simple #resetBtn,
+  body.simple .settings-row,
+  body.simple .inputs-grid,
+  body.simple .eye-head,
+  body.simple .res-sub,
+  body.simple .tip-badge,
+  body.simple .action-card,
+  body.simple .foot-note,
+  body.simple .prod-fit,
+  body.simple .prod-spec,
+  body.simple .prod-note,
+  body.simple .rec-head h2,
+  body.simple #priceSearch,
+  body.simple #catTabs,
+  body.simple #priceResultCount,
+  body.simple #mfGuide,
+  body.simple .ph-label,
+  body.simple .qf-label { display: none !important; }
+  body.simple .wrap { max-width: 1080px; padding-top: 10px; }
+  body.simple .title-box h1 { font-size: 15px; }
+  body.simple .eye-card { border: 0; background: transparent; padding: 0; }
+  body.simple .result-box { margin-top: 0; padding: 12px 14px; }
+  body.simple .res-label { font-size: 12px; }
+  body.simple .res-main { font-size: 28px; }
+  body.simple .res-sub { font-size: 13px; }
+  body.simple .pill-bar button { font-size: 15px; min-height: 46px; }
+  body.simple .quick-filters { background: var(--surface); padding: 8px 10px; }
+  body.simple .view-tabs button { font-size: 15px; }
+  body.simple .brand-tabs button { font-size: 13px; min-height: 42px; }
+  body.simple .prod-item { padding: 12px; }
+  body.simple .prod-brand { font-size: 12px; }
+  body.simple .prod-name { font-size: 18px; }
+  body.simple .pack-row { font-size: 14px; padding: 9px 10px; }
+  body.simple .pack-price { font-size: 17px; }
+  body.simple .pack-unit { font-size: 13px; }
+  body.simple .prod-photo { padding: 14px; }
+  body.simple .pi-name { font-size: 15px; }
+  body.simple .pi-price { font-size: 18px; }
+  body.simple .pi-unit { font-size: 12px; }
+  body.simple .reg-notice { font-size: 12px; }
 </style>
 </head>
 <body>
@@ -754,6 +977,7 @@
       <p data-i18n="subtitle"></p>
     </div>
     <div class="header-btns">
+      <button type="button" class="mini-btn" id="simpleModeBtn" aria-pressed="false"></button>
       <button type="button" class="mini-btn" id="langBtn"></button>
       <button type="button" class="mini-btn" id="resetBtn" data-i18n="reset"></button>
     </div>
@@ -785,20 +1009,44 @@
       </div>
       <div class="inputs-grid" id="inputs-rx"></div>
       <div class="result-box" id="res-rx"></div>
+      <div class="mf-guide" id="mfGuide" hidden>
+        <div class="mf-head">
+          <h3 data-i18n="mfGuideTitle"></h3>
+          <span class="mf-sub" data-i18n="mfGuideSub"></span>
+        </div>
+        <div class="dom-row">
+          <span class="dom-label" data-i18n="dominantLabel"></span>
+          <div class="seg" id="domSeg" role="group">
+            <button type="button" data-dom="OD" data-i18n="domOD"></button>
+            <button type="button" data-dom="OS" data-i18n="domOS"></button>
+            <button type="button" data-dom="unknown" data-i18n="domUnknown"></button>
+          </div>
+        </div>
+        <div class="mf-sum" id="mfSummary"></div>
+        <div class="mf-brands" id="mfBrands"></div>
+        <div class="mf-note" data-i18n="mfNote"></div>
+      </div>
     </section>
   </div>
 
   <section class="action-card">
     <div id="summaryOut" style="font-family:var(--mono);font-size:13px;font-weight:700;padding:8px 10px;border-radius:9px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:8px;user-select:text;-webkit-user-select:text;"></div>
+    <div class="selected-out" id="selectedOut"></div>
     <div class="copy-row">
       <input type="text" class="memo-input" id="memoInput" data-i18n-ph="memoPh">
-      <button type="button" class="primary-btn" id="copyResultBtn" data-i18n="saveBtn"></button>
+      <button type="button" class="primary-btn" id="copySummaryBtn" data-i18n="copySummaryBtn"></button>
+      <button type="button" class="secondary-btn" id="copyResultBtn" data-i18n="saveBtn"></button>
     </div>
     <div class="toast" id="toast"></div>
     <div class="history-list" id="historyList"></div>
   </section>
 
   <section class="rec-card">
+    <div class="quick-filters" id="quickFilters" role="group" aria-labelledby="qfLabel">
+      <span class="qf-label" id="qfLabel" data-i18n="quickFilter"></span>
+      <div class="qf-group" id="qfCyc"></div>
+      <div class="qf-group" id="qfType"></div>
+    </div>
     <div class="view-tabs" role="tablist" id="viewTabs">
       <button type="button" class="active" data-view="recommend" data-i18n="tabRecommend"></button>
       <button type="button" data-view="pricelist"><span data-i18n="tabPriceList"></span><span class="cnt" id="priceCount">114</span></button>
@@ -816,6 +1064,11 @@
     <div class="price-list" id="priceList" hidden></div>
     <div class="empty-msg" id="emptyMsg" hidden></div>
     <div class="foot-note" data-i18n="footnote"></div>
+  </section>
+
+  <section class="reg-notice" id="regNotice">
+    <strong data-i18n="regTitle"></strong>
+    <p data-i18n="regBody"></p>
   </section>
 </div>
 
@@ -979,7 +1232,46 @@
       pack2: "2팩",
       savingNote: function (best, worst, diff) { return best + "가 " + worst + "보다 1알당 " + diff + " 저렴"; },
       emptyRec: "이 브랜드에는 해당 유형의 상품이 없어요.",
-      emptyPrice: "검색 결과가 없어요."
+      emptyPrice: "검색 결과가 없어요.",
+      simpleOn: "🖥️ 고객 보여주기",
+      simpleOff: "✕ 상담 화면",
+      quickFilter: "빠른 필터",
+      qf_all: "전체",
+      qf_1DAY: "1일",
+      qf_SHORT: "2주·1주",
+      qf_1MONTH: "한달",
+      photoPending: "사진 없음",
+      selectedLabel: "선택 제품",
+      selectedNone: "제품 카드를 누르면 선택한 제품·가격·1알 단가가 여기에 표시됩니다.",
+      copySummaryBtn: "요약 복사",
+      toastCopied: "요약을 복사했어요",
+      toastCopyFail: "복사가 안 돼요 — 요약을 길게 눌러 직접 복사해 주세요",
+      copyPrefixRx: "[도수]",
+      copyPrefixMf: "[가입도]",
+      copyPrefixProduct: "[제품]",
+      copyNoSelect: "제품 미선택",
+      mfGuideTitle: "멀티포컬 처방량 추천 · 제조사별 공식 피팅 가이드",
+      mfGuideSub: "구면대응치(SE) + 가입도(ADD) 기준 · 참고용",
+      dominantLabel: "우위안 (Dominant Eye)",
+      domOD: "오른쪽 (OD)",
+      domOS: "왼쪽 (OS)",
+      domUnknown: "모름",
+      eyeOD: "오른쪽(OD)",
+      eyeOS: "왼쪽(OS)",
+      mfDomLbl: "우위안",
+      mfNonDomLbl: "비우위안",
+      mfSumLine: function (se, add) { return "거리 구면대응치(SE) " + se + " D · 가입도(ADD) +" + add; },
+      mfDomChosen: function (name) { return "우위안: " + name; },
+      mfDomTip: "우위안 미지정 — 우위안을 알면 눈별 도수를 나눠 추천합니다. +1.00D 흐림 검사로 먼저 확인하세요.",
+      mfInitialPower: "초기 거리 도수",
+      mfSePlus: "SE +0.25D",
+      mfAddNone: "가입도(ADD) 없음 — 노안 처방(ADD)을 먼저 확인하세요.",
+      mfAddOver: "제조사 권장 ADD 상한(+2.50D) 초과 — 처방을 다시 확인하세요.",
+      mfNearLbl: "근거리 흐림",
+      mfFarLbl: "원거리 흐림",
+      mfNote: "제조사 공개 피팅 가이드의 초기 선택 기준을 요약한 참고용 정보입니다. 실제 처방·피팅은 안과·안경사 검사와 제조사 최신 가이드에 따릅니다.",
+      regTitle: "매장 상담·안내용 안내",
+      regBody: "이 페이지는 매장 상담과 제품·가격 안내를 위한 참고 자료입니다. 콘택트렌즈는 눈 검사(처방) 후 매장에서 상담·구매하는 의료기기이며, 이 페이지는 온라인 판매를 위한 것이 아닙니다. 표시 가격은 매장 판매가(KRW) 기준이고 재고·도수는 매장에서 확인해 주세요."
     },
     en: {
       title: "👁️ Contact Lens Power Converter",
@@ -1040,7 +1332,46 @@
       pack2: "2 packs",
       savingNote: function (best, worst, diff) { return best + " is " + diff + " cheaper per lens than " + worst; },
       emptyRec: "No products for this brand and type.",
-      emptyPrice: "No matches."
+      emptyPrice: "No matches.",
+      simpleOn: "🖥️ Customer view",
+      simpleOff: "✕ Exit view",
+      quickFilter: "Quick filters",
+      qf_all: "All",
+      qf_1DAY: "1-day",
+      qf_SHORT: "2-week / weekly",
+      qf_1MONTH: "Monthly",
+      photoPending: "No photo",
+      selectedLabel: "Selected",
+      selectedNone: "Tap a product card to show the selected product, price and per-lens price here.",
+      copySummaryBtn: "Copy summary",
+      toastCopied: "Summary copied",
+      toastCopyFail: "Copy failed — press and hold the summary to copy manually",
+      copyPrefixRx: "[Rx]",
+      copyPrefixMf: "[ADD]",
+      copyPrefixProduct: "[Product]",
+      copyNoSelect: "No product selected",
+      mfGuideTitle: "Multifocal fitting recommendation · manufacturer guides",
+      mfGuideSub: "Based on spherical equivalent (SE) + ADD · for reference",
+      dominantLabel: "Dominant eye",
+      domOD: "Right (OD)",
+      domOS: "Left (OS)",
+      domUnknown: "Unknown",
+      eyeOD: "Right (OD)",
+      eyeOS: "Left (OS)",
+      mfDomLbl: "dominant",
+      mfNonDomLbl: "non-dominant",
+      mfSumLine: function (se, add) { return "Distance SE " + se + " D · ADD +" + add; },
+      mfDomChosen: function (name) { return "Dominant eye: " + name; },
+      mfDomTip: "Dominant eye not set — pick it to split dominant/non-dominant powers. Use the +1.00D blur test to check first.",
+      mfInitialPower: "Initial distance power",
+      mfSePlus: "SE +0.25D",
+      mfAddNone: "No ADD — confirm the presbyopic ADD first.",
+      mfAddOver: "Above the manufacturer ADD limit (+2.50D) — recheck the prescription.",
+      mfNearLbl: "Near blurry",
+      mfFarLbl: "Distance blurry",
+      mfNote: "A reference summary of initial selection steps from public manufacturer fitting guides. Actual prescribing and fitting follow the exam and the latest manufacturer guide.",
+      regTitle: "In-store consultation notice",
+      regBody: "This page is a reference for in-store consultation and product/price guidance only. Contact lenses are medical devices fitted after an eye exam/prescription and purchased in store — this page is not for online sales. Prices are in KRW (store price); confirm stock and prescription at the store."
     }
   };
 
@@ -1054,9 +1385,62 @@
     view: "recommend",
     brand: "all",
     cat: "all",
-    query: ""
+    query: "",
+    dominant: (function () { const d = localStorage.getItem(LS_PREFIX + "dominant"); return (d === "OD" || d === "OS") ? d : "unknown"; })(),
+    cyc: "all",
+    selected: null,
+    simple: false
   };
   if (state.lang !== "en") state.lang = "ko";
+
+  const PH_SVG = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M15 29c4-9 14-12 20-8"/><circle cx="24" cy="24" r="6" opacity=".45"/></svg>';
+  function phInner() {
+    return '<div class="ph-inner" aria-hidden="true">' + PH_SVG + '<span class="ph-label">' + escHtml(t("photoPending")) + '</span></div>';
+  }
+
+  // 제조사 공개 피팅 가이드 요약 (초기 선택 기준)
+  const MF_GUIDE = {
+    acuvue: {
+      products: { ko: "1-Day Moist Multifocal · Oasys Max 1-Day Multifocal (토릭 포함)", en: "1-Day Moist Multifocal · Oasys Max 1-Day Multifocal (incl. Toric)" },
+      rule: { ko: "ADD +0.75~+1.25 → 양안 LOW · +1.50~+1.75 → 양안 MID · +2.00~+2.50 → 우위안 MID / 비우위안 HIGH", en: "ADD +0.75–+1.25 → LOW OU · +1.50–+1.75 → MID OU · +2.00–+2.50 → MID dominant / HIGH non-dominant" },
+      tips: {
+        ko: ["+1.00D 흐림 검사로 우위안 결정", "10분 이상 착용 후 양안 거리·근거리 평가", "난시 -1.00D 이상은 토릭 멀티포컬 검토(0.75~1.75D)"],
+        en: ["Determine dominance with the +1.00D blur test", "Wait ≥10 min, then assess binocular distance & near", "Cyl ≥ -1.00D: consider multifocal toric (0.75–1.75D)"]
+      },
+      near: { ko: "비우위안 구면 도수 +0.25D", en: "Add +0.25D to the non-dominant eye sphere" },
+      far: { ko: "LOW/LOW → 우위안 단초점 구면으로 · MID/MID → 우위안 LOW로 · MID/HIGH → 비우위안 MID + 거리 도수 +0.25D", en: "LOW/LOW → dominant eye to spherical single vision · MID/MID → dominant eye to LOW · MID/HIGH → non-dominant to MID + +0.25D distance" }
+    },
+    alcon: {
+      products: { ko: "Dailies Total1 Multifocal · Total 30 Multifocal · AIR OPTIX plus HydraGlyde Multifocal", en: "Dailies Total1 Multifocal · Total 30 Multifocal · AIR OPTIX plus HydraGlyde Multifocal" },
+      rule: { ko: "ADD ~+1.25 → 양안 LO · +1.50~+2.00 → 양안 MED · +2.25~+2.50 → 양안 HI (Precision Profile)", en: "ADD up to +1.25 → LO OU · +1.50–+2.00 → MED OU · +2.25–+2.50 → HI OU (Precision Profile)" },
+      tips: {
+        ko: ["최근 안경 처방의 가장 플러스 쪽 SE에 +0.25D를 더해 초기 도수 결정", "5~10분 적응 후 양안 거리 오버리프랙션(+0.25D씩)", "오버리프랙션 후에도 ADD는 유지하고 거리 도수만 조정"],
+        en: ["Initial power = most-plus vertex-corrected SE + 0.25D each eye", "After 5–10 min, binocular distance over-refraction (+0.25D steps)", "Keep ADD the same; adjust distance power only"]
+      },
+      near: { ko: "같은 ADD에서 비우위안 +0.50D 추가 → 그래도 불편하면 양안 ADD 한 단계 올림", en: "Same ADD + +0.50D to non-dominant eye → if still poor, raise both eyes one ADD level" },
+      far: { ko: "우위안 ADD 한 단계 낮춤 (예: MED→LO, HI→MED)", en: "Lower the dominant eye ADD one level (e.g., MED→LO, HI→MED)" }
+    },
+    cooper: {
+      products: { ko: "MyDay Multifocal (Binocular Progressive) · Proclear Multifocal (1-Day Near Boost)", en: "MyDay Multifocal (Binocular Progressive) · Proclear Multifocal (1-Day Near Boost)" },
+      rule: { ko: "MyDay: +0.75~1.25 LOW/LOW · +1.50~1.75 LOW/MED · +2.00~2.50 LOW/HIGH (우위안/비우위안) · Proclear 1-Day: +1.25 이상 비우위안에 +0.75~1.00D Near Boost", en: "MyDay: +0.75–1.25 LOW/LOW · +1.50–1.75 LOW/MED · +2.00–2.50 LOW/HIGH (dominant/non-dominant) · Proclear 1-Day: +0.75–1.00D near boost on non-dominant for ADD ≥ +1.25" },
+      tips: {
+        ko: ["최대 플러스로 거리 처방(과교정 금지)", "우위안은 ±0.25D 거리 도수, 비우위안은 ±0.25D 근거리 도수로 조정(ADD 변경 금지)", "+1.00D 흐림 검사로 우위안 결정"],
+        en: ["Prescribe maximum plus for distance (do not over-minus)", "Distance: ±0.25D on dominant eye · Near: ±0.25D on non-dominant eye (do not change ADD)", "Determine dominance with the +1.00D blur test"]
+      },
+      near: { ko: "비우위안 구면 도수 ±0.25D 조정 (ADD 변경 금지)", en: "Adjust non-dominant eye sphere ±0.25D (do not change ADD)" },
+      far: { ko: "우위안 구면 도수 ±0.25D 조정 (ADD 변경 금지)", en: "Adjust dominant eye sphere ±0.25D (do not change ADD)" }
+    },
+    bl: {
+      products: { ko: "Biotrue ONEday Multifocal · ULTRA 1-Day Multifocal · ULTRA Monthly Multifocal", en: "Biotrue ONEday Multifocal · ULTRA 1-Day Multifocal · ULTRA Monthly Multifocal" },
+      rule: { ko: "ADD +0.75~+1.50 → 양안 LOW · +1.75~+2.50 → 양안 HIGH (2-ADD 3-Zone Progressive)", en: "ADD +0.75–+1.50 → LOW OU · +1.75–+2.50 → HIGH OU (2-ADD 3-Zone Progressive)" },
+      tips: {
+        ko: ["+1.50D 흐림 검사로 우위안 결정", "10분 이상 적응 후 양안 평가", "고ADD 구간은 +0.25D 단위로 미세 조정"],
+        en: ["Determine dominance with the +1.50D blur test", "Wait ≥10 min, then assess binocular vision", "Fine-tune high ADD in +0.25D steps"]
+      },
+      near: { ko: "LOW/LOW → 비우위안 HIGH로 · HIGH/HIGH → 비우위안 +0.25D", en: "LOW/LOW → non-dominant to HIGH · HIGH/HIGH → +0.25D to non-dominant" },
+      far: { ko: "LOW/LOW → 우위안 단초점으로 · HIGH/HIGH → 우위안 LOW로 · 우위안 -0.25D 단위 조정", en: "LOW/LOW → dominant eye to single vision · HIGH/HIGH → dominant eye to LOW · adjust dominant eye in -0.25D steps" }
+    }
+  };
 
   function t(key) { return STR[state.lang][key]; }
 
@@ -1284,11 +1668,66 @@
     toastTimer = setTimeout(() => { toast.textContent = ""; }, ms || 2400);
   }
 
+  function cycMatch(cyc) {
+    if (state.cyc === "all") return true;
+    if (state.cyc === "SHORT") return cyc === "2WEEK" || cyc === "WEEKLY";
+    return cyc === state.cyc;
+  }
+
+  function defaultPack(line) {
+    const withPcs = line.packs.filter(p => p.pcs);
+    if (withPcs.length >= 2) {
+      let best = withPcs[0];
+      withPcs.forEach(p => { if (p.price / p.pcs < best.price / best.pcs) best = p; });
+      return best;
+    }
+    return line.packs[0];
+  }
+
+  function selectLine(lineId, pack) {
+    const line = LINE_BY_ID[lineId];
+    if (!line) return;
+    const p = pack || defaultPack(line);
+    state.selected = { lineId: lineId, pcs: p.pcs || null, price: p.price, raw: p.raw || "" };
+    setMemo(lineName(line));
+    applySelectionClasses();
+    updateSelectedOut();
+  }
+
+  function applySelectionClasses() {
+    document.querySelectorAll(".prod-item").forEach(el => {
+      el.classList.toggle("selected", !!(state.selected && el.dataset.line === state.selected.lineId));
+    });
+    document.querySelectorAll(".price-item").forEach(el => {
+      el.classList.toggle("selected", !!(state.selected && el.dataset.line === state.selected.lineId && Number(el.dataset.price) === state.selected.price));
+    });
+    document.querySelectorAll(".pack-row").forEach(el => {
+      el.classList.toggle("sel", !!(state.selected && el.dataset.line === state.selected.lineId && Number(el.dataset.price) === state.selected.price));
+    });
+  }
+
+  function selectedText() {
+    const sel = state.selected;
+    if (!sel) return "";
+    const line = LINE_BY_ID[sel.lineId];
+    if (!line) return "";
+    const pl = sel.pcs ? sel.pcs + "p" : (/2\s*Packs/i.test(sel.raw || "") ? t("pack2") : t("pack1"));
+    const unit = sel.pcs ? Math.round(sel.price / sel.pcs) : null;
+    return lineName(line) + " · " + pl + " · " + fmtKrw(sel.price) + " (" + (unit !== null ? t("perLens") + " " + fmtKrw(unit) : t("qtyNA")) + ")";
+  }
+
+  function updateSelectedOut() {
+    const el = document.getElementById("selectedOut");
+    if (!el) return;
+    el.textContent = t("selectedLabel") + ": " + (state.selected ? selectedText() : t("selectedNone"));
+    el.classList.toggle("has", !!state.selected);
+  }
+
   function renderProducts() {
     const grid = document.getElementById("recGrid");
     const emptyEl = document.getElementById("emptyMsg");
     if (!grid) return;
-    const list = LINES.filter(l => l.cat === state.mode && (state.brand === "all" || l.b === state.brand));
+    const list = LINES.filter(l => l.cat === state.mode && cycMatch(l.cyc) && (state.brand === "all" || l.b === state.brand));
     const scored = list.map(l => ({ l: l, fit: fitLine(l) }));
     const rank = { ok: 0, unknown: 1, warn: 2 };
     scored.sort((a, b) => {
@@ -1337,13 +1776,17 @@
 
       const photo = photoFor(l.id);
       const photoAlt = lineName(l) + (state.lang === "ko" ? " 제품 사진" : " product photo");
+      const isSel = !!(state.selected && state.selected.lineId === l.id);
+      const photoBlock = photo
+        ? `<div class="prod-photo"><img src="${photo}" alt="${escHtml(photoAlt)}" loading="lazy" decoding="async" onerror="this.closest('.prod-photo').classList.add('imgfail')">${phInner()}</div>`
+        : `<div class="prod-photo ph" aria-hidden="true">${phInner()}</div>`;
 
       const card = document.createElement("div");
-      card.className = "prod-item";
+      card.className = "prod-item" + (isSel ? " selected" : "");
       card.dataset.line = l.id;
       card.dataset.photo = photo ? "1" : "0";
       card.innerHTML = `
-        ${photo ? `<div class="prod-photo"><img src="${photo}" alt="${escHtml(photoAlt)}" loading="lazy" decoding="async" onerror="this.closest('.prod-photo').remove()"></div>` : ""}
+        ${photoBlock}
         <div class="prod-top">
           <span class="prod-brand">${brandName(l.b)}${l.cyc ? " · " + cycLabel(l.cyc) : ""} · ${catLabel(l.cat)}</span>
           <span class="prod-fit ${fitCls}">${fitTxt}</span>
@@ -1355,7 +1798,8 @@
           ${packs.map(p => {
             const unit = p.pcs ? Math.round(p.price / p.pcs) : null;
             const isBest = withPcs.length >= 2 && unit !== null && Math.abs((p.price / p.pcs) - bestPrice) < 0.51;
-            return `<div class="pack-row${isBest ? " best" : ""}">
+            const isPackSel = !!(state.selected && state.selected.lineId === l.id && state.selected.price === p.price);
+            return `<div class="pack-row${isBest ? " best" : ""}${isPackSel ? " sel" : ""}" data-line="${escHtml(l.id)}" data-price="${p.price}">
               <span class="pack-pcs">${packLabel(p)}</span>
               <span class="pack-price">${fmtKrw(p.price)}</span>
               <span class="pack-unit">${unit !== null ? t("perLens") + " " + fmtKrw(unit) : t("qtyNA")}</span>
@@ -1366,7 +1810,14 @@
         ${savingNote ? `<div class="prod-note save">${savingNote}</div>` : ""}
         ${note ? `<div class="prod-note">${note}</div>` : ""}
       `;
-      card.addEventListener("click", () => setMemo(lineName(l)));
+      card.addEventListener("click", () => selectLine(l.id));
+      card.querySelectorAll(".pack-row").forEach(row => {
+        row.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const pk = packs.find(p => p.price === Number(row.dataset.price));
+          if (pk) selectLine(l.id, pk);
+        });
+      });
       grid.appendChild(card);
     });
   }
@@ -1380,6 +1831,7 @@
     const filtered = ITEMS.filter(it => {
       if (state.brand !== "all" && it.b !== state.brand) return false;
       if (state.cat !== "all" && it.cat !== state.cat) return false;
+      if (!cycMatch(it.cyc)) return false;
       if (!q) return true;
       const line = LINE_BY_ID[it.l];
       const hay = [
@@ -1411,12 +1863,17 @@
       ].filter(Boolean).join(" · ");
 
       const photo = photoFor(it.l);
+      const isSel = !!(state.selected && state.selected.lineId === it.l && state.selected.price === it.p);
+      const thumbBlock = photo
+        ? `<div class="pi-thumb"><img src="${photo}" alt="" loading="lazy" decoding="async" onerror="this.closest('.pi-thumb').classList.add('imgfail')">${phInner()}</div>`
+        : `<div class="pi-thumb ph" aria-hidden="true">${phInner()}</div>`;
       const row = document.createElement("div");
-      row.className = "price-item";
+      row.className = "price-item" + (isSel ? " selected" : "");
       row.dataset.line = it.l;
+      row.dataset.price = it.p;
       row.dataset.photo = photo ? "1" : "0";
       row.innerHTML = `
-        ${photo ? `<div class="pi-thumb"><img src="${photo}" alt="" loading="lazy" decoding="async" onerror="this.closest('.pi-thumb').remove()"></div>` : ""}
+        ${thumbBlock}
         <div class="pi-main">
           <div class="pi-name">${displayName}</div>
           <div class="pi-meta">${meta}</div>
@@ -1430,7 +1887,10 @@
         const memoName = state.lang === "ko"
           ? line.ko + (itemPackSuffix(it) ? " " + itemPackSuffix(it) : "")
           : it.n;
+        state.selected = { lineId: it.l, pcs: it.pcs || null, price: it.p, raw: it.n };
         setMemo(memoName);
+        applySelectionClasses();
+        updateSelectedOut();
       });
       listEl.appendChild(row);
     });
@@ -1454,6 +1914,7 @@
     emptyEl.hidden = true;
     if (isPrice) renderPriceList();
     else renderProducts();
+    renderQuickFilters();
   }
 
   function renderBrandTabs() {
@@ -1470,6 +1931,7 @@
         renderBrandTabs();
         if (state.view === "pricelist") renderPriceList();
         else renderProducts();
+        applySelectionClasses();
       });
       box.appendChild(b);
     };
@@ -1488,8 +1950,15 @@
       if (state.cat === id) b.classList.add("active");
       b.addEventListener("click", () => {
         state.cat = id;
+        if (id !== "all") {
+          state.mode = id;
+          localStorage.setItem(LS_PREFIX + "mode", state.mode);
+          document.querySelectorAll(".pill-bar button").forEach(x => x.classList.toggle("active", x.dataset.mode === state.mode));
+        }
         renderCatTabs();
         renderPriceList();
+        applySelectionClasses();
+        renderQuickFilters();
       });
       box.appendChild(b);
     });
@@ -1534,10 +2003,13 @@
     }
     const sumEl = document.getElementById("summaryOut");
     if (sumEl) sumEl.textContent = formatSummaryLine();
+    updateSelectedOut();
+    renderMultifocalGuide(r);
     if (state.view === "pricelist") {
       // fit does not affect the price list
     } else {
       renderProducts();
+      applySelectionClasses();
     }
   }
 
@@ -1550,6 +2022,243 @@
       return `${t("sumToric")} ${s}`;
     } else {
       return `${t("sumMf")} ${fmtD(r.commSphSE)} (${r.mfAddLabel})`;
+    }
+  }
+
+  function renderQuickFilters() {
+    const cycBox = document.getElementById("qfCyc");
+    const typeBox = document.getElementById("qfType");
+    if (!cycBox || !typeBox) return;
+    cycBox.innerHTML = "";
+    [["all", t("qf_all")], ["1DAY", t("qf_1DAY")], ["SHORT", t("qf_SHORT")], ["1MONTH", t("qf_1MONTH")]].forEach(([id, label]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "qf-chip" + (state.cyc === id ? " active" : "");
+      b.textContent = label;
+      b.dataset.qcyc = id;
+      b.addEventListener("click", () => {
+        state.cyc = id;
+        renderQuickFilters();
+        if (state.view === "pricelist") { renderPriceList(); applySelectionClasses(); }
+        else { renderProducts(); applySelectionClasses(); }
+      });
+      cycBox.appendChild(b);
+    });
+    typeBox.innerHTML = "";
+    const curType = state.view === "pricelist" ? state.cat : state.mode;
+    [["sphere", t("cat_sphere")], ["toric", t("cat_toric")], ["multifocal", t("cat_multifocal")]].forEach(([id, label]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "qf-chip" + (curType === id ? " active" : "");
+      b.textContent = label;
+      b.dataset.qtype = id;
+      b.addEventListener("click", () => setType(id));
+      typeBox.appendChild(b);
+    });
+  }
+
+  function setType(type) {
+    state.mode = type;
+    state.cat = type;
+    localStorage.setItem(LS_PREFIX + "mode", state.mode);
+    document.querySelectorAll(".pill-bar button").forEach(x => x.classList.toggle("active", x.dataset.mode === state.mode));
+    renderCatTabs();
+    renderQuickFilters();
+    renderResults();
+    if (state.view === "pricelist") { renderPriceList(); applySelectionClasses(); }
+  }
+
+  function renderMultifocalGuide(r) {
+    const panel = document.getElementById("mfGuide");
+    if (!panel) return;
+    const on = state.mode === "multifocal";
+    panel.hidden = !on;
+    if (!on) return;
+
+    document.querySelectorAll("#domSeg button").forEach(b => {
+      const active = b.dataset.dom === state.dominant;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    const add = state.rx.add;
+    const se = r.commSphSE;
+    const lang = state.lang;
+    const domKnown = state.dominant === "OD" || state.dominant === "OS";
+    const domName = state.dominant === "OD" ? t("eyeOD") : (state.dominant === "OS" ? t("eyeOS") : t("domUnknown"));
+    const nonName = state.dominant === "OD" ? t("eyeOS") : (state.dominant === "OS" ? t("eyeOD") : t("domUnknown"));
+    const L = (o) => (lang === "ko" ? o.ko : o.en);
+    const none = !(add >= 0.5);
+    const over = add > 2.5001;
+
+    const sumEl = document.getElementById("mfSummary");
+    if (sumEl) {
+      sumEl.innerHTML =
+        `<div class="mf-sum-main">${escHtml(t("mfSumLine")(fmtD(r.seExact), fmtD(add)))}</div>` +
+        `<div class="mf-sum-sub">${escHtml(domKnown ? t("mfDomChosen")(domName) : t("mfDomTip"))}</div>`;
+    }
+
+    function chip(label, val, cls) {
+      return `<span class="mf-chip ${cls}"><em>${escHtml(label)}</em><b>${escHtml(val)}</b></span>`;
+    }
+    function chipsFor(domVal, nonVal) {
+      return chip(t("mfDomLbl") + (domKnown ? " · " + domName : ""), domVal, "dom") +
+        chip(t("mfNonDomLbl") + (domKnown ? " · " + nonName : ""), nonVal, "non");
+    }
+    function cardHtml(c) {
+      const errTxt = c.err ? `<div class="mf-err">${escHtml(t(c.err))}</div>` : "";
+      const tips = (c.tips || []).map(x => `<li>${escHtml(x)}</li>`).join("");
+      return `<div class="mf-brand" data-brand="${c.id}">
+        <div class="mf-brand-head"><strong>${escHtml(c.title)}</strong><span class="mf-prod">${escHtml(c.products)}</span></div>
+        ${errTxt}
+        <div class="mf-chips">${c.chipsHtml || ""}</div>
+        ${c.power ? `<div class="mf-power">${escHtml(c.power)}</div>` : ""}
+        <div class="mf-rule">${escHtml(c.rule)}</div>
+        ${tips ? `<ul class="mf-tiplist">${tips}</ul>` : ""}
+        <div class="mf-trouble">
+          <div><span>${escHtml(t("mfNearLbl"))}</span><em>${escHtml(c.near)}</em></div>
+          <div><span>${escHtml(t("mfFarLbl"))}</span><em>${escHtml(c.far)}</em></div>
+        </div>
+      </div>`;
+    }
+
+    const cards = [];
+
+    // ACUVUE
+    {
+      let d = "", n = "", err = null;
+      if (none) err = "mfAddNone";
+      else if (add <= 1.25) { d = "LOW"; n = "LOW"; }
+      else if (add <= 1.75) { d = "MID"; n = "MID"; }
+      else { d = "MID"; n = "HIGH"; }
+      cards.push({
+        id: "acuvue", title: brandName("acuvue"), products: L(MF_GUIDE.acuvue.products),
+        chipsHtml: err ? "" : chipsFor(d, n),
+        err: err || (over ? "mfAddOver" : null),
+        power: t("mfInitialPower") + " " + fmtD(se) + " D",
+        rule: L(MF_GUIDE.acuvue.rule), tips: L(MF_GUIDE.acuvue.tips),
+        near: L(MF_GUIDE.acuvue.near), far: L(MF_GUIDE.acuvue.far)
+      });
+    }
+
+    // Alcon
+    {
+      let d = "", n = "", err = null;
+      if (none) err = "mfAddNone";
+      else if (add <= 1.25) { d = "LO"; n = "LO"; }
+      else if (add <= 2.00) { d = "MED"; n = "MED"; }
+      else { d = "HI"; n = "HI"; }
+      const initPow = Math.round((se + 0.25) * 4) / 4;
+      cards.push({
+        id: "alcon", title: brandName("alcon"), products: L(MF_GUIDE.alcon.products),
+        chipsHtml: err ? "" : chipsFor(d, n),
+        err: err || (over ? "mfAddOver" : null),
+        power: t("mfInitialPower") + " " + fmtD(initPow) + " D (" + t("mfSePlus") + ")",
+        rule: L(MF_GUIDE.alcon.rule), tips: L(MF_GUIDE.alcon.tips),
+        near: L(MF_GUIDE.alcon.near), far: L(MF_GUIDE.alcon.far)
+      });
+    }
+
+    // CooperVision
+    {
+      let md = "", mn = "";
+      if (add <= 1.25) { md = "LOW"; mn = "LOW"; }
+      else if (add <= 1.75) { md = "LOW"; mn = "MED"; }
+      else { md = "LOW"; mn = "HIGH"; }
+      let boostTxt = "";
+      if (add < 1.25) boostTxt = fmtD(se) + " D";
+      else if (add <= 1.75) boostTxt = fmtD(Math.round((se + 0.75) * 4) / 4) + " D (+0.75)";
+      else boostTxt = fmtD(Math.round((se + 0.75) * 4) / 4) + " D (+0.75~+1.00)";
+      const chipsHtml = `<span class="mf-chip dom"><em>MyDay · ${escHtml(t("mfDomLbl"))}</em><b>${md}</b></span>` +
+        `<span class="mf-chip non"><em>MyDay · ${escHtml(t("mfNonDomLbl"))}</em><b>${mn}</b></span>` +
+        `<span class="mf-chip dom"><em>Proclear 1-Day · ${escHtml(t("mfDomLbl"))}</em><b>${fmtD(se)} D</b></span>` +
+        `<span class="mf-chip non"><em>Proclear 1-Day · ${escHtml(t("mfNonDomLbl"))}</em><b>${boostTxt}</b></span>`;
+      cards.push({
+        id: "cooper", title: brandName("cooper"), products: L(MF_GUIDE.cooper.products),
+        chipsHtml: none ? "" : chipsHtml,
+        err: none ? "mfAddNone" : (over ? "mfAddOver" : null),
+        power: t("mfInitialPower") + " " + fmtD(se) + " D",
+        rule: L(MF_GUIDE.cooper.rule), tips: L(MF_GUIDE.cooper.tips),
+        near: L(MF_GUIDE.cooper.near), far: L(MF_GUIDE.cooper.far)
+      });
+    }
+
+    // Bausch + Lomb
+    {
+      let d = "", n = "", err = null;
+      if (none) err = "mfAddNone";
+      else if (add <= 1.50) { d = "LOW"; n = "LOW"; }
+      else { d = "HIGH"; n = "HIGH"; }
+      cards.push({
+        id: "bl", title: brandName("bl"), products: L(MF_GUIDE.bl.products),
+        chipsHtml: err ? "" : chipsFor(d, n),
+        err: err || (over ? "mfAddOver" : null),
+        power: t("mfInitialPower") + " " + fmtD(se) + " D",
+        rule: L(MF_GUIDE.bl.rule), tips: L(MF_GUIDE.bl.tips),
+        near: L(MF_GUIDE.bl.near), far: L(MF_GUIDE.bl.far)
+      });
+    }
+
+    const box = document.getElementById("mfBrands");
+    if (box) box.innerHTML = cards.map(cardHtml).join("");
+  }
+
+  function formatCopyText() {
+    const r = computeEye(state.rx);
+    const lines = [];
+    lines.push(t("copyPrefixRx") + " " + formatSummaryLine());
+    if (state.mode === "multifocal") {
+      const domTxt = state.dominant === "OD" ? t("eyeOD") : (state.dominant === "OS" ? t("eyeOS") : t("domUnknown"));
+      lines.push(t("copyPrefixMf") + " " + fmtD(state.rx.add) + " · " + r.mfAddLabel + " · " + t("dominantLabel") + " " + domTxt);
+    }
+    lines.push(t("copyPrefixProduct") + " " + (state.selected ? selectedText() : t("copyNoSelect")));
+    return lines.join("\n");
+  }
+
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function setSimple(on) {
+    state.simple = !!on;
+    document.body.classList.toggle("simple", state.simple);
+    const btn = document.getElementById("simpleModeBtn");
+    if (btn) {
+      btn.textContent = state.simple ? t("simpleOff") : t("simpleOn");
+      btn.setAttribute("aria-pressed", state.simple ? "true" : "false");
+    }
+    if (state.simple) {
+      if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        try {
+          const p = document.documentElement.requestFullscreen();
+          if (p && p.catch) p.catch(function () {});
+        } catch (e) {}
+      }
+    } else if (document.fullscreenElement && document.exitFullscreen) {
+      try {
+        const p = document.exitFullscreen();
+        if (p && p.catch) p.catch(function () {});
+      } catch (e) {}
     }
   }
 
@@ -1592,8 +2301,11 @@
 
   function applyLanguage() {
     applyStaticTexts();
+    const sb = document.getElementById("simpleModeBtn");
+    if (sb) sb.textContent = state.simple ? t("simpleOff") : t("simpleOn");
     renderBrandTabs();
     renderCatTabs();
+    renderQuickFilters();
     buildInputs();
     renderResults();
     renderHistory();
@@ -1601,6 +2313,37 @@
   }
 
   // ---- Event bindings ----
+  document.getElementById("simpleModeBtn").addEventListener("click", () => {
+    setSimple(!state.simple);
+  });
+  document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement && state.simple) {
+      state.simple = false;
+      document.body.classList.remove("simple");
+      const sb = document.getElementById("simpleModeBtn");
+      if (sb) {
+        sb.textContent = t("simpleOn");
+        sb.setAttribute("aria-pressed", "false");
+      }
+    }
+  });
+  document.querySelectorAll("#domSeg button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.dominant = btn.dataset.dom;
+      if (state.dominant !== "OD" && state.dominant !== "OS") state.dominant = "unknown";
+      localStorage.setItem(LS_PREFIX + "dominant", state.dominant);
+      renderResults();
+    });
+  });
+  document.getElementById("copySummaryBtn").addEventListener("click", () => {
+    const text = formatCopyText();
+    const btn = document.getElementById("copySummaryBtn");
+    btn.dataset.lastCopy = text;
+    copyToClipboard(text).then(function (ok) {
+      showToast(ok ? t("toastCopied") : t("toastCopyFail"), 2600);
+    });
+  });
+
   document.getElementById("langBtn").addEventListener("click", () => {
     state.lang = state.lang === "ko" ? "en" : "ko";
     sessionStorage.setItem(LANG_KEY, state.lang);
@@ -1611,8 +2354,11 @@
     btn.classList.toggle("active", btn.dataset.mode === state.mode);
     btn.addEventListener("click", () => {
       state.mode = btn.dataset.mode;
+      state.cat = state.mode;
       localStorage.setItem(LS_PREFIX + "mode", state.mode);
       document.querySelectorAll(".pill-bar button").forEach(b => b.classList.toggle("active", b === btn));
+      renderCatTabs();
+      renderQuickFilters();
       renderResults();
     });
   });
