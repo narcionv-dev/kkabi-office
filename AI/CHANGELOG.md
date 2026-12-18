@@ -27,6 +27,7 @@
 - **변경 이유**: 주민균 님 댓글("비어있는 데이터(예로 갯수,사이즈)등을 추가적으로 찾아서 집어넣은 자료 만들기") + `[Muse]` 피드백 3건(사진 출처 URL·확인일 기록, 무사진 라인 빈 썸네일 유지, 멀티포컬 제조사 피팅 가이드 출처·최종 처방 상담 연결).
 - **테스트 결과**: 로컬 http Playwright(`work/contact-verify/verify_pr43.py`) **608검사 · 실패 0** — 정적: LINES 85/ITEMS 114/LINE_PHOTO 81/LINE_PHOTO_META 81(키·파일·확인일·kind 일치), spec null 4라인 정확, 43라인 기대값(minSph·maxSph·bc·dia·cyls) 일치, pcs 17건·cyc 29라인/37행, `3DAY` 라벨, 출처 URL 4개·`mfConsult` 문구, sw v95·프리캐시 81컷. 동적 390×844·1440×900 × KO/EN: 콘솔·페이지 오류 0, 외부 요청 0, 가로 넘침 0, 구면 54(사진 50·플레이스홀더 4)·토릭 20(20)·멀티포컬 11(11), 가격표 114행(사진 110·플레이스홀더 4), 81장 `naturalWidth>0`·`.imgfail` 0, 새 스펙 문구·가격표 팩 라벨(6p·12p·2p·10p·30p)·1알 단가, 빠른 필터 1DAY 수, 멀티포컬 출처 4줄·상담 안내 KO/EN, SW `kkabi-office-v95` 172항목 프리캐시. 스크린샷 `work/contact-verify/shots-pr43/`.
 - **주의사항**: `sw.js` **v95**. `alcon:PRECISION7` 근시·난시는 공식 팩 `12, 27` 중 대표 `12P`로 데이터에 넣고 노트에 `12P/27P 공식`을 표기(1알 단가는 12P 기준). `davich:Selene` 시트2 cyc `1MONTH`(glowpick 참고)는 공식 davichmarket 상세·기존 노트의 `3DAY`와 상충해 공식 기준 `3DAY`로 반영. `cooper:Proclear Multifocal` 시트1 ADD 표기(`-1.50D (최대 +2.50)`)는 공식 피팅 가이드(최대 +2.50·단일 파워 프로파일·근거리 부스트) 기준으로 노트에 반영. 사진 출처 URL은 공식 제품 페이지 64컷, 공식 페이지가 없는 판매처 5컷, PPTX 12컷은 내부 파일 경로로 기록 — 더 정확한 원본 이미지 CDN URL이 확인되면 `LINE_PHOTO_META.src`만 갱신하면 됨. `LINES`/`ITEMS`/`LINE_PHOTO` id·파일명은 불변.
+- **검수 보정(까비)**: `alcon:AIR OPTIX NIGHT & DAY` `spec.maxSph` 8 → **6** 정정 — 채움표 시트1·Alcon 공식 페이지("+6.00D to −8.00D (0.25D steps), −8.50D to −10.00D (0.50D steps), Plano") 기준. 독립 검수 104검사·실패 0.
 
 ---
 
