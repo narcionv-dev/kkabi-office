@@ -4,6 +4,52 @@
 
 ---
 
+## Task (2026-12-18, 2차 `/contact/`) — **단일 처방 입력 통합 + 나머지 제품 패키지 사진 51컷 보강** (완료·배포)
+담당 **까비(구현·검증·배포)** · 기준 `main` `c092324` · `main` 직접 푸시 · `sw.js` **v88 → v89**
+
+### Goal
+1. 사용자 지시 `"이거 오른쪽왼쪽하지말고 하나만하고"` — `/contact/`·미니앱의 R(오른쪽)/L(왼쪽) 2개 입력과 `R → L 복사`를 없애고 **도수 입력 1개(단일 처방)**로 통합한다.
+2. 추가 지시 `"나머지 상품도 사진 인터넷에서 찾아서 올려줘"` — 원본 PPTX에 사진이 없던 73개 제품 라인에 실제 제품 패키지 사진을 인터넷(브랜드 공식 사이트·공식 판매처)에서 찾아 보강한다. 찾을 수 없는 품목은 다른 제품 사진을 돌려쓰지 않고 현황을 정확히 남긴다.
+
+### Change — 단일 처방 입력
+- `contact/index.html`·`mini-apps/contact-lens-converter/index.html`:
+  - R/L `eye-card` 2개 → **`처방 도수 (단일 입력)` 카드 1개**(`#inputs-rx`·`#res-rx`)로 통합. `R (우안 · OD)`·`L (좌안 · OS)`·`R → L 복사` 버튼·좌안 힌트·2열 `.eyes-grid` 미디어쿼리 제거.
+  - 상태 `state.R`/`state.L` → **`state.rx` 1개**. `cl_conv_rx`로 저장하고 첫 저장 때 이전 `cl_conv_R`·`cl_conv_L`은 정리(이전 R 값이 있으면 1회 이전). `resetBtn`은 `state.rx = {sph:-3.00, cyl:0.00, axis:180, add:0}`.
+  - `buildInputs()`·`renderResults()`·`formatSummaryLine()`·`fitLine()`·`resetBtn` 모두 단일 `state.rx` 기준. 요약문은 `구면 -4.75 (VD 12mm)` / `토릭 -4.75 -1.00×180` / `멀티포컬 -4.75 (MID …)` 형식(R/L 표기 없음).
+  - KO/EN i18n: `rightEye`·`leftEye`·`copyRL`·`leftHint` 제거 → `rxEye` 추가. 각주에 제품 사진 출처(브랜드 공식·판매처 공개 자료, 참고용) 안내 반영.
+  - 한/영 전환·6개 브랜드 114행 가격표·검색/필터·구면/토릭/멀티포컬 모드·기록 저장·오프라인(PWA)·`/fx/` 링크 등 기존 기능 유지.
+
+### Change — 제품 패키지 사진 51컷 추가 (12 → 63컷 / 85라인, 가격표 88/114행)
+- **ACUVUE 15/15** — 공식 `acuvue.co.kr` 제품 페이지 packshot 11컷(Moist 1-Day·Moist Toric·Moist Multifocal·Oasys 1-Day·Oasys 1-Day Toric·Oasys 2-Week·Oasys 2-Week Toric·Oasys Max 1-Day·Oasys Max 1-Day Toric·Oasys Max 1-Day Multifocal·Oasys Max Multifocal Toric) + 다비치마켓·렌즈오더 4컷(Vita Spherical·Vita Toric·DEFINE New·DEFINE Young).
+- **CooperVision 11/11** — 공식 `coopervision.co.kr` packshot 3컷(Biofinity Energys·Proclear 1-Day·Proclear 1-Day Multifocal) + 판매처 2컷(MyDay Multifocal·Biofinity XR).
+- **Alcon 13/13** — 공식 `myalcon.com` packshot 5컷(AIR OPTIX plus HydraGlyde·PRECISION7 Spherical·PRECISION7 Toric·Dailies Total One Multifocal·TOTAL30 Multifocal) + 판매처 2컷(AIR OPTIX NIGHT & DAY·AIR OPTIX plus HydraGlyde Multifocal).
+- **Bausch + Lomb 9/14** — Biotrue ONEday Spherical/Toric/Multifocal·Naturelle·SofLens·SofLens Toric·ULTRA 1-Day·ULTRA Monthly Spherical/Toric.
+- **Interojo 1/8** — Clalen Iris Alicia Brown(알리시아 토릭).
+- **Davich Lens 14/24** — Air Routine·Air Routine Toric·Aqua Spherical·Balancy·Belle / Like You(Like U)·Cloud·Forea Fixing 1-Day·Merci / Scotch(Mersee)·New Miracle / Dolce Ring·Mute / New Rich·Palette / Lovely Mix(Lovely Mix)·Pure Ring / Objet(Pure Ring)·Selene·Wooju.
+- 모든 사진: 흰 배경 합성 후 **WebP 품질 80·최대 800px**(480~800px), `contact/assets/`·`mini-apps/contact-lens-converter/assets/` 양쪽 저장, `LINE_PHOTO` 63개 항목, `sw.js` `ASSETS` 프리캐시 51개 추가.
+
+### 미확보 22라인 (사진 없음 — 다른 제품 사진 돌려쓰기 없음)
+- **Bausch + Lomb 5** — LACELLE·LACELLE Monthly·Optima 3-Month·ULTRA 1-Day Multifocal·ULTRA Monthly Multifocal
+- **Interojo 7** — Clalen O2O2·Jazz Black·Rhapsody·Soul Brown·Suzy Gray·Clalen Halo Toric·Clalen O2O2 Toric (Jazz Black·Rhapsody·Soul Brown·Suzy Gray는 공식 판매처에 착용컷(모델·눈 사진)만 있어 패키지 사진 아님 → 제외)
+- **Davich Lens 10** — Aqua(30p)·Diary·Doublelic Mix·Grace / Dear B·Miracle / Lovely·New Starry / Aurora·Reve / Dewy·Rosy D / Dear Day·Routine·Aqua Toric
+
+### Acceptance Criteria
+- [x] R/L 2개 입력·`R → L 복사` 제거 → 단일 처방 입력 1개, UI·계산·요약·저장(`cl_conv_rx`)·도수 범위 매칭·기록 저장 모두 단일 기준
+- [x] 제품 패키지 사진 51컷 추가(12 → 63컷, 63/85 라인, 가격표 88/114행) · 공식/판매처 실제 패키지 컷만 · 미확보 라인 정직 보고
+- [x] `sw.js` v89 + 프리캐시 51컷 · 오프라인 정상
+- [x] 한/영 전환·114행 가격표·검색/필터·구면/토릭/멀티포컬 모드 유지
+- [x] `AI/CURRENT_TASK.md`·`AI/CHANGELOG.md`·`AI/TECHNICAL.md`·`AI/MASTER.md` 갱신 · `main` 푸시 · GitHub Pages 배포 · 라이브 HTTP 200
+- [x] 미니앱 `mini-app update` 동기화
+
+### Test Result (2026-12-18, 로컬 http Playwright Chromium · `work/contact-verify/verify_single_rx.py`)
+- **62검사 · 실패 0** — 390×844·1440×900: 콘솔·페이지 오류 0 · 가로 넘침 0px · 외부 요청 0 · 단일 `eye-card` 1개·`#inputs-rx`/`#res-rx` 존재·R/L DOM·문구 0 · 배지 `처방 도수 (단일 입력)` · 요약문 R/L 없음 · 구면 54카드/37사진·토릭 20/17·멀티포컬 11/9(이미지 `naturalWidth>0`·lazy·alt) · 가격표 114행/88사진행/63라인 · 스텝퍼 변경→요약 갱신·`cl_conv_rx`만 저장(R/L 키 null) · 기록 저장·EN 전환 문구 · SW v89 캐시 63컷·오프라인 재로드 정상.
+- 스크린샷 `work/contact-verify/shots-single-rx/`: `m-sphere-top.png`, `m-toric-top.png`, `m-pricelist-top.png`, `d-sphere-top.png`, `d-pricelist-top.png`
+
+### Final Result
+- 단일 처방 입력 통합 + 제품 패키지 사진 51컷 보강(63/85 라인) · `sw.js` v89 · 미니앱 동기화 완료.
+
+---
+
 ## Task (2026-12-18, `/contact/`) — **콘택트렌즈 도수 변환기 공개 페이지 + 제품별 패키지 사진 12컷** (완료·배포)
 담당 **까비(구현·검증·배포)** · 기준 `main` `a9dbfff` · `main` 직접 푸시 · `sw.js` **v87 → v88**
 

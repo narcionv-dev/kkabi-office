@@ -172,9 +172,6 @@
     gap: 12px;
     margin-bottom: 12px;
   }
-  @media (min-width: 700px) {
-    .eyes-grid { grid-template-columns: 1fr 1fr; }
-  }
 
   .eye-card {
     background: var(--surface);
@@ -203,8 +200,7 @@
     border-radius: 50%;
     flex-shrink: 0;
   }
-  .dot.od { background: var(--od); }
-  .dot.os { background: var(--os); }
+  .dot.rx { background: var(--accent); }
   .mini-btn {
     border: 1px solid var(--border);
     background: var(--surface-2);
@@ -217,7 +213,6 @@
     border-radius: 9px;
     cursor: pointer;
   }
-  .left-hint { font-size: 11px; color: var(--muted); }
 
   .inputs-grid {
     display: grid;
@@ -275,9 +270,6 @@
     border-radius: 11px;
     background: var(--accent-soft);
     border: 1px solid rgba(15, 98, 254, 0.22);
-  }
-  .result-box.os-box {
-    border-color: rgba(13, 148, 136, 0.25);
   }
   .res-label {
     font-size: 11px;
@@ -787,24 +779,12 @@
   </div>
 
   <div class="eyes-grid">
-    <!-- OD (우안) -->
     <section class="eye-card">
       <div class="eye-head">
-        <span class="eye-badge"><span class="dot od"></span><span data-i18n="rightEye"></span></span>
-        <button type="button" class="mini-btn" id="copyRtoL" data-i18n="copyRL"></button>
+        <span class="eye-badge"><span class="dot rx"></span><span data-i18n="rxEye"></span></span>
       </div>
-      <div class="inputs-grid" id="inputs-R"></div>
-      <div class="result-box" id="res-R"></div>
-    </section>
-
-    <!-- OS (좌안) -->
-    <section class="eye-card">
-      <div class="eye-head">
-        <span class="eye-badge"><span class="dot os"></span><span data-i18n="leftEye"></span></span>
-        <span class="left-hint" data-i18n="leftHint"></span>
-      </div>
-      <div class="inputs-grid" id="inputs-L"></div>
-      <div class="result-box os-box" id="res-L"></div>
+      <div class="inputs-grid" id="inputs-rx"></div>
+      <div class="result-box" id="res-rx"></div>
     </section>
   </div>
 
@@ -863,18 +843,69 @@
   // 제품별 패키지 사진 — 09_Contact_Lens_unlocked.pptx 제품 상세 슬라이드(8·9·11·12·14·15·17·18·20·21·23·24)에서
   // 추출한 12장을 제품 라인에 1:1 매칭. 사진이 없는 라인은 아무것도 그리지 않는다(깨진 이미지 없음).
   const LINE_PHOTO = {
-    "cooper:MyDay Spherical": "myday-spherical.webp",
-    "cooper:MyDay Toric": "myday-toric.webp",
-    "cooper:Clariti 1 day": "clariti-1-day.webp",
-    "cooper:Clariti 1 day Toric": "clariti-1-day-toric.webp",
+    "acuvue:1-Day ACUVUE DEFINE New": "acuvue-define-new.webp",
+    "acuvue:1-Day ACUVUE DEFINE Young": "acuvue-define-young.webp",
+    "acuvue:1-Day ACUVUE Moist": "acuvue-moist-1day.webp",
+    "acuvue:ACUVUE Oasys 1-Day": "acuvue-oasys-1day.webp",
+    "acuvue:ACUVUE Oasys 2-Week": "acuvue-oasys-2week.webp",
+    "acuvue:ACUVUE Oasys Max 1-Day": "acuvue-oasys-max-1day.webp",
+    "acuvue:ACUVUE Vita Spherical": "acuvue-vita-spherical.webp",
+    "acuvue:1-Day ACUVUE Moist Toric": "acuvue-moist-1day-toric.webp",
+    "acuvue:ACUVUE Oasys 1-Day Toric": "acuvue-oasys-1day-toric.webp",
+    "acuvue:ACUVUE Oasys 2-Week Toric": "acuvue-oasys-2week-toric.webp",
+    "acuvue:ACUVUE Oasys Max 1-Day Toric": "acuvue-oasys-max-1day-toric.webp",
+    "acuvue:ACUVUE Vita Toric": "acuvue-vita-toric.webp",
+    "acuvue:1-Day ACUVUE Moist Multifocal": "acuvue-moist-1day-multifocal.webp",
+    "acuvue:ACUVUE Oasys Max 1-Day Multifocal": "acuvue-oasys-max-1day-multifocal.webp",
+    "acuvue:ACUVUE Oasys Max Multifocal Toric": "acuvue-oasys-max-multifocal-toric.webp",
     "cooper:Biofinity": "biofinity.webp",
+    "cooper:Biofinity Energys": "biofinity-energys.webp",
+    "cooper:Biofinity XR": "biofinity-xr.webp",
+    "cooper:Clariti 1 day": "clariti-1-day.webp",
+    "cooper:MyDay Spherical": "myday-spherical.webp",
+    "cooper:Proclear": "proclear-1day.webp",
     "cooper:Biofinity Toric": "biofinity-toric.webp",
+    "cooper:Clariti 1 day Toric": "clariti-1-day-toric.webp",
+    "cooper:MyDay Toric": "myday-toric.webp",
+    "cooper:MyDay Multifocal": "myday-multifocal.webp",
+    "cooper:Proclear Multifocal": "proclear-1day-multifocal.webp",
+    "alcon:AIR OPTIX NIGHT & DAY": "air-optix-night-day.webp",
+    "alcon:AIR OPTIX plus HydraGlyde": "air-optix-plus-hydraglyde.webp",
     "alcon:Dailies Total One": "dailies-total-one.webp",
-    "alcon:Dailies Total One Toric": "dailies-total-one-toric.webp",
-    "alcon:Total 30 Spherical": "total-30-spherical.webp",
-    "alcon:Total 30 Toric": "total-30-toric.webp",
+    "alcon:PRECISION7 Spherical": "precision7-spherical.webp",
     "alcon:Precision 1 Spherical": "precision-1-spherical.webp",
-    "alcon:Precision 1 Toric": "precision-1-toric.webp"
+    "alcon:Total 30 Spherical": "total-30-spherical.webp",
+    "alcon:Dailies Total One Toric": "dailies-total-one-toric.webp",
+    "alcon:PRECISION7 Toric": "precision7-toric.webp",
+    "alcon:Precision 1 Toric": "precision-1-toric.webp",
+    "alcon:Total 30 Toric": "total-30-toric.webp",
+    "alcon:AIR OPTIX plus HydraGlyde Multifocal": "air-optix-plus-hydraglyde-multifocal.webp",
+    "alcon:Dailies Total One Multifocal": "dailies-total-one-multifocal.webp",
+    "alcon:Total 30 Multifocal": "total-30-multifocal.webp",
+    "bl:Biotrue ONEday Spherical": "biotrue-oneday-spherical.webp",
+    "bl:Naturelle": "naturelle.webp",
+    "bl:SofLens": "soflens.webp",
+    "bl:ULTRA": "ultra-1day.webp",
+    "bl:ULTRA Monthly Spherical": "ultra-monthly-spherical.webp",
+    "bl:Biotrue ONEday Toric": "biotrue-oneday-toric.webp",
+    "bl:SofLens Toric": "soflens-toric.webp",
+    "bl:ULTRA Monthly Toric": "ultra-monthly-toric.webp",
+    "bl:Biotrue ONEday Multifocal": "biotrue-oneday-multifocal.webp",
+    "interojo:Clalen Alicia Toric": "clalen-alicia-toric.webp",
+    "davich:Air Routine": "davich-air-routine.webp",
+    "davich:Aqua Spherical": "davich-aqua-spherical.webp",
+    "davich:Balancy": "davich-balancy.webp",
+    "davich:Belle / Like You": "davich-belle-likeyou.webp",
+    "davich:Cloud": "davich-cloud.webp",
+    "davich:Forea Fixing 1-Day": "davich-forea-fixing.webp",
+    "davich:Merci / Scotch": "davich-merci-scotch.webp",
+    "davich:Mute / New Rich": "davich-mute-newrich.webp",
+    "davich:New Miracle / Dolce Ring": "davich-new-miracle.webp",
+    "davich:Palette / Lovely Mix": "davich-palette-lovelymix.webp",
+    "davich:Pure Ring / Objet": "davich-pure-ring.webp",
+    "davich:Selene": "davich-selene.webp",
+    "davich:Wooju": "davich-wooju.webp",
+    "davich:Air Routine Toric": "davich-air-routine-toric.webp"
   };
   function photoFor(lineId) {
     const f = LINE_PHOTO[lineId];
@@ -899,10 +930,7 @@
       mode_multifocal: "멀티포컬 (노안)",
       vdLabel: "정점간거리(VD)",
       highStep: "-6.00D 초과 0.50D 스텝 적용",
-      rightEye: "R (우안 · OD)",
-      leftEye: "L (좌안 · OS)",
-      copyRL: "R → L 복사",
-      leftHint: "좌안 독립 입력",
+      rxEye: "처방 도수 (단일 입력)",
       f_sph: "SPH (구면)",
       f_cyl: "CYL (난시)",
       f_axis: "AXIS (축)",
@@ -938,7 +966,7 @@
       cat_multifocal: "멀티포컬",
       searchPh: "상품명 검색 (예: 오아시스, 토릭)",
       priceCount: function (n, total) { return n + "개 / 전체 " + total + "개"; },
-      footnote: "매장 판매가 기준(KRW) · 재고·도수는 매장에서 확인 · 도수·포장 단위가 표기되지 않은 품목은 매장 확인 필요 · 제품 사진은 제공된 가격표 자료에 수록된 품목만 표시",
+      footnote: "매장 판매가 기준(KRW) · 재고·도수는 매장에서 확인 · 도수·포장 단위가 표기되지 않은 품목은 매장 확인 필요 · 제품 사진은 브랜드 공식·판매처 공개 자료(참고용)로 실제 포장과 다를 수 있음",
       fit_ok: "✓ 도수 범위 내",
       fit_warn: "⚠ 도수 범위 확인",
       fit_unknown: "규격 · 매장 확인",
@@ -963,10 +991,7 @@
       mode_multifocal: "Multifocal (presbyopia)",
       vdLabel: "Vertex distance (VD)",
       highStep: "Use 0.50D steps above -6.00D",
-      rightEye: "R (Right · OD)",
-      leftEye: "L (Left · OS)",
-      copyRL: "Copy R → L",
-      leftHint: "Left eye entered separately",
+      rxEye: "Prescription (single entry)",
       f_sph: "SPH (sphere)",
       f_cyl: "CYL (cyl)",
       f_axis: "AXIS",
@@ -1002,7 +1027,7 @@
       cat_multifocal: "Multifocal",
       searchPh: "Search products (e.g., Oasys, toric)",
       priceCount: function (n, total) { return n + " of " + total + " items"; },
-      footnote: "Store prices in KRW · confirm stock and prescription with staff · items without a listed pack qty need staff confirmation · product photos shown only for items included in the supplied price list",
+      footnote: "Store prices in KRW · confirm stock and prescription with staff · items without a listed pack qty need staff confirmation · product photos are from brand or retailer public sources (for reference) and may differ from actual packaging",
       fit_ok: "✓ In range",
       fit_warn: "⚠ Check power range",
       fit_unknown: "Specs · ask staff",
@@ -1023,8 +1048,7 @@
     mode: localStorage.getItem(LS_PREFIX + "mode") || "sphere",
     vd: parseInt(localStorage.getItem(LS_PREFIX + "vd") || "12", 10),
     highStep: localStorage.getItem(LS_PREFIX + "highStep") !== "false",
-    R: JSON.parse(localStorage.getItem(LS_PREFIX + "R") || '{"sph":-4.50,"cyl":-1.00,"axis":180,"add":0}'),
-    L: JSON.parse(localStorage.getItem(LS_PREFIX + "L") || '{"sph":-4.25,"cyl":-0.75,"axis":180,"add":0}'),
+    rx: JSON.parse(localStorage.getItem(LS_PREFIX + "rx") || localStorage.getItem(LS_PREFIX + "R") || '{"sph":-4.50,"cyl":-1.00,"axis":180,"add":0}'),
     history: JSON.parse(localStorage.getItem(LS_PREFIX + "history") || "[]"),
     lang: sessionStorage.getItem(LANG_KEY) || "ko",
     view: "recommend",
@@ -1036,8 +1060,11 @@
 
   function t(key) { return STR[state.lang][key]; }
 
-  function saveEye(eye) {
-    localStorage.setItem(LS_PREFIX + eye, JSON.stringify(state[eye]));
+  function saveRx() {
+    localStorage.setItem(LS_PREFIX + "rx", JSON.stringify(state.rx));
+    // 이전 R/L 개별 저장값이 남아 있으면 정리
+    localStorage.removeItem(LS_PREFIX + "R");
+    localStorage.removeItem(LS_PREFIX + "L");
   }
 
   function fmtD(v) {
@@ -1135,8 +1162,9 @@
     };
   }
 
-  function buildInputs(eye) {
-    const container = document.getElementById("inputs-" + eye);
+  function buildInputs() {
+    const container = document.getElementById("inputs-rx");
+    if (!container) return;
     container.innerHTML = "";
     const fields = [
       { key: "sph", i18n: "f_sph", step: 0.25, min: -20, max: 15 },
@@ -1159,22 +1187,22 @@
       const input = document.createElement("input");
       input.type = "text";
       input.inputMode = "decimal";
-      input.value = f.key === "axis" ? state[eye][f.key] : fmtD(state[eye][f.key]);
+      input.value = f.key === "axis" ? state.rx[f.key] : fmtD(state.rx[f.key]);
 
       const plus = document.createElement("button");
       plus.type = "button";
       plus.textContent = "+";
 
       function applyDelta(delta) {
-        let next = state[eye][f.key] + delta;
+        let next = state.rx[f.key] + delta;
         if (f.key === "axis") {
           if (next > 180) next -= 180;
           if (next < 1) next += 180;
         } else {
           next = Math.max(f.min, Math.min(f.max, Math.round(next * 100) / 100));
         }
-        state[eye][f.key] = next;
-        saveEye(eye);
+        state.rx[f.key] = next;
+        saveRx();
         input.value = f.key === "axis" ? String(next) : fmtD(next);
         renderResults();
       }
@@ -1190,10 +1218,10 @@
           } else {
             v = Math.max(f.min, Math.min(f.max, Math.round(v * 4) / 4));
           }
-          state[eye][f.key] = v;
-          saveEye(eye);
+          state.rx[f.key] = v;
+          saveRx();
         }
-        input.value = f.key === "axis" ? String(state[eye][f.key]) : fmtD(state[eye][f.key]);
+        input.value = f.key === "axis" ? String(state.rx[f.key]) : fmtD(state.rx[f.key]);
         renderResults();
       });
 
@@ -1232,15 +1260,12 @@
   function fitLine(line) {
     const spec = line.spec;
     if (!spec || spec.minSph == null) return "unknown";
-    const rR = computeEye(state.R);
-    const rL = computeEye(state.L);
-    const sphR = state.mode === "toric" ? rR.commToricSph : rR.commSphSE;
-    const sphL = state.mode === "toric" ? rL.commToricSph : rL.commSphSE;
-    const inSph = sphR >= spec.minSph && sphR <= spec.maxSph && sphL >= spec.minSph && sphL <= spec.maxSph;
+    const r = computeEye(state.rx);
+    const sph = state.mode === "toric" ? r.commToricSph : r.commSphSE;
+    const inSph = sph >= spec.minSph && sph <= spec.maxSph;
     let inCyl = true;
     if (spec.cyls) {
-      if (rR.commToricCyl !== 0 && spec.cyls.indexOf(rR.commToricCyl) < 0) inCyl = false;
-      if (rL.commToricCyl !== 0 && spec.cyls.indexOf(rL.commToricCyl) < 0) inCyl = false;
+      if (r.commToricCyl !== 0 && spec.cyls.indexOf(r.commToricCyl) < 0) inCyl = false;
     }
     return (inSph && inCyl) ? "ok" : "warn";
   }
@@ -1471,11 +1496,11 @@
   }
 
   function renderResults() {
-    ["R", "L"].forEach(eye => {
-      const r = computeEye(state[eye]);
-      const box = document.getElementById("res-" + eye);
-      const vdNeeded = Math.abs(state[eye].sph) >= 4.0 || Math.abs(state[eye].sph + state[eye].cyl) >= 4.0;
+    const r = computeEye(state.rx);
+    const box = document.getElementById("res-rx");
+    const vdNeeded = Math.abs(state.rx.sph) >= 4.0 || Math.abs(state.rx.sph + state.rx.cyl) >= 4.0;
 
+    if (box) {
       if (state.mode === "sphere") {
         const hasModCyl = Math.abs(r.exactCyl) >= 0.75;
         box.innerHTML = `
@@ -1493,7 +1518,7 @@
         box.innerHTML = `
           <div class="res-label">${t("resToricLabel")}</div>
           <div class="res-main">${toricStr}</div>
-          <div class="res-sub">${t("exactWord")} ${fmtD(r.exactSph)} / ${fmtD(r.exactCyl)} × ${state[eye].axis}°</div>
+          <div class="res-sub">${t("exactWord")} ${fmtD(r.exactSph)} / ${fmtD(r.exactCyl)} × ${state.rx.axis}°</div>
           ${r.commToricCyl === 0
             ? `<span class="tip-badge">${t("tipCylSmall")}</span>`
             : `<span class="tip-badge ok">${t("tipAxis")}</span>`}
@@ -1506,7 +1531,7 @@
           <span class="tip-badge ok">${t("tipMf")}</span>
         `;
       }
-    });
+    }
     const sumEl = document.getElementById("summaryOut");
     if (sumEl) sumEl.textContent = formatSummaryLine();
     if (state.view === "pricelist") {
@@ -1517,16 +1542,14 @@
   }
 
   function formatSummaryLine() {
-    const rR = computeEye(state.R);
-    const rL = computeEye(state.L);
+    const r = computeEye(state.rx);
     if (state.mode === "sphere") {
-      return `${t("sumSphere")} R ${fmtD(rR.commSphSE)} / L ${fmtD(rL.commSphSE)} (VD ${state.vd}mm)`;
+      return `${t("sumSphere")} ${fmtD(r.commSphSE)} (VD ${state.vd}mm)`;
     } else if (state.mode === "toric") {
-      const sR = rR.commToricCyl === 0 ? `${fmtD(rR.commSphSE)} ${t("sphereWord")}` : `${fmtD(rR.commToricSph)} ${fmtD(rR.commToricCyl)}×${rR.commToricAxis}`;
-      const sL = rL.commToricCyl === 0 ? `${fmtD(rL.commSphSE)} ${t("sphereWord")}` : `${fmtD(rL.commToricSph)} ${fmtD(rL.commToricCyl)}×${rL.commToricAxis}`;
-      return `${t("sumToric")} R ${sR} / L ${sL}`;
+      const s = r.commToricCyl === 0 ? `${fmtD(r.commSphSE)} ${t("sphereWord")}` : `${fmtD(r.commToricSph)} ${fmtD(r.commToricCyl)}×${r.commToricAxis}`;
+      return `${t("sumToric")} ${s}`;
     } else {
-      return `${t("sumMf")} R ${fmtD(rR.commSphSE)}(${rR.mfAddLabel}) / L ${fmtD(rL.commSphSE)}(${rL.mfAddLabel})`;
+      return `${t("sumMf")} ${fmtD(r.commSphSE)} (${r.mfAddLabel})`;
     }
   }
 
@@ -1571,8 +1594,7 @@
     applyStaticTexts();
     renderBrandTabs();
     renderCatTabs();
-    buildInputs("R");
-    buildInputs("L");
+    buildInputs();
     renderResults();
     renderHistory();
     renderView();
@@ -1631,20 +1653,10 @@
     renderResults();
   });
 
-  document.getElementById("copyRtoL").addEventListener("click", () => {
-    state.L = { ...state.R };
-    saveEye("L");
-    buildInputs("L");
-    renderResults();
-  });
-
   document.getElementById("resetBtn").addEventListener("click", () => {
-    state.R = { sph: -3.00, cyl: 0.00, axis: 180, add: 0 };
-    state.L = { sph: -3.00, cyl: 0.00, axis: 180, add: 0 };
-    saveEye("R");
-    saveEye("L");
-    buildInputs("R");
-    buildInputs("L");
+    state.rx = { sph: -3.00, cyl: 0.00, axis: 180, add: 0 };
+    saveRx();
+    buildInputs();
     renderResults();
   });
 

@@ -14,6 +14,20 @@
 
 ---
 
+## 2026-12-18 2차 (`/contact/` 단일 처방 입력 통합 + 제품 패키지 사진 51컷 보강, `sw.js` v89)
+- **날짜**: 2026-12-18
+- **작업 내용**:
+  1. **단일 처방 입력 통합** — 사용자 `"이거 오른쪽왼쪽하지말고 하나만하고"`. R(오른쪽)/L(왼쪽) `eye-card` 2개와 `R → L 복사` 버튼을 없애고 `처방 도수 (단일 입력)` 카드 1개(`#inputs-rx`·`#res-rx`)로 통합. `state.R`/`state.L` → `state.rx`, localStorage `cl_conv_rx`(첫 저장 때 이전 `cl_conv_R`/`cl_conv_L` 정리·R 값 1회 이전). `buildInputs()`·`renderResults()`·`formatSummaryLine()`·`fitLine()`·초기화 모두 단일 기준, 요약문 R/L 표기 제거(`구면 -4.75 (VD 12mm)` 형식). KO/EN i18n `rightEye`/`leftEye`/`copyRL`/`leftHint` 제거 → `rxEye` 추가, 각주에 사진 출처 안내로 갱신.
+  2. **제품 패키지 사진 51컷 추가(12 → 63컷, 63/85 라인, 가격표 88/114행)** — 사용자 `"나머지 상품도 사진 인터넷에서 찾아서 올려줘"`. 공식 브랜드 사이트(acuvue.co.kr 11·coopervision.co.kr 3·myalcon.com 5)와 공식 판매처(다비치마켓·렌즈오더·렌즈링크·렌즈고고)에서 받은 실제 패키지 컷만 흰 배경 합성·WebP 품질 80·최대 800px로 저장. ACUVUE 15/15·CooperVision 11/11·Alcon 13/13·Bausch + Lomb 9/14·Interojo 1/8·Davich Lens 14/24. `LINE_PHOTO`에 51줄 추가, `sw.js` `ASSETS`에 51컷 프리캐시 추가.
+  3. **미확보 22라인** — 다른 제품 사진을 돌려쓰지 않고 제외: Bausch + Lomb 5(LACELLE·LACELLE Monthly·Optima 3-Month·ULTRA 1-Day Multifocal·ULTRA Monthly Multifocal) · Interojo 7(Clalen O2O2·Jazz Black·Rhapsody·Soul Brown·Suzy Gray·Clalen Halo Toric·Clalen O2O2 Toric — 앞 4종은 착용컷만 있어 제외) · Davich Lens 10(Aqua 30p·Diary·Doublelic Mix·Grace / Dear B·Miracle / Lovely·New Starry / Aurora·Reve / Dewy·Rosy D / Dear Day·Routine·Aqua Toric).
+  4. **`sw.js` v88 → v89** · `AI/CURRENT_TASK.md`·`AI/TECHNICAL.md`·`AI/MASTER.md` 갱신 · `mini-apps/contact-lens-converter/index.html`·`assets/` 동기화 후 `mini-app update`.
+- **변경 파일**: `contact/index.html`, `contact/assets/*.webp`(신규 51장), `sw.js`(v89), `AI/CURRENT_TASK.md`, `AI/CHANGELOG.md`, `AI/TECHNICAL.md`, `AI/MASTER.md`, `mini-apps/contact-lens-converter/index.html`·`assets/`
+- **변경 이유**: 사용자 지시 `"이거 오른쪽왼쪽하지말고 하나만하고"`·`"나머지 상품도 사진 인터넷에서 찾아서 올려줘"` — 매장에서 손님 앞에 쓰는 도수 변환기를 좌우 두 벌이 아니라 처방 한 벌로 간단히 쓰고, PPTX에 사진이 없던 상품에도 패키지 사진이 보이게 하기 위해.
+- **테스트 결과**: 로컬 http Playwright(`work/contact-verify/verify_single_rx.py`) **62검사 · 실패 0** — 390×844·1440×900 콘솔·페이지 오류 0, 가로 넘침 0px, 외부 요청 0, 단일 카드 1개·R/L 문구·DOM 0, 구면 54카드/37사진·토릭 20/17·멀티포컬 11/9 이미지 로드, 가격표 114행/88사진행/63라인, 스텝퍼·저장(`cl_conv_rx`)·기록·EN 전환, SW v89 캐시 63컷·오프라인 재로드 정상. 스크린샷 `work/contact-verify/shots-single-rx/`.
+- **주의사항**: `sw.js` **v89**(공유 캐시). 미확보 22라인은 사진 영역을 아예 그리지 않아 깨진 이미지 0. 새 제품 사진이 생기면 `contact/assets/`·`mini-apps/contact-lens-converter/assets/`에 두고 `LINE_PHOTO` 한 줄 + `sw.js` 버전·`ASSETS` 갱신. `cl_conv_R`/`cl_conv_L` 키는 더 이상 쓰지 않음(첫 저장 시 삭제).
+
+---
+
 ## 2026-12-18 (`/contact/` 공개 페이지 신설 — 콘택트렌즈 도수 변환기·제품별 사진 12컷, `sw.js` v88)
 - **날짜**: 2026-12-18
 - **작업 내용**:
