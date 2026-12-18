@@ -1,5 +1,5 @@
 /* 까비 비서실 - 오프라인 캐시 */
-const CACHE = 'kkabi-office-v92';
+const CACHE = 'kkabi-office-v93';
 const ASSETS = [
   './',
   './index.html',
@@ -81,6 +81,25 @@ const ASSETS = [
   './contact/assets/davich-selene.webp',
   './contact/assets/davich-wooju.webp',
   './contact/assets/davich-air-routine-toric.webp',
+  './contact/assets/lacelle-daily.webp',
+  './contact/assets/lacelle-monthly.webp',
+  './contact/assets/optima-fw.webp',
+  './contact/assets/ultra-1day-multifocal.webp',
+  './contact/assets/ultra-monthly-multifocal.webp',
+  './contact/assets/clalen-o2o2.webp',
+  './contact/assets/clalen-jazz-black.webp',
+  './contact/assets/clalen-rhapsody.webp',
+  './contact/assets/clalen-soul-brown.webp',
+  './contact/assets/clalen-suzy-gray.webp',
+  './contact/assets/clalen-halo-toric.webp',
+  './contact/assets/clalen-o2o2-toric.webp',
+  './contact/assets/davich-aqua.webp',
+  './contact/assets/davich-aqua-toric.webp',
+  './contact/assets/davich-diary.webp',
+  './contact/assets/davich-lovelymix.webp',
+  './contact/assets/davich-dearb.webp',
+  './contact/assets/davich-new-starry.webp',
+  './contact/assets/davich-routine.webp',
   './mark/',
   './mark/index.html',
   './mark/markings.js',

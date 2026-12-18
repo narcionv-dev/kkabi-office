@@ -14,6 +14,22 @@
 
 ---
 
+## 2026-12-18 6차 (`/contact/` 무사진 22라인 공식 사진 보강, `sw.js` v93 · PR #41)
+- **날짜**: 2026-12-18
+- **작업 내용**:
+  1. **무사진 22라인 중 19라인 공식 패키지 사진 확보·반영** — `contact/index.html` `LINE_PHOTO` 63 → **82개**(82/85 라인, 가격표 111/114행). `contact/assets/`에 800×800 WebP(품질 80) 19장 추가.
+     - **바슈롬 5** — 공식 `bauschlomb.co.kr` 제품 페이지: 레이셀 데일리(`bl:LACELLE` ← `lacelle-daily.webp`) · 레이셀 먼슬리(`bl:LACELLE Monthly` ← `lacelle-monthly.webp`) · 옵티마FW(`bl:Optima 3-Month` ← `optima-fw.webp`) · 울트라 원데이 멀티포컬(`bl:ULTRA 1-Day Multifocal` ← `ultra-1day-multifocal.webp`) · 울트라 멀티포컬(`bl:ULTRA Monthly Multifocal` ← `ultra-monthly-multifocal.webp`).
+     - **인터로조 7** — 공식 `clalen.com` 제품 이미지: 클라렌 O2O2(`interojo:Clalen O2O2` ← `clalen-o2o2.webp`) · 제즈블랙(`interojo:Jazz Black` ← `clalen-jazz-black.webp`) · 랩소디(`interojo:Rhapsody` ← `clalen-rhapsody.webp`) · 소울브라운(`interojo:Soul Brown` ← `clalen-soul-brown.webp`) · 수지그레이(`interojo:Suzy Gray` ← `clalen-suzy-gray.webp`) · 클라렌 헤일로 토릭(헤일로 브라운 대표, `interojo:Clalen Halo Toric` ← `clalen-halo-toric.webp`) · 클라렌 O2O2 토릭(`interojo:Clalen O2O2 Toric` ← `clalen-o2o2-toric.webp`).
+     - **다비치렌즈 7** — 공식 판매처 `davichmarket.com` 제품 상세 이미지: 아쿠아(`davich:Aqua` ← `davich-aqua.webp`) · 아쿠아 난시(`davich:Aqua Toric` ← `davich-aqua-toric.webp`) · 데이어리(초코 대표, `davich:Diary` ← `davich-diary.webp`) · 더블릭 믹스→러블리믹스(`davich:Doublelic Mix` ← `davich-lovelymix.webp`) · 그레이스 / 디어비(디어비 브라운 대표, `davich:Grace / Dear B` ← `davich-dearb.webp`) · 뉴스타리 / 오로라(뉴스타리 나이트 블랙 대표, `davich:New Starry / Aurora` ← `davich-new-starry.webp`) · 루틴(아쿠아루틴, `davich:Routine` ← `davich-routine.webp`).
+  2. **미확보 3라인(플레이스홀더 유지)** — `davich:Miracle / Lovely` · `davich:Reve / Dewy` · `davich:Rosy D / Dear Day`: 공식 사이트(clalen.com·bauschlomb.co.kr/davich.com·davichmarket.com)에서 현재 판매 중인 제품 페이지·패키지 사진을 찾지 못함 → 다른 제품 사진으로 대체하지 않고 기존 `사진 없음`/`No photo` 플레이스홀더 유지.
+  3. **`sw.js` v92 → v93** — `ASSETS` 프리캐시에 신규 19장 추가. `AI/CURRENT_TASK.md`·`AI/CHANGELOG.md`·`AI/TECHNICAL.md`·`AI/MASTER.md` 갱신.
+- **변경 파일**: `contact/index.html`, `sw.js`(v93), `contact/assets/*.webp` 19장(신규), `AI/CURRENT_TASK.md`, `AI/CHANGELOG.md`, `AI/TECHNICAL.md`, `AI/MASTER.md`
+- **변경 이유**: `/contact/`에서 사진이 비어 있던 22개 라인(26행)에 제조사 공식 제품 패키지 사진을 반영(까비·주민균 님 확정 기준: 인터로조 `clalen.com`/`app.clalen.com`, 다비치렌즈 `davichmarket.com`/`davich.com`, 바슈롬 `bauschlomb.co.kr`/`bausch.kr`).
+- **테스트 결과**: 로컬 http Playwright(`work/contact-verify/verify_official_photos.py`) **183검사 · 실패 0** — 390×844·1440×900 × KO/EN 콘솔·페이지 오류 0, 외부 요청 0, 가로 넘침 0, 추천 카드 구면 54(사진 51·플레이스홀더 3)·토릭 20(20·0)·멀티포컬 11(11·0), 가격표 114행(사진 111·플레이스홀더 3), 82장 전부 `naturalWidth>0`·깨진 이미지 0, 3개 미확보 라인 플레이스홀더 표시, 브랜드 탭 3사 로드 정상. 스크린샷 `work/contact-verify/shots-official/`.
+- **주의사항**: `sw.js` **v93**. 기존 63장의 `LINE_PHOTO` 키·파일명은 그대로 유지. 참고(기존 매핑): PR #39에서 들어간 `davich:Aqua Spherical`(`davich-aqua-spherical.webp`)은 실제로는 아쿠아 클리어 난시 30P(astigmatism) 패키지이고, `davich:Palette / Lovely Mix`(`davich-palette-lovelymix.webp`)는 실제로는 러블리믹스 클리어 30P 패키지다 — 이번 PR에서는 기존 라인을 건드리지 않고 새로 확보한 사진만 추가했으므로 후속 검토 필요.
+
+---
+
 ## 2026-12-18 5차 (`/contact/` 매장 가격표 기준 제품명·가격 전수 대조 + PR #39 P1 수정, `sw.js` v92 · PR #40)
 - **날짜**: 2026-12-18
 - **작업 내용**:
