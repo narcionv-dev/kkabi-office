@@ -12,6 +12,20 @@
 
 ---
 
+## 2026-12-19 1차 (`/mark/` EPIC 현행 555건 반영 · OptoGrid 251건 재대조, `sw.js` v94 유지 · PR #44)
+- **날짜**: 2026-12-19 (자료 확인일 2026-12-18)
+- **작업 내용**:
+  1. **EPIC 현행판 재대조·반영** — Vision Council `EPIC_Progressive_Identifier_current.pdf`(190쪽, 2026-12-04 생성, 3,948,933B)를 좌표 기반 파서(`work/mark-pr44/parse_epic_current.py`·`parse_epic_index.py`·`build_epic_current.py`)로 읽음. **항목 번호 1~574 = 574개 항목**, 정규화한 고유 `(제조사, 제품명)` **555건**(검증표의 “제품 표제 571건”은 정규화 전 표제 수와 다름). 구판 `EPIC 2020` 465행과 대조: 457건은 현행판 값으로 대체(출처 `EPIC 2026` · 근거 `EPIC 2026 PDF`), 현행판에만 있는 **98건 추가**, 구판만의 8건 중 5건은 현행판 표기로 흡수(`GSRx epik Day`→`epik Day 13/15/17/19/21`, `epik Standard`→`epik Standard 14/17`, `epik Office HD`→`epik Office UltraHD, Book/Room/Desk`, Rodenstock Canada 접두 오염 2건→`ClassicLife Free XS. M or L`·`Progressiv ClassicLife XS`), 현행판에 없는 구판 **3건**(`Attitude III Fashion 15` · `Kodak Concise` · `KODAK DSII`)만 `EPIC 2020` 원문 그대로 유지.
+     - 파서 정리: 색인 줄바꿈 제품명 이어붙임(`Camber Steady Plus Progressive | Distance Vision` 등 4건), 재질 반복 출력 1회만 남김(`Expert DNA™` 등 555행 반복 0), MFH 여러 값 `' / '` 유지(50행 — 예 `14 / 15 / 16 / 17 / 18`), MFH 소수 `16.5`·`13.5` 보존(구판 파서가 `5`로 잘못 읽던 것 정정), 설계 유형 `PAL Design on Front and Back side` 19건 신규 값, `Several`·빈 칸은 빈 값 그대로(추측 채움 0). **비측 각인(`ns`)은 PDF에서 그림(90×30 이미지)뿐이라 빈 값 유지** — 각인 코드 생성 0. `Fitting cross location`(574건)·단종 연도·`Filters`는 기존 스키마 필드가 없어 저장하지 않음.
+     - 원문 PDF 파일은 저장소에 넣지 않음(사실 데이터만 기존 스키마로 병합).
+  2. **OptoGrid 251건 재대조** — 검증표의 OptoGrid 251행(ZEISS 156·Nikon 70·AO 14·Pentax 11) 전수를 현재 데이터와 대조. **251행 모두가 기존 241개 각인 행에 이미 반영**되어 있음을 확인(ZEISS 151키 → ABDO 2020 공식 승격 151행의 `src`, 나머지 **90행 = `s:"OptoGrid"` 2차 DB**(공식 승격 0)). 251→241 접힘은 같은 각인·다른 누진대 10키 때문이었고, 그 10행의 `corr` 이 첫 값만 남아 있어 **`12 / 14`(Presio W 3 · Seemax 3) · `13 / 15`(Presio i 4)로 두 값 모두 기록**. 새 행·승격은 없음.
+  3. **화면 숫자·i18n** — 총 14,645 → **14,738건**(국내 4,098 + 해외 10,640), 공식 확인 1,670 → **1,763건**(공식 PDF 10종), 확인 필요 12,975 그대로, 제조사 칩 96 → **95개**(구판 색인 파서가 만든 가짜 제조사 `XS Rodenstock Canada` 1종 소멸), 제조사 미상 7 → **8건**(AO Easy 항목 2 추가). `window.OPTICIAN_MARKINGS_OFFICIAL` 1,349 → **1,442키**(EPIC 2020 465키 제거 → EPIC 2026 555키 + EPIC 2020 잔존 3키). `STATS.ev`에 `epic20` 추가(EPIC 2026 555 · EPIC 2020 3), `sourceStat` KO/EN/中文에 `EPIC 2026 PDF {epic} · EPIC 2020 PDF(현행판 미수록) {epic20}`, 정적 HTML 숫자·meta·주석 갱신.
+  4. **`sw.js` 미변경(v94)** — `feat/contact-fill-specs` PR과의 충돌을 피하려고 `sw.js`는 건드리지 않음. `mark/markings.js`는 프리캐시(cache-first)라 **병합·배포 시 `CACHE` v94 → v95 범프가 필요**(PR 본문에 명시).
+- **변경 파일**: `mark/markings.js`, `mark/index.html`, `AI/CHANGELOG.md`, `AI/CURRENT_TASK.md`, `AI/MASTER.md`, `AI/TECHNICAL.md`, `AI/MARK_COLLECTION.md`
+- **변경 이유**: Muse v3 패키지 `1-source-verification-2026-12-16.md`·`2-SUMMARY.md`의 미반영 후보 ① EPIC 현행 PDF 재대조 반영 · ② OptoGrid 251건 재대조.
+- **테스트 결과**: 로컬 http Playwright Chromium(`work/mark-pr44/verify.py`, `LD_LIBRARY_PATH=/workspace/toolchain/browserlibs/usr/lib/x86_64-linux-gnu`) **166검사 · 실패 0** — 390×844·1440×900 × KO/EN/中文 콘솔·페이지 오류 0, 외부 요청 0, 가로 넘침 0, 카드 24건, 동적 숫자 14,738 · 95 · 1,763 · 12,975 · PDF 10종, EPIC 2026 검색(epik Day · Camber · Neurolens · DirecTek · Expert DNA · AO Easy · IOT Endless), 구판 잔존 3건 EPIC 2020 근거, OptoGrid 누진대 `12 / 14 mm`·`13 / 15 mm` 표시·미승격 유지, 굴절률·MFH·검증 필터, 도형 패드 8종(‘/’ 제외), 제조사 짝 3쌍, 복사·카메라·회귀 검색. 스크린샷 `work/mark-pr44-shots/`.
+- **주의사항**: `sw.js` v94 그대로(병합 시 v95 범프 필요). `EPIC 2026` 행의 비측 각인(`ns`)은 원문이 그림뿐이라 빈 값 — 각인으로 검색되는 행은 아니며 제품명·제조사·재질·MFH 로 찾음. 다음 후보: 한미 C3 차트 OCR, prices.csv.
+
 ---
 
 ## 2026-12-18 7차 (`/contact/` 다비치마켓 박스·사이즈 재확인 + 매핑 2건 교정, `sw.js` v94 · PR #42)
