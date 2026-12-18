@@ -1,5 +1,5 @@
 /* 까비 비서실 - 오프라인 캐시 */
-const CACHE = 'kkabi-office-v93';
+const CACHE = 'kkabi-office-v94';
 const ASSETS = [
   './',
   './index.html',
@@ -68,7 +68,7 @@ const ASSETS = [
   './contact/assets/biotrue-oneday-multifocal.webp',
   './contact/assets/clalen-alicia-toric.webp',
   './contact/assets/davich-air-routine.webp',
-  './contact/assets/davich-aqua-spherical.webp',
+  './contact/assets/davich-aqua-spherical-2p.webp',
   './contact/assets/davich-balancy.webp',
   './contact/assets/davich-belle-likeyou.webp',
   './contact/assets/davich-cloud.webp',
@@ -76,7 +76,6 @@ const ASSETS = [
   './contact/assets/davich-merci-scotch.webp',
   './contact/assets/davich-mute-newrich.webp',
   './contact/assets/davich-new-miracle.webp',
-  './contact/assets/davich-palette-lovelymix.webp',
   './contact/assets/davich-pure-ring.webp',
   './contact/assets/davich-selene.webp',
   './contact/assets/davich-wooju.webp',

@@ -14,6 +14,21 @@
 
 ---
 
+## 2026-12-18 7차 (`/contact/` 다비치마켓 박스·사이즈 재확인 + 매핑 2건 교정, `sw.js` v94 · PR #42)
+- **날짜**: 2026-12-18
+- **작업 내용**:
+  1. **다비치마켓 재조사** — `davichmarket.com` DAVICH LENS 브랜드관 117개 제품 전수(브랜드 12, 카테고리 3 콘택트렌즈 351개 중) + 검색어 변형(미라클·러블리·레브·듀우이·듀이·로시디·디어데이·팔레트·뜨레뷰·영문) 확인. **미확보 3라인(`davich:Miracle / Lovely` · `davich:Reve / Dewy` · `davich:Rosy D / Dear Day`)과 `davich:Palette / Lovely Mix`는 현재 공식 판매 페이지·패키지 사진이 없음** → 플레이스홀더 유지.
+  2. **`davich:Aqua Spherical` 매핑 교정** — 기존 `davich-aqua-spherical.webp`는 아쿠아 클리어 난시 30P(astigmatism 3DAY 30PCS)와 동일 파일이었음. 공식 상품 `아쿠아 투명렌즈 근시 (2P)`(`G2303241630_9861`, 1MONTH 2개입 15,000원) 상세페이지의 `AQUA 1MONTH·2PCS` 박스(B.C 8.7mm · DIA 14.2mm)를 800×800 WebP로 만들어 **`davich-aqua-spherical-2p.webp`** 로 교체. 기존 `davich-aqua-spherical.webp` 삭제.
+  3. **`davich:Palette / Lovely Mix` 매핑 제거** — 기존 `davich-palette-lovelymix.webp`는 러블리믹스 클리어(30P)와 동일 파일(투명 3일용)이었고, 이 라인은 가격표상 뜨레뷰 3일 컬러 20P(26,000원)라 잘못된 매핑. 공식 판매처에 해당 컬러 제품·사진이 없어 매핑·파일 삭제(플레이스홀더). `davich:Doublelic Mix`의 `davich-lovelymix.webp`(러블리믹스 클리어 30P)는 유지.
+  4. **다비치렌즈 20라인 사이즈 스펙 추가** — `davichmarket.com` 제품 상세 속성(착용주기·개수·G.DIA·DIA·도수범위·BC·소재·수분함유량)을 `LINES.spec`에 반영: Air Routine·Air Routine Toric·Aqua·Aqua Spherical·Aqua Toric·Balancy·Belle / Like You·Cloud·Diary·Doublelic Mix·Forea Fixing 1-Day·Grace / Dear B·Merci / Scotch·Mute / New Rich·New Miracle / Dolce Ring·New Starry / Aurora·Pure Ring / Objet·Routine·Selene·Wooju. G.DIA·함수율은 `noteKo`/`noteEn`에 표기. `Miracle / Lovely`·`Palette / Lovely Mix`·`Reve / Dewy`·`Rosy D / Dear Day` 4라인은 공식 페이지가 없어 `spec: null` 유지.
+  5. **`sw.js` v93 → v94** — `ASSETS`에서 `davich-aqua-spherical.webp`·`davich-palette-lovelymix.webp` 제거, `davich-aqua-spherical-2p.webp` 추가(81장). `AI/CURRENT_TASK.md`·`AI/CHANGELOG.md`·`AI/TECHNICAL.md`·`AI/MASTER.md` 갱신.
+- **변경 파일**: `contact/index.html`, `sw.js`(v94), `contact/assets/davich-aqua-spherical-2p.webp`(신규), `contact/assets/davich-aqua-spherical.webp`·`davich-palette-lovelymix.webp`(삭제), `AI/CURRENT_TASK.md`, `AI/CHANGELOG.md`, `AI/TECHNICAL.md`, `AI/MASTER.md`
+- **변경 이유**: PR #41에서 남긴 기존 매핑 의심 2건·미확보 3라인·다비치 라인 사이즈(BC·DIA·G.DIA·함수율)를 `davichmarket.com`에서 재확인해 `/contact/`의 사진·스펙을 바로잡기 위함.
+- **테스트 결과**: 로컬 http Playwright(`work/contact-verify/verify_davich_recheck.py`) **301검사 · 실패 0** — 390×844·1440×900 × KO/EN 콘솔·페이지 오류 0, 외부 요청 0, 가로 넘침 0, 구면 카드 54(사진 50·플레이스홀더 4)·토릭 20(20·0)·멀티포컬 11(11·0), 가격표 114행(사진 110·플레이스홀더 4), 81장 전부 `naturalWidth>0`·깨진 이미지 0, 다비치 브랜드 22구면·2토릭 카드 스펙 문구(Aqua Spherical `SPH -8.00~-0.50 · BC 8.7 · DIA 14.2`·`1MONTH 2P`, Aqua Toric `CYL -0.75 / -1.25 / -1.75 / -2.25`·`BC 8.7 / 8.6 · DIA 14.2 / 14.0` 등) 확인, 4개 라인 `사진 없음`/`No photo` 표시. 스크린샷 `work/contact-verify/shots-davich/`.
+- **주의사항**: `sw.js` **v94**, 사진 **81/85 라인(가격표 110/114행)**. `LINES.cyc`(사이클 칩 분류)는 기존 값 유지(사이클·팩 정보는 spec 노트에 표기). `davich:Palette / Lovely Mix`는 후속으로 공식 사진이 확보되면 `LINE_PHOTO` 한 줄만 추가하면 됨. 검증용 원자료는 `work/davich-recheck/`(상세 HTML·스펙 JSON·박스 원본).
+
+---
+
 ## 2026-12-18 6차 (`/contact/` 무사진 22라인 공식 사진 보강, `sw.js` v93 · PR #41)
 - **날짜**: 2026-12-18
 - **작업 내용**:
