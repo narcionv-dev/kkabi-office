@@ -14,6 +14,23 @@
 
 ---
 
+## 2026-12-19 8차 (`/contact/` 빈 데이터 47라인·개수·주기 채움 + Muse 피드백 3건, `sw.js` v95 · PR #43)
+- **날짜**: 2026-12-19
+- **작업 내용**:
+  1. **규격 빈칸 47라인 → `LINES.spec` 43라인 신규 + 4라인 null 유지** — `콘택트렌즈_빈데이터_채움표_2026-12-18.xlsx` 시트1 기준. ACUVUE 9(NEW·YOUNG 디파인, 모이스트, 오아시스 2주, 비타, 모이스트/오아시스 2주/비타 토릭, 모이스트 멀티포컬) · 쿠퍼비전 5(바이오피니티, 에너지스, 프로클리어, 클래리티 난시, 프로클리어 멀티포컬) · 알콘 7(나이트앤데이, 에어옵틱스 하이드라, 프리시전7 근시·난시, T30 근시·난시·멀티포컬) · 바슈롬 14(바이오트루 근시·난시·멀티, 레이셀·레이셀 한달용, 내츄렐, 옵티마 3개월용, 소프렌·소프렌 난시, 울트라, 울트라 한달용 근시·난시·MF, 울트라 원데이 MF) · 인터로조 8(클라렌 O2O2·제즈블랙·랩소디·소울브라운·수지그레이·알리사 토릭·헤일로 토릭·O2O2 토릭). `minSph`·`maxSph`·`cyls`·`bc`·`dia`·`noteKo`·`noteEn` + 추적용 `src`·`srcType`(official/retail/mixed)·`checked`(2026-12-18). 다비치렌즈 4라인(Miracle / Lovely·Palette / Lovely Mix·Reve / Dewy·Rosy D / Dear Day)은 시트1도 SPH·BC·DIA 확인 못 함이라 `spec: null` 유지(플레이스홀더). 기존 다비치 20라인 스펙 유지 + 복합 라인 주기 비고 보완(New Miracle / Dolce Ring 돌체링 1MONTH 2P, Grace / Dear B 그레이스 확인 필요).
+  2. **개수·주기 빈칸 채움** — 시트2 `개수·주기만 빈칸` 46건. `pcs` 17건(ITEMS 17행 + `LINES.packs[].pcs` 16라인 및 `davich:Aqua Toric` 2P 팩): 바이오피니티 에너지스·XR 6, 알콘 나이트앤데이·하이드라·하이드라 MF·T30 MF 6, 프리시전7 근시·난시 12(공식 12P/27P 중 대표), 바이오트루 멀티·울트라 원데이 MF 30, 소프렌 난시·울트라 한달용 근시·난시·MF 6, 아쿠아 근시 2, 포레아 픽싱 원데이 10, 아쿠아 난시 2P 팩 2. `cyc` 29라인(ITEMS 37행): 바슈롬 내츄렐·울트라 1DAY, 인터로조 8라인 1DAY, 다비치렌즈 19라인(1DAY 9·3DAY 9·1MONTH 1). `STR.cyc`에 `3DAY`(3일용/3-DAY) 라벨 추가. `davich:Selene`은 시트2 `1MONTH`(glowpick 참고) 대신 공식 davichmarket 상세·기존 spec 노트와 같은 `3DAY`로 반영.
+  3. **`LINE_PHOTO_META` 신설(81장)** — Muse 피드백 1: 라인 id → `file`·`src`(사진 출처 URL)·`checked`(확인일 2026-12-18)·`kind`(official 64·retail 5·pptx 12). `LINE_PHOTO` 81개 키와 1:1. 공식 제품 페이지 우선, 공식 페이지 없는 5컷은 판매처, PPTX 추출 12컷은 `downloads/09_Contact_Lens_unlocked.pptx`.
+  4. **Muse 피드백 2 — 플레이스홀더 유지**: 패키지 컷 없는 4라인은 `사진 없음`/`No photo` 빈 썸네일 유지(81장·가격표 110/114행).
+  5. **Muse 피드백 3 — 멀티포컬 출처·상담 연결**: `MF_GUIDE` 4개 제조사에 공개 피팅 가이드 `source`(URL·명칭) 추가 → 추천 카드 하단에 `출처: ...` 링크(새 탭·`rel=noopener`), 가이드 하단 `mfConsult` KO/EN (`최종 처방·피팅은 매장 상담으로 연결됩니다 — 이 추천은 초기 선택을 위한 참고용입니다.` / `Final prescription and fitting are confirmed through in-store consultation — this recommendation is for initial selection only.`).
+  6. **`sw.js` v94 → v95** · `AI/CURRENT_TASK.md`·`AI/CHANGELOG.md`·`AI/TECHNICAL.md`·`AI/MASTER.md` 갱신.
+- **변경 파일**: `contact/index.html`, `sw.js`(v95), `AI/CURRENT_TASK.md`, `AI/CHANGELOG.md`, `AI/TECHNICAL.md`, `AI/MASTER.md`
+- **변경 이유**: 주민균 님 댓글("비어있는 데이터(예로 갯수,사이즈)등을 추가적으로 찾아서 집어넣은 자료 만들기") + `[Muse]` 피드백 3건(사진 출처 URL·확인일 기록, 무사진 라인 빈 썸네일 유지, 멀티포컬 제조사 피팅 가이드 출처·최종 처방 상담 연결).
+- **테스트 결과**: 로컬 http Playwright(`work/contact-verify/verify_pr43.py`) **608검사 · 실패 0** — 정적: LINES 85/ITEMS 114/LINE_PHOTO 81/LINE_PHOTO_META 81(키·파일·확인일·kind 일치), spec null 4라인 정확, 43라인 기대값(minSph·maxSph·bc·dia·cyls) 일치, pcs 17건·cyc 29라인/37행, `3DAY` 라벨, 출처 URL 4개·`mfConsult` 문구, sw v95·프리캐시 81컷. 동적 390×844·1440×900 × KO/EN: 콘솔·페이지 오류 0, 외부 요청 0, 가로 넘침 0, 구면 54(사진 50·플레이스홀더 4)·토릭 20(20)·멀티포컬 11(11), 가격표 114행(사진 110·플레이스홀더 4), 81장 `naturalWidth>0`·`.imgfail` 0, 새 스펙 문구·가격표 팩 라벨(6p·12p·2p·10p·30p)·1알 단가, 빠른 필터 1DAY 수, 멀티포컬 출처 4줄·상담 안내 KO/EN, SW `kkabi-office-v95` 172항목 프리캐시. 스크린샷 `work/contact-verify/shots-pr43/`.
+- **주의사항**: `sw.js` **v95**. `alcon:PRECISION7` 근시·난시는 공식 팩 `12, 27` 중 대표 `12P`로 데이터에 넣고 노트에 `12P/27P 공식`을 표기(1알 단가는 12P 기준). `davich:Selene` 시트2 cyc `1MONTH`(glowpick 참고)는 공식 davichmarket 상세·기존 노트의 `3DAY`와 상충해 공식 기준 `3DAY`로 반영. `cooper:Proclear Multifocal` 시트1 ADD 표기(`-1.50D (최대 +2.50)`)는 공식 피팅 가이드(최대 +2.50·단일 파워 프로파일·근거리 부스트) 기준으로 노트에 반영. 사진 출처 URL은 공식 제품 페이지 64컷, 공식 페이지가 없는 판매처 5컷, PPTX 12컷은 내부 파일 경로로 기록 — 더 정확한 원본 이미지 CDN URL이 확인되면 `LINE_PHOTO_META.src`만 갱신하면 됨. `LINES`/`ITEMS`/`LINE_PHOTO` id·파일명은 불변.
+- **검수 보정(까비)**: `alcon:AIR OPTIX NIGHT & DAY` `spec.maxSph` 8 → **6** 정정 — 채움표 시트1·Alcon 공식 페이지("+6.00D to −8.00D (0.25D steps), −8.50D to −10.00D (0.50D steps), Plano") 기준. 독립 검수 104검사·실패 0.
+
+---
+
 ## 2026-12-18 7차 (`/contact/` 다비치마켓 박스·사이즈 재확인 + 매핑 2건 교정, `sw.js` v94 · PR #42)
 - **날짜**: 2026-12-18
 - **작업 내용**:
