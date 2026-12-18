@@ -35,6 +35,38 @@ Muse v3 패키지의 미반영 후보 중 ① EPIC 현행 PDF(190쪽, 2026-12-04
 - 원자료·스크립트: `work/mark-pr44/` (`epic_current_name_index.json`·`epic_current_raw.json`·`epic_2026_rows.json`·`epic_2026_markings_rows.json`·`epic_2020_legacy_rows.json`·`stats.json`, `parse_epic_current.py`·`parse_epic_index.py`·`build_epic_current.py`·`apply_epic_optogrid.py`, `verify.py`·`verify.log`).
 
 ---
+## Task (2026-12-19, 8차 `/contact/`) — **빈 데이터 47라인·개수·주기 채움 + Muse 피드백 3건 (PR #43)**
+담당 **까바(@kkaba1)** 구현 → 까비 검수·병합·배포(PR 만, `main` 직접 푸시 금지) · 기준 `main` `8156f6a` · 브랜치 `feat/contact-fill-specs` · `sw.js` **v94 → v95**
+
+### Goal
+주민균 님 댓글(`"비어있는 데이터(예로 갯수,사이즈)등을 추가적으로 찾아서 집어넣은 자료 만들기"`)과 `[Muse]` 피드백 3건을 `/contact/`에 반영한다. `콘택트렌즈_빈데이터_채움표_2026-12-18.xlsx` 시트1 `규격 빈칸 47라인`(47건)·시트2 `개수·주기만 빈칸`(46건)의 확인값으로 `LINES.spec`·`ITEMS.pcs`/`LINES.packs[].pcs`·`LINES.cyc`/`ITEMS.cyc`의 빈칸을 채우고, 사진 출처 URL·확인일을 `LINE_PHOTO_META`에 기록하며, 멀티포컬 처방량 추천에 제조사 피팅 가이드 출처와 "최종 처방은 상담으로 연결" 안내(KR/EN)를 추가한다. 패키지 컷이 없는 4라인은 기존 빈 썸네일 플레이스홀더를 유지한다.
+
+### Change (`contact/index.html`, `sw.js` v95)
+- **시트1 `규격 빈칸 47라인` → `LINES.spec` 43라인 신규 + 4라인 null 유지** — ACUVUE 9 · 쿠퍼비전 5 · 알콘 7 · 바슈롬 14 · 인터로조 8 = 43라인에 `minSph`·`maxSph`·`cyls`·`bc`·`dia`·`noteKo`·`noteEn`을 채우고 `src`·`srcType`(official/retail/mixed)·`checked`(2026-12-18)를 기록. `다비치렌즈` 4라인(Miracle / Lovely · Palette / Lovely Mix · Reve / Dewy · Rosy D / Dear Day)은 시트1도 SPH·BC·DIA "확인 못 함"이라 `spec: null` 유지.
+  - 예: `acuvue:1-Day ACUVUE DEFINE New` SPH -9.00~+1.00 · BC 8.5 · DIA 14.2, `alcon:Total 30 Multifocal` SPH -10.00~+6.00 · BC 8.4 · DIA 14.2 · ADD LO/MED/HI, `interojo:Clalen Halo Toric` CYL -0.75/-1.25/-1.75 · G.DIA 브라운 12.7/그레이 12.8, `bl:ULTRA Monthly Spherical` FitBetter +6.00~-12.00 · BC 상충(다비치 8.6 / 글로벌 8.5·8.7) 비고.
+  - 기존 `다비치렌즈` 20라인 스펙은 유지하고 복합 라인 주기 비고만 보완(`New Miracle / Dolce Ring` 돌체링 1MONTH 2P, `Grace / Dear B` 그레이스 확인 필요).
+- **시트2 `개수·주기만 빈칸` 46건** — `pcs` 17건: ITEMS 17행과 `LINES.packs[].pcs`(16라인 + `davich:Aqua Toric` 2P 팩)을 채움. `alcon:PRECISION7` 근시·난시는 공식 12P/27P 중 대표 12P로 두고 노트에 `12P/27P 공식` 표기. `cyc` 29라인(ITEMS 37행): 바슈롬 내츄렐·울트라 1DAY, 인터로조 8라인 1DAY, 다비치렌즈 19라인(1DAY 9 · 3DAY 9 · 1MONTH 1)에 채우고 `STR.cyc`에 `3DAY`(3일용/3-DAY) 라벨 추가. `davich:Selene`은 시트2의 `1MONTH`(glowpick 참고) 대신 공식 `davichmarket.com` 상세·기존 spec 노트와 같은 `3DAY`로 반영.
+- **`LINE_PHOTO_META` 신설(81장)**: 라인 id → `file`·`src`(출처 URL)·`checked`(확인일 `2026-12-18`)·`kind`(official 64 · retail 5 · pptx 12). 공식 제품 페이지 우선, 공식 페이지가 없는 5컷은 판매처, PPTX 추출 12컷은 `downloads/09_Contact_Lens_unlocked.pptx`. `LINE_PHOTO` 81개 키와 1:1 일치. (Muse 피드백 1)
+- **플레이스홀더 유지(Muse 피드백 2)**: 패키지 컷이 없는 4라인(다비치렌즈)은 `사진 없음`/`No photo` 빈 썸네일 플레이스홀더를 그대로 둠. 81장 이미지·110/114 가격표행 유지.
+- **멀티포컬 피팅 가이드 출처·상담 연결(Muse 피드백 3)**: `MF_GUIDE` 4개 제조사(아큐브·알콘·쿠퍼비전·바슈롬)에 `source`(공개 피팅 가이드 URL·명칭)를 추가하고 각 추천 카드에 `출처: ...` 링크(`target=_blank rel=noopener`). 가이드 하단 `mfConsult` — KO `최종 처방·피팅은 매장 상담으로 연결됩니다 — 이 추천은 초기 선택을 위한 참고용입니다.` / EN `Final prescription and fitting are confirmed through in-store consultation — this recommendation is for initial selection only.`
+- **`sw.js` v94 → v95** · `AI/CHANGELOG.md`·`AI/CURRENT_TASK.md`·`AI/TECHNICAL.md`·`AI/MASTER.md` 갱신.
+- 유지: `LINES` 85 · `ITEMS` 114 · `LINE_PHOTO` 81 · `LINE_ALIAS` 85 · 멀티포컬 가이드 규칙·심플 모드·빠른 필터·요약 복사·EN·오프라인 PWA. KRW만 표기.
+
+### Acceptance Criteria
+- [x] 시트1 47건 중 43라인 `LINES.spec` 채움 · 4라인 null 유지 · 기존 다비치 20라인 스펙 보존
+- [x] 시트2 pcs 17건(ITEMS 17·packs 17) · cyc 29라인(ITEMS 37) 채움, 모든 LINES/ITEMS cyc·pcs 비어 있지 않음
+- [x] `LINE_PHOTO_META` 81장 파일·출처 URL·확인일·구분 기록 · `LINE_PHOTO`와 키 일치
+- [x] 무사진 4라인 플레이스홀더 유지
+- [x] 멀티포컬 추천 카드 4개 출처 링크 + `mfConsult` 안내 KO/EN
+- [x] `sw.js` v95 · 390×844·1440×900 × KO/EN 콘솔·페이지 오류 0 · 외부 요청 0 · 가로 넘침 0 · 81장 전부 로드
+- [x] `feat/contact-fill-specs` 푸시 → PR #43 제출(merge 안 함)
+
+### Test Result (2026-12-19, 로컬 http Playwright Chromium · `work/contact-verify/verify_pr43.py`)
+- **608검사 · 실패 0** — 정적: LINES 85/ITEMS 114/LINE_PHOTO 81/LINE_PHOTO_META 81(키 일치·확인일·kind), spec null 정확히 4라인, 43라인 기대값(minSph·maxSph·bc·dia·cyls) 일치, pcs 17건·cyc 29라인/37행 일치, `3DAY` 라벨, Muse 문구·출처 URL 4개, sw v95·프리캐시 81컷. 동적 390×844·1440×900 × KO/EN: 콘솔·페이지 오류 0, 외부 요청 0, 가로 넘침 0, 구면 54(사진 50·플레이스홀더 4)·토릭 20(20)·멀티포컬 11(11), 가격표 114행(사진 110·플레이스홀더 4), 81장 `naturalWidth>0`·`.imgfail` 0, 새 스펙 문구(카드) 확인, 가격표 팩 라벨(`6p`·`12p`·`2p`·`10p`·`30p`)·1알 단가(`₩10,500`·`₩3,250`·`₩7,500`·`₩1,167`), 빠른 필터 1DAY 수, 멀티포컬 가이드 출처 4줄·상담 안내 표시(KO/EN), SW `kkabi-office-v95` 172항목 프리캐시. 스크린샷 `work/contact-verify/shots-pr43/`.
+
+### Final Result
+- PR #43 제출본(까바 구현, 병합은 까비·주민균 몫). `sw.js` **v95**.
+- 참고: `alcon:PRECISION7` 공식 팩은 `12, 27` 두 가지라 데이터에는 대표 `12P`로 넣고 노트에 `12P/27P 공식`을 적었습니다. `davich:Selene` 시트2 cyc `1MONTH`(glowpick 참고)는 공식 `davichmarket.com` 상세의 `3DAY`와 달라 공식 기준으로 반영했습니다. `cooper:Proclear Multifocal` 시트1 ADD 표기(`-1.50D (최대 +2.50)`)는 공식 피팅 가이드(최대 +2.50 · 단일 파워 프로파일) 기준으로 노트에 적었습니다.
 
 ## Task (2026-12-18, 7차 `/contact/`) — **다비치마켓 박스·사이즈 재확인 + 매핑 2건 교정 (PR #42)** (PR 제출)
 담당 **까바(@kkaba1)** 구현 → 까비 검수·병합·배포(PR 만, `main` 직접 푸시 금지) · 기준 `main` `ef3cb7d` · 브랜치 `feat/contact-davich-market` · `sw.js` **v93 → v94**
