@@ -4,6 +4,37 @@
 
 ---
 
+## Task (2026-12-19, `/mark/`) — **EPIC 현행(574항목·555제품) 반영 + OptoGrid 251건 재대조 (PR #44)** (PR 제출)
+담당 **까바(@kkaba1)** 구현 → 까비 검수·병합·배포(PR 만, `main` 직접 푸시 금지) · 기준 `main` `8156f6a` · 브랜치 `feat/mark-epic-optogrid` · `sw.js` **v94 유지(병합 시 v95 범프 필요)**
+
+### Goal
+Muse v3 패키지의 미반영 후보 중 ① EPIC 현행 PDF(190쪽, 2026-12-04 생성)를 현행 공식판으로 재대조해 `/mark/` 에 반영하고, ② OptoGrid 251건이 현재 검색기에 모두 반영돼 있는지 전수 재대조해 빠진 값(누진대)을 채운다. 원문 PDF 파일은 저장소에 넣지 않고 사실 데이터만 기존 스키마로 병합한다.
+
+### Change (`mark/markings.js`, `mark/index.html`)
+- **EPIC 현행판 파싱** — `work/mark-pr44/parse_epic_current.py`(항목 본문) + `parse_epic_index.py`(p5~18 제품명 색인, 줄바꿈 이어붙임) + `build_epic_current.py`. 결과: **574개 항목(번호 1~574) → 고유 `(제조사, 제품명)` 555건**. 검증표의 “제품 표제 571건”과는 정규화 기준 차이.
+- **구판 EPIC 2020(465행)과 대조** — 457건 현행판 값으로 대체(출처 `EPIC 2026` · 근거 `EPIC 2026 PDF`), 현행판에만 있는 **98건 추가**, 구판만의 8건 중 5건은 현행판 표기로 흡수(`epik Day`→`epik Day 13/15/17/19/21` · `epik Standard`→`epik Standard 14/17` · `epik Office HD`→`epik Office UltraHD, Book/Room/Desk` · Rodenstock Canada 접두 오염 2건→`ClassicLife Free XS. M or L`·`Progressiv ClassicLife XS`), 현행판에 없는 구판 **3건**(`Attitude III Fashion 15` · `Kodak Concise` · `KODAK DSII`)만 `EPIC 2020` 유지.
+- **값 정리(원문 그대로)** — 색인 줄바꿈 제품명(`Camber Steady Plus Progressive | Distance Vision` 등), 재질 반복 출력 중복 제거(`Expert DNA™` 등 555행 반복 0), MFH 여러 값 `' / '` 유지(50행 예 `14 / 15 / 16 / 17 / 18`), MFH 소수 `16.5`·`13.5` 보존(구판 `5` 오류 정정), 설계 유형 `PAL Design on Front and Back side` 19건, `Several`·빈 칸은 빈 값. **비측 각인(`ns`)은 PDF에서 그림 이미지뿐이라 빈 값 유지** — 각인 코드 생성 0. `Fitting cross location`·단종 연도·`Filters`는 스키마 필드 없음(미저장).
+- **OptoGrid 251건 재대조** — 251행(ZEISS 156·Nikon 70·AO 14·Pentax 11) 전부가 현재 **241개 각인 행**에 이미 반영(ZEISS 151키 → ABDO 2020 공식 승격 151행의 `src`, 90행 = `s:"OptoGrid"` 2차 DB · 공식 승격 0). 같은 각인·다른 누진대 10키가 접혀 있던 **10행 `corr` 보정**: `12 / 14`(Presio W 3·Seemax 3) · `13 / 15`(Presio i 4).
+- **숫자·i18n** — 총 14,645 → **14,738건**(국내 4,098 + 해외 10,640) · 공식 확인 **1,763건**(공식 PDF 10종) · 확인 필요 12,975 그대로 · 제조사 칩 **95개**(가짜 `XS Rodenstock Canada` 소멸) + 제조사 미상 **8건**. `OPTICIAN_MARKINGS_OFFICIAL` **1,442키**(EPIC 2026 555 + EPIC 2020 3 + 기존 884). `STATS.ev.epic20` 추가, `sourceStat` 3언어(`EPIC 2026 PDF {epic}` · `EPIC 2020 PDF(현행판 미수록) {epic20}`), 정적 HTML·meta·주석 갱신.
+- **`sw.js` 미변경(v94)** — `feat/contact-fill-specs` 충돌 방지. 병합 시 `CACHE` v94 → v95 범프 필요(프리캐시 cache-first).
+
+### Acceptance Criteria
+- [x] EPIC 현행 PDF 574항목 → 555 고유 제품 반영(457 대체 · 98 신규 · 5 표기 흡수 · 3 구판 유지), PDF 파일 미커밋
+- [x] EPIC 2026 공식 키 555 + EPIC 2020 잔존 3 = 1,442키 · 공식 확인 1,763건 · 총 14,738건 · PDF 10종
+- [x] OptoGrid 251행 전수 대응(241행) 확인 · 누진대 보정 10행 · OptoGrid 공식 승격 0 유지
+- [x] `sw.js` 무변경(v94) · PR 본문에 v95 범프 필요 명시
+- [x] `AI/CHANGELOG.md` · `AI/CURRENT_TASK.md` · `AI/MASTER.md` · `AI/TECHNICAL.md` · `AI/MARK_COLLECTION.md` 갱신
+- [x] Playwright 166검사 · 실패 0 (390×844·1440×900 × KO/EN/中文, 콘솔 오류 0, 가로 넘침 0)
+- [x] `feat/mark-epic-optogrid` 푸시 → PR 제출(merge 안 함)
+
+### Test Result (2026-12-19, 로컬 http Playwright Chromium · `work/mark-pr44/verify.py` · `verify.log`)
+- **166검사 · 실패 0** — 데이터: 국내 3,883 리터럴 바이트 동일, Clic/Grez/ABDO 2020/ABDO 2018/Varilux 행 그대로, OptoGrid 90행 중 corr 10행만 변경, EPIC 2026 555행·키 555 전부 공식 확인, 잔존 3행 값 v94 동일, OptoGrid 251 raw 전수 대응(ABDO 2020 151 · OptoGrid 100 대응), JSON 파싱 오류 0. 브라우저: 콘솔·페이지 오류 0, 외부 요청 0, 가로 넘침 0, 카드 24건, 동적 숫자 14,738 · 95개 · 1,763 / 12,975 · PDF 10종. 검색: `epik Day 13`·`Camber Steady`·`Neurolens PAL 14`·`DirecTek Short`·`Expert DNA`·`AO Easy`·`IOT Endless`·구판 잔존 3건(`EPIC 2020 PDF`)·OptoGrid `12 / 14 mm`·`13 / 15 mm`·미승격. 필터: 검증 1,763 · IOT 공식 30 · 굴절률 5구간 · MFH 4구간 · 도형 패드 8종 · 제조사 짝 3쌍 · 복사·카메라·회귀 검색. 스크린샷 `work/mark-pr44-shots/`.
+
+### Final Result
+- PR 제출본(까바 구현, 병합은 까비·주민균 몫). `/mark/` **14,738건 · 95개 제조사(+미상 8) · 공식 확인 1,763건(공식 PDF 10종)**, EPIC 2026 555행 · EPIC 2020 잔존 3행, OptoGrid 누진대 10행 보정. `sw.js` v94 유지(병합 시 v95 범프 필요).
+- 원자료·스크립트: `work/mark-pr44/` (`epic_current_name_index.json`·`epic_current_raw.json`·`epic_2026_rows.json`·`epic_2026_markings_rows.json`·`epic_2020_legacy_rows.json`·`stats.json`, `parse_epic_current.py`·`parse_epic_index.py`·`build_epic_current.py`·`apply_epic_optogrid.py`, `verify.py`·`verify.log`).
+
+---
 ## Task (2026-12-19, 8차 `/contact/`) — **빈 데이터 47라인·개수·주기 채움 + Muse 피드백 3건 (PR #43)**
 담당 **까바(@kkaba1)** 구현 → 까비 검수·병합·배포(PR 만, `main` 직접 푸시 금지) · 기준 `main` `8156f6a` · 브랜치 `feat/contact-fill-specs` · `sw.js` **v94 → v95**
 
