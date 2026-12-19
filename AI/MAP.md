@@ -1,0 +1,59 @@
+# kkabi-office MAP — 1장 구조 지도
+
+무빌드 정적 사이트(HTML+CSS+Vanilla JS, 인라인 단일 파일). GitHub Pages `main` 루트 자동 배포.
+라이브: https://narcionv-dev.github.io/kkabi-office/ · 이 파일은 **길찾기 색인만** 담는다(규칙은 `AI/MASTER.md`, 상세는 `AI/TECHNICAL.md`).
+
+## AI 문서 역할 (기존 문서와 겹치지 않게)
+- `AI/MASTER.md` 목적·기능 기준·역할·보호 규칙 · `AI/CURRENT_TASK.md` 현재 지시/결과 · `AI/CHANGELOG.md` 변경 이력
+- `AI/TECHNICAL.md` 기술 사양·localStorage 키·주의사항 · `AI/DESIGN.md` 시각 톤 · `AI/UX.md` UX 원칙 · `AI/MARK_COLLECTION.md` 누진 마크 수집 기준
+
+## 디렉토리 · 핵심 파일 (줄 수는 2026-12-20 기준)
+| 파일 | 줄 | 역할 |
+| --- | --- | --- |
+| `index.html` | 1,280 | 까비 비서실 홈 — 4개 방 픽셀 맵(canvas)·까비 이동·루틴 카운트다운·메모 |
+| `fx/index.html` | 13,934 | 환율·일반 계산기·렌즈 견적·체험·렌즈 설계 5탭 (KO/EN/中文) |
+| `lens/index.html` | 3,868 | `/fx/` 초기·호환 버전(렌즈·환율·계산 3탭) |
+| `mark/index.html` | 1,995 | 누진 마크 검색기(카메라 확대경·도형 패드·각인 도식·필터) |
+| `mark/markings.js` | ~1.9MB | 각인 DB 전역 `OPTICIAN_MARKINGS(_KR/_OFFICIAL)` |
+| `mark/hoya-*.js`, `essilor-nikon-2026-kr.js` | | 2026 가격표·국내 각인·레이아웃 데이터(화면에서만 합침) |
+| `dinner/index.html` | 1,637 | 명동점 날짜별 출근·휴무 기반 저녁식사 인원 체크 |
+| `contact/index.html` | 2,835 | 콘택트렌즈 도수 변환·매장 판매가·제품 사진·멀티포컬 가이드 |
+| `sw.js` | | 6경로 공용 서비스워커. `CACHE = 'kkabi-office-v98'` (L2) |
+| `robots.txt` · `manifest.webmanifest` · `icons/` · `favicon.svg` | | PWA·검색 색인 차단 |
+
+## 주요 화면 · 심볼 위치
+**`/` index.html** — `ROOMS` L349 · `ROUTINES` L408 · `seoulNow()` L419 · 픽셀 맵 `draw*` L527~772 · `drawKkabi()` L832 · `goToRoom()` L938 · `updateKkabi()` L956 · `renderPanel()` L1063 · `updateClock()` L1133 · 메모 `MEMO_KEY='kkabi.memo.v1'` L1175
+**`/fx/` fx/index.html** — 탭 버튼 `data-tab="fx|calc|lens|try|design"` L3515~3519 · 패널 `#panelFx` L3522 / `#panelCalc` L3598 / `#panelLens` L3655 / `#panelTry` L3928 / `#panelDesign` L5110 · `I18N` L5352 · `t()` L5843 · 환율 `applyData()` L6180 · `recalculate()` L6048 · 계산기 `tokenizeCalc()` L6417 / `evaluateCalc()` L6453 · `switchTab()` L6349 · 숏컷 `#svShortcut` L3506 · `#mkShortcut` L3507 · CSS 섹션 코팅 L1285 · 체험 L2250 · 유해광선 L3225
+**`/lens/` lens/index.html** — `#panelFx` L1068 · `#panelCalc` L1139 · `#panelLens` L1196
+**`/mark/` mark/index.html** — 데이터 `<script>` 로드 L420~424 · `buildAll()` L886 · `indexTokens` L956 · `matches()` L1264 · `runSearch()` L1293 · `diagram()` L1330 · `card()` L1448 · `renderPad()` L1576 · 카메라 `camStop()` L1673 / `camStart()` L1732 · `renderLayout()` L1823 · `renderEnLayout()` L1889 · `applyLang()` L1924
+**`/dinner/` dinner/index.html** — `DEFAULT_SCHEDULE` L622 · 저장 키 `K_SCHED/K_MEMBERS/K_EAT/K_DATE` L657~660 · `computeDay()` L854 · `render()` L876 · `saveDate()` L1010 · `buildShareText()` L1034 · `openModal(tab)` L1111
+**`/contact/` contact/index.html** — `LS_PREFIX='cl_conv_'` L1153 · `BRANDS` L1156 · `LINES` L1170(가격·스펙 데이터) · `photoFor()` L1348 · `vertexCorrect()` L1694 · `computeEye()` L1745 · `renderProducts()` L2044 · `renderPriceList()` L2152 · `renderView()` L2249
+
+## 빌드 · 검증 · 배포 (한 줄)
+- 로컬 확인: 루트에서 `python3 -m http.server 8080` → `/fx/` 등 경로 열기 (빌드 없음)
+- 배포: `main`에 push → GitHub Pages 자동 배포 (Actions 워크플로 없음)
+- 수정 시 규칙: HTML/CSS/JS/에셋을 바꾸면 `sw.js`의 `CACHE` 버전을 올린다(`AI/*.md`만 바꿀 때는 올리지 않음)
+- 점검: 브라우저 콘솔 오류 0 · 390px 가로 넘침 0 · 기존 URL(`/`, `/fx/`, `/lens/`, `/dinner/`, `/contact/`, `/mark/`) 유지
+- 배포 확인: push 후 https://narcionv-dev.github.io/kkabi-office/ 를 새로고침(서비스워커 캐시는 `sw.js` `CACHE` 버전으로 무효화)
+- `/dinner/`·`/contact/`는 `robots.txt` + `noindex` 메타로 색인 차단 유지
+
+## 자주 찾는 수정 지점
+- 새 문구·다국어 → `fx/index.html` `I18N` L5352 + `t()` L5843 (ko/en/zh) · `mark/index.html` `applyLang()` L1924
+- 환율 소스·폴백 → `applyData()` L6180 · `FALLBACK_RATES` L5892 · `open.er-api.com`
+- 렌즈 등급·가격표 → `#panelLens` L3655 (브랜드 탭 `data-brand` L3663~) · 체험 `#panelTry` L3928 · 설계 `#panelDesign` L5110
+- 각인 추가 → `mark/markings.js`(2차 DB) 또는 `mark/*2026*.js`(공식) → `buildAll()` L886에서 합침
+- 근무표 갱신 → `dinner/index.html` 모달 ② 탭 L523 · 기본값 `DEFAULT_SCHEDULE` L622
+- 콘택트 가격·사진 → `contact/index.html` `LINES` L1170 + `contact/assets/*.webp`
+- PWA 캐시 목록 → `sw.js` `ASSETS` (새 에셋 추가 시 함께 등록)
+
+## localStorage 키 (스키마 깨뜨리지 말 것)
+`/` `kkabi.room.v1` · `kkabi.memo.v1` · `/fx/` `fx_*` · `/lens/` `lens_*` · `/dinner/` `dinner_{sched,members,eat,date}_v1` · `/contact/` `cl_conv_*` · `/mark/` `mark_lang`
+
+## 주의
+- **공개 저장소** — 개인정보·실명·전화·주소·API 키를 코드에 넣지 않는다.
+- 확인되지 않은 렌즈 브랜드·가격·스펙을 지어내지 않는다.
+- 대용량 인라인 파일(`fx/index.html` 약 710KB) 수정 후에는 JS 구문·콘솔 오류 0을 확인한다.
+- `sw.js` 하나를 6개 경로가 공유한다 — 버전을 올리면 전체 캐시가 갱신된다.
+
+## 갱신 규칙
+PR에서 디렉토리·화면·주요 심볼·빌드/배포 방식이 바뀌면, 이 `AI/MAP.md`의 해당 1줄도 함께 갱신한다.
