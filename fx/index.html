@@ -3578,6 +3578,39 @@
       .dl-modal-body .dl-pill, .dl-modal-body .dl-pill--grade { flex: 1 1 28%; min-width: 0; }
       .dl-modal-body .dl-stage { max-width: min(100%, calc((94dvh - 410px) * 1.6)); }
     }
+    /* ══════════════════════════════════════════════════════════════════
+       2026-12-20 누진 렌즈 가격표 — 헤더 통화 선택 · 한미 5열 모바일 여백
+       ══════════════════════════════════════════════════════════════════ */
+    .lens-price-head { gap: 8px; }
+    .lens-price-head .panel-title { flex: 1 1 auto; min-width: 0; word-break: keep-all; }
+    .lens-price-head .lens-cur-wrap { flex: none; }
+    .lens-cur-select {
+      appearance: none; -webkit-appearance: none;
+      min-height: 44px; max-width: 124px;
+      border: 1.5px solid var(--border); background: var(--card-sub); color: var(--text);
+      font-family: inherit; font-size: 13px; font-weight: 800;
+      padding: 0 26px 0 9px; border-radius: 11px; cursor: pointer;
+      touch-action: manipulation; font-variant-numeric: tabular-nums;
+    }
+    .lens-cur-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .lens-price-head .select-arrow { right: 9px; font-size: 12px; pointer-events: none; }
+    /* 한미 5열(GRADE3~7) 표가 390px 카드 안에 좌우 여백을 지키며 들어가도록 모바일 셀 조정 */
+    @media (max-width: 520px) {
+      .lens-table-wrap { margin: 0; padding: 0 0 4px; }
+      .lens-table, .lens-table.lens-table--wide { min-width: 0; width: 100%; border-spacing: 2px; table-layout: fixed; }
+      .lens-table th { font-size: 12px; padding: 2px 0; letter-spacing: -0.02em; }
+      .lens-table th.row-head { width: 36px; font-size: 12px; }
+      .lens-table td { padding: 0; }
+      .price-cell { padding: 10px 0; font-size: 12px; letter-spacing: -0.05em; border-radius: 9px; }
+    }
+    @media (max-width: 380px) {
+      .lens-table, .lens-table.lens-table--wide { border-spacing: 1px; }
+      .lens-table th.row-head { width: 34px; letter-spacing: -0.06em; }
+      .price-cell { letter-spacing: -0.08em; }
+    }
+    @media (max-width: 360px) {
+      .lens-table, .lens-table.lens-table--wide { min-width: 320px; }
+    }
   </style>
 </head>
 <body>
@@ -3749,8 +3782,21 @@
     <section class="panel" id="panelLens" hidden>
       <div class="layout">
         <div class="card">
-          <div class="panel-head">
-            <h2 class="panel-title" data-i18n="priceTitle">💲 누진 렌즈 가격표</h2>
+          <div class="panel-head lens-price-head">
+            <h2 class="panel-title" data-i18n="priceTitle">누진 렌즈 가격표</h2>
+            <span class="select-wrap lens-cur-wrap">
+              <select class="lens-cur-select" id="lensCurrencySelect" aria-label="가격표 통화 선택" data-i18n-aria="curSelectAria">
+                <option value="KRW">🇰🇷 KRW</option>
+                <option value="USD">🇺🇸 USD</option>
+                <option value="JPY">🇯🇵 JPY</option>
+                <option value="CNY">🇨🇳 CNY</option>
+                <option value="EUR">🇪🇺 EUR</option>
+                <option value="SGD">🇸🇬 SGD</option>
+                <option value="TWD">🇹🇼 TWD</option>
+                <option value="HKD">🇭🇰 HKD</option>
+              </select>
+              <span class="select-arrow" aria-hidden="true">▾</span>
+            </span>
             <button class="clear-history" id="lensResetBtn" type="button" data-i18n="reset">초기화</button>
           </div>
           <div class="brand-tabs" role="tablist" aria-label="브랜드 선택" data-i18n-aria="brandAria">
@@ -3773,7 +3819,7 @@
             <button class="type-tab on" type="button" data-type="clear" data-type-brand="hanmi" aria-pressed="true" hidden data-i18n="hanmiClear">한미 (일반)</button>
             <button class="type-tab" type="button" data-type="tran" data-type-brand="hanmi" aria-pressed="false" hidden data-i18n="hanmiTran">한미 TRAN (변색)</button>
           </div>
-          <div class="lens-hint" data-i18n="priceHint">원하는 가격 칸을 누르면 바로 선택돼요 · 단위: 원(KRW)</div>
+          <div class="lens-hint" id="lensHint" data-i18n="priceHint">원하는 가격 칸을 누르면 바로 선택돼요 · 단위: 원(KRW)</div>
           <div class="lens-table-wrap">
             <table class="lens-table" id="lensPriceTable">
               <thead>
@@ -5472,8 +5518,16 @@
         histEmpty: "아직 계산 이력이 없어요.<br>= 를 누르면 여기에 쌓여요.",
         ariaAc: "전체 지우기", ariaBack: "한 글자 지우기", ariaPct: "퍼센트", ariaDiv: "나누기",
         ariaMul: "곱하기", ariaSub: "빼기", ariaAdd: "더하기", ariaParen: "괄호", ariaDot: "소수점", ariaEq: "계산하기",
-        priceTitle: "💲 누진 렌즈 가격표", reset: "초기화",
+        priceTitle: "누진 렌즈 가격표", reset: "초기화",
         priceHint: "원하는 가격 칸을 누르면 바로 선택돼요 · 단위: 원(KRW)",
+        curSelectAria: "가격표 통화 선택",
+        priceHintCur: "원하는 가격 칸을 누르면 바로 선택돼요 · 단위: {cur} ({sym}, 1 {cur} = {rate}원)",
+        priceHintCurSaved: "저장된 환율 기준 · 단위: {cur} ({sym}, 1 {cur} = {rate}원)",
+        priceHintNoRate: "환율을 불러오지 못해 원화(KRW)로 표시 중이에요",
+        toastCurChanged: "{flag} {cur}로 환산했어요 · 1 {cur} = {rate}원",
+        toastCurLoading: "환율을 아직 불러오는 중이에요 · 잠시 후 다시 선택해 주세요",
+        toastCurNoRate: "환율을 불러오지 못해 환산할 수 없어요",
+        sumFrameCur: "안경테 {amount}", sumUpgradeCur: "UPGRADE TRANSITION {amount}",
         brandAria: "브랜드 선택", brandEssilorSub: "일반 누진", brandHoyaSub: "일반 · 변색",
         brandHanmiName: "한미 (Hanmi)", brandHanmiSub: "일반 · 변색", brandHanmi: "한미", brandHanmiTran: "한미 TRAN",
         hoyaClear: "HOYA (일반)", hoyaTran: "HOYA TRAN (변색)",
@@ -5631,8 +5685,16 @@
         histEmpty: "No calculations yet.<br />Press = and they'll stack up here.",
         ariaAc: "Clear all", ariaBack: "Delete one character", ariaPct: "Percent", ariaDiv: "Divide",
         ariaMul: "Multiply", ariaSub: "Subtract", ariaAdd: "Add", ariaParen: "Parentheses", ariaDot: "Decimal point", ariaEq: "Equals",
-        priceTitle: "💲 Progressive Lens Price List", reset: "Reset",
+        priceTitle: "Progressive Lens Price List", reset: "Reset",
         priceHint: "Tap a price cell to select it · Prices in KRW",
+        curSelectAria: "Price table currency",
+        priceHintCur: "Tap a price cell to select it · Prices in {cur} ({sym}, 1 {cur} = {rate} KRW)",
+        priceHintCurSaved: "Saved rates · Prices in {cur} ({sym}, 1 {cur} = {rate} KRW)",
+        priceHintNoRate: "Couldn't load rates · showing Korean won (KRW)",
+        toastCurChanged: "Showing {cur} · 1 {cur} = {rate} KRW",
+        toastCurLoading: "Rates are still loading · please try again in a moment",
+        toastCurNoRate: "Couldn't load rates · conversion is unavailable",
+        sumFrameCur: "Frame {amount}", sumUpgradeCur: "UPGRADE TRANSITION {amount}",
         brandAria: "Choose a brand", brandEssilorSub: "Standard progressive", brandHoyaSub: "Clear · Photochromic",
         brandHanmiName: "Hanmi", brandHanmiSub: "Clear · Photochromic", brandHanmi: "Hanmi", brandHanmiTran: "Hanmi TRAN",
         hoyaClear: "HOYA (Clear)", hoyaTran: "HOYA TRAN (Photochromic)",
@@ -5790,8 +5852,16 @@
         histEmpty: "还没有计算记录。<br />按 = 后会显示在这里。",
         ariaAc: "全部清除", ariaBack: "删除一位", ariaPct: "百分比", ariaDiv: "除",
         ariaMul: "乘", ariaSub: "减", ariaAdd: "加", ariaParen: "括号", ariaDot: "小数点", ariaEq: "计算",
-        priceTitle: "💲 渐进镜片价目表", reset: "重置",
+        priceTitle: "渐进镜片价目表", reset: "重置",
         priceHint: "点选价格格即可直接选中 · 单位：韩元(KRW)",
+        curSelectAria: "选择价目表货币",
+        priceHintCur: "点选价格格即可选中 · 单位：{cur}（{sym}，1 {cur} = {rate} 韩元）",
+        priceHintCurSaved: "基于已保存汇率 · 单位：{cur}（{sym}，1 {cur} = {rate} 韩元）",
+        priceHintNoRate: "无法获取汇率 · 正在以韩元（KRW）显示",
+        toastCurChanged: "已折算为 {cur} · 1 {cur} = {rate} 韩元",
+        toastCurLoading: "汇率仍在加载中 · 请稍后再选择",
+        toastCurNoRate: "无法获取汇率，暂时无法折算",
+        sumFrameCur: "镜架 {amount}", sumUpgradeCur: "UPGRADE TRANSITION {amount}",
         brandAria: "选择品牌", brandEssilorSub: "普通渐进", brandHoyaSub: "普通 · 变色",
         brandHanmiName: "韩美 (Hanmi)", brandHanmiSub: "普通 · 变色", brandHanmi: "韩美", brandHanmiTran: "韩美 TRAN",
         hoyaClear: "HOYA（普通）", hoyaTran: "HOYA TRAN（变色）",
@@ -6293,6 +6363,7 @@
       updateRateBanner();
       populateSelects();
       recalculate();
+      renderLens();
     }
     async function fetchRates(showMsg = false) {
       refreshBtn.classList.add("loading");
@@ -7608,9 +7679,85 @@
     function lensTotalPrice() { return lensBasePrice() + lensOptionsPrice() + (lensSel.extra || 0); }
     function lensGradeLabel() { return lensSel.grade ? `Grade ${lensSel.grade.replace("GRADE", "")}` : ""; }
 
+    /* ───────── 💱 누진 렌즈 가격표 통화 선택 (환율 키) ─────────
+       표·옵션·견적 금액은 화면에 보여 줄 때만 환율로 환산한다.
+       lensSel · LENS_PRICES · localStorage · 안경테 입력값은 모두 원화(KRW) 기준 그대로 둔다. */
+    const LENS_CURRENCIES = ["KRW", "USD", "JPY", "CNY", "EUR", "SGD", "TWD", "HKD"];
+    const LENS_CUR_SYMBOL = { KRW: "₩", USD: "$", JPY: "¥", CNY: "¥", EUR: "€", SGD: "S$", TWD: "NT$", HKD: "HK$" };
+    const LENS_CUR_DEC = { KRW: 0, JPY: 0, CNY: 0, TWD: 0, HKD: 0, USD: 2, EUR: 2, SGD: 2 };
+    let lensCur = (() => {
+      try { const s = localStorage.getItem("lens_cur"); return LENS_CURRENCIES.includes(s) ? s : "KRW"; } catch (e) { return "KRW"; }
+    })();
+    const lensCurSelect = document.getElementById("lensCurrencySelect");
+    const lensHintEl = document.getElementById("lensHint");
+    function lensRatesLoading() { return rateSource === null || rateSource === "loading"; }
+    function lensRateReady(code) {
+      if (!code || code === "KRW") return true;
+      if (!(rateSource === "live" || rateSource === "cached")) return false;
+      return !!(rates && Number.isFinite(rates.KRW) && rates.KRW > 0 && Number.isFinite(rates[code]) && rates[code] > 0);
+    }
+    function lensActiveCur() { return lensCur !== "KRW" && lensRateReady(lensCur) ? lensCur : "KRW"; }
+    function lensFmtCurNumber(num, code) {
+      const cur = code || lensActiveCur();
+      const dec = LENS_CUR_DEC[cur] == null ? 0 : LENS_CUR_DEC[cur];
+      return fmtN(num, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+    function lensConvertKrw(krw) {
+      const cur = lensActiveCur();
+      const n = Number(krw) || 0;
+      if (cur === "KRW") return n;
+      return n / rates.KRW * rates[cur];
+    }
+    function lensMoney(krw) {   /* 금액 + 통화 (옵션·견적·내역용) */
+      const cur = lensActiveCur();
+      if (cur === "KRW") return `${fmtN(krw)}${unitSpace()}${t("won")}`;
+      return `${LENS_CUR_SYMBOL[cur]}${lensFmtCurNumber(lensConvertKrw(krw), cur)}`;
+    }
+    function lensCellText(krw) {  /* 가격표 셀 — KRW는 기존처럼 숫자만 */
+      const cur = lensActiveCur();
+      if (cur === "KRW") return Number(krw).toLocaleString(numLocale());
+      return `${LENS_CUR_SYMBOL[cur]}${lensFmtCurNumber(lensConvertKrw(krw), cur)}`;
+    }
+    function lensFmtRate(code) {  /* 1 외화 = ? 원 */
+      const r = rates.KRW / rates[code];
+      if (!Number.isFinite(r)) return "";
+      return fmtN(r, { minimumFractionDigits: 0, maximumFractionDigits: r >= 100 ? 1 : 2 });
+    }
+    function lensTotalHTML(total) {
+      const cur = lensActiveCur();
+      if (cur === "KRW") return `${fmtN(total)}${unitSpace()}<span>${t("won")}</span>`;
+      return `${LENS_CUR_SYMBOL[cur]}${lensFmtCurNumber(lensConvertKrw(total), cur)}<span>${cur}</span>`;
+    }
+    function applyLensCurrencyUI() {
+      const cur = lensActiveCur();
+      if (lensCurSelect && lensCurSelect.value !== cur) lensCurSelect.value = cur;
+      if (lensHintEl) {
+        if (cur === "KRW") {
+          lensHintEl.textContent = (lensCur !== "KRW" && !lensRatesLoading()) ? t("priceHintNoRate") : t("priceHint");
+        } else {
+          lensHintEl.textContent = t(rateSource === "cached" ? "priceHintCurSaved" : "priceHintCur",
+            { cur, sym: LENS_CUR_SYMBOL[cur], rate: lensFmtRate(cur) });
+        }
+      }
+    }
+    function applyLensOptionLabels() {
+      if (!lensOptionsEl) return;
+      const map = {
+        transitions: ["optTransitionsSub", LENS_OPTIONS.transitions.price],
+        color: ["optColorSub", LENS_OPTIONS.color.price],
+        upgrade: ["optUpgradeSub", LENS_OPTIONS.upgrade.price]
+      };
+      lensOptionsEl.querySelectorAll("[data-opt]").forEach(btn => {
+        const entry = map[btn.dataset.opt];
+        const sub = btn.querySelector(".opt-sub");
+        if (!entry || !sub) return;
+        sub.innerHTML = t(entry[0]).replace(/<b>.*?<\/b>/, `<b>+${lensMoney(entry[1])}</b>`);
+      });
+    }
+
     let lensTableKey = "";
     function buildLensTable(force) {
-      const key = lensSel.brand + "·" + lensSel.hoyaType + "·" + lang;
+      const key = lensSel.brand + "·" + lensSel.hoyaType + "·" + lang + "·" + lensActiveCur() + "·" + (rates.KRW || 0);
       if (!force && key === lensTableKey) return;
       lensTableKey = key;
       const table = lensPriceTableOf(lensSel);
@@ -7621,7 +7768,7 @@
       lensPriceBody.innerHTML = indexes.map(idx => `
         <tr>
           <th class="row-head">${idx}</th>
-          ${grades.map(g => `<td><button class="price-cell" type="button" data-index="${idx}" data-grade="${g}" aria-pressed="false">${table[idx][g].toLocaleString(numLocale())}</button></td>`).join("")}
+          ${grades.map(g => `<td><button class="price-cell" type="button" data-index="${idx}" data-grade="${g}" aria-pressed="false">${lensCellText(table[idx][g])}</button></td>`).join("")}
         </tr>
       `).join("");
       markScrollTables();
@@ -7782,7 +7929,7 @@
       const code = "GRADE" + item.grade;
       const table = lensPriceTableOf(lensSel);
       const priceRow = lensGradesOf(lensSel).includes(code)
-        ? `<div class="grade-price"><span class="gp-brand">${lensBrandLabel(lensSel)}</span>${lensIndexesOf(lensSel).map(idx => `<span>${idx} <b>${table[idx][code].toLocaleString(numLocale())}${unitSpace()}${t("won")}</b></span>`).join("")}</div>`
+        ? `<div class="grade-price"><span class="gp-brand">${lensBrandLabel(lensSel)}</span>${lensIndexesOf(lensSel).map(idx => `<span>${idx} <b>${lensMoney(table[idx][code])}</b></span>`).join("")}</div>`
         : `<div class="grade-price ref">${t(lensSel.brand === "hanmi" ? "priceRefHanmi" : "priceRef")}</div>`;
       const pros = lang === "zh" && item.prosZh ? item.prosZh : (isEn() && item.prosEn ? item.prosEn : item.pros);
       const cons = lang === "zh" && item.consZh ? item.consZh : (isEn() && item.consEn ? item.consEn : item.cons);
@@ -7844,11 +7991,11 @@
     /* 견적 숫자가 실제로 바뀔 때만 짧게 강조한다 — 스크롤·재렌더마다 깜빡이지 않게 값 비교 */
     function paintQuoteNumber(el, total) {
       if (!el) return;
-      var key = String(total) + "|" + lang;
+      var key = String(total) + "|" + lang + "|" + lensActiveCur();
       if (el.dataset.quoteVal === key) return;
       var changed = el.dataset.quoteVal !== undefined && el.dataset.quoteVal.split("|")[0] !== String(total);
       el.dataset.quoteVal = key;
-      el.innerHTML = `${fmtN(total)}${unitSpace()}<span>${t("won")}</span>`;
+      el.innerHTML = lensTotalHTML(total);
       if (changed) {
         el.classList.remove("num-flash");
         void el.offsetWidth;
@@ -7889,20 +8036,27 @@
       if (document.activeElement !== lensExtraInput && lensExtraInput.value !== extraText) {
         lensExtraInput.value = extraText;
       }
+      applyLensOptionLabels();
+      applyLensCurrencyUI();
       renderLensViewer();
       renderGradeDetail();
 
       const base = lensBasePrice();
       const total = lensTotalPrice();
+      const curFx = lensActiveCur() !== "KRW";
       const parts = [];
       if (lensSel.grade) parts.push(`${lensBrandLabel(lensSel)} ${lensSel.index} · ${lensGradeLabel()}`);
       if (lensSel.brand === "hoya") {
-        if (lensSel.upgrade) parts.push(t("sumUpgrade", { amount: fmtN(LENS_OPTIONS.upgrade.price) }));
+        if (lensSel.upgrade) parts.push(curFx
+          ? t("sumUpgradeCur", { amount: lensMoney(LENS_OPTIONS.upgrade.price) })
+          : t("sumUpgrade", { amount: fmtN(LENS_OPTIONS.upgrade.price) }));
       } else if (lensSel.brand === "essilor") {
         if (lensSel.transitions) parts.push("Transitions");
       }
       if (lensSel.color) parts.push("Color");
-      if (lensSel.extra > 0) parts.push(t("sumFrame", { amount: fmtN(lensSel.extra) }));
+      if (lensSel.extra > 0) parts.push(curFx
+        ? t("sumFrameCur", { amount: lensMoney(lensSel.extra) })
+        : t("sumFrame", { amount: fmtN(lensSel.extra) }));
       lensSummaryEl.textContent = parts.length ? parts.join(" + ") : t("pickPrompt");
       paintQuoteNumber(lensTotalEl, total);
 
@@ -7915,7 +8069,7 @@
       }
       if (lensSel.color) rows.push([t("bdColor"), LENS_OPTIONS.color.price]);
       if (lensSel.extra > 0) rows.push([t("bdFrame"), lensSel.extra]);
-      lensBreakdownEl.innerHTML = rows.map(([k, v]) => `<div class="bd-row"><span>${escapeHtml(k)}</span><b>${fmtN(v)}${unitSpace()}${t("won")}</b></div>`).join("");
+      lensBreakdownEl.innerHTML = rows.map(([k, v]) => `<div class="bd-row"><span>${escapeHtml(k)}</span><b>${lensMoney(v)}</b></div>`).join("");
       lensBreakdownWrap.hidden = !rows.length;
       lensApplyBtn.disabled = !total || rateSource === "unavailable";
       lensApplyBtn.title = rateSource === "unavailable" ? t("rateLockHint") : "";
@@ -8045,6 +8199,22 @@
       return touched;
     }
 
+    if (lensCurSelect) {
+      lensCurSelect.addEventListener("change", () => {
+        const next = LENS_CURRENCIES.includes(lensCurSelect.value) ? lensCurSelect.value : "KRW";
+        if (next !== "KRW" && !lensRateReady(next)) {
+          showToast(t(lensRatesLoading() ? "toastCurLoading" : "toastCurNoRate"));
+          lensCurSelect.value = lensActiveCur();
+          return;
+        }
+        lensCur = next;
+        try { localStorage.setItem("lens_cur", lensCur); } catch (e) {}
+        renderLens();
+        if (next !== "KRW") {
+          showToast(t("toastCurChanged", { flag: getMeta(next).flag, cur: next, rate: lensFmtRate(next) }));
+        }
+      });
+    }
     lensPriceTable.addEventListener("click", (e) => {
       const cell = e.target.closest(".price-cell");
       if (!cell) return;

@@ -12,6 +12,15 @@
 
 ---
 
+## 2026-12-20 (`/fx/`·`/lens/` 누진 렌즈 가격표 — `💲` 제거 · 한미 5열 모바일 여백 · 헤더 통화 선택(환율 키), `sw.js` v100)
+
+- **날짜**: 2026-12-20
+- **작업 내용**: ① 가격표 제목의 `💲`를 KO/EN/中文 모두 제거(`💱` 환율 계산기 탭·제목은 유지). ② 한미(GRADE3~7) 5열 표가 390px 카드 오른쪽에서 잘리던 문제 수정 — ≤520px `table-layout: fixed`·`border-spacing: 2px`·굴절률 열 36px·셀 `12px`/`letter-spacing -0.05em`, ≤380px `1px`/-0.08em·34px, ≤360px `min-width: 320px` 가로 스크롤. 390px에서 표가 카드 내용 폭(33~357px) 안에 정확히 들어가고 넘침 0px. ③ 가격표 헤더 줄(`누진 렌즈 가격표` — `[통화 선택]` — `초기화`)에 통화 `<select>`(`🇰🇷 KRW` 기본 + `🇺🇸 USD`·`🇯🇵 JPY`·`🇨🇳 CNY`·`🇪🇺 EUR`·`🇸🇬 SGD`·`🇹🇼 TWD`·`🇭🇰 HKD`, 44px·13px·우측 화살표) 추가 — 선택 즉시 가격표 셀·옵션(+변색/+컬러/+업그레이드)·견적 합계·내역·등급별 가격·하단 고정 견적 요약 바가 환율(`open.er-api.com`·저장 환율)로 환산 표시(USD/EUR/SGD 2자리, JPY/CNY/TWD/HKD 0자리). KRW 선택 시 원래 원화(`400,000`/`400,000원`)로 복귀, 내부 상태(`lensSel`·`LENS_PRICES`·`localStorage`·안경테 입력 원화)와 '환율 계산기에 적용' 전송 금액은 원화 유지. 환율 미로드/실패 시 안내 토스트·힌트 표시 후 KRW 유지(저장 환율이 있으면 그 기준 환산·'저장된 환율 기준' 표기). `/lens/` 환율 실패 상태(`rateSource="unavailable"`)와 `.type-tab` 44px 누락 보완. ④ `sw.js` `kkabi-office-v99` → `kkabi-office-v100`.
+- **변경 파일**: `fx/index.html`, `lens/index.html`, `sw.js`(v100), `AI/CHANGELOG.md`
+- **변경 이유**: 주민균(`@joomingyun7`) 님의 `/lens/` 모바일(390px) 스크린샷 피드백(제목 `💲` 제거·한미 5열 오른쪽 잘림 정리)과 "거기에 나라 환율키 달아서 바로바로 환율변하게 가능해?" 요청(제목과 초기화 사이 통화 선택 피커 배치).
+- **테스트 결과**: Playwright(`work/lens-dollar-table/verify.py`·`verify2.py`·`verify3.py`·`audit_cur.py`) — 390×844·1440×900 × KO/EN/中文 × KRW+7개 외화: 가로 넘침 0px, 셀 텍스트 잘림 0, 12px 미만 글자 0, 44px 미만 터치 타깃 0, 콘솔 오류 0. KRW 복귀값·옵션·견적·내역·하단 요약 바 일치, 환율 미로드/저장 환율 경로 확인, '환율 계산기에 적용' 원화(310,000원) 전송 확인. 기존 `work/lens-ux-warehouse/verify.py` **206/206 PASS**. 스크린샷 `work/lens-dollar-table/shots/`.
+- **주의사항**: `sw.js` **v100**. 통화 선택은 표시 전용 환산이며 계산·저장 기준은 원화. 선택값은 `localStorage.lens_cur`로 `/fx/`·`/lens/` 공유. JPY·CNY는 같은 `¥` 기호를 쓰므로 단위 안내와 견적 합계에 통화 코드를 병기.
+
 ## 2026-12-20 (`/fx/`·`/lens/` UX/UI 창고 개선 — 노안 가독성·44px 터치·전환 피드백·모달 잘림·`/lens/` 넘침, `sw.js` v99)
 
 - **날짜**: 2026-12-20
