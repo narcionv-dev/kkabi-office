@@ -3523,6 +3523,12 @@
     .nfr-mode { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; }
     .asp-sign-btn, .asp-grid-btn { min-width: 44px; }
     .apply-btn, .apply-grade-btn, .try-polar-btn, .ltc-go { min-height: 44px; }
+    /* 조건부로 나타나는 버튼(환율 실패 배너·수수료 칩·계산 이력·줌 모달) 도 44px */
+    .rate-alert-retry, .fee-chip, .hist-item, .tzoom-pick, .tzoom-nav, .tzoom-dot { min-height: 44px; }
+    .rate-alert-retry { display: inline-flex; align-items: center; justify-content: center; padding-top: 0; padding-bottom: 0; }
+    .fee-chip, .tzoom-pick { padding-top: 0; padding-bottom: 0; }
+    .tzoom-nav, .tzoom-dot { min-width: 44px; }
+    .tzoom-dots { min-height: 44px; }
     .price-cell { display: flex; align-items: center; justify-content: center; }
     input[type="range"] { min-height: 44px; }
     .viewer-modal-body.is-2col .vm-panel .zone-chip,
