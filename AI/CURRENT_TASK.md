@@ -4,6 +4,49 @@
 
 ---
 
+## Task (2026-12-20, `/fx/`·`/lens/` UX/UI 창고 개선) — **노안 가독성·44px 터치·전환 피드백·모달 잘림·`/lens/` 넘침 (배포 완료)**
+담당 **까비(직접 구현·검증·병합·배포)** · 기준 `main` `6b358ba` · 브랜치 `feat/lens-ux-warehouse-upgrade` · `sw.js` **v98 → v99**
+
+### Goal
+`narcionv-dev/kkabi-office`의 누진렌즈 페이지 `fx/index.html`·`lens/index.html`을 UX/UI 창고 원칙(Laws of UX · Checklist Design · Impeccable · Ripplix · web-design-guidelines)에 맞춰 개선: 노안 손님 가독성(12px 미만 0·보조 문구 12.5~13px·회색 대비 상향), 44px 터치 타깃, 전환 피드백(가격표 셀 펄스·견적/요약 바 숫자 플래시), `/fx/` 좌·우 비교 모달 하단 잘림(P1-8) 수정, `/lens/` 390×844 가로 45px 넘침 해소·KO 라벨 한국어 통일, `sw.js` v99·협업 문서 기록. 기존 기능·데이터·다국어·`BLUR_GAIN`/`CLEAR_SHRINK`/`VIS_GAIN`·`radial-gradient` 마스크는 불변.
+
+### Change
+- **`fx/index.html`**
+  1) `font-size` 12px 미만 224곳 → 12px, 주요 보조 문구 12.5~13px, `clamp()`/SVG text/`em` 정리, `.gz-label`·`.gz-side` `max(12px, …)`. `--text-sub` 라이트 `#6b7280`→`#4b5563`(7.56:1), 다크 `#94a3b8`→`#a9b8cc`(7.26:1), `opacity` 흐림 제거.
+  2) `.clear-btn` 44px 상자(26px 원형 유지), `.lang-btn`·`.shortcut-btn`·`.refresh-btn`·`.tab`·`.currency-select`·`.amount-input`·`.search-input`·`.chip-btn`·`.swap-btn`·`.fav-btn`·`.fee-toggle`·`.clear-history`·`.clear-btn`·`.extra-input`·`.apply-link`·`.apply-btn`·`.apply-grade-btn`·`.expand-btn`·`.scene-btn`·`.zone-toggle`·`.zone-chip`·`.gnav-btn`·`.gstep`(모바일 gap 2px)·`.compare-wrap summary`·`.cmp-row`·`.nfr-*`·`.ev-*`·`.try-*`·`.tpl-btn`·`.thk-*`·`.crv-auto`·`.asp-*`·`.try-polar-btn`·`.ccp-sbtn`·`.myo-toggle`·`.dsn-pill`·`.type-tab`·`.modal-close-btn`·`.dl-*`·`input[type=range]` → 최소 44px.
+  3) `gradeApplyBtn` 클릭 → 선택 `.price-cell.selected`에 `.cell-pulse` + 그 셀로 스크롤(폴백 견적 박스). `paintQuoteNumber()`로 `#lensTotal`·`#quoteBarTotal` 금액 변경 시에만 `.num-flash`. `prefers-reduced-motion` 대응.
+  4) P1-8: 모바일(≤859) `#dlComparePane`에서 `.try-note`를 `.dl-spec` 위로, 간격 압축. 데스크톱(≥860) `.dl-pills` 2줄 wrap·row-gap 6px·`.dl-stage max-width: calc((94dvh − 410px)×1.6)` → 1440×900·1024×768 스크롤 0. 720~859 `.dl-stage max-width: calc((100dvh − 640px)×1.6)`. `body.modal-open .pen-fab{display:none}`. `fitViewerStage()` 1열 안전 여유 10px.
+- **`lens/index.html`**
+  1) `font-size` 12px 미만 60곳 → 12px·주요 보조 12.5~13px, `--text-sub` 대비 상향(위와 동일).
+  2) 44px 터치 타깃(위 공통 + `.price-cell`·`.ltc-input`·`.ltc-chip`·`.ltc-bar-row`·`.ltc-go`·`.beta-link`·`.ccp-sbtn`·`.modal-close-btn`·`input[type=range]`).
+  3) `.layout { grid-template-columns: minmax(0,1fr) }`·`.layout > * { min-width:0 }`(820px 이상 `minmax(0,1.05fr) minmax(0,0.95fr)`) → 390×844 가로 넘침 45px → **0px**.
+  4) KO 라벨: `scoreDistance/scoreIntermediate/scoreNear/scoreDistortion`, `gradeAdvantage/gradeRecommended` i18n 추가, `LENS_CATALOG` 7개 등급에 `advantageKo`/`recommendedKo`, `lensGradeText()`, 비교표 헤더 `t("gradeAdvantage")`, `catalogOption`(`data-i18n-html`). EN 모드에서만 영어 표시.
+  5) `paintQuoteNumber()`·`.cell-pulse`·`.num-flash`(fx와 동일).
+- **`sw.js`** `kkabi-office-v98` → **v99** · `AI/CHANGELOG.md`·`AI/CURRENT_TASK.md` 갱신.
+
+### Acceptance Criteria
+- [x] 12px 미만 텍스트 0 (fx 224곳·lens 60곳 정리 + 보조 문구 12.5~13px + SVG/em/clamp 포함)
+- [x] 흐린 회색 대비 상향 (라이트 4.83:1→7.56:1, 다크 5.71:1→7.26:1)
+- [x] 40px 미만 터치 요소 → 44px 이상 (×·언어·초기화·숏컷·계산기/브랜드/등급 탭·이전/다음 등급·가격셀·슬라이더 등)
+- [x] `이 등급(Grade X) 가격표에 적용` → 선택 셀 펄스 + 셀로 스크롤
+- [x] 가격표/옵션/안경테 변경 시 `#lensTotal`·`#quoteBarTotal` 숫자 변경 플래시(값이 바뀔 때만)
+- [x] `/fx/` 좌·우 비교 모달 P1-8: 390×844 안내문 화면 안(스펙표 위)·1440×900/1024×768 내부 스크롤 0·768×1024 안내문 화면 안·모달 열린 동안 메모 버튼 숨김
+- [x] `/lens/` 390×844 가로 넘침 0px (`scrollWidth 435 → 390`)
+- [x] `/lens/` KO 라벨 한국어 통일(`원거리/중간거리/근거리/왜곡 제어/강점/추천 대상`)·EN 전환 시 영어
+- [x] `sw.js` v99 · `AI/CHANGELOG.md`·`AI/CURRENT_TASK.md` 갱신
+- [x] 로컬 Playwright 206 + 216 + 38검사 · 실패 0 (라이트/다크 × KO/EN/中文 × 390/1440 × 5탭/3탭, details·숨김카드 펼침)
+- [x] 브랜치 푸시 → PR → `main` 병합 → GitHub Pages 배포 → 라이브 HTTP 200·v99 확인
+
+### Test Result (2026-12-20, 로컬 http Playwright Chromium · `work/lens-ux-warehouse/`)
+- `verify.py` **206검사 · 실패 0** — fx KO/EN/中文 × 390/1440 × 5탭 + lens KO/EN × 390/1440 × 3탭: 콘솔·페이지 오류 0, 가로 넘침 0, 12px 미만 텍스트 0, 44px 미만 타깃 0, KO 라벨/EN 라벨, 셀 펄스·숫자 플래시(가격셀·옵션·안경테), dlModal 390 `noteBottom 812.9 ≤ bodyBottom 832`·`noteTop 755 < specTop 831`·order 1, 1024×768 `scrollH 607 = clientH 607`, 1440×900 `731 = 731`, 768×1024 안내문 화면 안, viewerModal 390/768/1024/1440 `maxChildBottom ≤ vh`·`scrollH = clientH`, `.pen-fab display:none`(modal-open), lens ccpModal 카드 화면 안.
+- `verify_extra.py` **216검사 · 실패 0** — 라이트/다크 × KO/EN/中文 × 390/1440 × fx 4탭/lens 3탭, 모든 details·숨김 카드(`try-card--hidden`) 펼친 상태에서 넘침·12px 미만·44px 미만·콘솔오류 0.
+- `verify_flows.py` **38검사 · 실패 0** — 1.6/G5 400,000 → Transitions 600,000 → 안경테 +50,000 650,000, HOYA·한미 전환 넘침 0, 초기화 0원·환율적용 비활성, KO→EN/中文 금액 유지, 계산기 7×8=56.
+- 스크린샷: `work/lens-ux-warehouse/shots/` (`fx-lens-390/1440.png`·`fx-viewermodal-390-final.png`·`fx-dlmodal-390/768/1440.png`·`lens-390/1440.png`·`lens-full-390.png`·`lens-ltc-390/1440.png`·`fx-myopia-390/1440.png` 등).
+
+### Final Result
+- `feat/lens-ux-warehouse-upgrade` → PR → `main` 병합 → GitHub Pages 배포. `sw.js` **v99**. 데이터·기능 불변(가격표·`LENS_CATALOG` 수치·`BLUR_GAIN`/`CLEAR_SHRINK`/`VIS_GAIN`·`radial-gradient` 마스크 무변경).
+- 원자료·스크립트: `work/lens-ux-warehouse/` (`verify.py`, `verify_extra.py`, `verify_flows.py`, `bump_fonts.py`, `shots/`, `verify.out`).
+
 ## Task (2026-12-19, `/contact/`·`/mark/` 웹 가이드라인 개선) — **web-design-guidelines 성능·접근성·보안 개선 (PR 제출)**
 담당 **까바(@kkaba1)** 구현 → 까비 검수·병합·배포(PR 만, `main` 직접 푸시 금지) · 기준 `main` `e963bd3` · 브랜치 `feat/contact-mark-web-guidelines` · `sw.js` **v96 → v97**
 

@@ -14,7 +14,7 @@
       --card: #ffffff;
       --card-sub: #f8fafc;
       --text: #111827;
-      --text-sub: #6b7280;
+      --text-sub: #4b5563;
       --border: #e5e7eb;
       --accent: #2563eb;
       --accent-soft: #eff6ff;
@@ -31,7 +31,7 @@
         --card: #1e293b;
         --card-sub: #162032;
         --text: #f8fafc;
-        --text-sub: #94a3b8;
+        --text-sub: #a9b8cc;
         --border: #334155;
         --accent: #3b82f6;
         --accent-soft: rgba(59, 130, 246, 0.16);
@@ -65,8 +65,10 @@
     .refresh-btn.loading .spin { display: inline-block; animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .layout { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
-    @media (min-width: 820px) { .layout { grid-template-columns: 1.05fr 0.95fr; gap: 20px; } }
+    /* 1fr 은 최소 폭을 내용(min-content)에 맞춰 잡아 표가 넓으면 화면을 밀어낸다(390px 45px 넘침) → minmax(0,1fr) */
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+    .layout > * { min-width: 0; }
+    @media (min-width: 820px) { .layout { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 20px; } }
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
@@ -77,14 +79,14 @@
     }
     .currency-box:focus-within { border-color: var(--accent); }
     .box-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-    .box-label { font-size: 11px; font-weight: 700; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.04em; }
+    .box-label { font-size: 12px; font-weight: 700; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.04em; }
     .select-wrap { position: relative; display: inline-flex; align-items: center; }
     .currency-select {
       appearance: none; border: 1px solid var(--border); background: var(--card); color: var(--text);
       font-family: inherit; font-size: 14px; font-weight: 700;
       padding: 6px 28px 6px 10px; border-radius: 10px; cursor: pointer; max-width: 220px;
     }
-    .select-arrow { position: absolute; right: 10px; pointer-events: none; font-size: 10px; color: var(--text-sub); }
+    .select-arrow { position: absolute; right: 10px; pointer-events: none; font-size: 12px; color: var(--text-sub); }
     .amount-row { display: flex; align-items: center; gap: 8px; }
     .amount-input {
       width: 100%; border: none; background: transparent; color: var(--text);
@@ -158,10 +160,10 @@
     .flag { font-size: 20px; line-height: 1; }
     .cur-meta { min-width: 0; }
     .cur-code { font-size: 13.5px; font-weight: 700; }
-    .cur-name { font-size: 11.5px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cur-name { font-size: 12px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .multi-right { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
     .multi-val { font-size: 14.5px; font-weight: 700; }
-    .multi-rate { font-size: 11px; color: var(--text-sub); font-family: inherit; }
+    .multi-rate { font-size: 12px; color: var(--text-sub); font-family: inherit; }
     .toast {
       position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
       transform: translateX(-50%) translateY(20px); background: rgba(17, 24, 39, 0.92); color: #fff;
@@ -260,23 +262,23 @@
       padding: 6px 10px; border-radius: 9px; cursor: pointer;
     }
     .calc-tip {
-      font-size: 11.5px; color: var(--text-sub); margin-top: 12px; line-height: 1.6;
+      font-size: 12px; color: var(--text-sub); margin-top: 12px; line-height: 1.6;
       border-top: 1px dashed var(--border); padding-top: 10px;
     }
 
     /* ── 👓 렌즈 견적 ── */
-    .tab { font-size: clamp(11.5px, 3.3vw, 14px); line-height: 1.25; }
+    .tab { font-size: clamp(12px, 3.3vw, 14px); line-height: 1.25; }
     .lens-hint { font-size: 12px; color: var(--text-sub); margin-bottom: 10px; }
     .lens-table-wrap { overflow-x: auto; margin: 0 -2px; padding: 0 2px 4px; -webkit-overflow-scrolling: touch; }
     .lens-table { width: 100%; border-collapse: separate; border-spacing: 4px; min-width: 288px; }
     .lens-table.lens-table--wide { min-width: 356px; }
-    .lens-table th { font-size: 10.5px; font-weight: 800; color: var(--text-sub); padding: 2px; letter-spacing: 0.02em; text-align: center; }
+    .lens-table th { font-size: 12px; font-weight: 800; color: var(--text-sub); padding: 2px; letter-spacing: 0.02em; text-align: center; }
     .lens-table th.row-head { font-size: 13px; color: var(--text); }
     .lens-table td { padding: 0; }
     .price-cell {
       width: 100%; display: block; text-align: center; white-space: nowrap;
       border: 1.5px solid var(--border); background: var(--card-sub); color: var(--text);
-      font-family: inherit; font-size: clamp(10.5px, 2.95vw, 13.5px); font-weight: 700;
+      font-family: inherit; font-size: clamp(12px, 2.95vw, 13.5px); font-weight: 700;
       font-variant-numeric: tabular-nums; letter-spacing: -0.01em;
       padding: 12px 0; border-radius: 11px; cursor: pointer; touch-action: manipulation;
       transition: transform 0.06s ease, background 0.12s ease, border-color 0.12s ease;
@@ -291,7 +293,7 @@
       display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
       font-size: 13px; font-weight: 800; margin-bottom: 8px;
     }
-    .lens-section-title span { font-size: 11px; font-weight: 600; color: var(--text-sub); }
+    .lens-section-title span { font-size: 12px; font-weight: 600; color: var(--text-sub); }
     .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .opt-btn {
       display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
@@ -304,7 +306,7 @@
     .opt-top { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 6px; }
     .opt-name { font-size: 13.5px; font-weight: 800; }
     .opt-tick { font-size: 12px; font-weight: 900; color: transparent; }
-    .opt-sub { font-size: 11.5px; color: var(--text-sub); font-weight: 600; }
+    .opt-sub { font-size: 12px; color: var(--text-sub); font-weight: 600; }
     .opt-sub b { color: var(--text); font-weight: 800; font-variant-numeric: tabular-nums; }
     .opt-btn.on { border-color: var(--accent); background: var(--accent-soft); }
     .opt-btn.on .opt-name { color: var(--accent-text); }
@@ -322,15 +324,15 @@
       touch-action: manipulation;
       transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
-    .brand-tab .brand-name { font-size: clamp(11.5px, 3.05vw, 14.5px); font-weight: 800; letter-spacing: 0.02em; color: inherit; white-space: nowrap; }
-    .brand-tab .brand-sub { font-size: 10px; font-weight: 600; color: var(--text-sub); }
+    .brand-tab .brand-name { font-size: clamp(12px, 3.05vw, 14.5px); font-weight: 800; letter-spacing: 0.02em; color: inherit; white-space: nowrap; }
+    .brand-tab .brand-sub { font-size: 12px; font-weight: 600; color: var(--text-sub); }
     .brand-tab { padding: 8px 3px; }
     .brand-tab.on { background: var(--card); border-color: var(--accent); color: var(--accent-text); box-shadow: var(--shadow); }
-    .brand-tab.on .brand-sub { color: var(--accent-text); opacity: 0.78; }
+    .brand-tab.on .brand-sub { color: var(--accent-text); opacity: 1; }
     .lens-types { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
     .type-tab {
       border: 1.5px solid var(--border); background: var(--card-sub); color: var(--text-sub);
-      font-family: inherit; font-size: 11.5px; font-weight: 800; padding: 9px 4px;
+      font-family: inherit; font-size: 12px; font-weight: 800; padding: 9px 4px;
       border-radius: 11px; cursor: pointer; touch-action: manipulation; white-space: nowrap;
       transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
@@ -348,7 +350,7 @@
       margin-top: 14px; padding: 14px; border-radius: 16px;
       background: var(--accent-soft); border: 1px solid transparent;
     }
-    .quote-label { font-size: 10.5px; font-weight: 800; color: var(--accent-text); letter-spacing: 0.06em; text-transform: uppercase; }
+    .quote-label { font-size: 12px; font-weight: 800; color: var(--accent-text); letter-spacing: 0.06em; text-transform: uppercase; }
     .quote-summary { font-size: 13px; font-weight: 700; color: var(--text); margin-top: 3px; word-break: keep-all; }
     .quote-total {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -362,16 +364,16 @@
     }
     .bd-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--text-sub); font-weight: 600; }
     .bd-row b { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .quote-fx-label { font-size: 10.5px; font-weight: 800; color: var(--text-sub); margin: 12px 0 6px; letter-spacing: 0.04em; }
+    .quote-fx-label { font-size: 12px; font-weight: 800; color: var(--text-sub); margin: 12px 0 6px; letter-spacing: 0.04em; }
     .fx-preview { display: flex; flex-wrap: wrap; gap: 6px; }
     .fx-chip {
       display: inline-flex; align-items: center; gap: 3px;
       background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-      padding: 6px 9px; font-size: 11px; font-weight: 600; color: var(--text-sub);
+      padding: 6px 9px; font-size: 12px; font-weight: 600; color: var(--text-sub);
     }
     .fx-chip b { font-size: 12.5px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
     .fx-empty { font-size: 12px; color: var(--text-sub); }
-    .fx-note { font-size: 10.5px; color: var(--text-sub); margin-top: 6px; }
+    .fx-note { font-size: 12px; color: var(--text-sub); margin-top: 6px; }
     .quote-box .apply-btn { margin-top: 12px; }
     .apply-btn:disabled { opacity: 0.45; cursor: default; }
     .catalog-note { font-size: 12px; color: var(--text-sub); margin-bottom: 10px; }
@@ -387,30 +389,30 @@
     .grade-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .grade-name { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
     .grade-tag {
-      font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+      font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
       background: var(--chip-bg); color: var(--text-sub); white-space: nowrap;
     }
     .grade-card.selectable .grade-tag { color: var(--accent-text); background: var(--accent-soft); }
     .grade-card.selected .grade-tag { background: var(--accent); color: #fff; }
     .scores { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 12px; margin: 10px 0 8px; }
-    .score-label { display: flex; justify-content: space-between; gap: 6px; font-size: 10.5px; font-weight: 700; color: var(--text-sub); margin-bottom: 3px; }
+    .score-label { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 700; color: var(--text-sub); margin-bottom: 3px; }
     .score-label b { color: var(--text); font-weight: 800; }
     .score-bar { height: 5px; border-radius: 3px; background: var(--chip-bg); overflow: hidden; }
     .score-fill { height: 100%; border-radius: 3px; background: var(--accent); }
     .grade-line { font-size: 12px; line-height: 1.45; margin-top: 4px; overflow-wrap: anywhere; }
-    .grade-line .k { display: block; font-size: 10px; font-weight: 800; color: var(--text-sub); letter-spacing: 0.05em; text-transform: uppercase; }
+    .grade-line .k { display: block; font-size: 12px; font-weight: 800; color: var(--text-sub); letter-spacing: 0.05em; text-transform: uppercase; }
     .pros-block { margin-top: 9px; }
-    .pros-title { font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; margin-bottom: 3px; }
+    .pros-title { font-size: 12px; font-weight: 800; letter-spacing: 0.04em; margin-bottom: 3px; }
     .pros-title.pro { color: var(--good); }
     .pros-title.con { color: #d97706; }
     .pros { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
     .pros li { position: relative; padding-left: 14px; font-size: 12px; line-height: 1.45; color: var(--text); word-break: keep-all; }
-    .pros li::before { position: absolute; left: 0; top: 0; font-weight: 900; font-size: 11px; }
+    .pros li::before { position: absolute; left: 0; top: 0; font-weight: 900; font-size: 12px; }
     .pros.pro li::before { content: "✔"; color: var(--good); }
     .pros.con li::before { content: "▪"; color: #d97706; }
     .catalog-option {
       margin-top: 12px; padding: 10px 12px; border: 1px dashed var(--border); border-radius: 12px;
-      font-size: 11.5px; color: var(--text-sub); line-height: 1.5;
+      font-size: 12px; color: var(--text-sub); line-height: 1.5;
     }
     .catalog-option b { color: var(--text); }
 
@@ -441,7 +443,7 @@
     }
     .scene-btn {
       flex: 1; border: none; background: transparent; color: var(--text-sub);
-      font-family: inherit; font-size: clamp(11.5px, 3.2vw, 13.5px); font-weight: 800;
+      font-family: inherit; font-size: clamp(12px, 3.2vw, 13.5px); font-weight: 800;
       padding: 9px 6px; border-radius: 9px; cursor: pointer; touch-action: manipulation;
       white-space: nowrap;
     }
@@ -557,7 +559,7 @@
       display: inline-flex; align-items: baseline; gap: 5px; white-space: nowrap;
       background: rgba(10, 16, 28, 0.34); border: 1px solid rgba(255, 255, 255, 0.16);
       color: rgba(255, 255, 255, 0.95); border-radius: 999px;
-      padding: 4px 12px; font-size: clamp(9.5px, 2.45cqw, 12px); font-weight: 800; letter-spacing: 0.01em;
+      padding: 4px 12px; font-size: clamp(12px, 2.45cqw, 12px); font-weight: 800; letter-spacing: 0.01em;
       -webkit-backdrop-filter: blur(9px) saturate(1.15); backdrop-filter: blur(9px) saturate(1.15);
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
     }
@@ -568,7 +570,7 @@
     .zone-chip {
       flex: 1; display: flex; align-items: baseline; justify-content: center; gap: 4px;
       background: var(--card-sub); border: 1px solid var(--border); border-radius: 10px;
-      padding: 5px 4px; font-size: 10.5px; font-weight: 700; color: var(--text-sub); white-space: nowrap;
+      padding: 5px 4px; font-size: 12px; font-weight: 700; color: var(--text-sub); white-space: nowrap;
     }
     .zone-chip::before {
       content: ""; width: 5px; height: 5px; border-radius: 50%; background: #3b82f6;
@@ -581,14 +583,14 @@
 
     .range-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
     .range-stat { background: var(--card-sub); border: 1px solid var(--border); border-radius: 12px; padding: 8px 11px; }
-    .rs-k { display: block; font-size: 10px; font-weight: 800; color: var(--text-sub); letter-spacing: 0.04em; }
+    .rs-k { display: block; font-size: 12px; font-weight: 800; color: var(--text-sub); letter-spacing: 0.04em; }
     .rs-v { display: block; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.25; }
-    .rs-sub { display: block; font-size: 10px; font-weight: 600; color: var(--text-sub); font-variant-numeric: tabular-nums; }
+    .rs-sub { display: block; font-size: 12px; font-weight: 600; color: var(--text-sub); font-variant-numeric: tabular-nums; }
     .range-meter { display: flex; gap: 3px; margin-top: 8px; }
     .range-meter i { flex: 1; height: 4px; border-radius: 2px; background: var(--chip-bg); transition: background-color 0.3s ease; }
     .range-meter i.on { background: var(--accent); }
     .range-meter i:last-child.on { background: var(--good); }
-    .range-note { font-size: 11.5px; color: var(--text-sub); line-height: 1.5; margin-top: 6px; word-break: keep-all; }
+    .range-note { font-size: 12px; color: var(--text-sub); line-height: 1.5; margin-top: 6px; word-break: keep-all; }
     .grade-nav { display: flex; gap: 8px; margin-top: 12px; }
     .gnav-btn {
       flex: 1; border: 1.5px solid var(--border); background: var(--card-sub); color: var(--text);
@@ -620,24 +622,24 @@
     }
     .apply-grade-btn:active { transform: scale(0.985); }
     .apply-grade-btn:disabled { background: var(--chip-bg); color: var(--text-sub); box-shadow: none; cursor: default; }
-    .range-tip { font-size: 10.5px; color: var(--text-sub); margin-top: 6px; text-align: center; word-break: keep-all; }
+    .range-tip { font-size: 12px; color: var(--text-sub); margin-top: 6px; text-align: center; word-break: keep-all; }
     .viewer-detail { margin-top: 14px; }
     .grade-card.current { border-color: var(--accent); background: var(--accent-soft); }
     .grade-card.current .grade-tag { background: var(--accent); color: #fff; }
     .grade-price { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .grade-price span {
-      font-size: 11px; font-weight: 600; color: var(--text-sub);
+      font-size: 12px; font-weight: 600; color: var(--text-sub);
       background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 3px 7px;
     }
     .grade-price span b { color: var(--text); font-weight: 800; font-variant-numeric: tabular-nums; }
-    .grade-price.ref { display: block; font-size: 11px; color: var(--text-sub); font-weight: 600; }
+    .grade-price.ref { display: block; font-size: 12px; color: var(--text-sub); font-weight: 600; }
     .compare-wrap { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 10px; }
     .compare-wrap summary {
       cursor: pointer; list-style: none; font-size: 12.5px; font-weight: 800;
       color: var(--accent-text); display: flex; align-items: center; gap: 6px;
     }
     .compare-wrap summary::-webkit-details-marker { display: none; }
-    .compare-wrap summary::before { content: "▸"; font-size: 10px; transition: transform 0.2s ease; }
+    .compare-wrap summary::before { content: "▸"; font-size: 12px; transition: transform 0.2s ease; }
     .compare-wrap[open] summary::before { transform: rotate(90deg); }
     .compare-list { display: flex; flex-direction: column; margin-top: 8px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
     .cmp-row {
@@ -647,18 +649,18 @@
       padding: 8px 10px; cursor: pointer;
     }
     .cmp-row:last-child { border-bottom: none; }
-    .cmp-row.cmp-head { background: var(--chip-bg); cursor: default; font-size: 9.5px; font-weight: 800; color: var(--text-sub); }
+    .cmp-row.cmp-head { background: var(--chip-bg); cursor: default; font-size: 12px; font-weight: 800; color: var(--text-sub); }
     .cmp-g { font-size: 12px; font-weight: 800; color: var(--text-sub); }
     .cmp-row.on { background: var(--accent-soft); }
     .cmp-row.on .cmp-g { color: var(--accent-text); }
     .cmp-scores { display: flex; gap: 3px; }
     .cmp-scores i {
-      font-style: normal; font-size: 10px; font-weight: 800; color: var(--text-sub);
+      font-style: normal; font-size: 12px; font-weight: 800; color: var(--text-sub);
       background: var(--card); border: 1px solid var(--border); border-radius: 5px;
       width: 19px; text-align: center; padding: 1px 0; font-variant-numeric: tabular-nums;
     }
     .cmp-row.on .cmp-scores i { color: var(--accent-text); }
-    .cmp-adv { font-size: 10.5px; line-height: 1.35; color: var(--text-sub); overflow-wrap: anywhere; }
+    .cmp-adv { font-size: 12px; line-height: 1.35; color: var(--text-sub); overflow-wrap: anywhere; }
 
     /* ── 🌐 언어 전환 ── */
     .header-tools { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
@@ -679,21 +681,21 @@
     .ltc-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     .ltc-panel { background: var(--card-sub); border: 1px solid var(--border); border-radius: 16px; padding: 14px; min-width: 0; }
     .ltc-group + .ltc-group { margin-top: 14px; }
-    .ltc-group-title { font-size: 11.5px; font-weight: 800; color: var(--text-sub); margin-bottom: 7px; letter-spacing: 0.01em; }
+    .ltc-group-title { font-size: 12px; font-weight: 800; color: var(--text-sub); margin-bottom: 7px; letter-spacing: 0.01em; }
     .ltc-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
     .ltc-field { position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-    .ltc-field-k { font-size: 10px; font-weight: 700; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ltc-field-k { font-size: 12px; font-weight: 700; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ltc-input {
       width: 100%; min-width: 0; border: 1.5px solid transparent; background: var(--chip-bg); color: var(--text);
       font-family: inherit; font-size: 16.5px; font-weight: 700; font-variant-numeric: tabular-nums;
       padding: 9px 27px 9px 10px; border-radius: 11px; outline: none; -webkit-appearance: none; appearance: none;
     }
     .ltc-input:focus { border-color: var(--accent); background: var(--card); }
-    .ltc-unit { position: absolute; right: 9px; bottom: 11px; font-size: 11px; font-weight: 700; color: var(--text-sub); pointer-events: none; }
+    .ltc-unit { position: absolute; right: 9px; bottom: 11px; font-size: 12px; font-weight: 700; color: var(--text-sub); pointer-events: none; }
     .ltc-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
     .ltc-chip {
       border: 1px solid var(--border); background: var(--card); color: var(--text-sub);
-      font-family: inherit; font-size: 11.5px; font-weight: 800; padding: 5px 9px; border-radius: 999px;
+      font-family: inherit; font-size: 12px; font-weight: 800; padding: 5px 9px; border-radius: 999px;
       cursor: pointer; touch-action: manipulation; font-variant-numeric: tabular-nums;
     }
     .ltc-chip.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
@@ -707,11 +709,11 @@
     .ltc-go:active { transform: scale(0.99); }
     .ltc-result { display: flex; flex-direction: column; gap: 12px; }
     .ltc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .ltc-kicker { font-size: 11.5px; font-weight: 800; color: var(--text-sub); }
+    .ltc-kicker { font-size: 12px; font-weight: 800; color: var(--text-sub); }
     .ltc-big { display: flex; align-items: baseline; gap: 6px; color: var(--accent-text); }
     .ltc-big b { font-size: 42px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
     .ltc-big span { font-size: 15px; font-weight: 800; color: var(--text-sub); }
-    .ltc-main-sub { margin-top: 5px; font-size: 11.5px; font-weight: 600; color: var(--text-sub); }
+    .ltc-main-sub { margin-top: 5px; font-size: 12px; font-weight: 600; color: var(--text-sub); }
     .ltc-ct { background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; }
     .ltc-ct b { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
     .ltc-svg-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 4px 2px 0; }
@@ -724,7 +726,7 @@
     .ltc-compare { border-top: 1px dashed var(--border); padding-top: 11px; }
     .ltc-compare-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; row-gap: 2px; }
     .ltc-compare-title { font-size: 12.5px; font-weight: 800; }
-    .ltc-compare-hint { font-size: 10.5px; color: var(--text-sub); }
+    .ltc-compare-hint { font-size: 12px; color: var(--text-sub); }
     .ltc-bars { display: flex; flex-direction: column; gap: 4px; margin-top: 9px; }
     .ltc-bar-row {
       display: grid; grid-template-columns: 46px minmax(0, 1fr) 60px; align-items: center; gap: 8px;
@@ -737,7 +739,7 @@
     .ltc-bar-track { display: block; height: 9px; border-radius: 999px; background: var(--chip-bg); overflow: hidden; }
     .ltc-bar-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #93c5fd, #2563eb); transition: width 0.25s ease; }
     .ltc-bar-val { font-size: 12px; font-weight: 800; color: var(--text-sub); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .ltc-note { margin: 9px 0 0; font-size: 11.5px; font-weight: 700; line-height: 1.5; color: var(--accent-text); word-break: keep-all; }
+    .ltc-note { margin: 9px 0 0; font-size: 12px; font-weight: 700; line-height: 1.5; color: var(--accent-text); word-break: keep-all; }
     .ltc-pulse { animation: ltcPulse 0.5s ease; }
     @keyframes ltcPulse {
       0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.35); }
@@ -749,7 +751,7 @@
       .ltc-big b { font-size: 36px; }
     }
     @media (max-width: 480px) {
-      .lang-btn { font-size: 10.5px; padding: 5px 6px; }
+      .lang-btn { font-size: 12px; padding: 5px 6px; }
       .header { gap: 8px; }
       .title-wrap h1 { font-size: 18px; }
     }
@@ -783,14 +785,14 @@
       .panel-title { font-size: 17px; }
       .catalog-note { font-size: 13px; }
       .range-stat { padding: 10px 14px; }
-      .rs-k { font-size: 11px; }
+      .rs-k { font-size: 12px; }
       .rs-v { font-size: 21px; }
-      .rs-sub { font-size: 11px; }
+      .rs-sub { font-size: 12px; }
       .range-note { font-size: 13px; }
       .gnav-btn { font-size: 14px; padding: 12px 8px; }
       .gstep { font-size: 14px; padding: 11px 0; }
       .grade-name { font-size: 16px; }
-      .grade-tag { font-size: 11px; }
+      .grade-tag { font-size: 12px; }
       .cmp-row { grid-template-columns: 34px 100px 1fr; padding: 10px 12px; }
       .cmp-g { font-size: 13px; }
       .multi-item { padding: 11px 14px; }
@@ -879,7 +881,7 @@
     .beta-link {
       display: inline-flex; align-items: center; gap: 4px;
       border: 1px dashed var(--border); background: var(--card); color: var(--text-sub);
-      font-size: 11.5px; font-weight: 700; padding: 7px 11px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; padding: 7px 11px; border-radius: 999px;
       text-decoration: none; white-space: nowrap; box-shadow: var(--shadow);
     }
     .beta-link:active { transform: scale(0.97); }
@@ -890,14 +892,14 @@
     .ccp-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 10px; }
     .ccp-head > div:first-child { flex: 1 1 210px; min-width: 0; }
     .ccp-sub {
-      margin: 5px 0 0; font-size: 11.5px; font-weight: 600; line-height: 1.55;
+      margin: 5px 0 0; font-size: 12px; font-weight: 600; line-height: 1.55;
       color: var(--text-sub); word-break: keep-all;
     }
     .ccp-card .panel-title { word-break: keep-all; }
     .ccp-switch { margin: 12px auto 10px; max-width: 660px; }
     .ccp-sbtn {
       flex: 1; border: none; background: transparent; color: var(--text-sub);
-      font-family: inherit; font-size: clamp(10.5px, 3vw, 13px); font-weight: 800;
+      font-family: inherit; font-size: clamp(12px, 3vw, 13px); font-weight: 800;
       padding: 8px 4px; border-radius: 9px; cursor: pointer; touch-action: manipulation;
       white-space: normal; line-height: 1.22;
     }
@@ -976,10 +978,10 @@
     }
     .ccp-cap {
       display: block; text-align: center; font-weight: 800; letter-spacing: -0.01em;
-      font-size: clamp(9.5px, 2.9vw, 15px); line-height: 1.2;
+      font-size: clamp(12px, 2.9vw, 15px); line-height: 1.2;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.62); word-break: keep-all;
     }
-    .ccp-cap small { display: block; margin-top: 1px; font-size: 0.86em; font-weight: 600; opacity: 0.82; }
+    .ccp-cap small { display: block; margin-top: 1px; font-size: 12px; font-weight: 600; opacity: 0.95; }
 
     /* ── 🌙 야간 시야 : 빛 번짐 ── */
     .ccp-stage[data-cscene="night"] .ccp-item[data-tier="0"] .ccp-scene img { filter: blur(1.15cqw) brightness(1.26) saturate(0.86) contrast(0.9); }
@@ -1001,10 +1003,10 @@
     .ccp-stage[data-cscene="print"] .ccp-item[data-tier="2"] .ccp-haze { opacity: 0; }
 
     .ccp-note {
-      margin: 9px 0 0; font-size: 11.5px; font-weight: 600; line-height: 1.55;
+      margin: 9px 0 0; font-size: 12px; font-weight: 600; line-height: 1.55;
       color: var(--text-sub); word-break: keep-all;
     }
-    .ccp-tip { margin: 4px 0 0; font-size: 10.5px; font-weight: 600; color: var(--text-sub); opacity: 0.82; }
+    .ccp-tip { margin: 4px 0 0; font-size: 12px; font-weight: 600; color: var(--text-sub); }
 
     /* ── 코팅 비교 크게 보기 ── */
     .ccp-modal {
@@ -1035,6 +1037,62 @@
         border: 0; border-radius: 0;
         padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
       }
+    }
+
+    /* ══════════════════════════════════════════════════════════════════
+       2026-12-20 UX/UI 창고 개선 — 노안 손님 가독성 · 44px 터치 타깃 ·
+       전환 피드백 · 모바일 가로 넘침 0 (sw v99)
+       ══════════════════════════════════════════════════════════════════ */
+    .brand-tab .brand-sub, .opt-sub, .lens-section-title span, .quote-fx-label, .fx-note,
+    .lens-table th, .rs-k, .rs-sub, .range-note, .range-tip, .grade-line .k,
+    .score-label, .pros-title, .grade-tag, .cmp-row.cmp-head, .cmp-adv, .catalog-option,
+    .box-label, .multi-rate, .cur-name, .calc-tip, .ltc-group-title, .ltc-kicker,
+    .ltc-main-sub, .ltc-compare-hint, .ltc-note, .ccp-sub, .ccp-note, .ccp-tip { font-size: 12.5px; }
+    .quote-label { font-size: 13px; }
+
+    /* 44px 터치 타깃 (Fitts · web-design-guidelines) */
+    .lang-btn, .shortcut-btn, .refresh-btn, .tab, .currency-select, .amount-input, .search-input,
+    .fee-toggle, .apply-link, .clear-history, .extra-input, .expand-btn, .scene-btn,
+    .gnav-btn, .gstep, .modal-close-btn, .chip-btn, .fav-btn, .swap-btn, .price-cell,
+    .ltc-input, .ltc-chip, .ltc-bar-row, .beta-link, .ccp-sbtn { min-height: 44px; }
+    .lang-btn { display: inline-flex; align-items: center; justify-content: center; padding-top: 0; padding-bottom: 0; }
+    .refresh-btn, .beta-link { padding-top: 0; padding-bottom: 0; }
+    .tab { display: flex; align-items: center; justify-content: center; }
+    .currency-select { padding-top: 0; padding-bottom: 0; }
+    .clear-btn { width: 44px; height: 44px; padding: 9px; background-clip: content-box; }
+    .swap-btn { width: 44px; height: 44px; }
+    .chip-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; padding-top: 0; padding-bottom: 0; }
+    .fav-btn { min-width: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+    .fee-toggle { padding-top: 0; padding-bottom: 0; }
+    .apply-link { display: inline-flex; align-items: center; justify-content: center; }
+    .clear-history { display: inline-flex; align-items: center; justify-content: center; padding-top: 0; padding-bottom: 0; }
+    .gstep { min-width: 44px; }
+    @media (max-width: 520px) { .grade-steps { gap: 2px; } }
+    .compare-wrap summary { min-height: 44px; padding: 10px 0; }
+    .cmp-row { min-height: 44px; padding-top: 10px; padding-bottom: 10px; }
+    .price-cell { display: flex; align-items: center; justify-content: center; }
+    .ltc-chip { display: inline-flex; align-items: center; justify-content: center; padding-top: 0; padding-bottom: 0; }
+    .ltc-idx .ltc-chip { padding-top: 0; padding-bottom: 0; }
+    .ltc-input { padding-top: 10px; padding-bottom: 10px; }
+    .apply-btn, .apply-grade-btn, .ltc-go { min-height: 44px; }
+    input[type="range"] { min-height: 44px; }
+
+    /* 전환 피드백 — 가격표 셀 펄스 · 견적 숫자 플래시 */
+    @keyframes priceCellPulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.55); }
+      55% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0.18); }
+      100% { box-shadow: 0 0 0 14px rgba(37, 99, 235, 0); }
+    }
+    .price-cell.cell-pulse { animation: priceCellPulse 0.75s ease-out; }
+    @keyframes quoteNumFlash {
+      0% { transform: scale(1); background-color: rgba(37, 99, 235, 0); }
+      30% { transform: scale(1.07); background-color: rgba(37, 99, 235, 0.16); }
+      100% { transform: scale(1); background-color: rgba(37, 99, 235, 0); }
+    }
+    .num-flash { animation: quoteNumFlash 0.55s ease-out; border-radius: 10px; }
+    #lensTotal.num-flash { transform-origin: left center; }
+    @media (prefers-reduced-motion: reduce) {
+      .price-cell.cell-pulse, .num-flash { animation: none; }
     }
   </style>
 </head>
@@ -1365,7 +1423,7 @@
             <div class="compare-list" id="gradeCompare"></div>
           </details>
 
-          <div class="catalog-option"><b>Option</b> · Anti Blue-ray, Transitions, Polarized, Sunglasses lens</div>
+          <div class="catalog-option" data-i18n-html="catalogOption"><b>Option</b> · Anti Blue-ray, Transitions, Polarized, Sunglasses lens</div>
         </div>
       </div>
 
@@ -1613,6 +1671,9 @@
         applyGradeTipNone: "Grade 1~3은 가격표에 없는 참고 등급이에요.",
         applyGradeTipNoneHanmi: "Grade 1~2는 가격표에 없는 참고 등급이에요.",
         currentGrade: "현재 등급", pros: "장점", cons: "아쉬운 점",
+        gradeAdvantage: "강점", gradeRecommended: "추천 대상",
+        scoreDistance: "원거리", scoreIntermediate: "중간거리", scoreNear: "근거리", scoreDistortion: "왜곡 제어",
+        catalogOption: "<b>옵션</b> · 안티 블루라이트, Transitions, 편광, 선글라스 렌즈",
         priceRef: "가격표에는 Grade 4~7만 있어요 (참고용 등급)",
         priceRefHanmi: "가격표에는 Grade 3~7만 있어요 (참고용 등급)",
         fxEmpty: "렌즈를 선택하면 주요 외화로 환산해 드려요.",
@@ -1738,6 +1799,9 @@
         applyGradeTipNone: "Grades 1–3 are reference grades that aren't in the price table.",
         applyGradeTipNoneHanmi: "Grades 1–2 are reference grades that aren't in the price table.",
         currentGrade: "Current grade", pros: "Pros", cons: "Cons",
+        gradeAdvantage: "Advantage", gradeRecommended: "Recommended Patient",
+        scoreDistance: "Distance", scoreIntermediate: "Intermediate", scoreNear: "Near", scoreDistortion: "Distortion Control",
+        catalogOption: "<b>Option</b> · Anti Blue-ray, Transitions, Polarized, Sunglasses lens",
         priceRef: "Only Grades 4–7 are priced (reference grade)",
         priceRefHanmi: "Only Grades 3–7 are priced (reference grade)",
         fxEmpty: "Pick a lens and we'll convert the total into major currencies.",
@@ -2682,7 +2746,9 @@
       {
         grade: 1, scores: [3, 2, 3, 2],
         advantage: "Basic Distortion Control Tech",
+        advantageKo: "기본 왜곡 제어 기술",
         recommended: "Person looking for reasonable price",
+        recommendedKo: "합리적인 가격을 찾는 분",
         pros: ["가장 낮은 가격대 — 부담 없이 시작", "기본 왜곡 제어 기술 적용"],
         cons: ["중간거리 시야 2/5 — 실내·모니터 등 중간거리가 가장 좁음", "왜곡 제어 2/5 — 주변부 왜곡이 커서 적응이 필요한 편"],
         prosEn: ["Lowest price — an easy place to start", "Basic distortion-control technology"],
@@ -2691,7 +2757,9 @@
       {
         grade: 2, scores: [4, 3, 4, 3],
         advantage: "Decent range of Distance View / Reasonable Price",
+        advantageKo: "준수한 원거리 시야 / 합리적인 가격",
         recommended: "Person looking for reasonable price",
+        recommendedKo: "합리적인 가격을 찾는 분",
         pros: ["거리 시야 4/5 — 먼 곳이 한결 편해짐", "가격과 성능의 균형이 좋은 편"],
         cons: ["중간거리 3/5 — 컴퓨터·실내 작업엔 다소 좁음", "왜곡 제어 3/5 — 주변부 왜곡이 남아 있음"],
         prosEn: ["Distance vision 4/5 — noticeably easier far away", "A good balance of price and performance"],
@@ -2700,7 +2768,9 @@
       {
         grade: 3, scores: [4, 4, 5, 4],
         advantage: "Wide range of Distance View",
+        advantageKo: "넓은 원거리 시야",
         recommended: "Person looking for reasonable price",
+        recommendedKo: "합리적인 가격을 찾는 분",
         pros: ["거리 시야 4/5 · 근거리 5/5 — 일상 사용에 편안", "중간거리도 4/5로 고른 편"],
         cons: ["Grade 4와 성능 점수는 같지만 '중간거리 확장' 기술은 없음", "왜곡 제어 4/5 — 고도수·민감한 눈엔 Grade 5가 유리"],
         prosEn: ["Distance 4/5 · near 5/5 — comfortable for daily use", "Intermediate is 4/5 too, fairly even"],
@@ -2709,7 +2779,9 @@
       {
         grade: 4, scores: [4, 4, 5, 4],
         advantage: "Extended Intermediate View",
+        advantageKo: "확장된 중간거리 시야",
         recommended: "Actively Moving Eyes",
+        recommendedKo: "눈을 활발히 움직이며 일하는 분",
         pros: ["중간거리 시야 확장 — 매장 응대·모니터 작업에 유리", "눈을 많이 움직이며 일하는 분께 적합", "Grade 5~7보다 가격대가 낮음"],
         cons: ["고도수·민감한 눈은 Grade 5 이상이 유리", "왜곡 제어 4/5 — Grade 5의 5/5보다 한 단계 낮음"],
         prosEn: ["Extended intermediate vision — good for counters and monitor work", "Suits people whose eyes move a lot while working", "Lower price than Grades 5–7"],
@@ -2718,7 +2790,9 @@
       {
         grade: 5, scores: [4, 4, 5, 5],
         advantage: "Minimized Distortion Wide & Soft Tech",
+        advantageKo: "왜곡 최소화 — 넓고 부드러운 시야 기술",
         recommended: "High Prescripted · Sensitive Eyes · Early Adaptation",
+        recommendedKo: "고도수 · 민감한 눈 · 첫 누진 적응",
         pros: ["왜곡 제어 5/5 — 주변부 왜곡 최소화", "부드러운 적응 — 첫 다초점·민감한 눈에 추천", "고도수(High Prescription)에도 안정적"],
         cons: ["양안 최적화·최대 시야 범위는 Grade 7이 더 높음", "Grade 4보다 가격이 높음"],
         prosEn: ["Distortion control 5/5 — minimal peripheral distortion", "Smooth adaptation — recommended for a first progressive or sensitive eyes", "Stable even with a high prescription"],
@@ -2727,7 +2801,9 @@
       {
         grade: 6, scores: [4.5, 5, 4.5, 4],
         advantage: "Softer Transition with Less Distortion (For High Prescripted)",
+        advantageKo: "더 부드러운 전환, 적은 왜곡 (고도수용)",
         recommended: "OVER ADD +2.00 · Comfy Use · Failed Experience · Multi Tasker",
+        recommendedKo: "OVER ADD +2.00 · 편안한 착용 · 누진 적응 실패 경험 · 멀티태스커",
         pros: ["중간거리 시야 5/5 — 가장 넓은 중간 시야", "OVER ADD +2.00 이상 고도수에서도 부드러운 전환·적은 왜곡", "다초점 실패 경험·멀티태스킹 사용자에 추천"],
         cons: ["왜곡 제어 4/5 — Grade 5·7보다 주변부 왜곡이 조금 남음", "가격대가 높은 편"],
         prosEn: ["Intermediate vision 5/5 — the widest mid-range view", "Smooth transition and low distortion even above +2.00 ADD", "Recommended after a failed progressive or for multitaskers"],
@@ -2736,13 +2812,21 @@
       {
         grade: 7, scores: [5, 5, 5, 5],
         advantage: "Harmonized Vision Control / Binocular Optimization",
+        advantageKo: "조화로운 시야 제어 / 양안 최적화",
         recommended: "Two Different Eyes · Widest View Range · Leisure Sport · Least Distortion · Ultimate Version",
+        recommendedKo: "두 눈 도수 차이 · 가장 넓은 시야 · 레저·스포츠 · 최소 왜곡 · 최상위 버전",
         pros: ["전 항목 5/5 — 가장 넓고 균형 잡힌 시야", "양안 최적화 — 두 눈 도수가 다른 경우에 유리", "스포츠·레저, 최소 왜곡이 필요한 최고급형"],
         cons: ["가격대가 가장 높음"],
         prosEn: ["5/5 across the board — the widest, most balanced field", "Binocular optimisation — helps when the two eyes differ", "Sport and leisure, and the least distortion: the top tier"],
         consEn: ["The highest price"]
       }
     ];
+
+    /* advantage·recommended 는 영어 원문, *_Ko 는 번역본 — pros/cons 와 같은 언어 분기 */
+    function lensGradeText(item, key) {
+      if (isEn()) return item[key];
+      return item[key + "Ko"] || item[key];
+    }
 
     /* 등급별 시야 시뮬레이션 값 — width: 선명 구간 폭(%), blur: 주변부 흐림(cqw), tint: 주변부 흐림 밀도(어둡기) */
     const LENS_VIEW = {
@@ -3033,13 +3117,13 @@
           <span class="grade-tag">${t("currentGrade")}</span>
         </div>
         <div class="scores">
-          ${lensScoreRow("Distance", item.scores[0])}
-          ${lensScoreRow("Intermediate", item.scores[1])}
-          ${lensScoreRow("Near", item.scores[2])}
-          ${lensScoreRow("Distortion Control", item.scores[3])}
+          ${lensScoreRow(t("scoreDistance"), item.scores[0])}
+          ${lensScoreRow(t("scoreIntermediate"), item.scores[1])}
+          ${lensScoreRow(t("scoreNear"), item.scores[2])}
+          ${lensScoreRow(t("scoreDistortion"), item.scores[3])}
         </div>
-        <div class="grade-line"><span class="k">Advantage</span>${escapeHtml(item.advantage)}</div>
-        <div class="grade-line"><span class="k">Recommended Patient</span>${escapeHtml(item.recommended)}</div>
+        <div class="grade-line"><span class="k">${t("gradeAdvantage")}</span>${escapeHtml(lensGradeText(item, "advantage"))}</div>
+        <div class="grade-line"><span class="k">${t("gradeRecommended")}</span>${escapeHtml(lensGradeText(item, "recommended"))}</div>
         ${priceRow}
         <div class="pros-block">
           <div class="pros-title pro">${t("pros")}</div>
@@ -3053,11 +3137,11 @@
     }
 
     function buildLensCompare() {
-      gradeCompareEl.innerHTML = `<div class="cmp-row cmp-head"><span>G</span><span>${t("compareHead")}</span><span>Advantage</span></div>` +
+      gradeCompareEl.innerHTML = `<div class="cmp-row cmp-head"><span>G</span><span>${t("compareHead")}</span><span>${t("gradeAdvantage")}</span></div>` +
         LENS_CATALOG.map(item => `<button class="cmp-row" type="button" data-grade="${item.grade}">
           <span class="cmp-g">G${item.grade}</span>
           <span class="cmp-scores">${item.scores.map(s => `<i>${Number.isInteger(s) ? s : s.toFixed(1)}</i>`).join("")}</span>
-          <span class="cmp-adv">${escapeHtml(item.advantage)}</span>
+          <span class="cmp-adv">${escapeHtml(lensGradeText(item, "advantage"))}</span>
         </button>`).join("");
     }
 
@@ -3075,6 +3159,22 @@
       lensFxNoteEl.textContent = t("fxNote", { rate: formatNum(rates.KRW, "KRW") });
     }
 
+    /* 견적 숫자가 실제로 바뀔 때만 짧게 강조한다 — 스크롤·재렌더마다 깜빡이지 않게 값 비교 */
+    function paintQuoteNumber(el, total) {
+      if (!el) return;
+      var key = String(total) + "|" + (isEn() ? "en" : "ko");
+      if (el.dataset.quoteVal === key) return;
+      var changed = el.dataset.quoteVal !== undefined && el.dataset.quoteVal.split("|")[0] !== String(total);
+      el.dataset.quoteVal = key;
+      el.innerHTML = `${fmtN(total)}<span>${isEn() ? " " : ""}${t("won")}</span>`;
+      if (changed) {
+        el.classList.remove("num-flash");
+        void el.offsetWidth;
+        el.classList.add("num-flash");
+        clearTimeout(el._numFlashT);
+        el._numFlashT = setTimeout(function () { el.classList.remove("num-flash"); }, 600);
+      }
+    }
     function renderLens() {
       buildLensTable();
       document.querySelectorAll(".brand-tab").forEach(btn => {
@@ -3122,7 +3222,7 @@
       if (lensSel.color) parts.push("Color");
       if (lensSel.extra > 0) parts.push(t("sumFrame", { amount: fmtN(lensSel.extra) }));
       lensSummaryEl.textContent = parts.length ? parts.join(" + ") : t("pickPrompt");
-      lensTotalEl.innerHTML = `${fmtN(total)}<span>${isEn() ? " " : ""}${t("won")}</span>`;
+      paintQuoteNumber(lensTotalEl, total);
 
       const rows = [];
       if (base) rows.push([t("bdLens", { brand: lensBrandLabel(lensSel), index: lensSel.index, grade: lensGradeLabel() }), base]);
@@ -3245,8 +3345,18 @@
       lensSel.grade = code;
       persistLensSel();
       renderLens();
-      const box = document.querySelector("#panelLens .quote-box");
-      if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+      /* 적용한 등급 셀이 위 가격표에서 한눈에 띄도록 짧게 펄스 — 그 셀이 보이게 스크롤한다 */
+      const pickedCell = document.querySelector("#lensPriceBody .price-cell.selected");
+      if (pickedCell) {
+        pickedCell.classList.remove("cell-pulse");
+        void pickedCell.offsetWidth;
+        pickedCell.classList.add("cell-pulse");
+        setTimeout(() => pickedCell.classList.remove("cell-pulse"), 850);
+        pickedCell.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        const box = document.querySelector("#panelLens .quote-box");
+        if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
       showToast(t("toastGradeApplied", { index: lensSel.index, g }));
     });
     gradeCompareEl.addEventListener("click", (e) => {
@@ -3378,15 +3488,15 @@
         ${tick(dimX, edgeY, dimX, edgeY + edgeV * tk)}
         ${tick(dimX - 4, edgeY, dimX + 4, edgeY)}
         ${tick(dimX - 4, edgeY + edgeV * tk, dimX + 4, edgeY + edgeV * tk)}
-        <text x="${dimX + (rightThicker ? 7 : -7)}" y="${(edgeY + (edgeV * tk) / 2 + 4).toFixed(1)}" text-anchor="${rightThicker ? "start" : "end"}" font-size="11.5" class="ltc-t-strong">${edgeV.toFixed(1)} mm</text>
-        <text x="${ocX.toFixed(1)}" y="${(shapeTop - 12).toFixed(1)}" text-anchor="middle" font-size="11" class="ltc-t-mid">${t("ltcCenter")} ${c.ct.toFixed(1)} mm</text>
+        <text x="${dimX + (rightThicker ? 7 : -7)}" y="${(edgeY + (edgeV * tk) / 2 + 4).toFixed(1)}" text-anchor="${rightThicker ? "start" : "end"}" font-size="12" class="ltc-t-strong">${edgeV.toFixed(1)} mm</text>
+        <text x="${ocX.toFixed(1)}" y="${(shapeTop - 12).toFixed(1)}" text-anchor="middle" font-size="12" class="ltc-t-mid">${t("ltcCenter")} ${c.ct.toFixed(1)} mm</text>
         <line x1="${px(0)}" y1="${widthY}" x2="${px(st.a)}" y2="${widthY}" stroke="#94a3b8" stroke-width="1"/>
         ${tick(px(0), widthY - 4, px(0), widthY + 4)}
         ${tick(px(st.a), widthY - 4, px(st.a), widthY + 4)}
-        <text x="${((px(0) + px(st.a)) / 2).toFixed(1)}" y="${(widthY - 6).toFixed(1)}" text-anchor="middle" font-size="10.5" class="ltc-t-mid">${st.a.toFixed(1)} mm</text>
-        <text x="${padL}" y="16" font-size="11" class="ltc-t-strong">${t("ltcSvgNasal")}</text>
-        <text x="${W - padR}" y="16" text-anchor="end" font-size="11" class="ltc-t-strong">${t("ltcSvgTemporal")}</text>
-        <text x="${W - 6}" y="${H - 8}" text-anchor="end" font-size="9.5" class="ltc-t-faint">${t("ltcSvgSection")}</text>
+        <text x="${((px(0) + px(st.a)) / 2).toFixed(1)}" y="${(widthY - 6).toFixed(1)}" text-anchor="middle" font-size="12" class="ltc-t-mid">${st.a.toFixed(1)} mm</text>
+        <text x="${padL}" y="16" font-size="12" class="ltc-t-strong">${t("ltcSvgNasal")}</text>
+        <text x="${W - padR}" y="16" text-anchor="end" font-size="12" class="ltc-t-strong">${t("ltcSvgTemporal")}</text>
+        <text x="${W - 6}" y="${H - 8}" text-anchor="end" font-size="12" class="ltc-t-faint">${t("ltcSvgSection")}</text>
       `;
     }
 
@@ -3564,7 +3674,7 @@
       };
       const GAP = 10;
       const reserve = h(".scene-switch") + h(".range-note") + h(".grade-nav") + h(".grade-steps") + GAP * 4;
-      const availH = Math.max(80, viewerModalBody.clientHeight - reserve);
+      const availH = Math.max(80, viewerModalBody.clientHeight - reserve - 10);
       const width = Math.round(Math.min(viewerModalBody.clientWidth, availH * 1.6));
       if (width === viewerStageWidth) return;
       viewerStageWidth = width;
