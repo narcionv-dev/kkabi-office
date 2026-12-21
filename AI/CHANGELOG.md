@@ -12,6 +12,20 @@
 
 ---
 
+## 2026-12-21 3차 (`/mark/` 1단계 공식 근거 166행 — SEIKO JP 118 + CZV 48 · 14,904건 · 공식 확인 1,929건 · `sw.js` v103)
+
+- **날짜**: 2026-12-21
+- **작업 내용**: 주민균(`@joomingyun7`) 님이 `/mark/` 반영 선택 카드에서 고른 **1단계 공식 근거 166행**을 반영했다(2단계 `frame3000` 2012 차트와 3단계 해외 소비자가는 넣지 않음).
+  1. **SEIKO JP spec 118행** — `work/mark-research-2026-12-21/seiko_jp_spec_marks_draft.json`을 `mark/markings.js` `OPTICIAN_MARKINGS`에 추가. 출처는 SEIKO Optical Products 「設計・スペック」 5개 페이지(`superior5g`·`synergy`·`integral`·`pursuit-xneoseries`·`visioneo`)의 **品質保証マーク** 표(91제품 · 고유 코드 37종, 신규 코드 34종 + 기존 `S·D·CX` 10행). 공식 표에 비측/이측 위치가 없어 `pu:true`로 넣고 카드는 도식 대신 **`제품마크 <코드> · 위치 미기재`** 로 표시했다(`markPositionUnlisted`). `シナジー 1.50`의 공식 표 굴절률 `1.60`은 **원문 그대로 보존**.
+  2. **CZV 48행(신규 브랜드)** — `czv_abdo2018_draft.csv`를 같은 배열에 추가. 출처 **ABDO 2018 Hidden Markings p.342**(PDF 3쪽). 코드형 44행(고유 비측 코드 38종) + 기호형 4행(비측 로고 기호 → `ns:[]`, `tx:"20H/20P/20F/20M"`). 굴절률은 소수점 두 자리로 표기 통일.
+  3. **공식 확인 키 157개 추가** — `OPTICIAN_MARKINGS_OFFICIAL`: SEIKO `SEIKO JP spec|SEIKO|<제품명>|<mark>` 118키(근거 `SEIKO JP spec (2026-12-21)`) · CZV `ABDO 2018|CZV|<제품군>|<비측>` 39키(근거 `ABDO 2018 p.342 (CZV)`). 행 기준 166행 모두 `공식 확인`. 총 키 1,442 → **1,599키**.
+  4. **`mark/index.html`** — `makeItem`/`buildAll`에 `pu`→`posUnknown` 추가, `diagram()`·`card()` 복사 텍스트에서 `위치 미기재` 표시(3언어). `STATS.ev`에 `seikoJp`를 더하고 출처별 수치를 **근거 키 수가 아니라 검증된 행 수**로 세도록 변경(같은 키를 여러 굴절률 행이 공유하는 CZV 48행이 ABDO 2018 104건으로 정확히 표시됨; 기존 출처 수치는 그대로). `sourceStat` 3언어에 `SEIKO JP spec {seikoJp}` · `ABDO 2018 PDF {abdo18}(CZV p.342 포함)` 반영, `dataNote`의 `공식 PDF` → `공식 자료`(SEIKO JP spec은 웹 스펙 페이지). 정적 meta·부제·dataNote·`markings.js` 헤더 주석 갱신(14,904건 · 96개 제조사 · 공식 자료 11종 · 1,929 / 12,975).
+  5. `sw.js` `kkabi-office-v102` → **v103**.
+- **변경 파일**: `mark/markings.js`, `mark/index.html`, `sw.js`(v103), `AI/MARK_COLLECTION.md`, `AI/CHANGELOG.md`, `AI/CURRENT_TASK.md`, `AI/MAP.md`
+- **변경 이유**: 주민균(`@joomingyun7`) 님이 `/mark/` 반영 선택 카드에서 **1단계 공식 근거 166행(SEIKO JP + CZV)부터 바로 PR 반영**을 선택. 근거: SEIKO JP 공식 스펙 페이지 5종 · ABDO 2018 Hidden Markings p.342.
+- **테스트 결과**: Python `esprima` 구문 검사 통과(`mark/markings.js`·`sw.js`·`mark/index.html` 인라인 스크립트). 로컬 HTTP Playwright Chromium(`work/mark-pr55/verify.py`) **69/69 통과** — 데이터: 국내 3,883 불변 · 해외 10,640→**10,806행** · 공식 키 1,599 · SEIKO 118/CZV 48 · 행 서명 중복 0 · SEIKO 신규 코드 34종 · CZV 코드 38종 · 공급가/원가 0 · `シナジー 1.50` 굴절률 1.60 보존. 화면(390×844·1440×900 × KO/EN/中文): 부제 `14,904건 · 96개 제조사`, dataNote `4,098 + 10,806 = 14,904건 · 공식 자료 11종 · 1,929 / 12,975`, verifyStat 1,929/12,975, sourceStat `ABDO 2018 PDF 104(CZV p.342 포함)`·`SEIKO JP spec 118`, 가로 넘침 0, 콘솔·페이지 오류 0, 외부 요청 0. 검색 `FG` 첫 카드 スペリオール5G 1.60（オールラウンド） `제품마크 FG · 위치 미기재`(도식 없음)·SEIKO JP spec 배지, `VNA` ヴィジオ ネオ, `シナジー 1.50` 카드 제품명 1.50·굴절률 1.60, `CZV` 48건, `U50S` 카드, 제조사 칩 `CZV 48`·필터 48건(Easy EN/200 C, 기호형 —/20H, HDC Customised HC50/20/38 확인), `세이코 · SEIKO 689`. 스크린샷 `work/mark-pr55/shots/`. 라이브 검증 결과는 후속 기록.
+- **주의사항**: `sw.js` **v103**(6경로 공용 캐시). `OPTICIAN_MARKINGS_OFFICIAL` 키는 `출처|제조사|제품명|비측각인` 4요소라 같은 제품·같은 비측 코드의 여러 굴절률 행이 키 하나를 공유한다(CZV 39키·48행). `pu:true`는 위치 미기재 표시용이며 검색·`markRaw`에는 `ns[0]`을 그대로 쓴다. 2단계 `frame3000` 2012 차트(335행·신규 브랜드 7곳)와 3단계 가격은 이번 PR에 넣지 않았다.
+
 ## 2026-12-21 2차 (2027년 1월 명동점 휴무표 일괄 반영 — `/dinner/` 1월 31일 추가 · `sw.js` v102)
 
 - **날짜**: 2026-12-21

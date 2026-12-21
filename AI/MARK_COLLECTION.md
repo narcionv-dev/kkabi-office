@@ -1,8 +1,8 @@
 # 누진마크 공동 수집·검증 가이드 (MARK_COLLECTION)
 
-이 문서는 **`/mark/` 누진 마크 검색기(화면 14,738건)** 를 여러 작업자가 함께 키우기 위한 공통 기준입니다. 데이터를 새로 넣거나, 제조사 공식 카탈로그와 대조해 `공식 확인` 으로 승격하거나, 화면(`/mark/index.html`)을 고칠 때 이 문서를 먼저 읽습니다.
+이 문서는 **`/mark/` 누진 마크 검색기(화면 14,904건)** 를 여러 작업자가 함께 키우기 위한 공통 기준입니다. 데이터를 새로 넣거나, 제조사 공식 카탈로그와 대조해 `공식 확인` 으로 승격하거나, 화면(`/mark/index.html`)을 고칠 때 이 문서를 먼저 읽습니다.
 
-- 대상 페이지: `mark/index.html`(화면·검색·필터·도식) + `mark/markings.js`(브라우저 로컬 데이터) + `mark/hoya-amplitude-20260401.js`(호야 앰플리튜드 카탈로그 16건 — 화면에서만 합침) + `mark/hoya-2026-kr.js`(45건) + `mark/essilor-nikon-2026-kr.js`(154건) + `mark/hoya-2026-price.js`(2026 소비자가)
+- 대상 페이지: `mark/index.html`(화면·검색·필터·도식) + `mark/markings.js`(브라우저 로컬 데이터 — SEIKO JP spec 118 · CZV 48 포함) + `mark/hoya-amplitude-20260401.js`(호야 앰플리튜드 카탈로그 16건 — 화면에서만 합침) + `mark/hoya-2026-kr.js`(45건) + `mark/essilor-nikon-2026-kr.js`(154건) + `mark/hoya-2026-price.js`(2026 소비자가)
 - 배포: `https://narcionv-dev.github.io/kkabi-office/mark/`
 - 공통 규칙: `AI/MASTER.md`(§4 개발 규칙, §6 절대 보호 규칙)를 그대로 따릅니다.
 
@@ -11,7 +11,8 @@
 ## 1. 목적
 
 1. 매장에서 손님이 가져온 렌즈의 **비측 각인만으로 제품을 찾아낸다**. 각인 → 제조사·제품명·굴절률·누진대·MFH.
-2. 지금 데이터는 **국내 유통 원문(엑셀) 3,883건 + 해외 10,640건 = 14,523건** 이고, 화면에는 여기에 **호야 앰플리튜드 카탈로그 16건**, **HOYA 2026 가격표 국내 신규 45건**, **에실로·바리락스·니콘 2026 국내 신규 154건**이 더해져 **14,738건(국내 4,098)** 으로 보입니다 — 해외 = Clic-Optic 5,420 · Grez Optic 4,340 · EPIC 2026 555 · ABDO 2020 156 · OptoGrid 90 · ABDO 2018 56 · Varilux 2026 20 · EPIC 2020 잔존 3 (Clic-Optic과 같은 8건 접음). 이 중 **공식 PDF 10종과 대조가 끝난 1,763건**만 `공식 확인` 이고 나머지 **12,975건은 `카탈로그 확인 필요`** 입니다(2026-12-19 PR #44).
+2. 지금 데이터는 **국내 유통 원문(엑셀) 3,883건 + 해외 10,806건 = 14,689건** 이고, 화면에는 여기에 **호야 앰플리튜드 카탈로그 16건**, **HOYA 2026 가격표 국내 신규 45건**, **에실로·바리락스·니콘 2026 국내 신규 154건**이 더해져 **14,904건(국내 4,098)** 으로 보입니다 — 해외 = Clic-Optic 5,420 · Grez Optic 4,340 · EPIC 2026 555 · ABDO 2020 156 · **SEIKO JP spec 118** · **ABDO 2018 104(기존 56 + CZV 48)** · OptoGrid 90 · Varilux 2026 20 · EPIC 2020 잔존 3 (Clic-Optic과 같은 8건 접음). 이 중 **공식 자료 11종과 대조가 끝난 1,929건**만 `공식 확인` 이고 나머지 **12,975건은 `카탈로그 확인 필요`** 입니다(2026-12-21 1단계 SEIKO JP·CZV 반영 후; 이전 PR #44 기준은 14,738건·1,763건).
+   - 2026-12-21 1단계 공식 근거 166행을 추가했습니다 — **SEIKO JP spec 118행**(SEIKO Optical Products 「設計・スペック」 5개 페이지의 品質保証マーク, 공식 확인·위치 미기재) + **CZV 48행**(ABDO 2018 Hidden Markings p.342, 신규 브랜드). 상세는 §4.4.4.
    - 2026-12-16 PR #32에서 ABDO 2020(Zeiss 156건)을 새로 편입하면서, 같은 제품을 여러 자료가 각각 갖고 있던 162행(ABDO 2018 64 · OptoGrid 92 · EPIC 6)이 `src`(교차 출처)로 합쳐져 총계가 11,120 → 11,114로 바뀌었습니다. 각인·굴절률·제조사 값이 같은 행만 합쳤고, 다른 값은 그대로 두었습니다.
    - 2026-12-16 PR #33에서 호야 앰플리튜드 맥스·클래식 카탈로그(2026-04-01판 v40 p.12) 16건을 `mark/hoya-amplitude-20260401.js` 로 더했습니다. 카탈로그에 각인 위치·MFH·가격 단위가 없어 **`공식 확인` 으로 승격하지 않고** `제품마크 … · 위치 미확인` 으로만 보여 줍니다.
    - 2026-12-16 PR #34에서 Clic-Optic 추가 수집분을 반영해 **2,100 → 5,420건**(커버리지 6,908건 중 78.5%)이 됐습니다. 기존 v78 Clic-Optic 2,100건은 새 수집분에 값 변경 없이 전부 포함되어 있고, 신규 +3,320건이 더해져 **화면 14,446건 · 제조사 칩 96개(+제조사 미상 7건)** 가 됐습니다. Clic-Optic 표기가 다른 제조사 4종(`Carl Zeiss` 341 · `MEGA OPTIC` 154 · `OPTISWISS` 275 · `OPHTALMIC` 155)은 PR #32 정규화 규칙대로 `CARL ZEISS`·`Mega Optic`·`Optiswiss`·`Ophtalmic` 으로 맞추고, 새 Clic-Optic 행 중 Grez Optic과 완전히 같은 `RODENSTOCK MyCon 2` 4건은 Grez 행을 접어 Clic 행 `src` 에 남겼습니다.
@@ -41,7 +42,7 @@
    - 단, `/mark/` 의 `제조사` 표기와 매장에서 쓰는 **유통 브랜드명이 다를 수 있습니다**(예: `/fx/` 견적의 `한미`). 그래서 첫 작업은 **유통 브랜드 ↔ 데이터 제조사 대조표**를 만드는 것입니다. 이 표가 없으면 "없는 브랜드"와 "이름이 다른 브랜드"를 구분할 수 없습니다.
 2. **해외 공개 자료**: Clic-Optic(2차 DB, 5,420건 수집·카탈로그 6,908건 중 78.5%), Grez Optic(4,596 수집 → 4,340 행), OptoGrid(251 → 90 행 — 2026-12-16 ABDO 2020·ABDO 2018과 같은 행이 합쳐짐).
 3. **공식 자료(1순위 승격 근거)**: 제조사 카탈로그·식별표·가격표 PDF, 매장 실물 카탈로그 사진.
-   - **지금 승격 근거로 쓰는 PDF 10종**: Varilux 2026 Design & Material Engraving Symbols Guide(20) · Vision Council **EPIC 2026** Progressive Identifier 현행판(2026-12-04 생성·190쪽, 555) · 구판 **EPIC 2020** eBook 잔존(3) · **ABDO 2020** Hidden Markings(156, Zeiss) · ABDO **2018** Hidden Markings(56, 교차 출처 45건 포함) · **HOYA Centration Chart Book 2023**(69) · **HOYA 2026 소비자 가격표 Ver.20260401**(504) · **에실로·바리락스·니콘 2026 소비자가격표**(251) · **Shamir SHA-REF-MAR-032725 PDF**(138) · **KODAK Semi-Visible Marks PDF**(11). `mark/markings.js` 의 `OPTICIAN_MARKINGS_OFFICIAL` 에 키와 근거 문자열이 들어 있습니다(1,442키 · 공식 확인 1,763건).
+   - **지금 승격 근거로 쓰는 공식 자료 11종**: Varilux 2026 Design & Material Engraving Symbols Guide(20) · Vision Council **EPIC 2026** Progressive Identifier 현행판(2026-12-04 생성·190쪽, 555) · 구판 **EPIC 2020** eBook 잔존(3) · **ABDO 2020** Hidden Markings(156, Zeiss) · ABDO **2018** Hidden Markings(104, 교차 출처 45건 포함 — 기존 56 + **CZV p.342 48**) · **SEIKO JP spec** 設計・スペック(118, 品質保証マーク · 위치 미기재) · **HOYA Centration Chart Book 2023**(69) · **HOYA 2026 소비자 가격표 Ver.20260401**(504) · **에실로·바리락스·니콘 2026 소비자가격표**(251) · **Shamir SHA-REF-MAR-032725 PDF**(138) · **KODAK Semi-Visible Marks PDF**(11). `mark/markings.js` 의 `OPTICIAN_MARKINGS_OFFICIAL` 에 키와 근거 문자열이 들어 있습니다(1,599키 · 공식 확인 1,929건).
    - **ABDO 2020 파일**: `New-2020-Engravings-April.pdf`(ABDO, 2020-04, 38쪽) — `https://www.abdo.org.uk/wp-content/uploads/2020/04/New-2020-Engravings-April.pdf` (2026-12-16 내려받음, 5.6MB). 텍스트층이 있는 곳은 **Zeiss p36~38**(제품명·굴절률·비측 각인 158행)과 Essilor p5~10(디자인별 'NASAL ENGRAVINGS' 심볼 그림 + 재질 목록 — 코드 문자 없음), Norville 일부뿐입니다. Hoya·Nikon·Rodenstock·Seiko·Shamir·Jai Kudo·CZV·Signet Armorlite 표는 **페이지가 이미지뿐이라 OCR 없이 추출 불가**(ABDO 2018과 같은 한계, OCR 미설치). 추출 스크립트 `work/external-markings/parse_abdo2020.py`.
    - **Rodenstock Tips & Technology 2026**: `https://www.rodenstock-pro.com/dam/jcr:5078cb3e-8eba-44cb-a361-7cb715a540ac/Tips%20and%20Technology%202026.pdf`(256쪽). 각인 설명은 **§7.5 Engraving(7-30~7-32)** 뿐이며, `기능 각인 = 기본곡선 2자리 + 굴절률 + 제품별 주문코드 3자리(I9F·IAE·J2K는 예시)` 구조만 있습니다. **제품별 각인표는 없어 승격하지 않았습니다**(아래 §5.2 검증 참고).
    - **업계 기준 문서(TVC)**: Vision Council **Lens Marking Guidelines v2.0**(2014-06, 2021 재배포) · **Lens Description Standard v2.3**(2025-12). 두 문서는 각인·기준점 용어와 배치 기준을 정할 때 대조합니다 — §5.1.
@@ -90,6 +91,7 @@ window.OPTICIAN_MARKINGS_KR = {
 | `m` | 재질 |
 | `f` | MFH(피팅 높이). 여러 값이 적힌 자료는 `"14 / 15 / 16"` 처럼 원문 유지, 화면은 최솟값으로 구간 필터 |
 | `corr` | 누진대(원문에 값이 있는 58건만) |
+| `pu` | 위치 미기재 표시 — `true` 이면 카드 도식 대신 `제품마크 <각인> · 위치 미기재`. SEIKO JP spec 118건(공식 표에 비측/이측 표기 없음) |
 | `ax` | 중심 수평축 각인 목록 — `C` 같은 값은 화면에서 제외 |
 | `s` | **출처 라벨**(`Clic-Optic`·`Grez Optic`·`OptoGrid`·`ABDO 2018`·`EPIC 2020`·`EPIC 2026`·`Varilux 2026`) — 카드 배지·승격 키에 쓰임 |
 | `src` | 같은 항목을 2곳 이상 자료가 확인한 경우의 추가 출처 목록(241건) |
@@ -113,10 +115,10 @@ window.OPTICIAN_MARKINGS_KR = {
 
 | 상태 | 조건 | 화면 표기 | 건수 |
 | --- | --- | --- | --- |
-| `공식 확인` | 제조사/업계 **공식 PDF와 대조 완료**, 근거 기록됨 | 배지 `공식 확인` + 근거 배지(`EPIC 2026 PDF` 등) | 1,763 |
+| `공식 확인` | 제조사/업계 **공식 PDF와 대조 완료**, 근거 기록됨 | 배지 `공식 확인` + 근거 배지(`EPIC 2026 PDF` 등) | 1,929 |
 | `카탈로그 확인 필요` | 수집만 됐고 공식 대조 전 | 배지 `카탈로그 확인 필요` | 12,975 |
 
-- 공식 확인 1,763건 = Varilux 2026 20 · **EPIC 2026 555** · EPIC 2020 잔존 3 · ABDO 2020 156 · ABDO 2018 56 · HOYA Centration Chart Book 2023 69 · **HOYA 2026 소비자 가격표 504** · **에실로·바리락스·니콘 2026 소비자가격표 251** · Shamir SHA-REF-MAR-032725 138 · KODAK Semi-Visible Marks 11 (전체 14,738건 = 국내 4,098 + 해외 10,640).
+- 공식 확인 1,929건 = Varilux 2026 20 · **EPIC 2026 555** · EPIC 2020 잔존 3 · ABDO 2020 156 · **ABDO 2018 104(CZV 48 포함)** · **SEIKO JP spec 118** · HOYA Centration Chart Book 2023 69 · **HOYA 2026 소비자 가격표 504** · **에실로·바리락스·니콘 2026 소비자가격표 251** · Shamir SHA-REF-MAR-032725 138 · KODAK Semi-Visible Marks 11 (전체 14,904건 = 국내 4,098 + 해외 10,806).
 
 - `국내 유통 · 원문 대조` 는 **보조 배지**입니다(국내 3,883건 + 호야 카탈로그 16건은 `국내 · 호야 카탈로그`). "엑셀 원문과는 대조했다"는 뜻이지 공식 대조가 아닙니다.
 - 승격은 `mark/markings.js` 의 `window.OPTICIAN_MARKINGS_OFFICIAL` 에 키를 넣으면 `mark/index.html` 의 `OFFICIAL_VERIFIED` 로 그대로 들어갑니다.
@@ -160,7 +162,22 @@ Vision Council `EPIC_Progressive_Identifier_current.pdf`(190쪽·3,948,933B·202
 - **대조** — 구판 465행 중 457건 현행판 값으로 대체(출처 `EPIC 2026`·근거 `EPIC 2026 PDF`), 현행판 신규 98건 추가, 구판 전용 5건은 현행 표기로 흡수(`epik Day`→`epik Day 13/15/17/19/21` 등 3 · Rodenstock Canada 접두 오염 2), 현행판에 없는 구판 3건(`Attitude III Fashion 15`·`Kodak Concise`·`KODAK DSII`)만 `EPIC 2020` 유지. 구판 색인 파서가 만든 가짜 제조사 `XS Rodenstock Canada` 소멸(제조사 칩 96→95, 제조사 미상 7→8).
 - **각인 없음** — EPIC 현행판의 항목별 식별 기호는 90×30 **그림 이미지**뿐이라 `ns` 빈 값 유지(추측 코드 0). `Fitting cross location`·단종 연도·`Filters`는 기존 스키마 필드가 없어 저장하지 않음.
 - **OptoGrid 251건** — 251행(ZEISS 156·Nikon 70·AO 14·Pentax 11) 전부가 현재 241개 각인 행에 이미 반영(ZEISS 151키 → ABDO 2020 공식 승격 151행의 `src`, 90행 = `OptoGrid` 2차 DB · 공식 승격 0). 같은 각인·다른 누진대 10키가 접혀 있던 행의 `corr` 을 `12 / 14`(Presio W 3·Seemax 3) · `13 / 15`(Presio i 4)로 보정.
-- **반영 결과** — 해외 10,640행 · 화면 14,738건 · 공식 확인 1,763건(공식 PDF 10종) · `OPTICIAN_MARKINGS_OFFICIAL` 1,442키. `sw.js`는 `feat/contact-fill-specs` 충돌 방지로 무변경(v94) — 병합 시 v95 범프 필요.
+- **반영 결과(당시)** — 해외 10,640행 · 화면 14,738건 · 공식 확인 1,763건(공식 PDF 10종) · `OPTICIAN_MARKINGS_OFFICIAL` 1,442키. `sw.js`는 `feat/contact-fill-specs` 충돌 방지로 무변경(v94) — 병합 시 v95 범프 필요.
+
+### 4.4.4 1단계 공식 근거 166행 — SEIKO JP spec 118 + CZV 48 (2026-12-21, `sw.js` v103)
+
+2026-12-21 `work/mark-research-2026-12-21/` 조사 산출물 중 **1단계 공식 근거만** 반영했습니다(2단계 `frame3000` 2012 차트·3단계 해외 소비자가는 이번 범위 밖).
+
+- **SEIKO JP spec 118행(91제품 · 고유 마크 37종)**: SEIKO Optical Products 「設計・スペック」 5개 페이지(`superior5g`·`synergy`·`integral`·`pursuit-xneoseries`·`visioneo`)의 **品質保証マーク** 표. `b="SEIKO"`, `n`=공식 표기 제품명, `ns=[mark]`, `tx=""`, `i`=굴절률, `corr`=누진대 문자열, `s="SEIKO JP spec"`, `pu:true`.
+  - 공식 페이지에는 비측/이측 위치 표기가 없어 카드 도식 대신 **`제품마크 <코드> · 위치 미기재`** 로 표시합니다(호야 앰플리튜드의 `위치 미확인` 과 같은 방식, 문구만 `markPositionUnlisted`).
+  - 공식 표의 `シナジー 1.50` 굴절률 `1.60`(アッベ数 58)은 **원문 그대로 보존**했습니다(1.50으로 고치지 않음).
+  - 신규 각인 코드 **34종**(`FG·1F·2F·4F`, `GT/GY/GI`, `1I/2I/4I`, `GH/GN`, `1E/2E/4E`, `XT/XY/XI`, `1A/2A/4A`, `1C/2C/4C`, `NX`, `1N/2N/4N`, `VNA/VNT/VNO/VNR/VNW/VND`). 기존 SEIKO 코드 `S·D·CX` 10행은 다른 제품 행이라 그대로 추가.
+  - 공식 키 `SEIKO JP spec|SEIKO|<제품명>|<mark>` 118키 → 근거 `SEIKO JP spec (2026-12-21)`.
+- **CZV 48행(신규 브랜드, 고유 비측 코드 38종)**: **ABDO 2018 Hidden Markings p.342**(PDF 3쪽, 확인 2026-12-21) `CZV Range` 표. `b="CZV"`, `n`=제품군, `i`=굴절률(소수점 두 자리로 표기 통일), `ns=비측 코드`, `tx=이측`, `s="ABDO 2018"`.
+  - 코드형 44행(Progressive Easy·Performance CU·Ultra·HDC·HDV·HDC Customised) + **기호형 4행**(Performance Long & Short Corridor 상단 블록 — 비측은 로고 기호라 코드가 아니므로 `ns:[]`·`tx:"20H/20P/20F/20M"`).
+  - 공식 키 `ABDO 2018|CZV|<제품군>|<비측>` 39키(같은 제품·같은 비측 코드를 여러 굴절률이 공유) → 근거 `ABDO 2018 p.342 (CZV)`. 행 기준 48건 모두 `공식 확인`.
+- **반영 결과** — `OPTICIAN_MARKINGS` 해외 10,640 → **10,806행**, `markings.js` 파일 14,523 → **14,689건**, 화면 **14,738 → 14,904건**(국내 4,098 + 해외 10,806) · 공식 확인 **1,763 → 1,929건** · 카탈로그 확인 필요 12,975 유지 · 제조사 칩 **95 → 96개**(CZV 추가) · `OPTICIAN_MARKINGS_OFFICIAL` **1,442 → 1,599키** · 공식 자료 10 → **11종**. 공급가·원가 0건.
+- **`mark/index.html`** — `pu`→`posUnknown` 카드 표시(도식 대신 `제품마크 … · 위치 미기재`), `STATS.ev.seikoJp` 추가, `sourceStat` 3언어에 `SEIKO JP spec {seikoJp}`·`ABDO 2018 PDF {abdo18}(CZV p.342 포함)` 반영. 관리 숫자는 **근거 키 수가 아니라 검증된 행 수**로 세도록 변경(같은 키를 여러 굴절률 행이 공유하는 CZV 48행이 104건으로 정확히 표시됨 — 기존 출처 수치는 그대로). dataNote 문구 `공식 PDF {pdfs}종` → `공식 자료 {pdfs}종`(SEIKO JP spec은 웹 스펙 페이지).
 
 ### 4.5 제조사 정규화 (2026-12-16, PR #32)
 
@@ -261,7 +278,7 @@ Vision Council `EPIC_Progressive_Identifier_current.pdf`(190쪽·3,948,933B·202
 
 - 데이터 원본(국내): `누진렌즈 마크자료 검색.xlsx` → `누진마크 전체`(2026-12-15 재수신분)
 - 해외: Clic-Optic 공개 카탈로그 수집분(`work/clic-optic/markings.json`, 2차 DB 5,420건 · 2026-12-16 13:55 수집) + 해외 6종 병합본(`work/external-markings/merged_external.json` 5,135건 — 수집 방법·한계는 같은 폴더 `README.md`)
-- 데이터 재생성: `work/kkabi-mark-v5/build_markings_v5.py`(v80 → v81 · 국내 리터럴 무변경 재사용 · Clic-Optic 5,420건 병합 · 제조사 정규화 · `MyCon 2` 4건 접기 · 승격 키 그대로). 이전 v78 생성 스크립트는 `work/kkabi-mark-v2/build_markings_v2.py`.
+- 데이터 재생성: `work/kkabi-mark-v5/build_markings_v5.py`(v80 → v81 · 국내 리터럴 무변경 재사용 · Clic-Optic 5,420건 병합 · 제조사 정규화 · `MyCon 2` 4건 접기 · 승격 키 그대로). 이전 v78 생성 스크립트는 `work/kkabi-mark-v2/build_markings_v2.py`. 2026-12-21 SEIKO JP·CZV 166행은 `work/mark-pr55/build_data.py`, 검증은 `work/mark-pr55/verify.py`(로컬 69검사·라이브 별도).
 - 해외 병합 재현: `work/external-markings/parse_epic.py` → `patch_epic_index.py`(EPIC 색인 열 재파싱) → `parse_abdo2020.py`(ABDO 2020 Zeiss) → `merge.py`(제조사 정규화 · ABDO 2020 소스 · 중복 접기) → `merged_external.json`
 - 화면 검증 스크립트: `work/kkabi-mark-v5/verify.py`(151검사 — 데이터 불변식, 뷰포트×언어 넘침·오류·외부 요청, Clic-Optic 신규 제조사 15곳·고유 코드, 중복 접기, 도형 패드 교집합, 필터, 제조사 짝 9종 양방향, 제조사 미상 7건, 공식 확인 697, 호야 카탈로그 유지, 회귀 검색), 스크린샷 `work/kkabi-mark-v5-shots/`(`mark-v81-{mobile-390,desktop-1440}-{ko,en,zh}.png`, `mark-v81-mobile-390-ko-{top,pad,brandchips,clic-card,filter}.png`). v80 검증은 `work/kkabi-mark-v4/verify.py`(127검사), v79는 `work/kkabi-mark-v3/verify.py`(66검사), v78은 `work/kkabi-mark-v2/verify.py`(109검사).
 - 자료 파일(저장소 밖): `work/mark-sources/`(ABDO 2020 `abdo2020-New-Engravings-April.pdf` · Rodenstock `rodenstock2026.pdf` · TVC v2.0·v2.3, 2026-12-16 내려받음), 대조 결과 JSON `work/kkabi-mark-v3/{rodenstock_structure,diolens_compare}.json`
