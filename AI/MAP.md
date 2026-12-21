@@ -11,14 +11,14 @@
 | 파일 | 줄 | 역할 |
 | --- | --- | --- |
 | `index.html` | 1,280 | 까비 비서실 홈 — 4개 방 픽셀 맵(canvas)·까비 이동·루틴 카운트다운·메모 |
-| `fx/index.html` | 13,934 | 환율·일반 계산기·렌즈 견적·체험·렌즈 설계 5탭 (KO/EN/中文) |
-| `lens/index.html` | 3,868 | `/fx/` 초기·호환 버전(렌즈·환율·계산 3탭) |
+| `fx/index.html` | 14,315 | 환율·일반 계산기·렌즈 견적·체험·렌즈 설계 5탭 (KO/EN/中文) |
+| `lens/index.html` | 4,152 | `/fx/` 초기·호환 버전(렌즈·환율·계산 3탭) |
 | `mark/index.html` | 1,995 | 누진 마크 검색기(카메라 확대경·도형 패드·각인 도식·필터) |
 | `mark/markings.js` | ~1.9MB | 각인 DB 전역 `OPTICIAN_MARKINGS(_KR/_OFFICIAL)` |
 | `mark/hoya-*.js`, `essilor-nikon-2026-kr.js` | | 2026 가격표·국내 각인·레이아웃 데이터(화면에서만 합침) |
 | `dinner/index.html` | 1,637 | 명동점 날짜별 출근·휴무 기반 저녁식사 인원 체크 |
 | `contact/index.html` | 2,835 | 콘택트렌즈 도수 변환·매장 판매가·제품 사진·멀티포컬 가이드 |
-| `sw.js` | | 6경로 공용 서비스워커. `CACHE = 'kkabi-office-v98'` (L2) |
+| `sw.js` | | 6경로 공용 서비스워커. `CACHE = 'kkabi-office-v101'` (L2) |
 | `robots.txt` · `manifest.webmanifest` · `icons/` · `favicon.svg` | | PWA·검색 색인 차단 |
 
 ## 주요 화면 · 심볼 위치
@@ -41,6 +41,7 @@
 - 새 문구·다국어 → `fx/index.html` `I18N` L5352 + `t()` L5843 (ko/en/zh) · `mark/index.html` `applyLang()` L1924
 - 환율 소스·폴백 → `applyData()` L6180 · `FALLBACK_RATES` L5892 · `open.er-api.com`
 - 렌즈 등급·가격표 → `#panelLens` L3655 (브랜드 탭 `data-brand` L3663~) · 체험 `#panelTry` L3928 · 설계 `#panelDesign` L5110
+- 에실로 Transitions 프로모션(GRADE 5~7 ~12월 +110,000원 · 1월부터 +200,000원) → `TRANSITIONS_PROMO`(L~7030)·`transitionsPriceFor()`·`renderLensPromo()` — `endsAt`만 고치면 기간 연장
 - 각인 추가 → `mark/markings.js`(2차 DB) 또는 `mark/*2026*.js`(공식) → `buildAll()` L886에서 합침
 - 근무표 갱신 → `dinner/index.html` 모달 ② 탭 L523 · 기본값 `DEFAULT_SCHEDULE` L622
 - 콘택트 가격·사진 → `contact/index.html` `LINES` L1170 + `contact/assets/*.webp`
