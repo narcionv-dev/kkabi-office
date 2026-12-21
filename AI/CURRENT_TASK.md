@@ -4,6 +4,22 @@
 
 ---
 
+## Task (2026-12-21, `/mark/`) — **1단계 공식 근거 166행(SEIKO JP 118 + CZV 48) 반영 (PR 제출·병합)**
+담당 **까비(직접 구현·검증·병합·배포)** · 기준 `main` `e3b088b` · 브랜치 `feat/mark-seiko-jp-czv-166` · `sw.js` **v102 → v103**
+
+### Goal
+`work/mark-research-2026-12-21/` 조사 산출물 중 **1단계 공식 근거만** `/mark/`에 반영 — SEIKO JP 공식 스펙 118행 + CZV(ABDO 2018 p.342) 48행. 2단계 `frame3000` 2012 차트와 3단계 해외 가격은 제외.
+
+### Change (`mark/markings.js`, `mark/index.html`, `sw.js` v103, `AI/MARK_COLLECTION.md`)
+- `OPTICIAN_MARKINGS`: 해외 10,640 → **10,806행**(+166, 행 서명 중복 0). SEIKO JP spec 118행(`pu:true` 위치 미기재 · `シナジー 1.50` 굴절률 1.60 원문 보존 · 신규 코드 34종) + CZV 48행(코드형 44 + 기호형 4 `ns:[]`·`tx`만, 신규 브랜드 · 고유 코드 38종).
+- `OPTICIAN_MARKINGS_OFFICIAL`: +157키(SEIKO 118 · CZV 39) = **1,599키**. 행 기준 166행 모두 `공식 확인`.
+- `mark/index.html`: `pu`→`posUnknown` 카드 `제품마크 … · 위치 미기재`(도식 대신), `markPositionUnlisted` 3언어, `STATS.ev.seikoJp`, 출처별 수치를 검증 행 수로 집계(CZV 48행 → ABDO 2018 104건), `sourceStat` 3언어, 정적 숫자 **14,904건 · 96개 제조사 · 공식 자료 11종 · 1,929 / 12,975**.
+- 공급가·원가 0건. `sw.js` v103. `AI/MARK_COLLECTION.md` §4.4.4·`AI/CHANGELOG.md`·`AI/MAP.md` 갱신.
+
+### Test Result (2026-12-21, 로컬 http Playwright Chromium · `work/mark-pr55/verify.py`)
+- **69/69 통과** — 390×844·1440×900 × KO/EN/中文 가로 넘침 0·콘솔·페이지 오류 0·외부 요청 0. 검색 `FG`·`VNA`·`シナジー 1.50`·`CZV`·`U50S`, 제조사 칩 `CZV 48`·`세이코 · SEIKO 689`, CZV 필터 48건(기호형 —/20H 포함), `위치 미기재` 표시, 도식 없는 확인. 스크린샷 `work/mark-pr55/shots/`.
+- 라이브 검증 결과는 후속 기록.
+
 ## Task (2026-12-20, `/fx/`·`/lens/` UX/UI 창고 개선) — **노안 가독성·44px 터치·전환 피드백·모달 잘림·`/lens/` 넘침 (배포 완료)**
 담당 **까비(직접 구현·검증·병합·배포)** · 기준 `main` `6b358ba` · 브랜치 `feat/lens-ux-warehouse-upgrade` · `sw.js` **v98 → v99**
 
