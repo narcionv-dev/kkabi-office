@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#2563eb" />
-<meta name="description" content="누진렌즈 제품마크 14,904건 검색 — 카메라 확대경·도형 패드·제조사/굴절률/MFH 필터·각인 도식 (매장 실무용)" />
+<meta name="description" content="누진렌즈 제품마크 15,167건 검색 — 카메라 확대경·도형 패드·제조사/굴절률/MFH 필터·각인 도식·나라별 가격 (매장 실무용)" />
 <title>🔍 누진 마크 검색기 — 까비오피스</title>
 <link rel="icon" href="../favicon.svg" />
 <style>
@@ -276,6 +276,27 @@
   .h26{font-size:11.5px; line-height:1.55; color:var(--text-sub); border-top:1px dashed var(--border); margin:8px 0 0; padding-top:7px;}
   .h26 b{color:var(--text); font-weight:800;}
   .h26 .row{display:block;}
+
+  /* ── 나라별 누진렌즈 가격 패널 ── */
+  .gp-controls{display:flex; flex-direction:column; gap:8px;}
+  .gp-filterrow{display:flex; flex-wrap:wrap; gap:8px;}
+  .gp-filterrow input{flex:1 1 200px; min-width:0; min-height:44px; font-family:inherit; font-size:14px; color:var(--text); background:var(--card); border:1.5px solid var(--border); border-radius:11px; padding:8px 11px;}
+  .gp-filterrow input:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); outline:none;}
+  .gp-filterrow select{flex:0 1 230px; min-width:0; max-width:100%; min-height:44px; font-family:inherit; font-size:12.5px; font-weight:700; color:var(--text); background:var(--card); border:1.5px solid var(--border); border-radius:11px; padding:8px 10px;}
+  .gp-count{margin:9px 0 6px; font-size:12px; font-weight:800; color:var(--text-sub); font-variant-numeric:tabular-nums;}
+  .gp-list{display:grid; grid-template-columns:minmax(0,1fr); gap:8px;}
+  @media (min-width:900px){ .gp-list{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  .gp-item{border:1px solid var(--border); border-radius:12px; background:var(--card-sub); padding:10px 11px; min-width:0;}
+  .gp-top{display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+  .gp-brand{font-size:11.5px; font-weight:800; color:var(--accent-text); background:var(--accent-soft); border-radius:6px; padding:2px 6px; max-width:100%; overflow-wrap:anywhere;}
+  .gp-idx{font-size:11.5px; font-weight:800; background:var(--chip-bg); color:var(--text); border-radius:6px; padding:2px 6px; font-variant-numeric:tabular-nums;}
+  .gp-price{margin-left:auto; font-size:14px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .gp-name{margin:6px 0 0; font-size:13px; font-weight:700; line-height:1.45; overflow-wrap:anywhere;}
+  .gp-opt{font-weight:600; color:var(--text-sub);}
+  .gp-meta{margin:6px 0 0; font-size:12px; color:var(--text-sub); line-height:1.5; overflow-wrap:anywhere;}
+  .gp-src{margin:3px 0 0; font-size:12px; color:var(--text-sub); line-height:1.5; overflow-wrap:anywhere;}
+  .gp-note{margin:3px 0 0; font-size:12px; color:var(--text-sub); line-height:1.5; overflow-wrap:anywhere;}
+  .gp-empty{margin:8px 0; font-size:12.5px; color:var(--text-sub);}
 </style>
 </head>
 <body>
@@ -286,7 +307,7 @@
       <span class="brand-ico" aria-hidden="true">🔍</span>
       <div>
         <h1 data-i18n="title">누진 마크 검색기</h1>
-        <p data-i18n="subtitle">누진렌즈 제품마크 대조 · 14,904건 · 96개 제조사</p>
+        <p data-i18n="subtitle">누진렌즈 제품마크 대조 · 15,167건 · 97개 제조사</p>
       </div>
     </div>
     <div class="tools">
@@ -302,7 +323,7 @@
   <p class="data-note" role="note">
     <span aria-hidden="true">⚠️</span>
     <span>
-      <span data-i18n="dataNote">국내 4,098 + 해외 10,806 = 14,904건. 공식 자료 11종으로 대조한 1,929건만 ‘공식 확인’, 나머지 12,975건은 ‘카탈로그 확인 필요’입니다 — 매장에서 실제 렌즈 각인과 한 번 더 대조하세요.</span>
+      <span data-i18n="dataNote">국내 4,098 + 해외 11,069 = 15,167건. 공식 자료 11종으로 대조한 2,310건만 ‘공식 확인’, 나머지 12,857건은 ‘카탈로그 확인 필요’입니다 — 매장에서 실제 렌즈 각인과 한 번 더 대조하세요.</span>
       <span class="stat" id="verifyStat"></span>
       <span class="stat" id="sourceStat"></span>
     </span>
@@ -325,6 +346,15 @@
       <span class="caret" aria-hidden="true">▾</span>
     </summary>
     <div class="layout-body" id="enLayoutBody"></div>
+  </details>
+  <!-- ── 나라별 누진렌즈 가격 (price-global-2026.js · 조사 가격 별도 모듈) ── -->
+  <details class="card layout" id="gpricePanel">
+    <summary class="layout-head">
+      <span aria-hidden="true">💱</span>
+      <span data-i18n="gpTitle">나라별 누진렌즈 가격 (2025~2026)</span>
+      <span class="caret" aria-hidden="true">▾</span>
+    </summary>
+    <div class="layout-body" id="gpriceBody"></div>
   </details>
   <!-- ── 카메라 확대경 ── -->
   <section class="card cam" id="camCard" aria-labelledby="camToggle">
@@ -422,6 +452,7 @@
 <script src="./hoya-2026-kr.js"></script>
 <script src="./hoya-2026-price.js"></script>
 <script src="./essilor-nikon-2026-kr.js"></script>
+<script src="./price-global-2026.js"></script>
 <script>
 (function(){
   'use strict';
@@ -500,7 +531,15 @@
       en26LayoutTitle:'렌즈 레이아웃 기준점', en26SoltesNote:'스크린 거리 지정 시 Near·Mid 타입의 최대 도수변화량은 지정한 거리에 따라 변동됩니다(Room 타입 예외).',
       en26FitNote:'원용 동공중심에 가상 원용아이포인트(+)를 일치시키고 원용 PD·OH를 사용하며, 십자포인트(+)는 사용하지 않습니다.',
       en26PosNote:'에실로·바리락스(G2·G3)는 음각마크를 (코쪽/귀쪽) 순서로, 니콘(G4)은 (귀쪽/코쪽) 순서로 인쇄합니다. 카드 도식의 비측·이측 표기는 각 자료의 순서를 그대로 따른 것입니다. 코팅 옵션·추가 비용은 별도입니다.',
-      unitMm:'mm', won:'원'
+      unitMm:'mm', won:'원',
+      gpTitle:'나라별 누진렌즈 가격 (2025~2026)',
+      gpPanelNote:'2026-12-21 조사한 나라별 누진렌즈 가격 {n}건입니다. 기존 국내 소비자가·2026 권장소비자가와 섞지 않고, 가격 유형(권장소비자가·안경원 판매가·추가금 등)·통화·연도·단위가 다른 값을 한 줄씩 따로 보여 줍니다. 판매점 게재·3차 자료는 확인 필요입니다.',
+      gpMarketJP:'🇯🇵 일본', gpMarketKR:'🇰🇷 한국', gpMarketIN:'🇮🇳 인도', gpMarketUK:'🇬🇧 영국',
+      gpTypeAll:'전체 가격 유형', gpSearchPh:'제품·브랜드·옵션·출처 검색',
+      gpSource:'출처', gpPriceType:'가격 유형',
+      gpEmpty:'조건에 맞는 가격 기록이 없습니다.',
+      gpAddon:'추가금',
+      gpNoteCheck:'가격은 참고용 조사값입니다 — 실제 매장 판매가와 다를 수 있습니다.'
     },
     en: {
       title:'Progressive Marking Finder', subtitle:'Progressive lens product marks · {total} entries · {brands} makers',
@@ -572,7 +611,15 @@
       en26LayoutTitle:'Lens layout reference points', en26SoltesNote:'When a screen distance is specified, the max. power change of Near/Mid types varies with that distance (except Room).',
       en26FitNote:'Align the virtual distance point (+) with the centre of the distance pupil, use distance PD and OH, and do not use the cross point (+).',
       en26PosNote:'Essilor/Varilux (G2–G3) print engraving marks as (nasal / temporal); Nikon (G4) prints them as (temporal / nasal). Card diagram sides follow each source\u2019s own order. Coating options and extras are priced separately.',
-      unitMm:'mm', won:'KRW'
+      unitMm:'mm', won:'KRW',
+      gpTitle:'Progressive lens prices by country (2025–2026)',
+      gpPanelNote:'{n} price records collected on 2026-12-21. They are kept separate from the existing Korean retail and 2026 recommended prices; each line shows its own price type (recommended retail, store price, add-on, etc.), currency, year and unit. Shop-posted and third-party figures need checking.',
+      gpMarketJP:'🇯🇵 Japan', gpMarketKR:'🇰🇷 Korea', gpMarketIN:'🇮🇳 India', gpMarketUK:'🇬🇧 UK',
+      gpTypeAll:'All price types', gpSearchPh:'Search product, brand, option or source',
+      gpSource:'Source', gpPriceType:'Price type',
+      gpEmpty:'No price records match these conditions.',
+      gpAddon:'Add-on',
+      gpNoteCheck:'Prices are reference research figures — they may differ from the actual store price.'
     },
     zh: {
       title:'渐进镜片标记查询', subtitle:'渐进镜片产品标记对照 · {total} 条 · {brands} 家厂商',
@@ -644,7 +691,15 @@
       en26LayoutTitle:'镜片布局基准点', en26SoltesNote:'指定屏幕距离时，Near·Mid 类型的最大度数变化量会随距离变化（Room 类型除外）。',
       en26FitNote:'将虚拟远用眼点(+)对准远用瞳孔中心，使用远用 PD 与 OH，不要使用十字点(+)。',
       en26PosNote:'依视路·万里路（G2~G3）按（鼻侧/颞侧）顺序标注刻印，尼康（G4）按（颞侧/鼻侧）顺序。卡片示意图的鼻侧·颞侧按原资料顺序。膜层选项与附加费用另计。',
-      unitMm:'mm', won:'韩元'
+      unitMm:'mm', won:'韩元',
+      gpTitle:'各国渐进镜片价格（2025~2026）',
+      gpPanelNote:'2026-12-21 调查的各国渐进镜片价格 {n} 条。不与现有韩国零售价·2026 建议零售价混合，按价格类型（建议零售价·门店售价·附加费等）、货币、年份、单位逐条分开显示。门店刊登·第三方资料需核对。',
+      gpMarketJP:'🇯🇵 日本', gpMarketKR:'🇰🇷 韩国', gpMarketIN:'🇮🇳 印度', gpMarketUK:'🇬🇧 英国',
+      gpTypeAll:'全部价格类型', gpSearchPh:'搜索产品·品牌·选项·来源',
+      gpSource:'来源', gpPriceType:'价格类型',
+      gpEmpty:'没有符合条件的价格记录。',
+      gpAddon:'附加费',
+      gpNoteCheck:'价格为参考调查值——可能与实际门店售价不同。'
     }
   };
   var LANG_KEY = 'mark_lang';
@@ -985,6 +1040,152 @@
       if (p) ALL[i].price26 = p;
     }
   })();
+
+  /* ══════════════════════════════════════════════════════════
+     1-c. 나라별 누진렌즈 가격 (mark/price-global-2026.js) — 별도 모듈
+     가격 유형(price_type)·통화·연도·단위가 다른 레코드를 섞지 않고 목록으로만 보여 줍니다.
+     기존 국내 가격(price · price26 · catalogPrices)은 건드리지 않습니다. */
+  var GP = (function(){
+    var raw = window.OPTICIAN_MARK_GLOBAL_PRICES;
+    if (!raw || !raw.dict || !Array.isArray(raw.rows)) return null;
+    var D = raw.dict, out = [];
+    for (var i = 0; i < raw.rows.length; i++){
+      var r = raw.rows[i];
+      out.push({ market:D.market[r[0]] || '', currency:D.currency[r[1]] || '', year:D.year[r[2]] || '',
+        price_type:D.price_type[r[3]] || '', unit:D.unit[r[4]] || '', source:D.source[r[5]] || '',
+        brand:D.brand[r[6]] || '', product:D.product[r[7]] || '', index:D.index[r[8]] || '',
+        option:D.option[r[9]] || '', price:r[10], note:D.note[r[11]] || '', evidence:D.evidence[r[12]] || '' });
+    }
+    return { edition:raw.edition || '', rows:out };
+  })();
+  var GP_PAGE = 60;
+  var gpState = { market:'ALL', type:'ALL', q:'', shown:GP_PAGE };
+  var gpReady = false;
+
+  function gpPriceText(r){
+    var n = Number(r.price);
+    if (!isFinite(n)) return String(r.price) + ' ' + r.currency;
+    var digits = (r.currency === 'JPY' || r.currency === 'KRW' || r.currency === 'INR') ? 0 : 2;
+    var s;
+    try { s = n.toLocaleString(locale(), { maximumFractionDigits:digits, minimumFractionDigits:0 }); } catch (e) { s = String(n); }
+    return s + ' ' + r.currency;
+  }
+  function gpNoteText(n){
+    if (/^추가금:\s*\{/.test(n)){
+      try {
+        var o = JSON.parse(n.replace(/^추가금:\s*/, ''));
+        return t('gpAddon') + ': ' + Object.keys(o).map(function(k){ return k + ' ' + num(o[k]) + t('won'); }).join(' · ');
+      } catch (e) {}
+    }
+    return n;
+  }
+  function gpTypeCounts(market){
+    var c = Object.create(null);
+    if (!GP) return c;
+    for (var i = 0; i < GP.rows.length; i++){
+      var r = GP.rows[i];
+      if (market !== 'ALL' && r.market !== market) continue;
+      c[r.price_type] = (c[r.price_type] || 0) + 1;
+    }
+    return c;
+  }
+  function gpFilteredByMarket(){
+    var n = 0;
+    if (!GP) return 0;
+    for (var i = 0; i < GP.rows.length; i++) if (gpState.market === 'ALL' || GP.rows[i].market === gpState.market) n++;
+    return n;
+  }
+  function gpFiltered(){
+    if (!GP) return [];
+    var q = norm(gpState.q), out = [];
+    for (var i = 0; i < GP.rows.length; i++){
+      var r = GP.rows[i];
+      if (gpState.market !== 'ALL' && r.market !== gpState.market) continue;
+      if (gpState.type !== 'ALL' && r.price_type !== gpState.type) continue;
+      if (q && norm([r.brand, r.product, r.index, r.option, r.note, r.source, r.price_type].join(' ')).indexOf(q) < 0) continue;
+      out.push(r);
+    }
+    return out;
+  }
+  function gpEvClass(ev){ return /^공식/.test(ev) ? 'official' : 'need'; }
+  function gpCard(r){
+    var meta = [r.year, r.unit].filter(Boolean).join(' · ');
+    var note = gpNoteText(r.note);
+    return '<article class="gp-item">'
+      + '<div class="gp-top">'
+      +   '<span class="gp-brand" translate="no">' + esc(r.brand || '—') + '</span>'
+      +   (r.index ? '<span class="gp-idx" translate="no">' + esc(r.index) + '</span>' : '')
+      +   '<span class="gp-price" translate="no">' + esc(gpPriceText(r)) + '</span>'
+      + '</div>'
+      + '<p class="gp-name" translate="no">' + esc(r.product || '—')
+      +   (r.option ? ' <span class="gp-opt">· ' + esc(r.option) + '</span>' : '') + '</p>'
+      + '<p class="gp-meta"><span class="badge ' + gpEvClass(r.evidence) + '">' + esc(r.evidence) + '</span> '
+      +   esc(r.price_type) + (meta ? ' · ' + esc(meta) : '') + '</p>'
+      + '<p class="gp-src">' + esc(t('gpSource')) + ' · ' + esc(r.source) + '</p>'
+      + (note ? '<p class="gp-note">' + esc(note) + '</p>' : '')
+      + '</article>';
+  }
+  function gpSkeleton(box){
+    var m = ['ALL','JP','KR','IN','UK'];
+    var chips = m.map(function(x){
+      return '<button class="chip" type="button" data-gmk="' + x + '">' + esc(x === 'ALL' ? t('all') : t('gpMarket' + x)) + '<span class="cnt" data-gpc="' + x + '"></span></button>';
+    }).join('');
+    box.innerHTML = '<p class="note">' + esc(tf('gpPanelNote', { n:num(GP ? GP.rows.length : 0) })) + '</p>'
+      + '<div class="gp-controls">'
+      +   '<div class="chips" id="gpMarkets">' + chips + '</div>'
+      +   '<div class="gp-filterrow">'
+      +     '<input id="gpQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="' + esc(t('gpSearchPh')) + '" aria-label="' + esc(t('gpSearchPh')) + '" />'
+      +     '<select id="gpType" aria-label="' + esc(t('gpPriceType')) + '"></select>'
+      +   '</div>'
+      + '</div>'
+      + '<p class="gp-count" id="gpCount"></p>'
+      + '<div class="gp-list" id="gpList"></div>'
+      + '<button class="more" id="gpMore" type="button"></button>'
+      + '<p class="hint">' + esc(t('gpNoteCheck')) + '</p>';
+    var q2 = $('gpQ'), typeEl = $('gpType'), moreEl = $('gpMore');
+    q2.value = gpState.q;
+    q2.addEventListener('input', function(){ gpState.q = q2.value; gpState.shown = GP_PAGE; renderGlobalPrices(); });
+    typeEl.addEventListener('change', function(){ gpState.type = typeEl.value; gpState.shown = GP_PAGE; renderGlobalPrices(); });
+    moreEl.addEventListener('click', function(){ gpState.shown += GP_PAGE; renderGlobalPrices(); });
+    $('gpMarkets').addEventListener('click', function(e){
+      var b = e.target.closest('[data-gmk]'); if (!b) return;
+      gpState.market = b.getAttribute('data-gmk'); gpState.type = 'ALL'; gpState.shown = GP_PAGE;
+      renderGlobalPrices();
+    });
+    gpReady = true;
+  }
+  function renderGlobalPrices(){
+    var box = $('gpriceBody');
+    if (!box) return;
+    if (!GP){ box.innerHTML = '<p class="note">' + esc(t('gpEmpty')) + '</p>'; return; }
+    if (!gpReady) gpSkeleton(box);
+    var counts = { ALL:GP.rows.length, JP:0, KR:0, IN:0, UK:0 };
+    for (var i = 0; i < GP.rows.length; i++){ var mk = GP.rows[i].market; if (counts[mk] != null) counts[mk]++; }
+    var mkBtns = box.querySelectorAll('[data-gmk]');
+    for (var j = 0; j < mkBtns.length; j++){
+      var v = mkBtns[j].getAttribute('data-gmk');
+      mkBtns[j].classList.toggle('on', gpState.market === v);
+      var cEl = mkBtns[j].querySelector('[data-gpc]'); if (cEl) cEl.textContent = num(counts[v] || 0);
+    }
+    var tc = gpTypeCounts(gpState.market);
+    if (gpState.type !== 'ALL' && !tc[gpState.type]) gpState.type = 'ALL';
+    var sel = $('gpType');
+    var opts = '<option value="ALL">' + esc(t('gpTypeAll')) + ' (' + num(gpFilteredByMarket()) + ')</option>';
+    Object.keys(tc).sort(function(a, b){ return tc[b] - tc[a]; }).forEach(function(k){
+      opts += '<option value="' + esc(k) + '">' + esc(k) + ' (' + num(tc[k]) + ')</option>';
+    });
+    sel.innerHTML = opts;
+    sel.value = gpState.type;
+    var res = gpFiltered();
+    var slice = res.slice(0, gpState.shown);
+    $('gpList').innerHTML = slice.length ? slice.map(gpCard).join('') : '<p class="gp-empty">' + esc(t('gpEmpty')) + '</p>';
+    $('gpCount').textContent = res.length
+      ? (res.length > slice.length ? tf('shown', { n:num(res.length), m:num(slice.length) }) : tf('count', { n:num(res.length) }))
+      : tf('count', { n:'0' });
+    var moreEl = $('gpMore');
+    moreEl.hidden = res.length <= slice.length;
+    moreEl.textContent = t('more') + ' (' + num(res.length - slice.length) + ')';
+  }
 
   /* 화면 문구에 박아 두지 않고 데이터에서 바로 센 숫자(원본 수치) */
   var H26_EVID = (window.OPTICIAN_HOYA_2026 || {}).evidence || '';
@@ -1951,6 +2152,7 @@
     renderChips();
     renderLayout();
     renderEnLayout();
+    if ($('gpriceBody')) { gpReady = false; $('gpriceBody').innerHTML = ''; renderGlobalPrices(); }
     paint(true);
   }
 

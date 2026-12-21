@@ -12,6 +12,22 @@
 
 ---
 
+## 2026-12-21 4차 (`/mark/` 글로벌 ABDO 전사 마크·확인 필요 + 나라별 가격 패널 · 15,167건 · 공식 확인 2,310건 · `sw.js` v104)
+
+- **날짜**: 2026-12-21
+- **작업 내용**: `work/mark-global-research/` 조사 결과로 **ABDO 2020·2018 원본 대조 전사**(공식 확인 155행) · **기존 2차 DB 승격**(키 222 · 226행) · **확인 필요 108행** + **나라별 가격 모듈** `mark/price-global-2026.js`(1,886건)를 반영. PR #53(SEIKO JP 118 · CZV 48 · v103) 위에 증분이며 기존 데이터·국내 3,883 리터럴·기존 공식 키 1,599는 그대로 보존.
+  1. **ABDO 2020 전사(신규 공식 확인 94행)** — **HOYA 62행**: LifeStyle 3i Outdoor/Urban/Indoor 59행(5굴절률×4누진대 `corr` 11~14) · Tact TrueForm 200/400 `T3`(1.60)·`T1`(1.50) · AddPower 60 TrueForm 1.50 `API`. **NIKON 32행**(1.53): `NT 0/NT 2/NT 4`·`nT 0/nT 2/nT 4`(p14 인쇄 공백), Digilife `nT0/nT2/nT4`, Home & Office Neo `NTM`, Online Wide/Relaxsee Neo/SeeMax Infinite `NT`, NL-SP Viewfit `nT`.
+  2. **ABDO 2018 전사(신규 공식 확인 61행)** — **Signet Armorlite 43행**(Kodak Easy `KZ/KZ1/KZ6/KZ7/KZ4`, Kodak Precise/Concise Digital, Kodak SoftWear `s/s6/s7`, SA Signia Premium/Plus/Signia, Kodak Precise/Concise, SA Navigator `◁ 1/p/c/sl`; 기존 SA Xcel `CCCO` 행과 중복이라 제외) · **Younger Optics 18행**(Aspire `TG/TV/TM` 단종 주석 · Aspire 2 `DX/DH` · Aspire FFT 12 · Image 1.67 `HI` · Image Easy Lite `I` · Image Decentered Poly Polarised `D`).
+  3. **재확인 4건** — ① HOYA LifeStyle 3i Indoor 1.50 13mm: ABDO p11 인쇄 `LI31U`(오타 추정) → 공식 제외, OptoGrid `LI31I`를 확인 필요로만. ② AddPower 60 TrueForm: 인쇄 `API`(숫자 1 아님·Temporal 없음), 기존 Clic-Optic `Lecture A` `AP1`은 일치 안 해 미승격. ③ CZV Ultra: ABDO 2020 Split는 `H50S…`(HDC 표와 동일)지만 main이 PR #53으로 이미 반영한 ABDO 2018 p.342는 `U50S…`(OptoGrid 동일) — 중복 등재하지 않고 main 48행 유지·차이 문서 기록. HDV `HV59` 2018 `20/30` vs 2020 `20/38`, 제목 없는 두 번째 표 `C/CP/CF/CM`도 기존 Easy와 같은 코드라 미추가. ④ NIKON 공용 코드 `N5 0` 등: ABDO 디자인 이름이 제품명에 들어가는 행만 승격(79키 전부 조건 충족, 다른 제품군 96행 제외). 추가로 HOYA Amplitude (glass) 1.52 전사 `A51`은 `AS1`(S/5) 오독이라 새 행 없이 기존 Grez `Amplitude` 1.52 `AS1` 승격으로 대체.
+  4. **2차 DB 승격 222키(226행)** — 후보 221키(HOYA 143 · NIKON 79) + `Grez Optic|HOYA|Amplitude|AS1`. 모든 키 근거 `ABDO 2020 PDF`.
+  5. **확인 필요 108행(OFFICIAL 키 없음)** — ZEISS KR 2026 37(`자이스`) · 안경매니져 e-PANOVIS 2026 45(`corr` 10/12/14) · 새 제조사 `다비치PB` JIC VISION 2022 22 · OptoGrid 4(HOYA `LI31I` + ZEISS `SPU53`/`SI353`/`DI353`). 아이옵트 게시판 미해결 질문 15건은 각인표가 아니라 미반영.
+  6. **나라별 가격 모듈·패널** — `mark/price-global-2026.js`(`window.OPTICIAN_MARK_GLOBAL_PRICES`, 72KB, 압축 dictionary 13필드) 1,886건: JP 1,534 · KR 175 · IN 171 · UK 6, 가격 유형 13종·통화 4종·연도·단위를 섞지 않고 레코드별 보존. 근거 수준 `공식 확인(제조사 PDF)` 171(Carl Zeiss India 2025) / `확인 필요(판매점 게재)` 1,682·`(3차 정리)` 28·`(3차 블로그)` 5. `/mark/` 하단 `💱 나라별 누진렌즈 가격 (2025~2026)` 접이식 패널(시장 칩·가격 유형 select·검색·60건 더 보기)과 KO/EN/中文 i18n 키 3언어. 기존 `price`·`price26`·`hoya-2026-price.js`는 무변경.
+  7. **`mark/index.html`** — 스크립트 한 줄·패널·CSS·`GP`/`renderGlobalPrices()` 추가, 정적 meta·부제·dataNote를 **15,167건 · 국내 4,098 + 해외 11,069 · 공식 자료 11종 · 공식 확인 2,310 / 카탈로그 확인 필요 12,857 · 제조사 97개**로 갱신. `sw.js` `kkabi-office-v103` → **v104**, ASSETS에 `./mark/price-global-2026.js`.
+- **변경 파일**: `mark/markings.js`, `mark/price-global-2026.js`(신규), `mark/index.html`, `sw.js`(v104), `AI/MARK_COLLECTION.md`, `AI/CHANGELOG.md`, `AI/MASTER.md`, `AI/TECHNICAL.md`, `AI/MAP.md`, `AI/CURRENT_TASK.md`
+- **변경 이유**: 주민균 님의 글로벌 누진마크·가격 추가 조사 산출물(`work/mark-global-research/`)을 `/mark/`에 PR로 반영하는 핸드오프 작업. Notion `[Muse]` 원칙(제품명·각인 원문 정확 일치만 `공식 확인`, 일본 가격표 약어 같은 주문 코드를 각인으로 오인 금지, `price_type`·통화·연도 분리).
+- **테스트 결과**: `work/mark-global-verify/verify.py` **133검사 · 실패 0** — 데이터 불변식(국내 3,883 바이트 동일 · 기존 10,806행/1,599키 그대로 · 신규 263행 · 공식 키 +375 = 1,974 · 판매가 1,886 원본 전수 일치). Playwright Chromium 390×844·1440×900 × KO/EN/中文: 콘솔·페이지 오류 0, 가로 넘침 0, 외부 요청 0, 부제 `15,167건 · 97개 제조사`, 검증 문구 `2,310 / 12,857`, `ABDO 2020 PDF 250 · ABDO 2018 PDF 165 · SEIKO JP spec 118`, 검색 `LI17O·LI31I·LI31U·API·AP1·H50S·U50S·EN·KZ6·SPR50·EPC 40·CCCO·다비치PB·NT2`, 필터 2,310/12,857·CZV 48, 가격 패널 1,886·JP 1,534·KR 175·IN 171·UK 6·유형 필터·검색·더 보기·EN/中文 라벨, 회귀 `Varilux XR`·`MY17`·`FG`(SEIKO 위치 미기재). 스크린샷 `work/mark-global-verify/shots/`.
+- **주의사항**: `sw.js` **v104**(6경로 공용). 같은 코드가 여러 굴절률 행을 공유하면 키 하나가 여러 행을 공식 확인으로 덮음(CZV Easy EN 4행 · Kodak Easy KZ 2행 · SA Signia Premium SAP6 2행). 나라별 가격은 `/mark/` 전용 별도 모듈이며 기존 국내 소비자가·2026 권장소비자가와 합산하지 않음. CZV Ultra의 ABDO 2020 Split판 `H50S`는 2018판 `U50S`와 충돌해 채택하지 않았고, `ABDO 2018 p.342` 기준 main 48행을 유지.
+
 ## 2026-12-21 3차 (`/mark/` 1단계 공식 근거 166행 — SEIKO JP 118 + CZV 48 · 14,904건 · 공식 확인 1,929건 · `sw.js` v103)
 
 - **날짜**: 2026-12-21
