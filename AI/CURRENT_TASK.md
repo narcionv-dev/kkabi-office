@@ -18,7 +18,7 @@
 
 ### Test Result (2026-12-21, 로컬 http Playwright Chromium · `work/mark-pr55/verify.py`)
 - **69/69 통과** — 390×844·1440×900 × KO/EN/中文 가로 넘침 0·콘솔·페이지 오류 0·외부 요청 0. 검색 `FG`·`VNA`·`シナジー 1.50`·`CZV`·`U50S`, 제조사 칩 `CZV 48`·`세이코 · SEIKO 689`, CZV 필터 48건(기호형 —/20H 포함), `위치 미기재` 표시, 도식 없는 확인. 스크린샷 `work/mark-pr55/shots/`.
-- 라이브 검증 결과는 후속 기록.
+- **라이브 검증 51/51 통과** — `https://narcionv-dev.github.io/kkabi-office/mark/` · Pages 배포 `917170a`·`sw.js` v103 · 초기 수치, `FG`/`VNA`/`シナジー 1.50`/`CZV`/`U50S` 검색, `CZV 48` 칩 필터, `위치 미기재` 표시, 390×844·1440×900 × KO/EN/中文 넘침 0·콘솔 오류 0. 스크린샷 `downloads/mark-v103-live-*.png`.
 
 ## Task (2026-12-20, `/fx/`·`/lens/` UX/UI 창고 개선) — **노안 가독성·44px 터치·전환 피드백·모달 잘림·`/lens/` 넘침 (배포 완료)**
 담당 **까비(직접 구현·검증·병합·배포)** · 기준 `main` `6b358ba` · 브랜치 `feat/lens-ux-warehouse-upgrade` · `sw.js` **v98 → v99**
