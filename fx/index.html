@@ -491,6 +491,24 @@
     .quote-box .apply-btn { margin-top: 12px; }
     .apply-btn:disabled { opacity: 0.45; cursor: default; }
     .catalog-note { font-size: 12px; color: var(--text-sub); margin-bottom: 10px; }
+    /* 🎁 변색 프로모션 안내 — 에실로 GRADE 5~7 Transitions (~12월 +110,000원 / 1월부터 +200,000원) */
+    .lens-promo {
+      margin-top: 10px; padding: 9px 11px; border-radius: 11px;
+      background: var(--accent-soft); border: 1px solid var(--accent);
+      font-size: 12.5px; font-weight: 700; color: var(--accent-text);
+      line-height: 1.45; word-break: keep-all;
+    }
+    .lens-promo b { font-weight: 800; font-variant-numeric: tabular-nums; }
+    .opt-sub .opt-note {
+      display: block; margin-top: 2px; font-size: 12px; font-weight: 600;
+      color: var(--text-sub); line-height: 1.4; word-break: keep-all;
+    }
+    .quote-promo {
+      margin-top: 8px; padding: 7px 9px; border-radius: 10px;
+      background: var(--card); border: 1px dashed var(--accent);
+      font-size: 12px; font-weight: 600; color: var(--accent-text);
+      line-height: 1.45; word-break: keep-all;
+    }
     .catalog { display: flex; flex-direction: column; gap: 10px; }
     .grade-card {
       border: 1.5px solid var(--border); background: var(--card-sub);
@@ -3835,13 +3853,14 @@
               <tbody id="lensPriceBody"></tbody>
             </table>
           </div>
+          <div class="lens-promo" id="lensPromo" hidden></div>
 
           <div class="lens-section">
             <div class="lens-section-title"><span class="lst-main" data-i18n="optTitle">➕ 옵션</span> <span data-i18n="optExtra">추가 금액</span></div>
             <div class="opt-grid" id="lensOptions">
               <button class="opt-btn" data-opt="transitions" data-brand-opt="essilor" type="button" aria-pressed="false">
                 <span class="opt-top"><span class="opt-name" data-i18n="optTransitionsName">Transitions</span><span class="opt-tick">✓</span></span>
-                <span class="opt-sub" data-i18n-html="optTransitionsSub">변색 · <b>+200,000원</b></span>
+                <span class="opt-sub">변색 · <b>+110,000원</b></span>
               </button>
               <button class="opt-btn" data-opt="color" type="button" aria-pressed="false">
                 <span class="opt-top"><span class="opt-name" data-i18n="optColorName">Color</span><span class="opt-tick">✓</span></span>
@@ -3868,6 +3887,7 @@
             <div class="quote-summary" id="lensSummary" data-i18n="pickPrompt">가격표에서 굴절률과 GRADE를 선택하세요</div>
             <div class="quote-total" id="lensTotal">0<span>원</span></div>
             <div id="lensBreakdownWrap" hidden><div class="quote-breakdown" id="lensBreakdown"></div></div>
+            <div class="quote-promo" id="lensQuotePromo" hidden></div>
             <div class="quote-fx-label" data-i18n="fxPreviewLabel">현재 환율 기준 외화 환산</div>
             <div class="fx-preview" id="lensFxPreview"></div>
             <div class="fx-note" id="lensFxNote"></div>
@@ -5534,9 +5554,14 @@
         hanmiClear: "한미 (일반)", hanmiTran: "한미 TRAN (변색)",
         thIndex: "굴절률",
         optTitle: "➕ 옵션", optExtra: "추가 금액",
-        optTransitionsSub: "변색 · <b>+200,000원</b>", optColorSub: "컬러 · <b>+30,000원</b>",
+        optTransitionsSub: "변색 · <b>+{price}</b>", optColorSub: "컬러 · <b>+30,000원</b>",
         optTransitionsName: "변색", optColorName: "컬러", optUpgradeName: "변색 업그레이드",
         optUpgradeSub: "변색 업그레이드 · <b>+40,000원</b>",
+        promoBannerEssilor: "🎁 변색 프로모션 · GRADE 5~7 <b>Transitions</b> 12월까지 <b>{now}</b> (1월부터 <b>{next}</b>)",
+        optTransitionsPromoNote: "12월까지 · 1월부터 {next}",
+        optTransitionsScopeNote: "GRADE 5~7 · 12월까지 (1월부터 {next})",
+        optTransitionsGrade4Note: "GRADE 5~7은 12월까지 {now}",
+        quotePromoNote: "프로모션 적용 중 · GRADE 5~7 Transitions 12월까지 {now} · 1월부터 {next}",
         frameTitle: "🕶️ 안경테 / 추가 금액", frameOpt: "선택 · 기본 0원", frameAria: "안경테 또는 추가 금액", won: "원",
         quoteLabel: "견적 합계", pickPrompt: "가격표에서 굴절률과 GRADE를 선택하세요",
         fxPreviewLabel: "현재 환율 기준 외화 환산", applyToFx: "➡️ 환율 계산기에 적용",
@@ -5567,7 +5592,7 @@
         priceRefHanmi: "가격표에는 Grade 3~7만 있어요 (참고용 등급)",
         fxEmpty: "렌즈를 선택하면 주요 외화로 환산해 드려요.",
         fxNote: "기준: 1 USD = {rate} KRW (매매기준율)",
-        bdTransitions: "Transitions (변색)", bdColor: "Color (컬러)", bdUpgrade: "UPGRADE TRANSITION (변색 업그레이드)",
+        bdTransitions: "Transitions (변색)", bdTransitionsPromo: "Transitions (변색 · 12월까지)", bdColor: "Color (컬러)", bdUpgrade: "UPGRADE TRANSITION (변색 업그레이드)",
         bdFrame: "안경테 / 추가 금액",
         sumUpgrade: "UPGRADE TRANSITION {amount}원", sumFrame: "안경테 {amount}원",
         toastGrade: "Grade {g} · 유효 시야 {w}%",
@@ -5701,9 +5726,14 @@
         hanmiClear: "Hanmi (Clear)", hanmiTran: "Hanmi TRAN (Photochromic)",
         thIndex: "Index",
         optTitle: "➕ Options", optExtra: "extra cost",
-        optTransitionsSub: "Photochromic · <b>+200,000 KRW</b>", optColorSub: "Tint · <b>+30,000 KRW</b>",
+        optTransitionsSub: "Photochromic · <b>+{price}</b>", optColorSub: "Tint · <b>+30,000 KRW</b>",
         optTransitionsName: "Transitions", optColorName: "Color", optUpgradeName: "UPGRADE TRANSITION",
         optUpgradeSub: "Upgrade to Transition · <b>+40,000 KRW</b>",
+        promoBannerEssilor: "🎁 Photochromic promo · Grades 5–7 <b>Transitions</b> <b>{now}</b> until Dec (from Jan <b>{next}</b>)",
+        optTransitionsPromoNote: "until Dec · from Jan {next}",
+        optTransitionsScopeNote: "Grades 5–7 · until Dec (from Jan {next})",
+        optTransitionsGrade4Note: "Grades 5–7: {now} until Dec",
+        quotePromoNote: "Promo applied · Grades 5–7 Transitions {now} until Dec · {next} from Jan",
         frameTitle: "🕶️ Frame / Extra", frameOpt: "optional · 0 KRW", frameAria: "Frame or extra amount", won: "KRW",
         quoteLabel: "Estimated total", pickPrompt: "Pick an index and a grade in the price table",
         fxPreviewLabel: "Converted at today's rate", applyToFx: "➡️ Apply to FX converter",
@@ -5734,7 +5764,7 @@
         priceRefHanmi: "Only Grades 3–7 are priced (reference grade)",
         fxEmpty: "Pick a lens and we'll convert the total into major currencies.",
         fxNote: "Base: 1 USD = {rate} KRW (base rate)",
-        bdTransitions: "Transitions (photochromic)", bdColor: "Color (tint)", bdUpgrade: "Upgrade Transition (photochromic)",
+        bdTransitions: "Transitions (photochromic)", bdTransitionsPromo: "Transitions (photochromic · until Dec)", bdColor: "Color (tint)", bdUpgrade: "Upgrade Transition (photochromic)",
         bdFrame: "Frame / extra",
         sumUpgrade: "UPGRADE TRANSITION {amount} KRW", sumFrame: "Frame {amount} KRW",
         toastGrade: "Grade {g} · clear field {w}%",
@@ -5868,9 +5898,14 @@
         hanmiClear: "韩美（普通）", hanmiTran: "韩美 TRAN（变色）",
         thIndex: "折射率",
         optTitle: "➕ 可选加项", optExtra: "附加金额",
-        optTransitionsSub: "变色 · <b>+200,000 韩元</b>", optColorSub: "染色 · <b>+30,000 韩元</b>",
+        optTransitionsSub: "变色 · <b>+{price}</b>", optColorSub: "染色 · <b>+30,000 韩元</b>",
         optTransitionsName: "变色", optColorName: "染色", optUpgradeName: "升级变色",
         optUpgradeSub: "升级变色 · <b>+40,000 韩元</b>",
+        promoBannerEssilor: "🎁 变色优惠 · Grade 5~7 <b>Transitions</b> 12月前 <b>{now}</b>（1月起 <b>{next}</b>）",
+        optTransitionsPromoNote: "截至12月 · 1月起 {next}",
+        optTransitionsScopeNote: "Grade 5~7 · 截至12月（1月起 {next}）",
+        optTransitionsGrade4Note: "Grade 5~7 12月前 {now}",
+        quotePromoNote: "已适用优惠 · Grade 5~7 Transitions 12月前 {now} · 1月起 {next}",
         frameTitle: "🕶️ 镜架 / 附加金额", frameOpt: "可选 · 默认 0 韩元", frameAria: "镜架或附加金额", won: "韩元",
         quoteLabel: "报价合计", pickPrompt: "请在价目表中选择折射率和等级",
         fxPreviewLabel: "按当前汇率折算外币", applyToFx: "➡️ 套用到汇率计算器",
@@ -5901,7 +5936,7 @@
         priceRefHanmi: "价目表仅含 Grade 3~7（参考等级）",
         fxEmpty: "选择镜片后，将按主要外币折算。",
         fxNote: "基准：1 USD = {rate} KRW（基准汇率）",
-        bdTransitions: "Transitions（变色）", bdColor: "Color（染色）", bdUpgrade: "UPGRADE TRANSITION（升级变色）",
+        bdTransitions: "Transitions（变色）", bdTransitionsPromo: "Transitions（变色 · 截至12月）", bdColor: "Color（染色）", bdUpgrade: "UPGRADE TRANSITION（升级变色）",
         bdFrame: "镜架 / 附加金额",
         sumUpgrade: "UPGRADE TRANSITION {amount} 韩元", sumFrame: "镜架 {amount} 韩元",
         toastGrade: "Grade {g} · 有效视野 {w}%",
@@ -6991,6 +7026,22 @@
       color: { name: "Color", ko: "컬러", price: 30000 },
       upgrade: { name: "UPGRADE TRANSITION", ko: "변색 업그레이드", price: 40000 }
     };
+    /* 🎁 변색(Transitions) 프로모션 — 에실로 GRADE 5~7은 2026년 12월까지 +110,000원,
+       2027년 1월 1일(KST)부터는 기본가 +200,000원. GRADE 4 이하와 다른 브랜드(호야·한미)는 그대로. */
+    const TRANSITIONS_PROMO = {
+      grades: ["GRADE5", "GRADE6", "GRADE7"],
+      price: 110000,
+      endsAt: "2027-01-01T00:00:00+09:00"   /* 이 시각 전까지 프로모션 가격 적용 */
+    };
+    function transitionsPromoOn() {
+      const end = Date.parse(TRANSITIONS_PROMO.endsAt);
+      return !Number.isFinite(end) || Date.now() < end;
+    }
+    /* 등급별 Transitions 추가금 — 등급 미선택 동안에는 프로모션 중이면 프로모션가를 보여 준다 */
+    function transitionsPriceFor(grade) {
+      const promo = transitionsPromoOn() && (!grade || TRANSITIONS_PROMO.grades.includes(grade));
+      return promo ? TRANSITIONS_PROMO.price : LENS_OPTIONS.transitions.price;
+    }
     function lensPriceTableOf(sel) {
       if (sel.brand === "hanmi") return sel.hoyaType === "tran" ? LENS_PRICES_HANMI_TRAN : LENS_PRICES_HANMI;
       if (sel.brand !== "hoya") return LENS_PRICES;
@@ -7671,7 +7722,7 @@
       if (lensSel.brand === "hoya") {
         if (lensSel.upgrade) sum += LENS_OPTIONS.upgrade.price;
       } else if (lensSel.brand === "essilor") {
-        if (lensSel.transitions) sum += LENS_OPTIONS.transitions.price;
+        if (lensSel.transitions) sum += transitionsPriceFor(lensSel.grade);
       }
       if (lensSel.color) sum += LENS_OPTIONS.color.price;
       return sum;
@@ -7742,17 +7793,52 @@
     }
     function applyLensOptionLabels() {
       if (!lensOptionsEl) return;
-      const map = {
-        transitions: ["optTransitionsSub", LENS_OPTIONS.transitions.price],
-        color: ["optColorSub", LENS_OPTIONS.color.price],
-        upgrade: ["optUpgradeSub", LENS_OPTIONS.upgrade.price]
-      };
       lensOptionsEl.querySelectorAll("[data-opt]").forEach(btn => {
-        const entry = map[btn.dataset.opt];
+        const key = btn.dataset.opt;
         const sub = btn.querySelector(".opt-sub");
-        if (!entry || !sub) return;
-        sub.innerHTML = t(entry[0]).replace(/<b>.*?<\/b>/, `<b>+${lensMoney(entry[1])}</b>`);
+        if (!sub) return;
+        if (key === "transitions") {
+          const price = transitionsPriceFor(lensSel.grade);
+          const regular = LENS_OPTIONS.transitions.price;
+          const promoNow = "+" + lensMoney(TRANSITIONS_PROMO.price);
+          const promoNext = "+" + lensMoney(regular);
+          let html = t("optTransitionsSub", { price: lensMoney(price) });
+          if (transitionsPromoOn()) {
+            if (lensSel.grade && TRANSITIONS_PROMO.grades.includes(lensSel.grade)) {
+              html += `<span class="opt-note">${t("optTransitionsPromoNote", { next: promoNext })}</span>`;
+            } else if (lensSel.grade) {
+              html += `<span class="opt-note">${t("optTransitionsGrade4Note", { now: promoNow })}</span>`;
+            } else {
+              html += `<span class="opt-note">${t("optTransitionsScopeNote", { next: promoNext })}</span>`;
+            }
+          }
+          sub.innerHTML = html;
+          return;
+        }
+        if (key === "color") { sub.innerHTML = t("optColorSub").replace(/<b>.*?<\/b>/, `<b>+${lensMoney(LENS_OPTIONS.color.price)}</b>`); return; }
+        if (key === "upgrade") { sub.innerHTML = t("optUpgradeSub").replace(/<b>.*?<\/b>/, `<b>+${lensMoney(LENS_OPTIONS.upgrade.price)}</b>`); return; }
       });
+    }
+    /* 🎁 가격표 아래 프로모션 배너 + 견적 박스 프로모션 안내 (에실로 전용) */
+    function renderLensPromo() {
+      const promoEl = document.getElementById("lensPromo");
+      const show = lensSel.brand === "essilor" && transitionsPromoOn();
+      if (promoEl) {
+        promoEl.hidden = !show;
+        promoEl.innerHTML = show ? t("promoBannerEssilor", {
+          now: "+" + lensMoney(TRANSITIONS_PROMO.price),
+          next: "+" + lensMoney(LENS_OPTIONS.transitions.price)
+        }) : "";
+      }
+      const quoteEl = document.getElementById("lensQuotePromo");
+      if (quoteEl) {
+        const showQ = show && lensSel.transitions && transitionsPriceFor(lensSel.grade) === TRANSITIONS_PROMO.price;
+        quoteEl.hidden = !showQ;
+        quoteEl.innerHTML = showQ ? t("quotePromoNote", {
+          now: "+" + lensMoney(TRANSITIONS_PROMO.price),
+          next: "+" + lensMoney(LENS_OPTIONS.transitions.price)
+        }) : "";
+      }
     }
 
     let lensTableKey = "";
@@ -8038,6 +8124,7 @@
       }
       applyLensOptionLabels();
       applyLensCurrencyUI();
+      renderLensPromo();
       renderLensViewer();
       renderGradeDetail();
 
@@ -8065,7 +8152,11 @@
       if (lensSel.brand === "hoya") {
         if (lensSel.upgrade) rows.push([t("bdUpgrade"), LENS_OPTIONS.upgrade.price]);
       } else if (lensSel.brand === "essilor") {
-        if (lensSel.transitions) rows.push([t("bdTransitions"), LENS_OPTIONS.transitions.price]);
+        if (lensSel.transitions) {
+          const trPrice = transitionsPriceFor(lensSel.grade);
+          const trPromo = transitionsPromoOn() && trPrice === TRANSITIONS_PROMO.price;
+          rows.push([t(trPromo ? "bdTransitionsPromo" : "bdTransitions"), trPrice]);
+        }
       }
       if (lensSel.color) rows.push([t("bdColor"), LENS_OPTIONS.color.price]);
       if (lensSel.extra > 0) rows.push([t("bdFrame"), lensSel.extra]);
