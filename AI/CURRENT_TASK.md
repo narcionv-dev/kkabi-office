@@ -4,6 +4,23 @@
 
 ---
 
+## Task (2026-12-21, `/mark/`) — **글로벌 ABDO 전사 마크·확인 필요 + 나라별 가격 모듈 (PR 제출)**
+담당 **까바(조사·구현·검증)** · 기준 `origin/main` `1ae2ba0`(PR #53 후) · 브랜치 `feat/mark-global-abdo-prices` · `sw.js` **v103 → v104**
+
+### Goal
+`work/mark-global-research/` 조사 결과를 `/mark/`에 반영: ABDO 2020·2018 원본 대조 전사(공식 확인 155행) · 기존 2차 DB 승격(222키·226행) · 확인 필요 108행 · 별도 나라별 가격 모듈(`mark/price-global-2026.js` 1,886건)·패널.
+
+### Change (`mark/markings.js`, `mark/price-global-2026.js` 신규, `mark/index.html`, `sw.js` v104, AI docs)
+- `OPTICIAN_MARKINGS` 해외 10,806 → **11,069행**(+263): HOYA 62(LifeStyle 3i 59 · Tact T3/T1 · AddPower 60 API) · NIKON 32(1.53) · Signet Armorlite 43 · Younger Optics 18 공식 + 확인 필요 108(ZEISS KR 2026 37 · e-PANOVIS 45 · 다비치PB 22 · OptoGrid 4). CZV는 PR #53의 ABDO 2018 p.342 48행 유지(2020 Split 표는 Ultra H50S 인쇄 충돌로 미추가).
+- `OPTICIAN_MARKINGS_OFFICIAL` 1,599 → **1,974키**(+375 = 신규 행 153 + 승격 222). 공식 확인 1,929 → **2,310건**, 확인 필요 12,975 → **12,857건**, 화면 **15,167건 · 97개 제조사**.
+- `mark/price-global-2026.js` — `window.OPTICIAN_MARK_GLOBAL_PRICES` 1,886건(JP 1,534 · KR 175 · IN 171 · UK 6), 13필드·dictionary 압축 75KB, `#gpricePanel` (시장 칩·가격 유형·검색·더 보기, KO/EN/中文). 기존 `price`·`price26` 무변경.
+- 재확인 4건: ① LI31I(Indoor 1.50 13mm LI31U 오타) 공식 제외 → OptoGrid 확인 필요 · ② AddPower 60 `API` 공식(AP1 미승격) · ③ CZV Ultra 2018 U50S 유지(2020 H50S는 인쇄 이상) · ④ NIKON 공용 코드 제품군 이름 일치 79키만 승격. 추가: HOYA Amplitude 1.52 `A51`→`AS1` 오독 보정(기존 Grez 행 승격).
+- `sw.js` v104 · `mark/index.html` 정적 숫자·i18n·패널.
+
+### Test Result (2026-12-21, `work/mark-global-verify/verify.py`)
+- **133검사 · 실패 0** — 데이터 불변식(국내 3,883 바이트 동일 · 기존 10,806행/1,599키 보존), 390×844·1440×900 × KO/EN/中文 오류 0·넘침 0·외부 요청 0, 검색 `LI17O·LI31I·LI31U·API·AP1·H50S·U50S·EN·KZ6·SPR50·EPC 40·CCCO·다비치PB·NT2·FG`, 필터 2,310/12,857·CZV 48, 가격 패널 조작·EN/中文 라벨. 스크린샷 `work/mark-global-verify/shots/`.
+- PR 제출본(까바 구현). 검수·병합은 까비·주민균 몫. 라이브 검증은 병합 후.
+
 ## Task (2026-12-21, `/mark/`) — **1단계 공식 근거 166행(SEIKO JP 118 + CZV 48) 반영 (PR 제출·병합)**
 담당 **까비(직접 구현·검증·병합·배포)** · 기준 `main` `e3b088b` · 브랜치 `feat/mark-seiko-jp-czv-166` · `sw.js` **v102 → v103**
 

@@ -13,19 +13,20 @@
 | `index.html` | 1,280 | 까비 비서실 홈 — 4개 방 픽셀 맵(canvas)·까비 이동·루틴 카운트다운·메모 |
 | `fx/index.html` | 14,315 | 환율·일반 계산기·렌즈 견적·체험·렌즈 설계 5탭 (KO/EN/中文) |
 | `lens/index.html` | 4,152 | `/fx/` 초기·호환 버전(렌즈·환율·계산 3탭) |
-| `mark/index.html` | 1,997 | 누진 마크 검색기(카메라 확대경·도형 패드·각인 도식·필터) |
-| `mark/markings.js` | ~2.0MB | 각인 DB 전역 `OPTICIAN_MARKINGS(_KR/_OFFICIAL)` — SEIKO JP spec 118 · CZV 48 포함 |
+| `mark/index.html` | 2,199 | 누진 마크 검색기(카메라 확대경·도형 패드·각인 도식·필터·나라별 가격 패널) |
+| `mark/markings.js` | ~2.1MB | 각인 DB 전역 `OPTICIAN_MARKINGS(_KR/_OFFICIAL)` — SEIKO JP spec 118 · CZV 48 · ABDO 전사 155 포함 |
+| `mark/price-global-2026.js` | 75KB | 나라별 누진렌즈 가격 1,886건 — 별도 전역 `OPTICIAN_MARK_GLOBAL_PRICES`(기존 price26와 분리) |
 | `mark/hoya-*.js`, `essilor-nikon-2026-kr.js` | | 2026 가격표·국내 각인·레이아웃 데이터(화면에서만 합침) |
 | `dinner/index.html` | 1,668 | 명동점 날짜별 출근·휴무 기반 저녁식사 인원 체크 (2026-12~2027-01 휴무표) |
 | `contact/index.html` | 2,835 | 콘택트렌즈 도수 변환·매장 판매가·제품 사진·멀티포컬 가이드 |
-| `sw.js` | | 6경로 공용 서비스워커. `CACHE = 'kkabi-office-v103'` (L2) |
+| `sw.js` | | 6경로 공용 서비스워커. `CACHE = 'kkabi-office-v104'` (L2) |
 | `robots.txt` · `manifest.webmanifest` · `icons/` · `favicon.svg` | | PWA·검색 색인 차단 |
 
 ## 주요 화면 · 심볼 위치
 **`/` index.html** — `ROOMS` L349 · `ROUTINES` L408 · `seoulNow()` L419 · 픽셀 맵 `draw*` L527~772 · `drawKkabi()` L832 · `goToRoom()` L938 · `updateKkabi()` L956 · `renderPanel()` L1063 · `updateClock()` L1133 · 메모 `MEMO_KEY='kkabi.memo.v1'` L1175
 **`/fx/` fx/index.html** — 탭 버튼 `data-tab="fx|calc|lens|try|design"` L3515~3519 · 패널 `#panelFx` L3522 / `#panelCalc` L3598 / `#panelLens` L3655 / `#panelTry` L3928 / `#panelDesign` L5110 · `I18N` L5352 · `t()` L5843 · 환율 `applyData()` L6180 · `recalculate()` L6048 · 계산기 `tokenizeCalc()` L6417 / `evaluateCalc()` L6453 · `switchTab()` L6349 · 숏컷 `#svShortcut` L3506 · `#mkShortcut` L3507 · CSS 섹션 코팅 L1285 · 체험 L2250 · 유해광선 L3225
 **`/lens/` lens/index.html** — `#panelFx` L1068 · `#panelCalc` L1139 · `#panelLens` L1196
-**`/mark/` mark/index.html** — 데이터 `<script>` 로드 L420~424 · `buildAll()` L886 · `indexTokens` L956 · `matches()` L1264 · `runSearch()` L1293 · `diagram()` L1330 · `card()` L1448 · `renderPad()` L1576 · 카메라 `camStop()` L1673 / `camStart()` L1732 · `renderLayout()` L1823 · `renderEnLayout()` L1889 · `applyLang()` L1924
+**`/mark/` mark/index.html** — 데이터 `<script>` 로드 L450~455 · `buildAll()` L941 · `GP`/`gpSkeleton()` L1128 · `renderGlobalPrices()` L1157 · `indexTokens` L~1030 · `matches()` L1464 · `runSearch()` L1493 · `diagram()` L1530 · `card()` L1650 · `renderPad()` L1779 · 카메라 `camStop()` L1876 / `camStart()` L1935 · `renderLayout()` L2026 · `renderEnLayout()` L2092 · `applyLang()` L2127
 **`/dinner/` dinner/index.html** — `DEFAULT_SCHEDULE` L622 · 저장 키 `K_SCHED/K_MEMBERS/K_EAT/K_DATE` L657~660 · `computeDay()` L854 · `render()` L876 · `saveDate()` L1010 · `buildShareText()` L1034 · `openModal(tab)` L1111
 **`/contact/` contact/index.html** — `LS_PREFIX='cl_conv_'` L1153 · `BRANDS` L1156 · `LINES` L1170(가격·스펙 데이터) · `photoFor()` L1348 · `vertexCorrect()` L1694 · `computeEye()` L1745 · `renderProducts()` L2044 · `renderPriceList()` L2152 · `renderView()` L2249
 
