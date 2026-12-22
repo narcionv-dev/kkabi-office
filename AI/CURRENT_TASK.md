@@ -4,6 +4,21 @@
 
 ---
 
+## Task (2026-12-23, `/mark/`) — **OptoGrid 97건 재대조 · 미수록 후보 3행 추가 (PR 제출)**
+담당 **까바(구현·검증)** · 기준 `origin/main` `68415e9`(PR #61 후) · 브랜치 `feat/mark-optogrid-candidates` · `sw.js` **v110 → v111**
+
+### Goal
+`누진마크_OptoGrid_1차미일치후보_2026-12-22.xlsx`(후보 97행 · 설계 31종)을 최신 `main`(15,188건)과 정밀 재대조. 94행은 기존재(ABDO 2018 PDF 공식 확인 91 · OptoGrid 확인 필요 3)라 제외, 미수록 후보 3행만 `확인 필요`로 `/mark/`에 추가(공식 승격 금지 · 자동 병합 없이 검수 대기).
+
+### Change (`mark/markings.js`, `mark/index.html`, `sw.js` v111, AI docs)
+- 97행 재대조 — 기일치 94(92 코드+굴절률 · 2 코드-only) · 신규 3. 31설계 — 28 전부 기존재 · 2 부분(Kodak Easy 6/7 · Kodak Precise Digital 4/5) · 1 미존재(Kodak Unique HD 0/1).
+- 신규 3행: `Signet Armorlite` `Kodak Precise Digital` `KPD` · `Kodak Unique HD` `KU HD` · `Kodak Easy` `KEY` — `b:"Signet Armorlite"` · `ns:[코드]` · `tp:"progressive"` · `i/m/f/corr/tx` 빈 값 · `s:"OptoGrid"`. OFFICIAL 키 추가 0.
+- `OPTICIAN_MARKINGS` 11,090 → **11,093행**(+3) · 화면 15,188 → **15,191건** · 공식 확인 2,310 유지 · 확인 필요 12,878 → **12,881건** · 제조사 100개 그대로.
+- `mark/index.html` 정적 숫자(15,191 · 11,093 · 12,881) · `sw.js` v111. 상세 `drafts/optogrid-97-recheck-20261223.md`.
+
+### Test Result (2026-12-23, `work/mark-optogrid-3/verify_optogrid3.py`)
+- 데이터 불변식 + 390×844·1440×900 × KO/EN/中文 브라우저 검증(결과는 아래 최종 기록 참조). PR 제출본(까바 구현). 검수·병합은 까비·주민균 몫.
+
 ## Task (2026-12-22, `/hub/`) — **안경원 통합 허브 4칸 런처 신설 (완료)**
 담당 **까비(구현·검증)** · 기준 `origin/main` `748cf4e` · 브랜치 `feat/hub-4tab-launcher` · `sw.js` **v105 → v106**
 
