@@ -24,7 +24,8 @@
     --border-strong: rgba(17, 24, 39, 0.17);
     --ink: #131820;
     --ink-2: #39424f;
-    --muted: #626c7c;
+    --muted: #5b6575;
+    --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 44%);
     --accent: #33608f;
     --accent-strong: #1e3e61;
     --accent-ink: #ffffff;
@@ -54,7 +55,8 @@
       --border-strong: rgba(255, 255, 255, 0.17);
       --ink: #eef2f7;
       --ink-2: #c3ccd9;
-      --muted: #8f9bae;
+      --muted: #96a2b4;
+      --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 46%);
       --accent: #82b3ec;
       --accent-strong: #b4d2fa;
       --accent-ink: #08111f;
@@ -146,6 +148,7 @@
     letter-spacing: -0.025em;
     line-height: 1.2;
     word-break: keep-all;
+    text-wrap: balance;
   }
   .subtitle {
     margin: 5px 0 0;
@@ -153,6 +156,7 @@
     color: var(--muted);
     line-height: 1.45;
     word-break: keep-all;
+    text-wrap: pretty;
   }
   .lang {
     flex: none;
@@ -192,7 +196,12 @@
   .lang-btn:active { transform: scale(0.97); }
 
   /* ── Stage: 4-tab board + connector ─────── */
-  .stage { position: relative; --cx: 12.5%; }
+  .stage {
+    position: sticky;
+    top: calc(6px + env(safe-area-inset-top, 0px));
+    z-index: 30;
+    --cx: 12.5%;
+  }
   .tabs-frame {
     position: relative;
     padding: 8px;
@@ -202,7 +211,14 @@
     box-shadow: var(--shadow-md);
     -webkit-backdrop-filter: blur(18px);
     backdrop-filter: blur(18px);
+    transition: box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
   }
+  .stage.is-stuck .tabs-frame {
+    box-shadow: var(--shadow-lg);
+    border-color: var(--border-strong);
+    background: var(--surface);
+  }
+  .stage.is-stuck .connector { opacity: 0; }
   .tabs {
     position: relative;
     display: grid;
@@ -246,11 +262,28 @@
   .tab:active { transform: scale(0.97); }
   .tab[aria-selected="true"] { color: var(--ink); }
   .tab-icon {
+    position: relative;
+    z-index: 0;
     display: grid; place-items: center;
     width: 26px; height: 26px;
     color: var(--muted);
     transition: color 0.2s ease, transform 0.26s cubic-bezier(0.22, 0.85, 0.3, 1);
   }
+  .tab-icon::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 50%; top: 50%;
+    width: 36px; height: 36px;
+    margin: -18px 0 0 -18px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-ring);
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 0.85, 0.3, 1);
+  }
+  .tab[aria-selected="true"] .tab-icon::before { opacity: 1; transform: scale(1); }
   .tab-icon svg { display: block; }
   .tab[aria-selected="true"] .tab-icon { color: var(--accent); transform: translateY(-1px); }
   .tab-name {
@@ -275,7 +308,9 @@
   .connector {
     position: relative;
     height: 34px;
+    overflow: hidden;
     pointer-events: none;
+    transition: opacity 0.18s ease;
   }
   .connector-track {
     position: absolute;
@@ -325,6 +360,7 @@
     letter-spacing: -0.02em;
     line-height: 1.3;
     word-break: keep-all;
+    text-wrap: balance;
   }
   .panel-head p {
     margin: 4px 0 0;
@@ -332,6 +368,7 @@
     color: var(--muted);
     line-height: 1.5;
     word-break: keep-all;
+    text-wrap: pretty;
   }
   .cards {
     display: grid;
@@ -345,7 +382,7 @@
     gap: 10px;
     padding: 18px 18px 16px;
     border-radius: var(--radius-lg);
-    background: var(--surface);
+    background: var(--sheen), var(--surface);
     border: 1px solid var(--border);
     box-shadow: var(--shadow-sm);
     color: inherit;
@@ -363,8 +400,18 @@
     opacity: 0;
     transition: opacity 0.25s ease;
   }
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(220px 180px at var(--mx, 50%) var(--my, 0%), var(--accent-soft), transparent 72%);
+    opacity: 0;
+    transition: opacity 0.24s ease;
+    pointer-events: none;
+  }
   a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
-  a.card:hover::before { opacity: 1; }
+  a.card:hover::before, a.card:hover::after, a.card:focus-visible::after { opacity: 1; }
   a.card:active { transform: translateY(-1px) scale(0.988); }
   a.card:focus-visible { outline-offset: 3px; }
   .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -408,6 +455,7 @@
     letter-spacing: -0.015em;
     line-height: 1.32;
     word-break: keep-all;
+    text-wrap: balance;
   }
   .card-desc {
     margin: 0;
@@ -415,6 +463,7 @@
     line-height: 1.58;
     color: var(--ink-2);
     word-break: keep-all;
+    text-wrap: pretty;
   }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
   .chip {
@@ -453,9 +502,40 @@
   .cta-arrow svg { display: block; }
   a.card:hover .cta-arrow { transform: translateX(3px); background: var(--accent); color: var(--accent-ink); }
 
+  /* card body + showcase (desktop bento) */
+  .card-body { display: flex; flex-direction: column; gap: 9px; flex: 1 1 auto; min-width: 0; }
+  .card-visual {
+    display: none;
+    flex: none;
+    place-items: center;
+    width: 212px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background:
+      radial-gradient(120% 96% at 100% 0%, var(--accent-soft), transparent 64%),
+      linear-gradient(180deg, var(--surface-2), var(--surface));
+    color: var(--accent);
+    overflow: hidden;
+  }
+  .card-visual svg { display: block; width: 100%; height: 100%; max-height: 210px; }
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(9px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .panel .cards > .card,
+  .panel .quick-links > .qlink { animation: riseIn 0.4s cubic-bezier(0.22, 0.8, 0.3, 1) backwards; }
+  .panel .cards > .card:nth-child(2) { animation-delay: 0.05s; }
+  .panel .quick-links > .qlink:nth-child(1) { animation-delay: 0.08s; }
+  .panel .quick-links > .qlink:nth-child(2) { animation-delay: 0.12s; }
+
   /* single vision feature card */
   .card--feature { padding: 20px 18px 18px; }
   .card--feature h3 { font-size: 20px; }
+  @media (min-width: 760px) {
+    .card--feature { flex-direction: row; align-items: stretch; gap: 22px; }
+    .card-body { gap: 11px; }
+    .card-visual { display: grid; }
+  }
   .card-note {
     margin: 0;
     font-size: 12px;
@@ -517,6 +597,14 @@
     background: var(--surface-2);
     border: 1px solid var(--border);
     color: var(--accent);
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .qlink:hover .qlink-icon { background: var(--accent-soft); border-color: var(--accent-ring); color: var(--accent-strong); }
+  @media (min-width: 960px) {
+    #panel-rx { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(240px, 0.8fr); column-gap: 14px; align-items: stretch; }
+    #panel-rx .panel-head { grid-column: 1 / -1; }
+    #panel-rx .quick { grid-column: 2; display: flex; flex-direction: column; margin-top: 0; }
+    #panel-rx .quick-links { flex: 1; grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
   }
   .qlink-text { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
   .qlink-title { font-size: 14px; font-weight: 700; line-height: 1.35; }
@@ -661,7 +749,7 @@
     overscroll-behavior: contain;
     padding: 14px 20px 22px;
   }
-  .tf-lede { margin: 0 0 12px; font-size: 13.5px; color: var(--ink-2); line-height: 1.5; word-break: keep-all; }
+  .tf-lede { margin: 0 0 12px; font-size: 13.5px; color: var(--ink-2); line-height: 1.5; word-break: keep-all; text-wrap: pretty; }
   .tf-sec-title { margin: 4px 0 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.02em; color: var(--ink); }
   .tf-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   .tf-step {
@@ -688,7 +776,7 @@
   }
   .tf-step-body { min-width: 0; }
   .tf-step-t { margin: 0 0 2px; font-size: 13.5px; font-weight: 800; line-height: 1.35; }
-  .tf-step-d { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.5; word-break: keep-all; }
+  .tf-step-d { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.5; word-break: keep-all; text-wrap: pretty; }
   .tf-calc {
     margin-top: 16px;
     padding: 14px;
@@ -713,7 +801,7 @@
     letter-spacing: 0.01em;
   }
   .tf-input::placeholder { color: var(--muted); font-weight: 500; }
-  .tf-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+  .tf-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
   .tf-unit {
     position: absolute;
     right: 14px;
@@ -732,7 +820,12 @@
     border: 1px solid var(--border);
   }
   .tf-res-kicker { margin: 0 0 3px; font-size: 12px; font-weight: 800; letter-spacing: 0.03em; color: var(--gold); }
-  .tf-res-main { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; }
+  .tf-res-main { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .tf-res-main.is-bumped { animation: resPop 0.26s cubic-bezier(0.22, 0.8, 0.3, 1); }
+  @keyframes resPop {
+    from { opacity: 0.45; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
   .tf-res-sub { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
   .tf-qr { margin-top: 16px; }
   .tf-qr-title { margin: 0 0 8px; font-size: 15px; font-weight: 800; line-height: 1.3; word-break: keep-all; }
@@ -799,14 +892,17 @@
       border-right: 0;
       border-bottom: 0;
     }
-    .tf-head { padding: 14px 12px 10px 16px; }
+    .tf-head { position: relative; padding: 20px 12px 10px 16px; }
+    .tf-head::before { content: ""; position: absolute; top: 7px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 999px; background: var(--border-strong); }
     .tf-body { padding: 12px 16px calc(18px + env(safe-area-inset-bottom)); }
     .tf-head h2 { font-size: 18px; }
   }
 
   /* ── Responsive ─────────────────────────── */
   @media (max-width: 640px) {
-    .top { padding-bottom: 12px; }
+    .top { padding: 0 2px 10px; gap: 10px 12px; }
+    .top-tools { flex: 1 1 100%; margin-left: 0; justify-content: space-between; }
+    .subtitle { margin-top: 4px; line-height: 1.42; }
     .brand-mark { width: 42px; height: 42px; border-radius: 14px; }
     .tabs-frame { padding: 6px; border-radius: 22px; }
     .tabs { gap: 6px; }
@@ -850,6 +946,7 @@
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+      animation-delay: 0s !important;
       scroll-behavior: auto !important;
     }
   }
@@ -1024,23 +1121,37 @@
         </div>
         <div class="cards">
           <a class="card card--feature" href="https://narcion-spec.github.io/option-pro/single-vision/" target="_blank" rel="noopener noreferrer">
-            <div class="card-top">
-              <span class="badge" data-i18n="sv_badge">맞춤 렌즈 추천</span>
-              <span class="card-num">SV</span>
+            <div class="card-body">
+              <div class="card-top">
+                <span class="badge" data-i18n="sv_badge">맞춤 렌즈 추천</span>
+                <span class="card-num">SV</span>
+              </div>
+              <h3 data-i18n="sv_title">단초점 렌즈 · 코팅 가이드</h3>
+              <p class="card-desc" data-i18n="sv_desc">얇고 가벼운 압축 렌즈, 블루라이트·변색·자외선 차단, 눈부심 줄이는 프리미엄 코팅까지 한눈에 보고 나에게 맞는 구성을 선택하세요.</p>
+              <div class="chips">
+                <span class="chip" data-i18n="sv_c1">두께 · 굴절률 비교</span>
+                <span class="chip" data-i18n="sv_c2">블루라이트 · 변색</span>
+                <span class="chip" data-i18n="sv_c3">눈부심 방지 코팅</span>
+              </div>
+              <p class="card-note" data-i18n="sv_note">새 창에서 열립니다</p>
+              <div class="card-cta">
+                <span data-i18n="sv_cta">렌즈 비교하기</span>
+                <span class="cta-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </span>
+              </div>
             </div>
-            <h3 data-i18n="sv_title">단초점 렌즈 · 코팅 가이드</h3>
-            <p class="card-desc" data-i18n="sv_desc">얇고 가벼운 압축 렌즈, 블루라이트·변색·자외선 차단, 눈부심 줄이는 프리미엄 코팅까지 한눈에 보고 나에게 맞는 구성을 선택하세요.</p>
-            <div class="chips">
-              <span class="chip" data-i18n="sv_c1">두께 · 굴절률 비교</span>
-              <span class="chip" data-i18n="sv_c2">블루라이트 · 변색</span>
-              <span class="chip" data-i18n="sv_c3">눈부심 방지 코팅</span>
-            </div>
-            <p class="card-note" data-i18n="sv_note">새 창에서 열립니다</p>
-            <div class="card-cta">
-              <span data-i18n="sv_cta">렌즈 비교하기</span>
-              <span class="cta-arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-              </span>
+            <div class="card-visual" aria-hidden="true">
+              <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="100" cy="100" r="70" stroke-dasharray="2 7" opacity="0.45"/>
+                <circle cx="100" cy="100" r="62" opacity="0.6"/>
+                <circle cx="100" cy="100" r="44" opacity="0.32"/>
+                <path d="M14 100h40M146 100h40" opacity="0.6"/>
+                <path d="M58 100c12-20 72-20 84 0" opacity="0.42"/>
+                <path d="M58 100c12 20 72 20 84 0" opacity="0.42"/>
+                <circle cx="100" cy="100" r="12" stroke="var(--gold)" opacity="0.85"/>
+                <circle cx="100" cy="100" r="4.5" fill="currentColor" stroke="none"/>
+              </svg>
             </div>
           </a>
         </div>
@@ -1054,23 +1165,34 @@
         </div>
         <div class="cards">
           <a class="card card--feature" href="https://narcion-spec.github.io/option-pro/contact/" target="_blank" rel="noopener noreferrer">
-            <div class="card-top">
-              <span class="badge" data-i18n="cl_badge">투명 · 컬러 전체</span>
-              <span class="card-num">CL</span>
+            <div class="card-body">
+              <div class="card-top">
+                <span class="badge" data-i18n="cl_badge">투명 · 컬러 전체</span>
+                <span class="card-num">CL</span>
+              </div>
+              <h3 data-i18n="cl_title">콘택트렌즈 컬렉션 · 가격표</h3>
+              <p class="card-desc" data-i18n="cl_desc">인기 6대 브랜드의 투명·난시·멀티포컬 렌즈와 컬러 렌즈 착용 컷을 한곳에서 비교하고, 내 도수에 맞는 추천과 가격까지 바로 확인하세요.</p>
+              <div class="chips">
+                <span class="chip" data-i18n="cl_c1">6대 브랜드 한눈에</span>
+                <span class="chip" data-i18n="cl_c2">컬러 착용 컷 미리보기</span>
+                <span class="chip" data-i18n="cl_c3">멀티포컬 맞춤 추천</span>
+              </div>
+              <p class="card-note" data-i18n="cl_note">새 창에서 열립니다</p>
+              <div class="card-cta">
+                <span data-i18n="cl_cta">컬렉션 둘러보기</span>
+                <span class="cta-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </span>
+              </div>
             </div>
-            <h3 data-i18n="cl_title">콘택트렌즈 컬렉션 · 가격표</h3>
-            <p class="card-desc" data-i18n="cl_desc">인기 6대 브랜드의 투명·난시·멀티포컬 렌즈와 컬러 렌즈 착용 컷을 한곳에서 비교하고, 내 도수에 맞는 추천과 가격까지 바로 확인하세요.</p>
-            <div class="chips">
-              <span class="chip" data-i18n="cl_c1">6대 브랜드 한눈에</span>
-              <span class="chip" data-i18n="cl_c2">컬러 착용 컷 미리보기</span>
-              <span class="chip" data-i18n="cl_c3">멀티포컬 맞춤 추천</span>
-            </div>
-            <p class="card-note" data-i18n="cl_note">새 창에서 열립니다</p>
-            <div class="card-cta">
-              <span data-i18n="cl_cta">컬렉션 둘러보기</span>
-              <span class="cta-arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-              </span>
+            <div class="card-visual" aria-hidden="true">
+              <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M28 114c0-34 32-60 72-60s72 26 72 60c0 29-32 50-72 50s-72-21-72-50Z" opacity="0.55"/>
+                <path d="M50 114c12-24 44-38 76-32" opacity="0.45"/>
+                <path d="M68 142c10 8 20 12 32 12s22-4 32-12" opacity="0.35"/>
+                <circle cx="100" cy="114" r="42" stroke-dasharray="2 7" opacity="0.4"/>
+                <path d="M86 58c-6 11-11 19-11 26a11 11 0 0 0 22 0c0-7-5-15-11-26Z" stroke="var(--gold)" opacity="0.85"/>
+              </svg>
             </div>
           </a>
         </div>
@@ -1084,24 +1206,34 @@
         </div>
         <div class="cards">
           <a class="card card--feature" href="https://narcion-spec.github.io/option-pro/rx-receipt/" target="_blank" rel="noopener noreferrer">
-            <div class="card-top">
-              <span class="badge" data-i18n="rx_badge">보험 청구용</span>
-              <span class="card-num">RX</span>
+            <div class="card-body">
+              <div class="card-top">
+                <span class="badge" data-i18n="rx_badge">보험 청구용</span>
+                <span class="card-num">RX</span>
+              </div>
+              <h3 data-i18n="rx_title">해외 보험 청구용 RX 영수증 발급</h3>
+              <p class="card-desc" data-i18n="rx_desc">구매하신 안경·렌즈·콘택트렌즈 내역과 처방 정보가 담긴 영수증을 PDF 또는 파일로 받아 해외 보험 청구에 제출하실 수 있습니다. 입력하신 개인정보는 서버에 저장되지 않고 이 기기에서만 안전하게 처리됩니다.</p>
+              <div class="chips">
+                <span class="chip" data-i18n="rx_c1">해외 보험 청구 지원</span>
+                <span class="chip" data-i18n="rx_c2">안경 · 콘택트렌즈</span>
+                <span class="chip" data-i18n="rx_c3">PDF · 엑셀 발급</span>
+                <span class="chip" data-i18n="rx_c4">개인정보 서버 저장 없음</span>
+              </div>
+              <p class="card-note" data-i18n="rx_note">새 창에서 열립니다</p>
+              <div class="card-cta">
+                <span data-i18n="rx_cta">영수증 발급 열기</span>
+                <span class="cta-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </span>
+              </div>
             </div>
-            <h3 data-i18n="rx_title">해외 보험 청구용 RX 영수증 발급</h3>
-            <p class="card-desc" data-i18n="rx_desc">구매하신 안경·렌즈·콘택트렌즈 내역과 처방 정보가 담긴 영수증을 PDF 또는 파일로 받아 해외 보험 청구에 제출하실 수 있습니다. 입력하신 개인정보는 서버에 저장되지 않고 이 기기에서만 안전하게 처리됩니다.</p>
-            <div class="chips">
-              <span class="chip" data-i18n="rx_c1">해외 보험 청구 지원</span>
-              <span class="chip" data-i18n="rx_c2">안경 · 콘택트렌즈</span>
-              <span class="chip" data-i18n="rx_c3">PDF · 엑셀 발급</span>
-              <span class="chip" data-i18n="rx_c4">개인정보 서버 저장 없음</span>
-            </div>
-            <p class="card-note" data-i18n="rx_note">새 창에서 열립니다</p>
-            <div class="card-cta">
-              <span data-i18n="rx_cta">영수증 발급 열기</span>
-              <span class="cta-arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-              </span>
+            <div class="card-visual" aria-hidden="true">
+              <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M64 26h72v148l-9-7-9 7-9-7-9 7-9-7-9 7-9-7-9 7V26Z" opacity="0.6"/>
+                <path d="M82 56h36M82 74h36M82 92h26" opacity="0.55"/>
+                <circle cx="104" cy="130" r="17" stroke="var(--gold)" opacity="0.85"/>
+                <path d="M97 130l5 5 9-10" stroke="var(--gold)" opacity="0.9"/>
+              </svg>
             </div>
           </a>
         </div>
@@ -1189,7 +1321,7 @@
           <input class="tf-input" id="tfAmount" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 150,000" data-i18n-placeholder="tf_calc_ph">
           <span class="tf-unit" aria-hidden="true">원</span>
         </div>
-        <div class="tf-result">
+        <div class="tf-result" role="status" aria-live="polite">
           <p class="tf-res-kicker" id="tfResKicker" hidden></p>
           <p class="tf-res-main" id="tfResMain">구매 금액을 입력하면 예상 환급액을 계산해요.</p>
           <p class="tf-res-sub" id="tfResSub">15,000원 이상 · 참고용 추정치</p>
@@ -1491,6 +1623,7 @@
   var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
   var indicator = document.querySelector('.tab-indicator');
   var stage = document.querySelector('.stage');
+  var tabsFrame = document.querySelector('.tabs-frame');
   var track = document.querySelector('.connector-track');
   var metaDesc = document.querySelector('meta[name="description"]');
 
@@ -1512,6 +1645,32 @@
     var tr = active.getBoundingClientRect();
     var cx = tr.left + tr.width / 2 - sr.left;
     stage.style.setProperty('--cx', cx.toFixed(1) + 'px');
+  }
+
+  // Sticky 4-tab board: compress the connector arrow once the board sticks to the top.
+  var stuckRaf = 0;
+  function updateStuck() {
+    stuckRaf = 0;
+    if (!stage) return;
+    var on = window.pageYOffset > 0 && stage.getBoundingClientRect().top <= 7;
+    stage.classList.toggle('is-stuck', on);
+  }
+  window.addEventListener('scroll', function () {
+    if (stuckRaf) return;
+    stuckRaf = requestAnimationFrame(updateStuck);
+  }, { passive: true });
+
+  // When a category is switched while scrolled down, bring the panel heading back under the tab board.
+  function revealPanel(panel) {
+    if (!panel) return;
+    var stickH = (tabsFrame ? tabsFrame.getBoundingClientRect().height : 0) + 16;
+    var top = panel.getBoundingClientRect().top + window.pageYOffset;
+    if (window.pageYOffset > top - stickH - 4) {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var target = Math.max(0, top - stickH);
+      try { window.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' }); }
+      catch (e) { window.scrollTo(0, target); }
+    }
   }
 
   function applyLang(next) {
@@ -1566,6 +1725,7 @@
         void track.offsetWidth;
         track.classList.add('is-pulsing');
       }
+      revealPanel(panel);
     }
     if (opts.focus) {
       var at = tabs.filter(function (b) { return b.getAttribute('data-tab') === key; })[0];
@@ -1603,6 +1763,18 @@
     });
   });
 
+  // Card spotlight follows the pointer (hover sheen).
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
+    var el = e.target;
+    var card = el && el.closest ? el.closest('a.card') : null;
+    if (!card) return;
+    var r = card.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+    card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+  }, { passive: true });
+
   // TAX FREE modal + estimated refund calculator
   var tfDialog = document.getElementById('taxfreeModal');
   var tfOpen = document.getElementById('taxfreeOpen');
@@ -1628,20 +1800,30 @@
     return Math.round(n).toLocaleString('ko-KR');
   }
 
+  var tfLastMain = '';
+  function setTfMain(text) {
+    tfMain.textContent = text;
+    if (text === tfLastMain) return;
+    tfLastMain = text;
+    tfMain.classList.remove('is-bumped');
+    void tfMain.offsetWidth;
+    tfMain.classList.add('is-bumped');
+  }
+
   function renderTaxFree() {
     if (!tfAmount || !tfMain || !tfSub || !tfKicker) return;
     var raw = tfAmount.value.replace(/[^0-9]/g, '');
     var amt = raw ? parseInt(raw, 10) : 0;
     if (!raw || !amt) {
       tfKicker.hidden = true;
-      tfMain.textContent = t('tf_res_empty');
+      setTfMain(t('tf_res_empty'));
       tfSub.hidden = false;
       tfSub.textContent = t('tf_res_empty_sub');
       return;
     }
     if (amt < TF_MIN) {
       tfKicker.hidden = true;
-      tfMain.textContent = t('tf_res_low');
+      setTfMain(t('tf_res_low'));
       tfSub.hidden = false;
       tfSub.textContent = t('tf_res_low_sub');
       return;
@@ -1654,7 +1836,7 @@
       var rate = (refund / amt * 100).toFixed(1);
       tfKicker.hidden = false;
       tfKicker.textContent = t('tf_k_im');
-      tfMain.textContent = t('tf_res_est').replace('{amt}', fmtKrw(refund));
+      setTfMain(t('tf_res_est').replace('{amt}', fmtKrw(refund)));
       tfSub.hidden = false;
       tfSub.textContent = t('tf_res_rate').replace('{rate}', rate);
       return;
@@ -1662,7 +1844,7 @@
     var vat = amt * 10 / 110;
     tfKicker.hidden = false;
     tfKicker.textContent = t('tf_k_gen');
-    tfMain.textContent = t('tf_res_vat').replace('{amt}', fmtKrw(vat));
+    setTfMain(t('tf_res_vat').replace('{amt}', fmtKrw(vat)));
     tfSub.hidden = false;
     tfSub.textContent = t('tf_res_gen_sub');
   }
@@ -1741,6 +1923,7 @@
   var fromHash = tabFromHash();
   selectTab(fromHash || 'progressive', { hash: false, focus: false });
   requestAnimationFrame(layout);
+  updateStuck();
   window.addEventListener('load', layout);
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(layout).catch(function () {});
