@@ -4,6 +4,23 @@
 
 ---
 
+## Task (2026-12-22, `/hub/`) — **안경원 통합 허브 4칸 런처 신설 (완료)**
+담당 **까비(구현·검증)** · 기준 `origin/main` `748cf4e` · 브랜치 `feat/hub-4tab-launcher` · `sw.js` **v105 → v106**
+
+### Goal
+사용자 손그림 구조(상단 4칸 카드 `누진`·`단초점`·`CL`·`Rx` → 선택 시 아래 패널에 사이트 정보·바로가기)의 통합 허브를 `kkabi-office/hub/index.html`(`/hub/`)로 신설. 노션 `UX/UI 창고` 레퍼런스를 반영한 프리미엄 옵티컬 부티크 톤.
+
+### Change (`hub/index.html` 신규, `sw.js` v106, AI docs)
+- 헤더(타이틀·`KO/EN/中文` 토글·라이트/다크) · 4칸 카드 보드(390px 한 줄 4열·라인 SVG 아이콘) · 슬라이딩 활성 인디케이터 · 아래 패널 연결선·화살표 · 사이트 정보 카드(배지·번호·타이틀·요약·스펙 칩·CTA) · `매장 업무용 ../dinner/` 링크.
+- 누진: `../fx/`(베타)·`../lens/`(정식)·`../mark/`(누진 마크 검색기) / 단초점: `https://narcion-spec.github.io/option-pro/single-vision/` 새 탭 / CL: `../contact/` / Rx: 준비 중 카드 + `../lens/`·`../mark/` 빠른 링크.
+- `I18N` ko/en/zh(`hub_lang` 유지), `role="tablist"`·`aria-selected`·키보드 `ArrowLeft/Right`·해시 `#progressive|#single|#cl|#rx`, 외부 요청 0건, 12px+ 텍스트, 44px+ 타깃, 가로 넘침 0.
+- `sw.js`: `kkabi-office-v106`, `ASSETS`+`./hub/`·`./hub/index.html`, `fallbackFor()` `/hub/`.
+
+### Test Result (2026-12-22, `work/hub-verify/verify_local.py`)
+- 로컬 HTTP **532검사 · 실패 0** — 390×844·1440×900 × 라이트/다크 × KO/EN/中文, 콘솔·페이지 오류 0·외부 요청 0·가로 넘침 0·12px 미만 텍스트 0·44px 미만 타깃 0·탭 전환·해시 직진입·키보드·언어 전환. 라이브 검증은 병합·Pages 배포 후.
+
+---
+
 ## Task (2026-12-22, `/mark/`) — **JIC VISION 2022 누락후보 신규 21행 추가 (PR 제출)**
 담당 **까바(구현·검증)** · 기준 `origin/main` `e51ef51`(PR #55 후) · 브랜치 `feat/mark-jic-21-pending` · `sw.js` **v104 → v105**
 

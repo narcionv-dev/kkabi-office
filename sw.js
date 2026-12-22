@@ -1,5 +1,5 @@
 /* 까비 비서실 - 오프라인 캐시 */
-const CACHE = 'kkabi-office-v105';
+const CACHE = 'kkabi-office-v106';
 const ASSETS = [
   './',
   './index.html',
@@ -18,6 +18,8 @@ const ASSETS = [
   './contact/',
   './contact/index.html',
   './contact/manifest.webmanifest',
+  './hub/',
+  './hub/index.html',
   './contact/assets/myday-spherical.webp',
   './contact/assets/myday-toric.webp',
   './contact/assets/clariti-1-day.webp',
@@ -188,6 +190,7 @@ function fallbackFor(url) {
   if (/\/fx\/(index\.html)?$/.test(url.pathname)) return './fx/index.html';
   if (/\/lens\/(index\.html)?$/.test(url.pathname)) return './lens/index.html';
   if (/\/contact\/(index\.html)?$/.test(url.pathname)) return './contact/index.html';
+  if (/\/hub\/(index\.html)?$/.test(url.pathname)) return './hub/index.html';
   if (/\/mark\/(index\.html)?$/.test(url.pathname)) return './mark/index.html';
   return './index.html';
 }

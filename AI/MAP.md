@@ -19,7 +19,8 @@
 | `mark/hoya-*.js`, `essilor-nikon-2026-kr.js` | | 2026 가격표·국내 각인·레이아웃 데이터(화면에서만 합침) |
 | `dinner/index.html` | 1,668 | 명동점 날짜별 출근·휴무 기반 저녁식사 인원 체크 (2026-12~2027-01 휴무표) |
 | `contact/index.html` | 2,835 | 콘택트렌즈 도수 변환·매장 판매가·제품 사진·멀티포컬 가이드 |
-| `sw.js` | | 6경로 공용 서비스워커. `CACHE = 'kkabi-office-v105'` (L2) |
+| `hub/index.html` | 1,213 | 안경원 통합 허브 — 상단 4칸 카드(누진·단초점·CL·Rx) → 선택 시 아래 사이트 정보 패널·바로가기 (KO/EN/中文, 라이트/다크, `#progressive`/`#single`/`#cl`/`#rx`) |
+| `sw.js` | | 7경로 공용 서비스워커. `CACHE = 'kkabi-office-v106'` (L2) |
 | `robots.txt` · `manifest.webmanifest` · `icons/` · `favicon.svg` | | PWA·검색 색인 차단 |
 
 ## 주요 화면 · 심볼 위치
@@ -28,13 +29,14 @@
 **`/lens/` lens/index.html** — `#panelFx` L1068 · `#panelCalc` L1139 · `#panelLens` L1196
 **`/mark/` mark/index.html** — 데이터 `<script>` 로드 L450~455 · `buildAll()` L941 · `GP`/`gpSkeleton()` L1128 · `renderGlobalPrices()` L1157 · `indexTokens` L~1030 · `matches()` L1464 · `runSearch()` L1493 · `diagram()` L1530 · `card()` L1650 · `renderPad()` L1779 · 카메라 `camStop()` L1876 / `camStart()` L1935 · `renderLayout()` L2026 · `renderEnLayout()` L2092 · `applyLang()` L2127
 **`/dinner/` dinner/index.html** — `DEFAULT_SCHEDULE` L622 · 저장 키 `K_SCHED/K_MEMBERS/K_EAT/K_DATE` L657~660 · `computeDay()` L854 · `render()` L876 · `saveDate()` L1010 · `buildShareText()` L1034 · `openModal(tab)` L1111
+**`/hub/` hub/index.html** — `I18N` L928 (ko/en/zh) · `TAB_KEYS` L1069 · `layout()` L1088(인디케이터·연결선 위치) · `applyLang()` L1099 · `selectTab()` L1118 · 키보드 `ArrowLeft/Right`·해시 `#progressive|#single|#cl|#rx` · localStorage `hub_lang` · 단초점 카드 외부 링크 `narcion-spec.github.io/option-pro/single-vision/`
 **`/contact/` contact/index.html** — `LS_PREFIX='cl_conv_'` L1153 · `BRANDS` L1156 · `LINES` L1170(가격·스펙 데이터) · `photoFor()` L1348 · `vertexCorrect()` L1694 · `computeEye()` L1745 · `renderProducts()` L2044 · `renderPriceList()` L2152 · `renderView()` L2249
 
 ## 빌드 · 검증 · 배포 (한 줄)
 - 로컬 확인: 루트에서 `python3 -m http.server 8080` → `/fx/` 등 경로 열기 (빌드 없음)
 - 배포: `main`에 push → GitHub Pages 자동 배포 (Actions 워크플로 없음)
 - 수정 시 규칙: HTML/CSS/JS/에셋을 바꾸면 `sw.js`의 `CACHE` 버전을 올린다(`AI/*.md`만 바꿀 때는 올리지 않음)
-- 점검: 브라우저 콘솔 오류 0 · 390px 가로 넘침 0 · 기존 URL(`/`, `/fx/`, `/lens/`, `/dinner/`, `/contact/`, `/mark/`) 유지
+- 점검: 브라우저 콘솔 오류 0 · 390px 가로 넘침 0 · 기존 URL(`/`, `/fx/`, `/lens/`, `/dinner/`, `/contact/`, `/mark/`, `/hub/`) 유지
 - 배포 확인: push 후 https://narcionv-dev.github.io/kkabi-office/ 를 새로고침(서비스워커 캐시는 `sw.js` `CACHE` 버전으로 무효화)
 - `/dinner/`·`/contact/`는 `robots.txt` + `noindex` 메타로 색인 차단 유지
 
@@ -49,13 +51,14 @@
 - PWA 캐시 목록 → `sw.js` `ASSETS` (새 에셋 추가 시 함께 등록)
 
 ## localStorage 키 (스키마 깨뜨리지 말 것)
-`/` `kkabi.room.v1` · `kkabi.memo.v1` · `/fx/` `fx_*` · `/lens/` `lens_*` · `/dinner/` `dinner_{sched,members,eat,date}_v1` · `/contact/` `cl_conv_*` · `/mark/` `mark_lang`
+`/` `kkabi.room.v1` · `kkabi.memo.v1` · `/fx/` `fx_*` · `/lens/` `lens_*` · `/dinner/` `dinner_{sched,members,eat,date}_v1` · `/contact/` `cl_conv_*` · `/mark/` `mark_lang` · `/hub/` `hub_lang`
 
 ## 주의
 - **공개 저장소** — 개인정보·실명·전화·주소·API 키를 코드에 넣지 않는다.
 - 확인되지 않은 렌즈 브랜드·가격·스펙을 지어내지 않는다.
 - 대용량 인라인 파일(`fx/index.html` 약 710KB) 수정 후에는 JS 구문·콘솔 오류 0을 확인한다.
-- `sw.js` 하나를 6개 경로가 공유한다 — 버전을 올리면 전체 캐시가 갱신된다.
+- `sw.js` 하나를 7개 경로가 공유한다 — 버전을 올리면 전체 캐시가 갱신된다.
+- `/hub/`는 외부 요청 0건(시스템 폰트 스택·인라인 SVG)과 12px 이상 텍스트·44px 이상 터치 타깃을 유지한다. 단초점 카드는 외부 사이트(`option-pro/single-vision/`)로 새 탭(`rel="noopener noreferrer"`) 연결.
 
 ## 갱신 규칙
 PR에서 디렉토리·화면·주요 심볼·빌드/배포 방식이 바뀌면, 이 `AI/MAP.md`의 해당 1줄도 함께 갱신한다.

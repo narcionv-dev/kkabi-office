@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2f3f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
+<meta name="description" content="누진 · 단초점 · CL · Rx — 매장에서 쓰는 렌즈 사이트를 한곳에 모은 안경원 통합 허브.">
+<title>안경원 통합 허브 — 누진·단초점·CL·Rx</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f1f2f4;
+    --orb-1: rgba(102, 132, 176, 0.16);
+    --orb-2: rgba(176, 152, 118, 0.14);
+    --surface: #ffffff;
+    --surface-glass: rgba(255, 255, 255, 0.72);
+    --surface-2: #f3f4f7;
+    --border: rgba(17, 24, 39, 0.09);
+    --border-strong: rgba(17, 24, 39, 0.17);
+    --ink: #131820;
+    --ink-2: #39424f;
+    --muted: #626c7c;
+    --accent: #33608f;
+    --accent-strong: #1e3e61;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(51, 96, 143, 0.09);
+    --accent-ring: rgba(51, 96, 143, 0.30);
+    --gold: #775a2e;
+    --gold-soft: rgba(150, 118, 72, 0.13);
+    --gold-ring: rgba(150, 118, 72, 0.30);
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 1px rgba(15, 23, 42, 0.03);
+    --shadow-md: 0 12px 32px -14px rgba(15, 23, 42, 0.20), 0 2px 6px rgba(15, 23, 42, 0.05);
+    --shadow-lg: 0 26px 64px -28px rgba(15, 23, 42, 0.30), 0 6px 18px -10px rgba(15, 23, 42, 0.10);
+    --radius-lg: 22px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Helvetica Neue", "Liberation Sans", Arial, "FreeSans", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #090c11;
+      --orb-1: rgba(74, 110, 166, 0.20);
+      --orb-2: rgba(146, 120, 84, 0.10);
+      --surface: #121821;
+      --surface-glass: rgba(18, 24, 33, 0.72);
+      --surface-2: #182130;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.17);
+      --ink: #eef2f7;
+      --ink-2: #c3ccd9;
+      --muted: #8f9bae;
+      --accent: #82b3ec;
+      --accent-strong: #b4d2fa;
+      --accent-ink: #08111f;
+      --accent-soft: rgba(130, 179, 236, 0.13);
+      --accent-ring: rgba(130, 179, 236, 0.36);
+      --gold: #d6b98a;
+      --gold-soft: rgba(200, 168, 120, 0.12);
+      --gold-ring: rgba(200, 168, 120, 0.32);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.40);
+      --shadow-md: 0 14px 34px -14px rgba(0, 0, 0, 0.60), 0 2px 6px rgba(0, 0, 0, 0.30);
+      --shadow-lg: 0 30px 74px -30px rgba(0, 0, 0, 0.72), 0 8px 20px -10px rgba(0, 0, 0, 0.45);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 46% at 12% -4%, var(--orb-1), transparent 70%),
+      radial-gradient(52% 40% at 96% 8%, var(--orb-2), transparent 72%),
+      radial-gradient(50% 34% at 50% 108%, var(--orb-1), transparent 74%);
+  }
+  button, a { touch-action: manipulation; }
+  button:focus-visible, a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 16px max(12px, env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+  @media (min-width: 720px) {
+    .wrap { padding: 30px max(24px, env(safe-area-inset-right)) 44px max(24px, env(safe-area-inset-left)); }
+  }
+
+  /* ── Header ─────────────────────────────── */
+  .top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px 14px;
+    flex-wrap: wrap;
+    padding: 2px 2px 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 200px; }
+  .brand-mark {
+    flex: none;
+    width: 46px; height: 46px;
+    display: grid; place-items: center;
+    border-radius: 15px;
+    color: var(--accent);
+    background: linear-gradient(155deg, var(--surface), var(--surface-2));
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .brand-text { min-width: 0; }
+  .eyebrow {
+    margin: 0;
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+  .star { color: var(--gold); display: inline-flex; }
+  .star svg { display: block; }
+  .star--dim { opacity: 0.55; }
+  h1 {
+    margin: 3px 0 0;
+    font-size: clamp(20px, 3vw, 27px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    word-break: keep-all;
+  }
+  .subtitle {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  .lang {
+    margin-left: auto;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 15px;
+    background: var(--surface-glass);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  .lang-btn {
+    min-height: 44px;
+    min-width: 48px;
+    padding: 0 12px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .lang-btn:hover { color: var(--ink); }
+  .lang-btn[aria-pressed="true"] {
+    color: var(--ink);
+    background: var(--surface);
+    border-color: var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .lang-btn:active { transform: scale(0.97); }
+
+  /* ── Stage: 4-tab board + connector ─────── */
+  .stage { position: relative; --cx: 12.5%; }
+  .tabs-frame {
+    position: relative;
+    padding: 8px;
+    border-radius: 26px;
+    background: var(--surface-glass);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+  .tabs {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .tab-indicator {
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: 0;
+    z-index: 0;
+    border-radius: 19px;
+    background: linear-gradient(180deg, var(--accent-soft), rgba(255, 255, 255, 0) 130%), var(--surface);
+    border: 1px solid var(--accent-ring);
+    box-shadow: 0 12px 26px -14px var(--accent-ring), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition: transform 0.38s cubic-bezier(0.22, 0.85, 0.3, 1), width 0.38s cubic-bezier(0.22, 0.85, 0.3, 1);
+    pointer-events: none;
+  }
+  .tab {
+    position: relative;
+    z-index: 1;
+    appearance: none;
+    -webkit-appearance: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 96px;
+    min-width: 44px;
+    padding: 12px 4px 10px;
+    border: 1px solid transparent;
+    border-radius: 19px;
+    background: transparent;
+    color: var(--ink-2);
+    font: inherit;
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease, transform 0.16s ease;
+  }
+  .tab[aria-selected="false"]:hover { color: var(--ink); background: var(--accent-soft); }
+  .tab:active { transform: scale(0.97); }
+  .tab[aria-selected="true"] { color: var(--ink); }
+  .tab-icon {
+    display: grid; place-items: center;
+    width: 26px; height: 26px;
+    color: var(--muted);
+    transition: color 0.2s ease, transform 0.26s cubic-bezier(0.22, 0.85, 0.3, 1);
+  }
+  .tab-icon svg { display: block; }
+  .tab[aria-selected="true"] .tab-icon { color: var(--accent); transform: translateY(-1px); }
+  .tab-name {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .tab-sub {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .tab[aria-selected="true"] .tab-sub { color: var(--accent-strong); }
+
+  .connector {
+    position: relative;
+    height: 34px;
+    pointer-events: none;
+  }
+  .connector-track {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: var(--cx);
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: left 0.38s cubic-bezier(0.22, 0.85, 0.3, 1);
+    transform-origin: top center;
+  }
+  .connector-line {
+    width: 2px;
+    flex: 1;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--accent-ring), var(--accent));
+  }
+  .connector-arrow {
+    display: block;
+    width: 18px; height: 18px;
+    margin-top: -8px;
+    color: var(--accent);
+  }
+  .connector-track.is-pulsing .connector-line { animation: stemDrop 0.42s cubic-bezier(0.22, 0.85, 0.3, 1); }
+  .connector-track.is-pulsing .connector-arrow { animation: arrowDrop 0.42s cubic-bezier(0.22, 0.85, 0.3, 1); }
+  @keyframes stemDrop {
+    0% { transform: scaleY(0.2); opacity: 0.4; }
+    100% { transform: scaleY(1); opacity: 1; }
+  }
+  @keyframes arrowDrop {
+    0% { transform: translateY(-7px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+
+  /* ── Panels ─────────────────────────────── */
+  .panel { animation: panelIn 0.34s cubic-bezier(0.22, 0.8, 0.3, 1); }
+  @keyframes panelIn {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .panel-head { padding: 2px 6px 14px; }
+  .panel-head h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    word-break: keep-all;
+  }
+  .panel-head p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .cards {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 258px), 1fr));
+  }
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 18px 16px;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    color: inherit;
+    text-decoration: none;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 0.2s cubic-bezier(0.22, 0.8, 0.3, 1), box-shadow 0.25s ease, border-color 0.2s ease;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(120% 85% at 100% 0%, var(--accent-soft), transparent 58%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+  a.card:hover::before { opacity: 1; }
+  a.card:active { transform: translateY(-1px) scale(0.988); }
+  a.card:focus-visible { outline-offset: 3px; }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.4;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    border: 1px solid var(--accent-ring);
+    white-space: nowrap;
+  }
+  .badge--gold {
+    background: var(--gold-soft);
+    color: var(--gold);
+    border-color: var(--gold-ring);
+  }
+  .badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    display: inline-block;
+  }
+  .card-num {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .card h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.32;
+    word-break: keep-all;
+  }
+  .card-desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.58;
+    color: var(--ink-2);
+    word-break: keep-all;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--muted);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .card-cta {
+    margin-top: auto;
+    padding-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--accent);
+  }
+  .cta-arrow {
+    flex: none;
+    display: inline-grid; place-items: center;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    transition: transform 0.22s cubic-bezier(0.22, 0.85, 0.3, 1), background 0.2s ease, color 0.2s ease;
+  }
+  .cta-arrow svg { display: block; }
+  a.card:hover .cta-arrow { transform: translateX(3px); background: var(--accent); color: var(--accent-ink); }
+
+  /* single vision feature card */
+  .card--feature { padding: 20px 18px 18px; }
+  .card--feature h3 { font-size: 20px; }
+  .card-note {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  /* Rx coming soon */
+  .card--soon {
+    border-style: dashed;
+    border-color: var(--border-strong);
+    background: linear-gradient(180deg, var(--surface), var(--surface-2));
+    box-shadow: none;
+    cursor: default;
+  }
+  .soon-icon {
+    flex: none;
+    display: inline-grid; place-items: center;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--gold-soft);
+    color: var(--gold);
+    border: 1px solid var(--gold-ring);
+  }
+  .quick { margin-top: 12px; }
+  .quick-label {
+    margin: 0 0 8px 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .quick-links {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  }
+  .qlink {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 60px;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.18s cubic-bezier(0.22, 0.8, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .qlink:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+  .qlink:active { transform: scale(0.988); }
+  .qlink-icon {
+    flex: none;
+    display: inline-grid; place-items: center;
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--accent);
+  }
+  .qlink-text { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .qlink-title { font-size: 14px; font-weight: 700; line-height: 1.35; }
+  .qlink-sub { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .qlink-arrow { flex: none; color: var(--muted); display: inline-flex; }
+  .qlink:hover .qlink-arrow { color: var(--accent); }
+
+  /* ── Footer aux ─────────────────────────── */
+  .aux {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .aux-label {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .aux-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--surface-glass);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  }
+  .aux-link:hover { color: var(--ink); border-color: var(--border-strong); transform: translateY(-1px); }
+  .aux-link svg { display: block; flex: none; color: var(--muted); }
+  .aux-link:hover svg { color: var(--accent); }
+
+  /* ── Responsive ─────────────────────────── */
+  @media (max-width: 640px) {
+    .top { padding-bottom: 12px; }
+    .brand-mark { width: 42px; height: 42px; border-radius: 14px; }
+    .tabs-frame { padding: 6px; border-radius: 22px; }
+    .tabs { gap: 6px; }
+    .tab-indicator { border-radius: 17px; }
+    .tab { min-height: 88px; padding: 10px 2px 8px; gap: 6px; border-radius: 17px; }
+    .tab-name { font-size: 14px; }
+    .tab-sub { display: none; }
+    .connector { height: 26px; }
+    .panel-head { padding: 0 4px 12px; }
+    .panel-head h2 { font-size: 18px; }
+    .panel-head p { font-size: 13.5px; }
+    .card { padding: 16px 15px 14px; border-radius: 18px; gap: 9px; }
+    .card h3 { font-size: 17px; }
+    .card-desc { font-size: 13.5px; }
+    .card--feature h3 { font-size: 18px; }
+    .aux { margin-top: 18px; align-items: flex-start; }
+  }
+  @media (max-width: 400px) {
+    html[lang="en"] .tab-name { font-size: 12px; letter-spacing: -0.02em; }
+  }
+  @media (max-width: 340px) {
+    .tabs { gap: 4px; }
+    .tab-name { font-size: 12.5px; }
+  }
+  @media (min-width: 760px) {
+    .tabs-frame { padding: 10px; }
+    .tabs { gap: 10px; }
+    .tab { min-height: 112px; padding: 16px 8px 12px; gap: 7px; }
+    .tab-name { font-size: 17px; }
+    .tab-icon { width: 28px; height: 28px; }
+    .connector { height: 42px; }
+    .panel-head h2 { font-size: 22px; }
+    .card { padding: 22px 20px 18px; gap: 11px; }
+    .card h3 { font-size: 19px; }
+    .card--feature { padding: 26px 24px 22px; }
+    .card--feature h3 { font-size: 22px; }
+    .card--feature .card-desc { font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="8.2"/>
+          <path d="M12 3.8c3.4 3.2 5.2 6.5 5.2 8.2s-1.8 5-5.2 8.2c-3.4-3.2-5.2-6.5-5.2-8.2S8.6 7 12 3.8Z"/>
+          <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <p class="eyebrow">
+          <span class="star" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 1.8c.6 5.6 2.7 7.7 8.3 8.3-5.6.6-7.7 2.7-8.3 8.3-.6-5.6-2.7-7.7-8.3-8.3 5.6-.6 7.7-2.7 8.3-8.3Z"/></svg>
+          </span>
+          <span data-i18n="eyebrow">Optical Hub</span>
+          <span class="star star--dim" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor"><path d="M12 1.8c.6 5.6 2.7 7.7 8.3 8.3-5.6.6-7.7 2.7-8.3 8.3-.6-5.6-2.7-7.7-8.3-8.3 5.6-.6 7.7-2.7 8.3-8.3Z"/></svg>
+          </span>
+        </p>
+        <h1 data-i18n="title">안경원 통합 허브</h1>
+        <p class="subtitle" data-i18n="subtitle">누진 · 단초점 · CL · Rx — 매장에서 쓰는 렌즈 사이트를 한곳에</p>
+      </div>
+    </div>
+    <div class="lang" role="group" aria-label="언어 선택" data-i18n-aria="langLabel">
+      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KO</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="stage">
+      <div class="tabs-frame">
+        <div class="tabs" role="tablist" aria-label="렌즈 카테고리" data-i18n-aria="tabsLabel">
+          <span class="tab-indicator" aria-hidden="true"></span>
+
+          <button type="button" class="tab" role="tab" id="tab-progressive" aria-controls="panel-progressive" aria-selected="true" tabindex="0" data-tab="progressive">
+            <span class="tab-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="8.4"/>
+                <path d="M4 9.9c5.2 1.5 10.8 1.5 16 0"/>
+                <path d="M5.9 14.4c4 1.1 8.2 1.1 12.2 0"/>
+                <circle cx="12" cy="17.3" r="1.1" fill="currentColor" stroke="none"/>
+              </svg>
+            </span>
+            <span class="tab-name" data-i18n="tab_progressive">누진</span>
+            <span class="tab-sub" data-i18n="tab_progressive_sub">Progressive</span>
+          </button>
+
+          <button type="button" class="tab" role="tab" id="tab-single" aria-controls="panel-single" aria-selected="false" tabindex="-1" data-tab="single">
+            <span class="tab-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="7.4"/>
+                <circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/>
+                <path d="M12 2.4v2.1M12 19.5v2.1M2.4 12h2.1M19.5 12h2.1"/>
+              </svg>
+            </span>
+            <span class="tab-name" data-i18n="tab_single">단초점</span>
+            <span class="tab-sub" data-i18n="tab_single_sub">Single Vision</span>
+          </button>
+
+          <button type="button" class="tab" role="tab" id="tab-cl" aria-controls="panel-cl" aria-selected="false" tabindex="-1" data-tab="cl">
+            <span class="tab-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.8 11.2C3.8 7.4 7.5 4.4 12 4.4s8.2 3 8.2 6.8c0 3.1-3.5 5.3-8.2 5.3s-8.2-2.2-8.2-5.3Z"/>
+                <path d="M7.2 11.4c1.4 1.4 3.1 2.1 4.8 2.1s3.4-.7 4.8-2.1"/>
+                <path d="M9.5 19.2h5"/>
+              </svg>
+            </span>
+            <span class="tab-name" data-i18n="tab_cl">CL</span>
+            <span class="tab-sub" data-i18n="tab_cl_sub">Contact Lens</span>
+          </button>
+
+          <button type="button" class="tab" role="tab" id="tab-rx" aria-controls="panel-rx" aria-selected="false" tabindex="-1" data-tab="rx">
+            <span class="tab-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="3.4" width="14" height="17.2" rx="3.2"/>
+                <path d="M12 8.2v6M9 11.2h6"/>
+                <path d="M9 17.2h6"/>
+              </svg>
+            </span>
+            <span class="tab-name" data-i18n="tab_rx">Rx</span>
+            <span class="tab-sub" data-i18n="tab_rx_sub">Prescription</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="connector" aria-hidden="true">
+        <div class="connector-track">
+          <span class="connector-line"></span>
+          <svg class="connector-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 8l7 8 7-8"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="panels">
+      <!-- 누진 / Progressive -->
+      <section class="panel" id="panel-progressive" role="tabpanel" aria-labelledby="tab-progressive" data-panel="progressive">
+        <div class="panel-head">
+          <h2 data-i18n="p_prog_title">누진렌즈</h2>
+          <p data-i18n="p_prog_desc">가격·코팅·시야·각인까지 — 누진렌즈 상담에 쓰는 세 화면.</p>
+        </div>
+        <div class="cards">
+          <a class="card" href="../fx/">
+            <div class="card-top">
+              <span class="badge" data-i18n="badge_beta">베타</span>
+              <span class="card-num">01</span>
+            </div>
+            <h3 data-i18n="fx_title">누진렌즈 가이드 (베타)</h3>
+            <p class="card-desc" data-i18n="fx_desc">환율·일반 계산기·렌즈 견적·체험·설계 5탭. 에실로 GRADE 5~7 12월 변색 프로모션 반영.</p>
+            <div class="chips">
+              <span class="chip" data-i18n="fx_c1">환율·계산기</span>
+              <span class="chip" data-i18n="fx_c2">견적·체험·설계</span>
+              <span class="chip" data-i18n="fx_c3">Transitions 12월 프로모션</span>
+            </div>
+            <div class="card-cta">
+              <span data-i18n="cta_open">열기</span>
+              <span class="cta-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+
+          <a class="card" href="../lens/">
+            <div class="card-top">
+              <span class="badge badge--gold" data-i18n="badge_official">정식</span>
+              <span class="card-num">02</span>
+            </div>
+            <h3 data-i18n="lens_title">누진렌즈 가이드 (정식)</h3>
+            <p class="card-desc" data-i18n="lens_desc">등급별 가격·코팅 비교·시야 영역 비교·도수 시뮬레이터.</p>
+            <div class="chips">
+              <span class="chip" data-i18n="lens_c1">등급별 가격</span>
+              <span class="chip" data-i18n="lens_c2">코팅 비교</span>
+              <span class="chip" data-i18n="lens_c3">시야 영역</span>
+              <span class="chip" data-i18n="lens_c4">도수 시뮬레이터</span>
+            </div>
+            <div class="card-cta">
+              <span data-i18n="cta_open">열기</span>
+              <span class="cta-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+
+          <a class="card" href="../mark/">
+            <div class="card-top">
+              <span class="badge" data-i18n="badge_data">데이터</span>
+              <span class="card-num">03</span>
+            </div>
+            <h3 data-i18n="mark_title">누진 마크 검색기</h3>
+            <p class="card-desc" data-i18n="mark_desc">15,188건 · 100개 제조사 · 공식 확인 2,310건 · 나라별 공개 소비자가.</p>
+            <div class="chips">
+              <span class="chip" data-i18n="mark_c1">각인 검색</span>
+              <span class="chip" data-i18n="mark_c2">카메라 확대경</span>
+              <span class="chip" data-i18n="mark_c3">도형 패드</span>
+              <span class="chip" data-i18n="mark_c4">나라별 가격</span>
+            </div>
+            <div class="card-cta">
+              <span data-i18n="cta_open">열기</span>
+              <span class="cta-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 단초점 / Single Vision -->
+      <section class="panel" id="panel-single" role="tabpanel" aria-labelledby="tab-single" data-panel="single" hidden>
+        <div class="panel-head">
+          <h2 data-i18n="p_single_title">단초점렌즈</h2>
+          <p data-i18n="p_single_desc">일반·변색·고난시·선글라스·편광 라인업과 스펙, 가격 비교표.</p>
+        </div>
+        <div class="cards">
+          <a class="card card--feature" href="https://narcion-spec.github.io/option-pro/single-vision/" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="badge" data-i18n="badge_external">외부 사이트</span>
+              <span class="card-num">SV</span>
+            </div>
+            <h3 data-i18n="sv_title">단초점 렌즈 가이드</h3>
+            <p class="card-desc" data-i18n="sv_desc">일반·변색·고난시·선글라스·편광 라인업. 굴절률 1.60·1.67·1.74 스펙 비교·가격 비교표·도수 추천·렌즈 설계·코팅·실사 비교.</p>
+            <div class="chips">
+              <span class="chip" data-i18n="sv_c1">일반·변색·고난시·선글라스·편광</span>
+              <span class="chip" data-i18n="sv_c2">가격 비교표</span>
+              <span class="chip" data-i18n="sv_c3">도수 추천</span>
+              <span class="chip" data-i18n="sv_c4">텍스프리 안내</span>
+            </div>
+            <p class="card-note" data-i18n="sv_note">단초점 전용 사이트 · 새 창에서 열립니다</p>
+            <div class="card-cta">
+              <span data-i18n="cta_new">새 창에서 열기</span>
+              <span class="cta-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- CL / Contact Lens -->
+      <section class="panel" id="panel-cl" role="tabpanel" aria-labelledby="tab-cl" data-panel="cl" hidden>
+        <div class="panel-head">
+          <h2 data-i18n="p_cl_title">콘택트렌즈 (CL)</h2>
+          <p data-i18n="p_cl_desc">브랜드별 제품·매장 판매가·피팅 가이드를 한 화면에서.</p>
+        </div>
+        <div class="cards">
+          <a class="card card--feature" href="../contact/">
+            <div class="card-top">
+              <span class="badge" data-i18n="badge_cl">CL</span>
+              <span class="card-num">01</span>
+            </div>
+            <h3 data-i18n="cl_title">콘택트렌즈 가이드·가격표</h3>
+            <p class="card-desc" data-i18n="cl_desc">6대 브랜드 · 매장 판매가 · 멀티포컬 피팅 가이드 · 공식 사진.</p>
+            <div class="chips">
+              <span class="chip" data-i18n="cl_c1">6대 브랜드</span>
+              <span class="chip" data-i18n="cl_c2">매장 판매가</span>
+              <span class="chip" data-i18n="cl_c3">멀티포컬 피팅</span>
+              <span class="chip" data-i18n="cl_c4">도수 변환</span>
+            </div>
+            <div class="card-cta">
+              <span data-i18n="cta_open">열기</span>
+              <span class="cta-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Rx -->
+      <section class="panel" id="panel-rx" role="tabpanel" aria-labelledby="tab-rx" data-panel="rx" hidden>
+        <div class="panel-head">
+          <h2 data-i18n="p_rx_title">Rx · 처방</h2>
+          <p data-i18n="p_rx_desc">처방·특수렌즈·주문 가이드를 준비하고 있어요.</p>
+        </div>
+        <div class="cards">
+          <div class="card card--soon">
+            <div class="card-top">
+              <span class="badge badge--gold" data-i18n="badge_soon">준비 중</span>
+              <span class="soon-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 3.5h10M7 20.5h10"/>
+                  <path d="M8 3.5c0 4 2 6.5 4 8.5 2 2 4 4.5 4 8.5M16 3.5c0 4-2 6.5-4 8.5-2 2-4 4.5-4 8.5"/>
+                </svg>
+              </span>
+            </div>
+            <h3 data-i18n="rx_soon_title">처방 · 주문 가이드 준비 중</h3>
+            <p class="card-desc" data-i18n="rx_soon_desc">Rx 전용 페이지는 아직 없어요. 처방·특수렌즈·주문 안내가 정리되면 이 칸에 연결됩니다.</p>
+          </div>
+        </div>
+        <div class="quick">
+          <p class="quick-label" data-i18n="rx_quick_label">지금 바로 볼 수 있는 관련 페이지</p>
+          <div class="quick-links">
+            <a class="qlink" href="../lens/">
+              <span class="qlink-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="8.4"/>
+                  <path d="M4 9.9c5.2 1.5 10.8 1.5 16 0"/>
+                  <path d="M5.9 14.4c4 1.1 8.2 1.1 12.2 0"/>
+                  <circle cx="12" cy="17.3" r="1.1" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+              <span class="qlink-text">
+                <span class="qlink-title" data-i18n="rx_lens_title">누진렌즈 가이드 (정식)</span>
+                <span class="qlink-sub" data-i18n="rx_lens_desc">등급별 가격·코팅·시야 비교</span>
+              </span>
+              <span class="qlink-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+              </span>
+            </a>
+            <a class="qlink" href="../mark/">
+              <span class="qlink-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="10.5" cy="10.5" r="6.3"/>
+                  <path d="M15.2 15.2 20 20"/>
+                </svg>
+              </span>
+              <span class="qlink-text">
+                <span class="qlink-title" data-i18n="rx_mark_title">누진 마크 검색기</span>
+                <span class="qlink-sub" data-i18n="rx_mark_desc">각인 검색·제조사별 마크</span>
+              </span>
+              <span class="qlink-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="aux">
+    <p class="aux-label" data-i18n="aux_label">매장 업무용</p>
+    <a class="aux-link" href="../dinner/">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 12.5h16c0 3.9-3.1 6.5-7 6.5h-2c-3.9 0-7-2.6-7-6.5Z"/>
+        <path d="M9 9.2c0-1.6 1.3-2.8 3-2.8s3 1.2 3 2.8"/>
+        <path d="M12 19v2"/>
+      </svg>
+      <span data-i18n="aux_dinner">명동점 근무·저녁식사 체크</span>
+    </a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var I18N = {
+    ko: {
+      docTitle: '안경원 통합 허브 — 누진·단초점·CL·Rx',
+      docDesc: '누진 · 단초점 · CL · Rx — 매장에서 쓰는 렌즈 사이트를 한곳에 모은 안경원 통합 허브.',
+      eyebrow: 'Optical Hub',
+      title: '안경원 통합 허브',
+      subtitle: '누진 · 단초점 · CL · Rx — 매장에서 쓰는 렌즈 사이트를 한곳에',
+      langLabel: '언어 선택',
+      tabsLabel: '렌즈 카테고리',
+      tab_progressive: '누진', tab_progressive_sub: 'Progressive',
+      tab_single: '단초점', tab_single_sub: 'Single Vision',
+      tab_cl: 'CL', tab_cl_sub: 'Contact Lens',
+      tab_rx: 'Rx', tab_rx_sub: 'Prescription',
+      badge_beta: '베타', badge_official: '정식', badge_data: '데이터', badge_external: '외부 사이트', badge_soon: '준비 중', badge_cl: '가이드',
+      cta_open: '열기', cta_new: '새 창에서 열기',
+      p_prog_title: '누진렌즈',
+      p_prog_desc: '가격·코팅·시야·각인까지 — 누진렌즈 상담에 쓰는 세 화면.',
+      fx_title: '누진렌즈 가이드 (베타)',
+      fx_desc: '환율·일반 계산기·렌즈 견적·체험·설계 5탭. 에실로 GRADE 5~7 12월 변색 프로모션 반영.',
+      fx_c1: '환율·계산기', fx_c2: '견적·체험·설계', fx_c3: 'Transitions 12월 프로모션',
+      lens_title: '누진렌즈 가이드 (정식)',
+      lens_desc: '등급별 가격·코팅 비교·시야 영역 비교·도수 시뮬레이터.',
+      lens_c1: '등급별 가격', lens_c2: '코팅 비교', lens_c3: '시야 영역', lens_c4: '도수 시뮬레이터',
+      mark_title: '누진 마크 검색기',
+      mark_desc: '15,188건 · 100개 제조사 · 공식 확인 2,310건 · 나라별 공개 소비자가.',
+      mark_c1: '각인 검색', mark_c2: '카메라 확대경', mark_c3: '도형 패드', mark_c4: '나라별 가격',
+      p_single_title: '단초점렌즈',
+      p_single_desc: '일반·변색·고난시·선글라스·편광 라인업과 스펙, 가격 비교표.',
+      sv_title: '단초점 렌즈 가이드',
+      sv_desc: '일반·변색·고난시·선글라스·편광 라인업. 굴절률 1.60·1.67·1.74 스펙 비교·가격 비교표·도수 추천·렌즈 설계·코팅·실사 비교.',
+      sv_c1: '일반·변색·고난시·선글라스·편광', sv_c2: '가격 비교표', sv_c3: '도수 추천', sv_c4: '텍스프리 안내',
+      sv_note: '단초점 전용 사이트 · 새 창에서 열립니다',
+      p_cl_title: '콘택트렌즈 (CL)',
+      p_cl_desc: '브랜드별 제품·매장 판매가·피팅 가이드를 한 화면에서.',
+      cl_title: '콘택트렌즈 가이드·가격표',
+      cl_desc: '6대 브랜드 · 매장 판매가 · 멀티포컬 피팅 가이드 · 공식 사진.',
+      cl_c1: '6대 브랜드', cl_c2: '매장 판매가', cl_c3: '멀티포컬 피팅', cl_c4: '도수 변환',
+      p_rx_title: 'Rx · 처방',
+      p_rx_desc: '처방·특수렌즈·주문 가이드를 준비하고 있어요.',
+      rx_soon_title: '처방 · 주문 가이드 준비 중',
+      rx_soon_desc: 'Rx 전용 페이지는 아직 없어요. 처방·특수렌즈·주문 안내가 정리되면 이 칸에 연결됩니다.',
+      rx_quick_label: '지금 바로 볼 수 있는 관련 페이지',
+      rx_lens_title: '누진렌즈 가이드 (정식)', rx_lens_desc: '등급별 가격·코팅·시야 비교',
+      rx_mark_title: '누진 마크 검색기', rx_mark_desc: '각인 검색·제조사별 마크',
+      aux_label: '매장 업무용',
+      aux_dinner: '명동점 근무·저녁식사 체크'
+    },
+    en: {
+      docTitle: 'Optical Hub — Progressive · Single Vision · CL · Rx',
+      docDesc: 'Every lens site for the store in one place: progressive, single vision, contact lenses and Rx.',
+      eyebrow: 'Optical Hub',
+      title: 'Optical Hub',
+      subtitle: 'Progressive · Single Vision · CL · Rx — every store lens site in one place',
+      langLabel: 'Choose language',
+      tabsLabel: 'Lens category',
+      tab_progressive: 'Progressive', tab_progressive_sub: 'Near · Mid · Far',
+      tab_single: 'Single Vision', tab_single_sub: 'One focus',
+      tab_cl: 'CL', tab_cl_sub: 'Contact Lens',
+      tab_rx: 'Rx', tab_rx_sub: 'Prescription',
+      badge_beta: 'Beta', badge_official: 'Official', badge_data: 'Data', badge_external: 'External site', badge_soon: 'Coming soon', badge_cl: 'Guide',
+      cta_open: 'Open', cta_new: 'Open in new tab',
+      p_prog_title: 'Progressive lenses',
+      p_prog_desc: 'Pricing, coatings, fields of view and laser marks — three pages for progressive lens consultations.',
+      fx_title: 'Progressive Lens Guide (Beta)',
+      fx_desc: 'Five tabs: FX rates, calculator, lens quote, try-on and lens design. Includes the Essilor GRADE 5–7 December Transitions promo.',
+      fx_c1: 'FX & calculator', fx_c2: 'Quote · Try-on · Design', fx_c3: 'Transitions December promo',
+      lens_title: 'Progressive Lens Guide (Official)',
+      lens_desc: 'Pricing by grade, coating comparison, field-of-view comparison and a prescription simulator.',
+      lens_c1: 'Pricing by grade', lens_c2: 'Coating comparison', lens_c3: 'Field of view', lens_c4: 'Rx simulator',
+      mark_title: 'Progressive Mark Finder',
+      mark_desc: '15,188 marks · 100 manufacturers · 2,310 officially verified · public retail prices by country.',
+      mark_c1: 'Mark search', mark_c2: 'Camera magnifier', mark_c3: 'Symbol pad', mark_c4: 'Prices by country',
+      p_single_title: 'Single vision lenses',
+      p_single_desc: 'Lineups and specs for clear, photochromic, high-power and polarized lenses, with a price comparison table.',
+      sv_title: 'Single Vision Lens Guide',
+      sv_desc: 'Clear, photochromic, high-power, sunglasses and polarized lineups. Refractive index 1.60 · 1.67 · 1.74 spec comparison, price table, prescription guide, lens design, coatings and real-photo comparison.',
+      sv_c1: 'Clear · Photochromic · High-power · Sun · Polarized', sv_c2: 'Price comparison table', sv_c3: 'Prescription guide', sv_c4: 'Tax refund guide',
+      sv_note: 'Single vision site · opens in a new tab',
+      p_cl_title: 'Contact lenses (CL)',
+      p_cl_desc: 'Products by brand, store prices and fitting guides in one screen.',
+      cl_title: 'Contact Lens Guide & Price List',
+      cl_desc: 'Six major brands · store prices · multifocal fitting guide · official photos.',
+      cl_c1: 'Six major brands', cl_c2: 'Store prices', cl_c3: 'Multifocal fitting', cl_c4: 'Rx conversion',
+      p_rx_title: 'Rx · Prescription',
+      p_rx_desc: 'A prescription, special lens and ordering guide is on the way.',
+      rx_soon_title: 'Prescription & ordering guide coming soon',
+      rx_soon_desc: 'There is no dedicated Rx page yet. Prescription, special lens and ordering guides will be linked here once ready.',
+      rx_quick_label: 'Related pages you can open now',
+      rx_lens_title: 'Progressive Lens Guide (Official)', rx_lens_desc: 'Pricing by grade · coatings · field of view',
+      rx_mark_title: 'Progressive Mark Finder', rx_mark_desc: 'Search laser marks by manufacturer',
+      aux_label: 'Store operations',
+      aux_dinner: 'Myeongdong shift & dinner check'
+    },
+    zh: {
+      docTitle: '眼镜店综合门户 — 渐进 · 单焦点 · CL · Rx',
+      docDesc: '渐进 · 单焦点 · CL · Rx — 门店用镜片网站一站直达。',
+      eyebrow: 'Optical Hub',
+      title: '眼镜店综合门户',
+      subtitle: '渐进 · 单焦点 · CL · Rx — 门店用镜片网站一站直达',
+      langLabel: '选择语言',
+      tabsLabel: '镜片类别',
+      tab_progressive: '渐进', tab_progressive_sub: 'Progressive',
+      tab_single: '单焦点', tab_single_sub: 'Single Vision',
+      tab_cl: 'CL', tab_cl_sub: 'Contact Lens',
+      tab_rx: 'Rx', tab_rx_sub: 'Prescription',
+      badge_beta: '测试版', badge_official: '正式版', badge_data: '数据', badge_external: '外部网站', badge_soon: '即将上线', badge_cl: '指南',
+      cta_open: '打开', cta_new: '在新窗口打开',
+      p_prog_title: '渐进镜片',
+      p_prog_desc: '价格·膜层·视野·标记 — 渐进镜片咨询用的三个页面。',
+      fx_title: '渐进镜片指南（测试版）',
+      fx_desc: '汇率·计算器·镜片报价·体验·设计 5 个标签页。含依视路 GRADE 5~7 十二月变色促销。',
+      fx_c1: '汇率·计算器', fx_c2: '报价·体验·设计', fx_c3: 'Transitions 12月促销',
+      lens_title: '渐进镜片指南（正式版）',
+      lens_desc: '各等级价格·膜层比较·视野比较·度数模拟器。',
+      lens_c1: '各等级价格', lens_c2: '膜层比较', lens_c3: '视野范围', lens_c4: '度数模拟器',
+      mark_title: '渐进标记查询器',
+      mark_desc: '15,188 条 · 100 家厂商 · 官方确认 2,310 条 · 各国公开零售价。',
+      mark_c1: '标记搜索', mark_c2: '相机放大镜', mark_c3: '图形键盘', mark_c4: '各国价格',
+      p_single_title: '单焦点镜片',
+      p_single_desc: '普通·变色·高屈光·太阳镜·偏光的系列与规格、价格比较表。',
+      sv_title: '单焦点镜片指南',
+      sv_desc: '普通·变色·高屈光·太阳镜·偏光系列。折射率 1.60·1.67·1.74 规格比较、价格比较表、度数推荐、镜片设计·膜层·实景比较。',
+      sv_c1: '普通·变色·高屈光·太阳镜·偏光', sv_c2: '价格比较表', sv_c3: '度数推荐', sv_c4: '退税指南',
+      sv_note: '单焦点专页 · 在新窗口打开',
+      p_cl_title: '隐形眼镜 (CL)',
+      p_cl_desc: '各品牌产品·门店售价·验配指南一屏查看。',
+      cl_title: '隐形眼镜指南·价格表',
+      cl_desc: '六大品牌 · 门店售价 · 多焦验配指南 · 官方图片。',
+      cl_c1: '六大品牌', cl_c2: '门店售价', cl_c3: '多焦验配', cl_c4: '度数换算',
+      p_rx_title: 'Rx · 处方',
+      p_rx_desc: '处方·特殊镜片·订购指南正在准备中。',
+      rx_soon_title: '处方·订购指南即将上线',
+      rx_soon_desc: 'Rx 专页尚未开放。处方、特殊镜片与订购说明整理好后会连接到这一栏。',
+      rx_quick_label: '现在可查看的相关页面',
+      rx_lens_title: '渐进镜片指南（正式版）', rx_lens_desc: '各等级价格·膜层·视野比较',
+      rx_mark_title: '渐进标记查询器', rx_mark_desc: '标记搜索·按厂商查询',
+      aux_label: '门店运营用',
+      aux_dinner: '明洞店排班·晚餐确认'
+    }
+  };
+
+  var TAB_KEYS = ['progressive', 'single', 'cl', 'rx'];
+  var lang = 'ko';
+  var current = 'progressive';
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var indicator = document.querySelector('.tab-indicator');
+  var stage = document.querySelector('.stage');
+  var track = document.querySelector('.connector-track');
+  var metaDesc = document.querySelector('meta[name="description"]');
+
+  try {
+    var saved = localStorage.getItem('hub_lang');
+    if (saved === 'ko' || saved === 'en' || saved === 'zh') lang = saved;
+  } catch (e) {}
+
+  function t(key) {
+    return (I18N[lang] && I18N[lang][key]) || I18N.ko[key] || '';
+  }
+
+  function layout() {
+    var active = tabs.filter(function (b) { return b.getAttribute('data-tab') === current; })[0];
+    if (!active) return;
+    indicator.style.width = active.offsetWidth + 'px';
+    indicator.style.transform = 'translateX(' + active.offsetLeft + 'px)';
+    var sr = stage.getBoundingClientRect();
+    var tr = active.getBoundingClientRect();
+    var cx = tr.left + tr.width / 2 - sr.left;
+    stage.style.setProperty('--cx', cx.toFixed(1) + 'px');
+  }
+
+  function applyLang(next) {
+    lang = next;
+    document.documentElement.lang = next === 'ko' ? 'ko' : (next === 'zh' ? 'zh-Hans' : 'en');
+    document.title = t('docTitle');
+    if (metaDesc) metaDesc.setAttribute('content', t('docDesc'));
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+    });
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === next ? 'true' : 'false');
+    });
+    try { localStorage.setItem('hub_lang', next); } catch (e) {}
+    layout();
+    requestAnimationFrame(layout);
+  }
+
+  function selectTab(key, opts) {
+    opts = opts || {};
+    if (TAB_KEYS.indexOf(key) === -1) key = 'progressive';
+    var changed = key !== current;
+    current = key;
+    tabs.forEach(function (b) {
+      var on = b.getAttribute('data-tab') === key;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function (p) {
+      p.hidden = p.getAttribute('data-panel') !== key;
+    });
+    layout();
+    if (changed) {
+      var panel = panels.filter(function (p) { return p.getAttribute('data-panel') === key; })[0];
+      if (panel) {
+        panel.style.animation = 'none';
+        void panel.offsetWidth;
+        panel.style.animation = '';
+      }
+      if (track) {
+        track.classList.remove('is-pulsing');
+        void track.offsetWidth;
+        track.classList.add('is-pulsing');
+      }
+    }
+    if (opts.focus) {
+      var at = tabs.filter(function (b) { return b.getAttribute('data-tab') === key; })[0];
+      if (at) at.focus();
+    }
+    if (opts.hash) {
+      var h = '#' + key;
+      if (history.replaceState) history.replaceState(null, '', h);
+      else location.hash = h;
+    }
+  }
+
+  tabs.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      selectTab(btn.getAttribute('data-tab'), { hash: true });
+    });
+  });
+
+  var tablist = document.querySelector('[role="tablist"]');
+  tablist.addEventListener('keydown', function (e) {
+    var idx = TAB_KEYS.indexOf(current);
+    var next = -1;
+    if (e.key === 'ArrowRight') next = (idx + 1) % TAB_KEYS.length;
+    else if (e.key === 'ArrowLeft') next = (idx - 1 + TAB_KEYS.length) % TAB_KEYS.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = TAB_KEYS.length - 1;
+    if (next === -1) return;
+    e.preventDefault();
+    selectTab(TAB_KEYS[next], { hash: true, focus: true });
+  });
+
+  document.querySelectorAll('.lang-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyLang(b.getAttribute('data-lang'));
+    });
+  });
+
+  function tabFromHash() {
+    var h = (location.hash || '').replace('#', '').toLowerCase();
+    return TAB_KEYS.indexOf(h) !== -1 ? h : null;
+  }
+
+  window.addEventListener('hashchange', function () {
+    var k = tabFromHash();
+    if (k) selectTab(k, { hash: false });
+  });
+
+  var raf = 0;
+  window.addEventListener('resize', function () {
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function () { raf = 0; layout(); });
+  });
+
+  // initial
+  applyLang(lang);
+  var fromHash = tabFromHash();
+  selectTab(fromHash || 'progressive', { hash: false, focus: false });
+  requestAnimationFrame(layout);
+  window.addEventListener('load', layout);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(layout).catch(function () {});
+  }
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>
