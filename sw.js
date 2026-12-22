@@ -1,5 +1,5 @@
 /* 까비 비서실 - 오프라인 캐시 */
-const CACHE = 'kkabi-office-v107';
+const CACHE = 'kkabi-office-v108';
 const ASSETS = [
   './',
   './index.html',
@@ -20,6 +20,7 @@ const ASSETS = [
   './contact/manifest.webmanifest',
   './hub/',
   './hub/index.html',
+  './hub/assets/tax-refund-qr.png',
   './contact/assets/myday-spherical.webp',
   './contact/assets/myday-toric.webp',
   './contact/assets/clariti-1-day.webp',
