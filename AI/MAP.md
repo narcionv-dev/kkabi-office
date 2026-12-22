@@ -19,8 +19,8 @@
 | `mark/hoya-*.js`, `essilor-nikon-2026-kr.js` | | 2026 가격표·국내 각인·레이아웃 데이터(화면에서만 합침) |
 | `dinner/index.html` | 1,668 | 명동점 날짜별 출근·휴무 기반 저녁식사 인원 체크 (2026-12~2027-01 휴무표) |
 | `contact/index.html` | 2,835 | 콘택트렌즈 도수 변환·매장 판매가·제품 사진·멀티포컬 가이드 |
-| `hub/index.html` | 1,755 | 안경원 통합 허브 — 상단 4칸 카드(누진·단초점·CL·Rx) → 선택 시 아래 사이트 정보 패널·바로가기 (KO/EN/中文, 라이트/다크, `#progressive`/`#single`/`#cl`/`#rx`) |
-| `sw.js` | | 7경로 공용 서비스워커. `CACHE = 'kkabi-office-v109'` (L2) |
+| `hub/index.html` | 1,938 | 안경원 통합 허브 — 상단 4칸 카드(누진·단초점·CL·Rx) → 선택 시 아래 사이트 정보 패널·바로가기 (KO/EN/中文, 라이트/다크, `#progressive`/`#single`/`#cl`/`#rx`, 스크롤 시 탭 보드 sticky, 760px+ 벤토 카드) |
+| `sw.js` | | 7경로 공용 서비스워커. `CACHE = 'kkabi-office-v110'` (L2) |
 | `robots.txt` · `manifest.webmanifest` · `icons/` · `favicon.svg` | | PWA·검색 색인 차단 |
 
 ## 주요 화면 · 심볼 위치
@@ -29,7 +29,7 @@
 **`/lens/` lens/index.html** — `#panelFx` L1068 · `#panelCalc` L1139 · `#panelLens` L1196
 **`/mark/` mark/index.html** — 데이터 `<script>` 로드 L450~455 · `buildAll()` L941 · `GP`/`gpSkeleton()` L1128 · `renderGlobalPrices()` L1157 · `indexTokens` L~1030 · `matches()` L1464 · `runSearch()` L1493 · `diagram()` L1530 · `card()` L1650 · `renderPad()` L1779 · 카메라 `camStop()` L1876 / `camStart()` L1935 · `renderLayout()` L2026 · `renderEnLayout()` L2092 · `applyLang()` L2127
 **`/dinner/` dinner/index.html** — `DEFAULT_SCHEDULE` L622 · 저장 키 `K_SCHED/K_MEMBERS/K_EAT/K_DATE` L657~660 · `computeDay()` L854 · `render()` L876 · `saveDate()` L1010 · `buildShareText()` L1034 · `openModal(tab)` L1111
-**`/hub/` hub/index.html** — `I18N` L1217 (ko/en/zh) · `TAB_KEYS` L1487 · `layout()` L1506(인디케이터·연결선 위치) · `applyLang()` L1517 · `selectTab()` L1543 · 키보드 `ArrowLeft/Right`·해시 `#progressive|#single|#cl|#rx` · localStorage `hub_lang` · 외부 카드 링크 `option-pro/single-vision/`·`option-pro/contact/`·`option-pro/rx-receipt/`
+**`/hub/` hub/index.html** — `I18N` L1349 (ko/en/zh) · `TAB_KEYS` L1619 · `layout()` L1639(인디케이터·연결선 위치) · `updateStuck()` L1652(sticky 탭 보드) · `revealPanel()` L1664 · `applyLang()` L1676 · `selectTab()` L1702 · `renderTaxFree()` L1813 · 키보드 `ArrowLeft/Right`·해시 `#progressive|#single|#cl|#rx` · localStorage `hub_lang` · 외부 카드 링크 `option-pro/single-vision/`·`option-pro/contact/`·`option-pro/rx-receipt/`
 **`/contact/` contact/index.html** — `LS_PREFIX='cl_conv_'` L1153 · `BRANDS` L1156 · `LINES` L1170(가격·스펙 데이터) · `photoFor()` L1348 · `vertexCorrect()` L1694 · `computeEye()` L1745 · `renderProducts()` L2044 · `renderPriceList()` L2152 · `renderView()` L2249
 
 ## 빌드 · 검증 · 배포 (한 줄)
