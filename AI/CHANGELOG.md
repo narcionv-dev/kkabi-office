@@ -12,6 +12,23 @@
 
 ---
 
+## 2026-12-22 (`/hub/` 안경원 통합 허브 4칸 런처 신설 · `sw.js` v106)
+
+- **날짜**: 2026-12-22
+- **작업 내용**: 사용자가 그린 손그림 구조(**상단 4칸 카드 `누진` · `단초점` · `CL` · `Rx` → 선택 시 아래 패널에 해당 사이트 정보·바로가기**)대로 `hub/index.html`(`/hub/`)을 신설했다. 새 주소로 신설하는 안(a)을 사용자가 선택.
+  1. **레이아웃** — 헤더(아이콘+「안경원 통합 허브」+`KO / EN / 中文` 세그먼트 토글) · 상단 4칸 카드 보드(390px에서도 한 줄 4열, 라인 SVG 아이콘+짧은 라벨) · 활성 카드에 슬라이딩 인디케이터와 아래 패널로 이어지는 연결선·화살표 · 하단 사이트 정보 패널 · 맨 아래 `매장 업무용` `../dinner/` 작은 링크.
+  2. **패널 내용** — **누진**: `누진렌즈 가이드 (베타)`→`../fx/` · `누진렌즈 가이드 (정식)`→`../lens/` · `누진 마크 검색기`→`../mark/`(15,188건·100개 제조사·공식 확인 2,310건). **단초점**: 까바 님 단초점 사이트 `https://narcion-spec.github.io/option-pro/single-vision/`(라이브 HTTP 200 확인, 새 탭 `target="_blank" rel="noopener noreferrer"`, 일반·변색·고난시·선글라스·편광 라인업·1.60/1.67/1.74 스펙·가격 비교표·텍스프리 안내). **CL**: `콘택트렌즈 가이드·가격표`→`../contact/`(6대 브랜드·매장 판매가·멀티포컬 피팅·공식 사진). **Rx**: 「준비 중」 안내 카드 + `../lens/`·`../mark/` 빠른 이동 링크.
+  3. **디자인** — 노션 `UX/UI 창고` 레퍼런스(벤토 그리드·Linear/Apple 감성·다크 모드·마이크로 인터랙션)를 참고해 뉴트럴 글래스 팔레트 + 스틸 블루 포인트 악센트, 라이트/다크(`prefers-color-scheme`) 모두 섬세한 보더·그림자·글래스 레이어링. 카드 hover lift·press scale·CTA 화살표 이동. `prefers-reduced-motion` 존중.
+  4. **다국어·접근성·보안** — `I18N`(ko/en/zh) 텍스트 전체 번역 + `localStorage` `hub_lang` 유지. `role="tablist"`/`role="tab"`/`aria-selected`/roving `tabindex`, 키보드 `ArrowLeft`/`ArrowRight`/`Home`/`End`, URL 해시 `#progressive`·`#single`·`#cl`·`#rx` 직진입·`hashchange`. 외부 요청 0건(시스템 폰트 스택·인라인 SVG), 모든 텍스트 12px 이상, 모든 클릭 타깃 44px 이상, 390/1440 가로 넘침 0px, 공급가·원가·계정·토큰·연락처 0건.
+  5. **`sw.js`** — `CACHE` `kkabi-office-v105` → **v106**, `ASSETS`에 `./hub/`·`./hub/index.html` 추가, `fallbackFor()`에 `/hub/` 경로 추가.
+  6. 기존 `/fx/`·`/lens/`·`/mark/`·`/contact/`·`/dinner/` 파일은 무수정.
+- **변경 파일**: `hub/index.html`(신규), `sw.js`(v106), `AI/MAP.md`, `AI/CHANGELOG.md`, `AI/CURRENT_TASK.md`
+- **변경 이유**: 사용자가 손그림으로 보여 준 `"이런식으로 페이지정리를 하고싶어"` 요청과 `"만들때 ux ui창고 이용해서 고급스럽게 만둘어봐"` 지시에 따라, 흩어진 렌즈 사이트 5곳을 4개 카테고리로 묶는 통합 허브를 `/hub/`에 신설.
+- **테스트 결과**: 로컬 HTTP Playwright `work/hub-verify/verify_local.py` **532검사 · 실패 0** — 390×844·1440×900 × 라이트/다크 × KO/EN/中文: 콘솔·페이지 오류 0, 외부 요청 0, 가로 넘침 0, 12px 미만 텍스트 0, 44px 미만 터치 타깃 0, 4탭 한 줄·라벨 잘림 없음, 탭 4개 전환(aria-selected·단일 패널·해시·인디케이터·연결선 정렬·링크 주소), 해시 직진입 4종, 키보드 ArrowLeft/Right 순환, 언어 전환·유지, 금지어(공급가·도매가·원가·계정·토큰·연락처) 0. `option-pro/single-vision/` HTTP 200(725,256 bytes) 확인. 스크린샷 `work/hub-verify/shots/`.
+- **주의사항**: `sw.js` **v106**(7경로 공용). `/hub/`는 `robots.txt` 차단 대상이 아니며, `../dinner/` 링크는 기존 `noindex`·robots 차단을 그대로 둔다. Rx 칸은 전용 페이지가 생기면 `#panel-rx`의 준비 중 카드를 교체하면 된다.
+
+---
+
 ## 2026-12-22 (`/mark/` JIC VISION 2022 누락후보 신규 21행 — 확인 필요 · 15,188건 · `sw.js` v105)
 
 - **날짜**: 2026-12-22
