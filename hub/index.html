@@ -734,20 +734,57 @@
   .tf-res-kicker { margin: 0 0 3px; font-size: 12px; font-weight: 800; letter-spacing: 0.03em; color: var(--gold); }
   .tf-res-main { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; }
   .tf-res-sub { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+  .tf-qr { margin-top: 16px; }
+  .tf-qr-title { margin: 0 0 8px; font-size: 15px; font-weight: 800; line-height: 1.3; word-break: keep-all; }
+  .tf-qr-card {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 220px;
+    padding: 10px;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 1px solid rgba(17, 24, 39, 0.12);
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    place-items: center;
+  }
+  .tf-qr-card img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 8px; }
+  .tf-qr-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    margin-top: 10px;
+    padding: 0 12px;
+    border-radius: 13px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    text-align: center;
+    transition: transform 0.16s ease, filter 0.18s ease;
+  }
+  .tf-qr-link:hover { filter: brightness(1.06); }
+  .tf-qr-link:active { transform: scale(0.98); }
+  .tf-qr-link svg { display: block; flex: none; }
+  .tf-qr-sub { margin: 8px 0 0; font-size: 12px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
   .tf-note, .tf-foot { margin: 10px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
   .tf-foot { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); }
 
 
-  @media (min-width: 820px) {
-    dialog.tf-modal { width: min(880px, calc(100vw - 32px)); max-height: min(90vh, 720px); max-height: min(90dvh, 720px); }
+  @media (min-width: 960px) {
+    dialog.tf-modal { width: min(1040px, calc(100vw - 32px)); max-height: min(90vh, 780px); max-height: min(90dvh, 780px); }
     .tf-body {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
-      column-gap: 18px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.9fr) minmax(200px, 0.75fr);
+      column-gap: 16px;
       align-items: start;
     }
     .tf-lede, .tf-foot { grid-column: 1 / -1; }
-    .tf-calc { margin-top: 0; position: sticky; top: 0; }
+    .tf-calc { margin-top: 0; }
+    .tf-qr { margin-top: 0; }
   }
 
   @media (max-width: 640px) {
@@ -1015,26 +1052,29 @@
       <section class="panel" id="panel-cl" role="tabpanel" aria-labelledby="tab-cl" data-panel="cl" hidden>
         <div class="panel-head">
           <h2 data-i18n="p_cl_title">콘택트렌즈 (CL)</h2>
-          <p data-i18n="p_cl_desc">브랜드별 제품·매장 판매가·피팅 가이드를 한 화면에서.</p>
+          <p data-i18n="p_cl_desc">6대 브랜드 투명·컬러 라인업과 가격, 도수 변환·멀티포컬 추천을 한 화면에서.</p>
         </div>
         <div class="cards">
-          <a class="card card--feature" href="../contact/">
+          <a class="card card--feature" href="https://narcion-spec.github.io/option-pro/contact/" target="_blank" rel="noopener noreferrer">
             <div class="card-top">
-              <span class="badge" data-i18n="badge_cl">CL</span>
-              <span class="card-num">01</span>
+              <span class="badge" data-i18n="badge_external">외부 사이트</span>
+              <span class="card-num">CL</span>
             </div>
             <h3 data-i18n="cl_title">콘택트렌즈 가이드·가격표</h3>
-            <p class="card-desc" data-i18n="cl_desc">6대 브랜드 · 매장 판매가 · 멀티포컬 피팅 가이드 · 공식 사진.</p>
+            <p class="card-desc" data-i18n="cl_desc">6대 브랜드 투명 69라인·99가격 행과 컬러 83종(1DAY·3DAY·1MONTH·착용 컷), 구면·난시 도수 변환, 멀티포컬 처방량 추천, 고객 보여주기 전체화면을 한 화면에.</p>
             <div class="chips">
-              <span class="chip" data-i18n="cl_c1">6대 브랜드</span>
-              <span class="chip" data-i18n="cl_c2">매장 판매가</span>
-              <span class="chip" data-i18n="cl_c3">멀티포컬 피팅</span>
-              <span class="chip" data-i18n="cl_c4">도수 변환</span>
+              <span class="chip" data-i18n="cl_c1">6대 브랜드 투명 69라인·99가격 행 + 컬러 83종</span>
+              <span class="chip" data-i18n="cl_c2">1DAY·3DAY·1MONTH·착용 컷</span>
+              <span class="chip" data-i18n="cl_c3">구면·난시 도수 변환</span>
+              <span class="chip" data-i18n="cl_c4">멀티포컬 처방량 추천</span>
+              <span class="chip" data-i18n="cl_c5">고객 보여주기 전체화면 · 통합 검색 · 빠른 필터 · 비교함</span>
+              <span class="chip" data-i18n="cl_c6">KR | EN | 中文</span>
             </div>
+            <p class="card-note" data-i18n="cl_note">외부 사이트 · 새 창에서 열립니다</p>
             <div class="card-cta">
-              <span data-i18n="cta_open">열기</span>
+              <span data-i18n="cta_new">새 창에서 열기</span>
               <span class="cta-arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
               </span>
             </div>
           </a>
@@ -1045,22 +1085,31 @@
       <section class="panel" id="panel-rx" role="tabpanel" aria-labelledby="tab-rx" data-panel="rx" hidden>
         <div class="panel-head">
           <h2 data-i18n="p_rx_title">Rx · 영수증 발행</h2>
-          <p data-i18n="p_rx_desc">영수증 · 현금영수증 · 세금환급(Tax Free) 발행 안내 및 도구를 연결할 공간 — 현재 준비 중</p>
+          <p data-i18n="p_rx_desc">영수증 · 현금영수증 · 세금환급(Tax Free) 발행까지 — 매장 RX 영수증 발행 도구.</p>
         </div>
         <div class="cards">
-          <div class="card card--soon">
+          <a class="card card--feature" href="https://narcion-spec.github.io/option-pro/rx-receipt/" target="_blank" rel="noopener noreferrer">
             <div class="card-top">
-              <span class="badge badge--gold" data-i18n="badge_soon">영수증 발행 · 준비 중</span>
-              <span class="soon-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M7 3.5h10M7 20.5h10"/>
-                  <path d="M8 3.5c0 4 2 6.5 4 8.5 2 2 4 4.5 4 8.5M16 3.5c0 4-2 6.5-4 8.5-2 2-4 4.5-4 8.5"/>
-                </svg>
+              <span class="badge" data-i18n="badge_external">외부 사이트</span>
+              <span class="card-num">RX</span>
+            </div>
+            <h3 data-i18n="rx_title">RX 영수증 발행</h3>
+            <p class="card-desc" data-i18n="rx_desc">고객 정보는 브라우저 IndexedDB에만 저장하고 서버로 전송하지 않아요. 무손상 엑셀(.xlsx)·PDF/인쇄 출력, 판매화면 캡처 OCR(PC 화면·모바일 카메라·붙여넣기)을 지원해요.</p>
+            <div class="chips">
+              <span class="chip" data-i18n="rx_c1">IndexedDB 전용 저장 · 서버 전송 없음</span>
+              <span class="chip" data-i18n="rx_c2">무손상 엑셀(.xlsx)·PDF/인쇄</span>
+              <span class="chip" data-i18n="rx_c3">판매화면 캡처 OCR</span>
+              <span class="chip" data-i18n="rx_c4">Lens 싱글 58·누진 4 · CL 투명 98·컬러 110</span>
+              <span class="chip" data-i18n="rx_c5">프레임 · D.O.B 자동 포맷</span>
+            </div>
+            <p class="card-note" data-i18n="rx_note">외부 사이트 · 새 창에서 열립니다</p>
+            <div class="card-cta">
+              <span data-i18n="cta_new">새 창에서 열기</span>
+              <span class="cta-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
               </span>
             </div>
-            <h3 data-i18n="rx_soon_title">영수증 발행 도구 준비 중</h3>
-            <p class="card-desc" data-i18n="rx_soon_desc">영수증 · 현금영수증 · 세금환급(Tax Free) 발행 안내와 도구를 연결할 공간이에요. 정리되면 이 칸에 연결됩니다.</p>
-          </div>
+          </a>
         </div>
         <div class="quick">
           <p class="quick-label" data-i18n="rx_quick_label">지금 바로 볼 수 있는 관련 페이지</p>
@@ -1153,6 +1202,17 @@
         </div>
         <p class="tf-note" data-i18n="tf_note">환급 대행사(Global Tax Free·Global Blue 등)와 개별 매장의 제휴 수수료율에 따라 실제 환급액은 달라질 수 있어요. 이 계산기는 즉시환급 구간표 기반 참고용 추정치예요.</p>
       </section>
+      <section class="tf-qr" aria-labelledby="tfQrTitle">
+        <h3 id="tfQrTitle" class="tf-qr-title" data-i18n="tf_qr_title">우리 매장 텍스프리 안내 QR</h3>
+        <div class="tf-qr-card">
+          <img src="assets/tax-refund-qr.png" width="1176" height="1176" alt="우리 매장 텍스프리 안내 QR 코드" data-i18n-alt="tf_qr_alt" decoding="async">
+        </div>
+        <a class="tf-qr-link" href="https://narcion-spec.github.io/option-pro/tax-refund/" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="tf_qr_btn">텍스프리 안내 열기</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <p class="tf-qr-sub" data-i18n="tf_qr_sub">휴대폰으로 QR을 스캔해 우리 매장 텍스프리 안내를 확인하세요.</p>
+      </section>
       <p class="tf-foot" data-i18n="tf_foot">실제 환급 가능 여부와 금액은 매장·환급 대행사·세관 확인 결과에 따라 달라집니다.</p>
     </div>
   </div>
@@ -1173,7 +1233,7 @@
       tab_single: '단초점', tab_single_sub: 'Single Vision',
       tab_cl: 'CL', tab_cl_sub: 'Contact Lens',
       tab_rx: 'Rx', tab_rx_sub: '영수증 발행',
-      badge_data: '데이터', badge_external: '외부 사이트', badge_soon: '영수증 발행 · 준비 중', badge_cl: '가이드', badge_guide: '가이드',
+      badge_data: '데이터', badge_external: '외부 사이트', badge_guide: '가이드',
       cta_open: '열기', cta_new: '새 창에서 열기',
       p_prog_title: '누진렌즈',
       p_prog_desc: '가격·코팅·시야·각인까지 — 누진렌즈 상담에 쓰는 두 화면.',
@@ -1190,14 +1250,20 @@
       sv_c1: '일반·변색·고난시·선글라스·편광', sv_c2: '가격 비교표', sv_c3: '도수 추천', sv_c4: '텍스프리 안내',
       sv_note: '단초점 전용 사이트 · 새 창에서 열립니다',
       p_cl_title: '콘택트렌즈 (CL)',
-      p_cl_desc: '브랜드별 제품·매장 판매가·피팅 가이드를 한 화면에서.',
+      p_cl_desc: '6대 브랜드 투명·컬러 라인업과 가격, 도수 변환·멀티포컬 추천을 한 화면에서.',
       cl_title: '콘택트렌즈 가이드·가격표',
-      cl_desc: '6대 브랜드 · 매장 판매가 · 멀티포컬 피팅 가이드 · 공식 사진.',
-      cl_c1: '6대 브랜드', cl_c2: '매장 판매가', cl_c3: '멀티포컬 피팅', cl_c4: '도수 변환',
+      cl_desc: '6대 브랜드 투명 69라인·99가격 행과 컬러 83종(1DAY·3DAY·1MONTH·착용 컷), 구면·난시 도수 변환, 멀티포컬 처방량 추천, 고객 보여주기 전체화면을 한 화면에.',
+      cl_c1: '6대 브랜드 투명 69라인·99가격 행 + 컬러 83종', cl_c2: '1DAY·3DAY·1MONTH·착용 컷',
+      cl_c3: '구면·난시 도수 변환', cl_c4: '멀티포컬 처방량 추천',
+      cl_c5: '고객 보여주기 전체화면 · 통합 검색 · 빠른 필터 · 비교함', cl_c6: 'KR | EN | 中文',
+      cl_note: '외부 사이트 · 새 창에서 열립니다',
       p_rx_title: 'Rx · 영수증 발행',
-      p_rx_desc: '영수증 · 현금영수증 · 세금환급(Tax Free) 발행 안내 및 도구를 연결할 공간 — 현재 준비 중',
-      rx_soon_title: '영수증 발행 도구 준비 중',
-      rx_soon_desc: '영수증 · 현금영수증 · 세금환급(Tax Free) 발행 안내와 도구를 연결할 공간이에요. 정리되면 이 칸에 연결됩니다.',
+      p_rx_desc: '영수증 · 현금영수증 · 세금환급(Tax Free) 발행까지 — 매장 RX 영수증 발행 도구.',
+      rx_title: 'RX 영수증 발행',
+      rx_desc: '고객 정보는 브라우저 IndexedDB에만 저장하고 서버로 전송하지 않아요. 무손상 엑셀(.xlsx)·PDF/인쇄 출력, 판매화면 캡처 OCR(PC 화면·모바일 카메라·붙여넣기)을 지원해요.',
+      rx_c1: 'IndexedDB 전용 저장 · 서버 전송 없음', rx_c2: '무손상 엑셀(.xlsx)·PDF/인쇄', rx_c3: '판매화면 캡처 OCR',
+      rx_c4: 'Lens 싱글 58·누진 4 · CL 투명 98·컬러 110', rx_c5: '프레임 · D.O.B 자동 포맷',
+      rx_note: '외부 사이트 · 새 창에서 열립니다',
       rx_quick_label: '지금 바로 볼 수 있는 관련 페이지',
       rx_fx_title: '누진렌즈 가이드', rx_fx_desc: '환율·계산기·렌즈 견적·체험·설계',
       rx_mark_title: '누진 마크 검색기', rx_mark_desc: '각인 검색·제조사별 마크',
@@ -1232,7 +1298,11 @@
       tf_res_empty: '구매 금액을 입력하면 예상 환급액을 계산해요.',
       tf_res_empty_sub: '15,000원 이상 · 참고용 추정치',
       tf_note: '환급 대행사(Global Tax Free·Global Blue 등)와 개별 매장의 제휴 수수료율에 따라 실제 환급액은 달라질 수 있어요. 이 계산기는 즉시환급 구간표 기반 참고용 추정치예요.',
-      tf_foot: '실제 환급 가능 여부와 금액은 매장·환급 대행사·세관 확인 결과에 따라 달라집니다.'
+      tf_foot: '실제 환급 가능 여부와 금액은 매장·환급 대행사·세관 확인 결과에 따라 달라집니다.',
+      tf_qr_title: '우리 매장 텍스프리 안내 QR',
+      tf_qr_alt: '우리 매장 텍스프리 안내 QR 코드',
+      tf_qr_btn: '텍스프리 안내 열기',
+      tf_qr_sub: '휴대폰으로 QR을 스캔해 우리 매장 텍스프리 안내를 확인하세요.'
     },
     en: {
       docTitle: 'Optical Hub — Progressive · Single Vision · CL · Rx',
@@ -1246,7 +1316,7 @@
       tab_single: 'Single Vision', tab_single_sub: 'One focus',
       tab_cl: 'CL', tab_cl_sub: 'Contact Lens',
       tab_rx: 'Rx', tab_rx_sub: 'Receipt',
-      badge_data: 'Data', badge_external: 'External site', badge_soon: 'Receipt · Coming soon', badge_cl: 'Guide', badge_guide: 'Guide',
+      badge_data: 'Data', badge_external: 'External site', badge_guide: 'Guide',
       cta_open: 'Open', cta_new: 'Open in new tab',
       p_prog_title: 'Progressive lenses',
       p_prog_desc: 'Pricing, coatings, fields of view and laser marks — two pages for progressive lens consultations.',
@@ -1263,14 +1333,20 @@
       sv_c1: 'Clear · Photochromic · High-power · Sun · Polarized', sv_c2: 'Price comparison table', sv_c3: 'Prescription guide', sv_c4: 'Tax refund guide',
       sv_note: 'Single vision site · opens in a new tab',
       p_cl_title: 'Contact lenses (CL)',
-      p_cl_desc: 'Products by brand, store prices and fitting guides in one screen.',
-      cl_title: 'Contact Lens Guide & Price List',
-      cl_desc: 'Six major brands · store prices · multifocal fitting guide · official photos.',
-      cl_c1: 'Six major brands', cl_c2: 'Store prices', cl_c3: 'Multifocal fitting', cl_c4: 'Rx conversion',
+      p_cl_desc: 'Six major brands — clear and color lineups, prices, power conversion and multifocal recommendations in one place.',
+      cl_title: 'Contact Lens Guide & Price',
+      cl_desc: 'Six major brands: 69 clear lines · 99 price rows and 83 color options (1DAY · 3DAY · 1MONTH · wearing photos), sphere and astigmatism power conversion, multifocal prescription recommendations and a full-screen customer view.',
+      cl_c1: '6 brands · 69 clear lines · 99 price rows + 83 colors', cl_c2: '1DAY · 3DAY · 1MONTH · wearing photos',
+      cl_c3: 'Sphere · astigmatism power conversion', cl_c4: 'Multifocal prescription recommendation',
+      cl_c5: 'Full-screen customer view · search · quick filters · compare', cl_c6: 'KR | EN | 中文',
+      cl_note: 'External site · opens in a new tab',
       p_rx_title: 'Rx · Receipt',
-      p_rx_desc: 'Receipt, cash receipt & Tax-Free issuance guide/tools — coming soon',
-      rx_soon_title: 'Receipt issuance tools coming soon',
-      rx_soon_desc: 'A space for a receipt, cash receipt and Tax-Free issuance guide and tools. They will be linked here once ready.',
+      p_rx_desc: 'Receipts, cash receipts and Tax-Free issuance — the store RX receipt tool.',
+      rx_title: 'RX Receipt Issuance',
+      rx_desc: 'Customer data stays only in your browser (IndexedDB) and is never sent to a server. Lossless Excel (.xlsx) and PDF/print output, plus sales-screen capture OCR (PC screen, mobile camera, paste).',
+      rx_c1: 'IndexedDB only · never sent to a server', rx_c2: 'Lossless .xlsx · PDF/print', rx_c3: 'Sales screen capture OCR',
+      rx_c4: 'Lens single 58 · progressive 4 / CL clear 98 · color 110', rx_c5: 'Frame · D.O.B auto-format',
+      rx_note: 'External site · opens in a new tab',
       rx_quick_label: 'Related pages you can open now',
       rx_fx_title: 'Progressive Lens Guide', rx_fx_desc: 'FX & calculator · lens quote · try-on · design',
       rx_mark_title: 'Progressive Mark Finder', rx_mark_desc: 'Search laser marks by manufacturer',
@@ -1305,7 +1381,11 @@
       tf_res_empty: 'Enter a purchase amount to see the estimated refund.',
       tf_res_empty_sub: 'KRW 15,000+ · reference estimate only',
       tf_note: 'Actual refunds vary by refund operator (Global Tax Free, Global Blue, etc.) and each store’s partner fee rate. This calculator is a reference estimate based on the immediate-refund bracket table.',
-      tf_foot: 'Final eligibility and amount depend on the store, the refund operator and customs confirmation.'
+      tf_foot: 'Final eligibility and amount depend on the store, the refund operator and customs confirmation.',
+      tf_qr_title: 'Store Tax-Free QR',
+      tf_qr_alt: 'Store Tax-Free QR code',
+      tf_qr_btn: 'Open Tax-Free guide',
+      tf_qr_sub: 'Scan the QR code with your phone to open our store Tax-Free guide.'
     },
     zh: {
       docTitle: '眼镜店综合门户 — 渐进 · 单焦点 · CL · Rx',
@@ -1319,7 +1399,7 @@
       tab_single: '单焦点', tab_single_sub: 'Single Vision',
       tab_cl: 'CL', tab_cl_sub: 'Contact Lens',
       tab_rx: 'Rx', tab_rx_sub: '开具收据',
-      badge_data: '数据', badge_external: '外部网站', badge_soon: '开具收据 · 准备中', badge_cl: '指南', badge_guide: '指南',
+      badge_data: '数据', badge_external: '外部网站', badge_guide: '指南',
       cta_open: '打开', cta_new: '在新窗口打开',
       p_prog_title: '渐进镜片',
       p_prog_desc: '价格·膜层·视野·标记 — 渐进镜片咨询用的两个页面。',
@@ -1336,14 +1416,20 @@
       sv_c1: '普通·变色·高屈光·太阳镜·偏光', sv_c2: '价格比较表', sv_c3: '度数推荐', sv_c4: '退税指南',
       sv_note: '单焦点专页 · 在新窗口打开',
       p_cl_title: '隐形眼镜 (CL)',
-      p_cl_desc: '各品牌产品·门店售价·验配指南一屏查看。',
-      cl_title: '隐形眼镜指南·价格表',
-      cl_desc: '六大品牌 · 门店售价 · 多焦验配指南 · 官方图片。',
-      cl_c1: '六大品牌', cl_c2: '门店售价', cl_c3: '多焦验配', cl_c4: '度数换算',
+      p_cl_desc: '六大品牌透明·彩色系列与价格、度数换算·多焦推荐一屏查看。',
+      cl_title: '隐形眼镜指南与价目',
+      cl_desc: '六大品牌透明 69 个系列·99 个价格行与彩色 83 款（1DAY·3DAY·1MONTH·佩戴实拍），支持球面·散光度数换算、多焦处方量推荐与顾客展示全屏模式。',
+      cl_c1: '六大品牌 透明 69系列·99价格行 + 彩色 83款', cl_c2: '1DAY·3DAY·1MONTH·佩戴实拍',
+      cl_c3: '球面·散光度数换算', cl_c4: '多焦处方量推荐',
+      cl_c5: '顾客展示全屏 · 综合搜索 · 快捷筛选 · 对比', cl_c6: 'KR | EN | 中文',
+      cl_note: '外部网站 · 在新窗口打开',
       p_rx_title: 'Rx · 开具收据',
-      p_rx_desc: '收据·现金收据·退税(Tax Free)开具指南与工具 — 准备中',
-      rx_soon_title: '收据开具工具准备中',
-      rx_soon_desc: '用于收据、现金收据与退税(Tax Free)开具指南及工具的空间。整理好后会连接到这里。',
+      p_rx_desc: '收据·现金收据·退税(Tax Free)开具 — 门店 RX 收据开具工具。',
+      rx_title: 'RX 处方收据开具',
+      rx_desc: '客户信息仅保存在浏览器 IndexedDB 中，不会发送到服务器。支持无损 Excel（.xlsx）·PDF/打印输出，以及销售画面截图 OCR（PC 屏幕·手机相机·粘贴）。',
+      rx_c1: 'IndexedDB 本地存储 · 不上传服务器', rx_c2: '无损 .xlsx · PDF/打印', rx_c3: '销售画面截图 OCR',
+      rx_c4: 'Lens 单焦 58·渐进 4 / CL 透明 98·彩色 110', rx_c5: '镜框 · D.O.B 自动格式',
+      rx_note: '外部网站 · 在新窗口打开',
       rx_quick_label: '现在可查看的相关页面',
       rx_fx_title: '渐进镜片指南', rx_fx_desc: '汇率·计算器·镜片报价·体验·设计',
       rx_mark_title: '渐进标记查询器', rx_mark_desc: '标记搜索·按厂商查询',
@@ -1378,7 +1464,11 @@
       tf_res_empty: '输入购买金额即可计算预计退税额。',
       tf_res_empty_sub: '15,000 韩元以上 · 仅供参考的估算值',
       tf_note: '实际退税额会因退税代理公司（Global Tax Free、Global Blue 等）及门店合作手续费率而不同。本计算器是即时退税区间表基础上的估算，仅供参考。',
-      tf_foot: '最终能否退税及金额以门店、退税代理和海关确认结果为准。'
+      tf_foot: '最终能否退税及金额以门店、退税代理和海关确认结果为准。',
+      tf_qr_title: '本店退税指南二维码',
+      tf_qr_alt: '本店退税指南二维码',
+      tf_qr_btn: '打开退税指南',
+      tf_qr_sub: '用手机扫描二维码，查看本店退税指南。'
     }
   };
 
@@ -1425,6 +1515,9 @@
     });
     document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
       el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+      el.setAttribute('alt', t(el.getAttribute('data-i18n-alt')));
     });
     renderTaxFree();
     document.querySelectorAll('.lang-btn').forEach(function (b) {

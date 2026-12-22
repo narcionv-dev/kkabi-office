@@ -12,6 +12,7 @@
 
 ---
 
+- **2026-12-22 `/hub/` TAX FREE 모달에 매장 텍스프리 QR 추가 (`sw.js` v108)**: `hub/assets/tax-refund-qr.png`(1176×1176 PNG) 복사·`sw.js` `ASSETS` 등록, 모달에 3개 언어 라벨(`우리 매장 텍스프리 안내 QR` / `Store Tax-Free QR` / `本店退税指南二维码`)·흰색 카드(다크모드 유지)·새 탭 바로가기(`https://narcion-spec.github.io/option-pro/tax-refund/`) 추가 · `#panel-rx` 준비 중 카드 → 실제 `RX 영수증 발행` 라이브 사이트(`https://narcion-spec.github.io/option-pro/rx-receipt/`) 카드 교체 · `#panel-cl` `../contact/` → 까바 님 콘택트렌즈 사이트(`https://narcion-spec.github.io/option-pro/contact/`) 교체(새 탭·외부 사이트 배지, `contact/index.html` 무수정) · 데스크톱 3열(가이드|계산기|QR)·390px 세로 배치 · `sw.js` `kkabi-office-v107` → `v108` · 기존 5개 페이지 무수정.
 - **2026-12-22 `/hub/` Rx = 영수증 발행 · TAX FREE 모달 · 누진 정식 카드 제거 (`sw.js` v107)**: Rx(ko `영수증 발행` · en `Receipt` · zh `开具收据`) 3개 언어 문구(탭 서브라벨·패널 제목·배지·설명) 수정 · 누진 패널 `../lens/`(정식) 카드 제거(2장) · Rx 빠른 링크 `../lens/` → `../fx/` · 헤더 `TAX FREE` 버튼+모달(3개 언어 기본 안내·즉시환급 구간표 예상 계산기, ESC·바깥 클릭·포커스 트랩) · `sw.js` `kkabi-office-v106` → `v107` · `/lens/` 등 기존 5개 페이지 무수정.
 
 ## 2026-12-22 (`/hub/` 안경원 통합 허브 4칸 런처 신설 · `sw.js` v106)
