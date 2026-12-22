@@ -20,7 +20,7 @@
 | `dinner/index.html` | 1,668 | 명동점 날짜별 출근·휴무 기반 저녁식사 인원 체크 (2026-12~2027-01 휴무표) |
 | `contact/index.html` | 2,835 | 콘택트렌즈 도수 변환·매장 판매가·제품 사진·멀티포컬 가이드 |
 | `hub/index.html` | 1,213 | 안경원 통합 허브 — 상단 4칸 카드(누진·단초점·CL·Rx) → 선택 시 아래 사이트 정보 패널·바로가기 (KO/EN/中文, 라이트/다크, `#progressive`/`#single`/`#cl`/`#rx`) |
-| `sw.js` | | 7경로 공용 서비스워커. `CACHE = 'kkabi-office-v106'` (L2) |
+| `sw.js` | | 7경로 공용 서비스워커. `CACHE = 'kkabi-office-v107'` (L2) |
 | `robots.txt` · `manifest.webmanifest` · `icons/` · `favicon.svg` | | PWA·검색 색인 차단 |
 
 ## 주요 화면 · 심볼 위치

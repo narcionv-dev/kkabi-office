@@ -155,7 +155,6 @@
     word-break: keep-all;
   }
   .lang {
-    margin-left: auto;
     flex: none;
     display: inline-flex;
     align-items: center;
@@ -564,6 +563,210 @@
   .aux-link svg { display: block; flex: none; color: var(--muted); }
   .aux-link:hover svg { color: var(--accent); }
 
+
+  /* ── Header tools: TAX FREE + language ─── */
+  .top-tools {
+    margin-left: auto;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .taxfree-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 13px;
+    border-radius: 15px;
+    border: 1px solid var(--gold-ring);
+    background: var(--surface-glass);
+    box-shadow: var(--shadow-sm);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    color: var(--ink);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease, transform 0.16s ease;
+  }
+  .taxfree-btn:hover { border-color: var(--gold); background: var(--gold-soft); }
+  .taxfree-btn:active { transform: scale(0.97); }
+  .taxfree-icon { display: inline-flex; color: var(--gold); flex: none; }
+  .taxfree-icon svg { display: block; }
+
+  /* ── TAX FREE modal ─────────────────────── */
+  html.tf-lock, html.tf-lock body { overflow: hidden; }
+  dialog.tf-modal {
+    margin: auto;
+    padding: 0;
+    width: min(600px, calc(100vw - 24px));
+    max-width: none;
+    max-height: min(88vh, 760px);
+    max-height: min(88dvh, 760px);
+    border: 1px solid var(--border-strong);
+    border-radius: 24px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+  dialog.tf-modal::backdrop {
+    background: rgba(8, 12, 18, 0.52);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+  .tf-sheet { display: flex; flex-direction: column; max-height: inherit; }
+  .tf-head {
+    flex: none;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 16px 12px 20px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--surface), var(--surface-2));
+  }
+  .tf-eyebrow {
+    margin: 0 0 2px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+  }
+  .tf-head h2 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+  .tf-close {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 44px; height: 44px;
+    margin: -4px -2px 0 0;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.16s ease;
+  }
+  .tf-close:hover { background: var(--surface-2); border-color: var(--border-strong); color: var(--ink); }
+  .tf-close:active { transform: scale(0.95); }
+  .tf-close svg { display: block; }
+  .tf-body {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 14px 20px 22px;
+  }
+  .tf-lede { margin: 0 0 12px; font-size: 13.5px; color: var(--ink-2); line-height: 1.5; word-break: keep-all; }
+  .tf-sec-title { margin: 4px 0 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.02em; color: var(--ink); }
+  .tf-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .tf-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 12px;
+    border-radius: 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .tf-step-no {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-ring);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .tf-step-body { min-width: 0; }
+  .tf-step-t { margin: 0 0 2px; font-size: 13.5px; font-weight: 800; line-height: 1.35; }
+  .tf-step-d { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.5; word-break: keep-all; }
+  .tf-calc {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 18px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-ring);
+  }
+  .tf-calc h3 { margin: 0 0 8px; font-size: 15px; font-weight: 800; }
+  .tf-label { display: block; margin: 0 0 6px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+  .tf-field { position: relative; }
+  .tf-input {
+    width: 100%;
+    height: 48px;
+    padding: 0 40px 0 14px;
+    border-radius: 13px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  .tf-input::placeholder { color: var(--muted); font-weight: 500; }
+  .tf-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+  .tf-unit {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .tf-result {
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .tf-res-kicker { margin: 0 0 3px; font-size: 12px; font-weight: 800; letter-spacing: 0.03em; color: var(--gold); }
+  .tf-res-main { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; }
+  .tf-res-sub { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+  .tf-note, .tf-foot { margin: 10px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+  .tf-foot { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); }
+
+
+  @media (min-width: 820px) {
+    dialog.tf-modal { width: min(880px, calc(100vw - 32px)); max-height: min(90vh, 720px); max-height: min(90dvh, 720px); }
+    .tf-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+      column-gap: 18px;
+      align-items: start;
+    }
+    .tf-lede, .tf-foot { grid-column: 1 / -1; }
+    .tf-calc { margin-top: 0; position: sticky; top: 0; }
+  }
+
+  @media (max-width: 640px) {
+    dialog.tf-modal {
+      margin: auto 0 0;
+      width: 100%;
+      max-width: 100%;
+      max-height: 90vh;
+      max-height: 90dvh;
+      border-radius: 24px 24px 0 0;
+      border-left: 0;
+      border-right: 0;
+      border-bottom: 0;
+    }
+    .tf-head { padding: 14px 12px 10px 16px; }
+    .tf-body { padding: 12px 16px calc(18px + env(safe-area-inset-bottom)); }
+    .tf-head h2 { font-size: 18px; }
+  }
+
   /* ── Responsive ─────────────────────────── */
   @media (max-width: 640px) {
     .top { padding-bottom: 12px; }
@@ -641,10 +844,21 @@
         <p class="subtitle" data-i18n="subtitle">누진 · 단초점 · CL · Rx — 매장에서 쓰는 렌즈 사이트를 한곳에</p>
       </div>
     </div>
-    <div class="lang" role="group" aria-label="언어 선택" data-i18n-aria="langLabel">
-      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KO</button>
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+    <div class="top-tools">
+      <button type="button" class="taxfree-btn" id="taxfreeOpen" aria-haspopup="dialog" aria-controls="taxfreeModal" aria-label="텍스프리 환급 안내 열기" data-i18n-aria="tf_btn_aria">
+        <span class="taxfree-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3.5h12v17l-2.2-1.5-1.9 1.5-1.9-1.5L10 20.5 8.1 19 6 20.5Z"/>
+            <path d="M9 8.5h6M9 12h6M9 15.5h3.5"/>
+          </svg>
+        </span>
+        <span>TAX FREE</span>
+      </button>
+      <div class="lang" role="group" aria-label="언어 선택" data-i18n-aria="langLabel">
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KO</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
     </div>
   </header>
 
@@ -700,7 +914,7 @@
               </svg>
             </span>
             <span class="tab-name" data-i18n="tab_rx">Rx</span>
-            <span class="tab-sub" data-i18n="tab_rx_sub">Prescription</span>
+            <span class="tab-sub" data-i18n="tab_rx_sub">영수증 발행</span>
           </button>
         </div>
       </div>
@@ -720,15 +934,15 @@
       <section class="panel" id="panel-progressive" role="tabpanel" aria-labelledby="tab-progressive" data-panel="progressive">
         <div class="panel-head">
           <h2 data-i18n="p_prog_title">누진렌즈</h2>
-          <p data-i18n="p_prog_desc">가격·코팅·시야·각인까지 — 누진렌즈 상담에 쓰는 세 화면.</p>
+          <p data-i18n="p_prog_desc">가격·코팅·시야·각인까지 — 누진렌즈 상담에 쓰는 두 화면.</p>
         </div>
         <div class="cards">
           <a class="card" href="../fx/">
             <div class="card-top">
-              <span class="badge" data-i18n="badge_beta">베타</span>
+              <span class="badge" data-i18n="badge_guide">가이드</span>
               <span class="card-num">01</span>
             </div>
-            <h3 data-i18n="fx_title">누진렌즈 가이드 (베타)</h3>
+            <h3 data-i18n="fx_title">누진렌즈 가이드</h3>
             <p class="card-desc" data-i18n="fx_desc">환율·일반 계산기·렌즈 견적·체험·설계 5탭. 에실로 GRADE 5~7 12월 변색 프로모션 반영.</p>
             <div class="chips">
               <span class="chip" data-i18n="fx_c1">환율·계산기</span>
@@ -743,31 +957,10 @@
             </div>
           </a>
 
-          <a class="card" href="../lens/">
-            <div class="card-top">
-              <span class="badge badge--gold" data-i18n="badge_official">정식</span>
-              <span class="card-num">02</span>
-            </div>
-            <h3 data-i18n="lens_title">누진렌즈 가이드 (정식)</h3>
-            <p class="card-desc" data-i18n="lens_desc">등급별 가격·코팅 비교·시야 영역 비교·도수 시뮬레이터.</p>
-            <div class="chips">
-              <span class="chip" data-i18n="lens_c1">등급별 가격</span>
-              <span class="chip" data-i18n="lens_c2">코팅 비교</span>
-              <span class="chip" data-i18n="lens_c3">시야 영역</span>
-              <span class="chip" data-i18n="lens_c4">도수 시뮬레이터</span>
-            </div>
-            <div class="card-cta">
-              <span data-i18n="cta_open">열기</span>
-              <span class="cta-arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-              </span>
-            </div>
-          </a>
-
           <a class="card" href="../mark/">
             <div class="card-top">
               <span class="badge" data-i18n="badge_data">데이터</span>
-              <span class="card-num">03</span>
+              <span class="card-num">02</span>
             </div>
             <h3 data-i18n="mark_title">누진 마크 검색기</h3>
             <p class="card-desc" data-i18n="mark_desc">15,188건 · 100개 제조사 · 공식 확인 2,310건 · 나라별 공개 소비자가.</p>
@@ -851,13 +1044,13 @@
       <!-- Rx -->
       <section class="panel" id="panel-rx" role="tabpanel" aria-labelledby="tab-rx" data-panel="rx" hidden>
         <div class="panel-head">
-          <h2 data-i18n="p_rx_title">Rx · 처방</h2>
-          <p data-i18n="p_rx_desc">처방·특수렌즈·주문 가이드를 준비하고 있어요.</p>
+          <h2 data-i18n="p_rx_title">Rx · 영수증 발행</h2>
+          <p data-i18n="p_rx_desc">영수증 · 현금영수증 · 세금환급(Tax Free) 발행 안내 및 도구를 연결할 공간 — 현재 준비 중</p>
         </div>
         <div class="cards">
           <div class="card card--soon">
             <div class="card-top">
-              <span class="badge badge--gold" data-i18n="badge_soon">준비 중</span>
+              <span class="badge badge--gold" data-i18n="badge_soon">영수증 발행 · 준비 중</span>
               <span class="soon-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M7 3.5h10M7 20.5h10"/>
@@ -865,14 +1058,14 @@
                 </svg>
               </span>
             </div>
-            <h3 data-i18n="rx_soon_title">처방 · 주문 가이드 준비 중</h3>
-            <p class="card-desc" data-i18n="rx_soon_desc">Rx 전용 페이지는 아직 없어요. 처방·특수렌즈·주문 안내가 정리되면 이 칸에 연결됩니다.</p>
+            <h3 data-i18n="rx_soon_title">영수증 발행 도구 준비 중</h3>
+            <p class="card-desc" data-i18n="rx_soon_desc">영수증 · 현금영수증 · 세금환급(Tax Free) 발행 안내와 도구를 연결할 공간이에요. 정리되면 이 칸에 연결됩니다.</p>
           </div>
         </div>
         <div class="quick">
           <p class="quick-label" data-i18n="rx_quick_label">지금 바로 볼 수 있는 관련 페이지</p>
           <div class="quick-links">
-            <a class="qlink" href="../lens/">
+            <a class="qlink" href="../fx/">
               <span class="qlink-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="8.4"/>
@@ -882,8 +1075,8 @@
                 </svg>
               </span>
               <span class="qlink-text">
-                <span class="qlink-title" data-i18n="rx_lens_title">누진렌즈 가이드 (정식)</span>
-                <span class="qlink-sub" data-i18n="rx_lens_desc">등급별 가격·코팅·시야 비교</span>
+                <span class="qlink-title" data-i18n="rx_fx_title">누진렌즈 가이드</span>
+                <span class="qlink-sub" data-i18n="rx_fx_desc">환율·계산기·렌즈 견적·체험·설계</span>
               </span>
               <span class="qlink-arrow" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
@@ -923,6 +1116,48 @@
   </footer>
 </div>
 
+<dialog class="tf-modal" id="taxfreeModal" aria-labelledby="tfTitle" aria-describedby="tfLede">
+  <div class="tf-sheet">
+    <div class="tf-head">
+      <div>
+        <p class="tf-eyebrow">TAX FREE</p>
+        <h2 id="tfTitle" data-i18n="tf_title">텍스프리 환급 안내</h2>
+      </div>
+      <button type="button" class="tf-close" id="taxfreeClose" aria-label="닫기" data-i18n-aria="tf_close">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="tf-body">
+      <p class="tf-lede" id="tfLede" data-i18n="tf_lede">대한민국을 찾은 외국인 관광객을 위한 부가세(택스프리) 환급 기본 안내와 예상 환급 계산기예요.</p>
+      <div class="tf-guide">
+      <p class="tf-sec-title" data-i18n="tf_guide_title">환급 기본 안내</p>
+      <ul class="tf-steps">
+        <li class="tf-step"><span class="tf-step-no" aria-hidden="true">1</span><div class="tf-step-body"><p class="tf-step-t" data-i18n="tf_g1_t">대상</p><p class="tf-step-d" data-i18n="tf_g1_d">한국 비거주 외국인 관광객(체류 6개월 미만), 해외 거주 2년 이상·체류 3개월 이하인 재외국민. 여권을 준비해 주세요.</p></div></li>
+        <li class="tf-step"><span class="tf-step-no" aria-hidden="true">2</span><div class="tf-step-body"><p class="tf-step-t" data-i18n="tf_g2_t">최소 구매 금액</p><p class="tf-step-d" data-i18n="tf_g2_d">같은 매장에서 1회 영수증(부가세 포함) 15,000원 이상부터 환급 대상이에요.</p></div></li>
+        <li class="tf-step"><span class="tf-step-no" aria-hidden="true">3</span><div class="tf-step-body"><p class="tf-step-t" data-i18n="tf_g3_t">즉시환급</p><p class="tf-step-d" data-i18n="tf_g3_d">1회 100만원 미만, 체류 중 합계 500만원 이하까지 가능해요. 매장에서 여권을 확인한 뒤 세액을 뺀 금액으로 결제하고, 출국 시 물품을 소지해 주세요(세관 확인 대비).</p></div></li>
+        <li class="tf-step"><span class="tf-step-no" aria-hidden="true">4</span><div class="tf-step-body"><p class="tf-step-t" data-i18n="tf_g4_t">일반(사후)환급</p><p class="tf-step-d" data-i18n="tf_g4_d">즉시환급 대상이 아니면 영수증·환급확인서를 받아 출국 시 세관 확인 후 공항·항만 환급창구나 키오스크에서 받아요. 시내 환급창구는 1회 600만원 이하까지예요.</p></div></li>
+        <li class="tf-step"><span class="tf-step-no" aria-hidden="true">5</span><div class="tf-step-body"><p class="tf-step-t" data-i18n="tf_g5_t">반출 기한·제외 품목</p><p class="tf-step-d" data-i18n="tf_g5_d">구입일부터 3개월 이내 국외로 반출해야 해요. 이미 개봉·사용한 물건, 면세점 구입품, 음식·마사지 같은 서비스는 제외돼요.</p></div></li>
+      </ul>
+      </div>
+      <section class="tf-calc" aria-labelledby="tfCalcTitle">
+        <h3 id="tfCalcTitle" data-i18n="tf_calc_title">예상 환급 계산기</h3>
+        <label class="tf-label" for="tfAmount" data-i18n="tf_calc_label">구매 금액 (원화, 부가세 포함)</label>
+        <div class="tf-field">
+          <input class="tf-input" id="tfAmount" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 150,000" data-i18n-placeholder="tf_calc_ph">
+          <span class="tf-unit" aria-hidden="true">원</span>
+        </div>
+        <div class="tf-result">
+          <p class="tf-res-kicker" id="tfResKicker" hidden></p>
+          <p class="tf-res-main" id="tfResMain">구매 금액을 입력하면 예상 환급액을 계산해요.</p>
+          <p class="tf-res-sub" id="tfResSub">15,000원 이상 · 참고용 추정치</p>
+        </div>
+        <p class="tf-note" data-i18n="tf_note">환급 대행사(Global Tax Free·Global Blue 등)와 개별 매장의 제휴 수수료율에 따라 실제 환급액은 달라질 수 있어요. 이 계산기는 즉시환급 구간표 기반 참고용 추정치예요.</p>
+      </section>
+      <p class="tf-foot" data-i18n="tf_foot">실제 환급 가능 여부와 금액은 매장·환급 대행사·세관 확인 결과에 따라 달라집니다.</p>
+    </div>
+  </div>
+</dialog>
+
 <script>
 (function () {
   var I18N = {
@@ -937,17 +1172,14 @@
       tab_progressive: '누진', tab_progressive_sub: 'Progressive',
       tab_single: '단초점', tab_single_sub: 'Single Vision',
       tab_cl: 'CL', tab_cl_sub: 'Contact Lens',
-      tab_rx: 'Rx', tab_rx_sub: 'Prescription',
-      badge_beta: '베타', badge_official: '정식', badge_data: '데이터', badge_external: '외부 사이트', badge_soon: '준비 중', badge_cl: '가이드',
+      tab_rx: 'Rx', tab_rx_sub: '영수증 발행',
+      badge_data: '데이터', badge_external: '외부 사이트', badge_soon: '영수증 발행 · 준비 중', badge_cl: '가이드', badge_guide: '가이드',
       cta_open: '열기', cta_new: '새 창에서 열기',
       p_prog_title: '누진렌즈',
-      p_prog_desc: '가격·코팅·시야·각인까지 — 누진렌즈 상담에 쓰는 세 화면.',
-      fx_title: '누진렌즈 가이드 (베타)',
+      p_prog_desc: '가격·코팅·시야·각인까지 — 누진렌즈 상담에 쓰는 두 화면.',
+      fx_title: '누진렌즈 가이드',
       fx_desc: '환율·일반 계산기·렌즈 견적·체험·설계 5탭. 에실로 GRADE 5~7 12월 변색 프로모션 반영.',
       fx_c1: '환율·계산기', fx_c2: '견적·체험·설계', fx_c3: 'Transitions 12월 프로모션',
-      lens_title: '누진렌즈 가이드 (정식)',
-      lens_desc: '등급별 가격·코팅 비교·시야 영역 비교·도수 시뮬레이터.',
-      lens_c1: '등급별 가격', lens_c2: '코팅 비교', lens_c3: '시야 영역', lens_c4: '도수 시뮬레이터',
       mark_title: '누진 마크 검색기',
       mark_desc: '15,188건 · 100개 제조사 · 공식 확인 2,310건 · 나라별 공개 소비자가.',
       mark_c1: '각인 검색', mark_c2: '카메라 확대경', mark_c3: '도형 패드', mark_c4: '나라별 가격',
@@ -962,15 +1194,45 @@
       cl_title: '콘택트렌즈 가이드·가격표',
       cl_desc: '6대 브랜드 · 매장 판매가 · 멀티포컬 피팅 가이드 · 공식 사진.',
       cl_c1: '6대 브랜드', cl_c2: '매장 판매가', cl_c3: '멀티포컬 피팅', cl_c4: '도수 변환',
-      p_rx_title: 'Rx · 처방',
-      p_rx_desc: '처방·특수렌즈·주문 가이드를 준비하고 있어요.',
-      rx_soon_title: '처방 · 주문 가이드 준비 중',
-      rx_soon_desc: 'Rx 전용 페이지는 아직 없어요. 처방·특수렌즈·주문 안내가 정리되면 이 칸에 연결됩니다.',
+      p_rx_title: 'Rx · 영수증 발행',
+      p_rx_desc: '영수증 · 현금영수증 · 세금환급(Tax Free) 발행 안내 및 도구를 연결할 공간 — 현재 준비 중',
+      rx_soon_title: '영수증 발행 도구 준비 중',
+      rx_soon_desc: '영수증 · 현금영수증 · 세금환급(Tax Free) 발행 안내와 도구를 연결할 공간이에요. 정리되면 이 칸에 연결됩니다.',
       rx_quick_label: '지금 바로 볼 수 있는 관련 페이지',
-      rx_lens_title: '누진렌즈 가이드 (정식)', rx_lens_desc: '등급별 가격·코팅·시야 비교',
+      rx_fx_title: '누진렌즈 가이드', rx_fx_desc: '환율·계산기·렌즈 견적·체험·설계',
       rx_mark_title: '누진 마크 검색기', rx_mark_desc: '각인 검색·제조사별 마크',
       aux_label: '매장 업무용',
-      aux_dinner: '명동점 근무·저녁식사 체크'
+      aux_dinner: '명동점 근무·저녁식사 체크',
+      tf_btn_aria: '텍스프리 환급 안내 열기',
+      tf_close: '닫기',
+      tf_title: '텍스프리 환급 안내',
+      tf_lede: '대한민국을 찾은 외국인 관광객을 위한 부가세(택스프리) 환급 기본 안내와 예상 환급 계산기예요.',
+      tf_guide_title: '환급 기본 안내',
+      tf_g1_t: '대상',
+      tf_g1_d: '한국 비거주 외국인 관광객(체류 6개월 미만), 해외 거주 2년 이상·체류 3개월 이하인 재외국민. 여권을 준비해 주세요.',
+      tf_g2_t: '최소 구매 금액',
+      tf_g2_d: '같은 매장에서 1회 영수증(부가세 포함) 15,000원 이상부터 환급 대상이에요.',
+      tf_g3_t: '즉시환급',
+      tf_g3_d: '1회 100만원 미만, 체류 중 합계 500만원 이하까지 가능해요. 매장에서 여권을 확인한 뒤 세액을 뺀 금액으로 결제하고, 출국 시 물품을 소지해 주세요(세관 확인 대비).',
+      tf_g4_t: '일반(사후)환급',
+      tf_g4_d: '즉시환급 대상이 아니면 영수증·환급확인서를 받아 출국 시 세관 확인 후 공항·항만 환급창구나 키오스크에서 받아요. 시내 환급창구는 1회 600만원 이하까지예요.',
+      tf_g5_t: '반출 기한·제외 품목',
+      tf_g5_d: '구입일부터 3개월 이내 국외로 반출해야 해요. 이미 개봉·사용한 물건, 면세점 구입품, 음식·마사지 같은 서비스는 제외돼요.',
+      tf_calc_title: '예상 환급 계산기',
+      tf_calc_label: '구매 금액 (원화, 부가세 포함)',
+      tf_calc_ph: '예: 150,000',
+      tf_k_im: '즉시환급 가능',
+      tf_k_gen: '일반(사후)환급 대상',
+      tf_res_est: '예상 환급액 약 {amt}원',
+      tf_res_rate: '구매가의 {rate}% · 즉시환급 구간표 기준 추정치',
+      tf_res_vat: 'VAT 상당액 약 {amt}원',
+      tf_res_gen_sub: '1회 100만원 이상은 매장 즉시환급 대상이 아니에요. 환급 대행사 수수료가 차감되어 실제 환급액은 VAT 상당액보다 적어요.',
+      tf_res_low: '1회 15,000원 이상 구매부터 환급 대상이에요.',
+      tf_res_low_sub: '같은 매장·같은 날 영수증 1장 기준이에요.',
+      tf_res_empty: '구매 금액을 입력하면 예상 환급액을 계산해요.',
+      tf_res_empty_sub: '15,000원 이상 · 참고용 추정치',
+      tf_note: '환급 대행사(Global Tax Free·Global Blue 등)와 개별 매장의 제휴 수수료율에 따라 실제 환급액은 달라질 수 있어요. 이 계산기는 즉시환급 구간표 기반 참고용 추정치예요.',
+      tf_foot: '실제 환급 가능 여부와 금액은 매장·환급 대행사·세관 확인 결과에 따라 달라집니다.'
     },
     en: {
       docTitle: 'Optical Hub — Progressive · Single Vision · CL · Rx',
@@ -983,17 +1245,14 @@
       tab_progressive: 'Progressive', tab_progressive_sub: 'Near · Mid · Far',
       tab_single: 'Single Vision', tab_single_sub: 'One focus',
       tab_cl: 'CL', tab_cl_sub: 'Contact Lens',
-      tab_rx: 'Rx', tab_rx_sub: 'Prescription',
-      badge_beta: 'Beta', badge_official: 'Official', badge_data: 'Data', badge_external: 'External site', badge_soon: 'Coming soon', badge_cl: 'Guide',
+      tab_rx: 'Rx', tab_rx_sub: 'Receipt',
+      badge_data: 'Data', badge_external: 'External site', badge_soon: 'Receipt · Coming soon', badge_cl: 'Guide', badge_guide: 'Guide',
       cta_open: 'Open', cta_new: 'Open in new tab',
       p_prog_title: 'Progressive lenses',
-      p_prog_desc: 'Pricing, coatings, fields of view and laser marks — three pages for progressive lens consultations.',
-      fx_title: 'Progressive Lens Guide (Beta)',
+      p_prog_desc: 'Pricing, coatings, fields of view and laser marks — two pages for progressive lens consultations.',
+      fx_title: 'Progressive Lens Guide',
       fx_desc: 'Five tabs: FX rates, calculator, lens quote, try-on and lens design. Includes the Essilor GRADE 5–7 December Transitions promo.',
       fx_c1: 'FX & calculator', fx_c2: 'Quote · Try-on · Design', fx_c3: 'Transitions December promo',
-      lens_title: 'Progressive Lens Guide (Official)',
-      lens_desc: 'Pricing by grade, coating comparison, field-of-view comparison and a prescription simulator.',
-      lens_c1: 'Pricing by grade', lens_c2: 'Coating comparison', lens_c3: 'Field of view', lens_c4: 'Rx simulator',
       mark_title: 'Progressive Mark Finder',
       mark_desc: '15,188 marks · 100 manufacturers · 2,310 officially verified · public retail prices by country.',
       mark_c1: 'Mark search', mark_c2: 'Camera magnifier', mark_c3: 'Symbol pad', mark_c4: 'Prices by country',
@@ -1008,15 +1267,45 @@
       cl_title: 'Contact Lens Guide & Price List',
       cl_desc: 'Six major brands · store prices · multifocal fitting guide · official photos.',
       cl_c1: 'Six major brands', cl_c2: 'Store prices', cl_c3: 'Multifocal fitting', cl_c4: 'Rx conversion',
-      p_rx_title: 'Rx · Prescription',
-      p_rx_desc: 'A prescription, special lens and ordering guide is on the way.',
-      rx_soon_title: 'Prescription & ordering guide coming soon',
-      rx_soon_desc: 'There is no dedicated Rx page yet. Prescription, special lens and ordering guides will be linked here once ready.',
+      p_rx_title: 'Rx · Receipt',
+      p_rx_desc: 'Receipt, cash receipt & Tax-Free issuance guide/tools — coming soon',
+      rx_soon_title: 'Receipt issuance tools coming soon',
+      rx_soon_desc: 'A space for a receipt, cash receipt and Tax-Free issuance guide and tools. They will be linked here once ready.',
       rx_quick_label: 'Related pages you can open now',
-      rx_lens_title: 'Progressive Lens Guide (Official)', rx_lens_desc: 'Pricing by grade · coatings · field of view',
+      rx_fx_title: 'Progressive Lens Guide', rx_fx_desc: 'FX & calculator · lens quote · try-on · design',
       rx_mark_title: 'Progressive Mark Finder', rx_mark_desc: 'Search laser marks by manufacturer',
       aux_label: 'Store operations',
-      aux_dinner: 'Myeongdong shift & dinner check'
+      aux_dinner: 'Myeongdong shift & dinner check',
+      tf_btn_aria: 'Open Tax Free refund guide',
+      tf_close: 'Close',
+      tf_title: 'Tax Free refund guide',
+      tf_lede: 'Basic VAT (Tax Free) refund guide for foreign tourists in Korea, with a quick estimated refund calculator.',
+      tf_guide_title: 'Refund basics',
+      tf_g1_t: 'Who qualifies',
+      tf_g1_d: 'Non-resident foreign tourists staying under 6 months, and overseas Koreans who have lived abroad 2+ years and stay 3 months or less. Bring your passport.',
+      tf_g2_t: 'Minimum purchase',
+      tf_g2_d: 'KRW 15,000 or more per receipt (VAT included) at a single store.',
+      tf_g3_t: 'Immediate refund',
+      tf_g3_d: 'Available under KRW 1,000,000 per purchase and up to KRW 5,000,000 in total per stay. Show your passport at the store and pay the VAT-deducted amount. Keep the goods for a possible customs check at departure.',
+      tf_g4_t: 'General (post-departure) refund',
+      tf_g4_d: 'If not eligible for an immediate refund, keep the receipt/refund voucher and get it confirmed at customs when leaving, then collect the refund at the airport or seaport refund counter or kiosk. Downtown refund counters accept up to KRW 6,000,000 per receipt.',
+      tf_g5_t: 'Deadline & exclusions',
+      tf_g5_d: 'Take the goods out of Korea within 3 months of purchase. Opened or used items, duty-free purchases, and services such as food or massage are not eligible.',
+      tf_calc_title: 'Estimated refund calculator',
+      tf_calc_label: 'Purchase amount (KRW, VAT included)',
+      tf_calc_ph: 'e.g. 150,000',
+      tf_k_im: 'Immediate refund available',
+      tf_k_gen: 'General (post-departure) refund',
+      tf_res_est: 'Estimated refund about KRW {amt}',
+      tf_res_rate: '{rate}% of purchase · estimate from the immediate-refund bracket table',
+      tf_res_vat: 'VAT portion about KRW {amt}',
+      tf_res_gen_sub: 'Purchases of KRW 1,000,000 or more cannot use in-store immediate refund. The refund operator deducts a fee, so the actual refund is less than the VAT portion.',
+      tf_res_low: 'Refunds start from a single purchase of KRW 15,000 or more.',
+      tf_res_low_sub: 'Based on one receipt from the same store on the same day.',
+      tf_res_empty: 'Enter a purchase amount to see the estimated refund.',
+      tf_res_empty_sub: 'KRW 15,000+ · reference estimate only',
+      tf_note: 'Actual refunds vary by refund operator (Global Tax Free, Global Blue, etc.) and each store’s partner fee rate. This calculator is a reference estimate based on the immediate-refund bracket table.',
+      tf_foot: 'Final eligibility and amount depend on the store, the refund operator and customs confirmation.'
     },
     zh: {
       docTitle: '眼镜店综合门户 — 渐进 · 单焦点 · CL · Rx',
@@ -1029,17 +1318,14 @@
       tab_progressive: '渐进', tab_progressive_sub: 'Progressive',
       tab_single: '单焦点', tab_single_sub: 'Single Vision',
       tab_cl: 'CL', tab_cl_sub: 'Contact Lens',
-      tab_rx: 'Rx', tab_rx_sub: 'Prescription',
-      badge_beta: '测试版', badge_official: '正式版', badge_data: '数据', badge_external: '外部网站', badge_soon: '即将上线', badge_cl: '指南',
+      tab_rx: 'Rx', tab_rx_sub: '开具收据',
+      badge_data: '数据', badge_external: '外部网站', badge_soon: '开具收据 · 准备中', badge_cl: '指南', badge_guide: '指南',
       cta_open: '打开', cta_new: '在新窗口打开',
       p_prog_title: '渐进镜片',
-      p_prog_desc: '价格·膜层·视野·标记 — 渐进镜片咨询用的三个页面。',
-      fx_title: '渐进镜片指南（测试版）',
+      p_prog_desc: '价格·膜层·视野·标记 — 渐进镜片咨询用的两个页面。',
+      fx_title: '渐进镜片指南',
       fx_desc: '汇率·计算器·镜片报价·体验·设计 5 个标签页。含依视路 GRADE 5~7 十二月变色促销。',
       fx_c1: '汇率·计算器', fx_c2: '报价·体验·设计', fx_c3: 'Transitions 12月促销',
-      lens_title: '渐进镜片指南（正式版）',
-      lens_desc: '各等级价格·膜层比较·视野比较·度数模拟器。',
-      lens_c1: '各等级价格', lens_c2: '膜层比较', lens_c3: '视野范围', lens_c4: '度数模拟器',
       mark_title: '渐进标记查询器',
       mark_desc: '15,188 条 · 100 家厂商 · 官方确认 2,310 条 · 各国公开零售价。',
       mark_c1: '标记搜索', mark_c2: '相机放大镜', mark_c3: '图形键盘', mark_c4: '各国价格',
@@ -1054,15 +1340,45 @@
       cl_title: '隐形眼镜指南·价格表',
       cl_desc: '六大品牌 · 门店售价 · 多焦验配指南 · 官方图片。',
       cl_c1: '六大品牌', cl_c2: '门店售价', cl_c3: '多焦验配', cl_c4: '度数换算',
-      p_rx_title: 'Rx · 处方',
-      p_rx_desc: '处方·特殊镜片·订购指南正在准备中。',
-      rx_soon_title: '处方·订购指南即将上线',
-      rx_soon_desc: 'Rx 专页尚未开放。处方、特殊镜片与订购说明整理好后会连接到这一栏。',
+      p_rx_title: 'Rx · 开具收据',
+      p_rx_desc: '收据·现金收据·退税(Tax Free)开具指南与工具 — 准备中',
+      rx_soon_title: '收据开具工具准备中',
+      rx_soon_desc: '用于收据、现金收据与退税(Tax Free)开具指南及工具的空间。整理好后会连接到这里。',
       rx_quick_label: '现在可查看的相关页面',
-      rx_lens_title: '渐进镜片指南（正式版）', rx_lens_desc: '各等级价格·膜层·视野比较',
+      rx_fx_title: '渐进镜片指南', rx_fx_desc: '汇率·计算器·镜片报价·体验·设计',
       rx_mark_title: '渐进标记查询器', rx_mark_desc: '标记搜索·按厂商查询',
       aux_label: '门店运营用',
-      aux_dinner: '明洞店排班·晚餐确认'
+      aux_dinner: '明洞店排班·晚餐确认',
+      tf_btn_aria: '打开退税指南',
+      tf_close: '关闭',
+      tf_title: '退税(Tax Free)指南',
+      tf_lede: '面向来韩外国游客的增值税（Tax Free）退税基本指南与预计退税额计算器。',
+      tf_guide_title: '退税基本指南',
+      tf_g1_t: '适用对象',
+      tf_g1_d: '韩国非居民外国游客（停留 6 个月以下），以及在海外居住 2 年以上、停留 3 个月以下的韩裔。请携带护照。',
+      tf_g2_t: '最低购买额',
+      tf_g2_d: '同一门店单次收据（含增值税）满 15,000 韩元以上可申请退税。',
+      tf_g3_t: '即时退税',
+      tf_g3_d: '单次不足 100 万韩元、停留期间合计不超过 500 万韩元时可用。结账时出示护照，按扣除税额后的金额付款；出境时请随身携带商品（以备海关确认）。',
+      tf_g4_t: '一般（事后）退税',
+      tf_g4_d: '不符合即时退税条件时，请保存收据·退税确认单，出境时经海关确认后，在机场·港口的退税柜台或自助机办理退税。市区退税柜台单次上限为 600 万韩元。',
+      tf_g5_t: '携带期限·除外物品',
+      tf_g5_d: '须在购买日起 3 个月内携带出境。已开封·使用过的商品、免税店商品及餐饮·按摩等服务不在退税范围。',
+      tf_calc_title: '预计退税额计算器',
+      tf_calc_label: '购买金额（韩元，含增值税）',
+      tf_calc_ph: '例如 150,000',
+      tf_k_im: '可即时退税',
+      tf_k_gen: '一般（事后）退税对象',
+      tf_res_est: '预计退税额 约 {amt} 韩元',
+      tf_res_rate: '购买金额的 {rate}% · 即时退税区间表估算值',
+      tf_res_vat: '增值税相当额 约 {amt} 韩元',
+      tf_res_gen_sub: '单次 100 万韩元以上不适用门店即时退税。退税代理会扣除手续费，实际退税额低于增值税相当额。',
+      tf_res_low: '单次购买满 15,000 韩元以上可申请退税。',
+      tf_res_low_sub: '按同一门店·同一天单张收据计算。',
+      tf_res_empty: '输入购买金额即可计算预计退税额。',
+      tf_res_empty_sub: '15,000 韩元以上 · 仅供参考的估算值',
+      tf_note: '实际退税额会因退税代理公司（Global Tax Free、Global Blue 等）及门店合作手续费率而不同。本计算器是即时退税区间表基础上的估算，仅供参考。',
+      tf_foot: '最终能否退税及金额以门店、退税代理和海关确认结果为准。'
     }
   };
 
@@ -1107,6 +1423,10 @@
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
       el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
     });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+    });
+    renderTaxFree();
     document.querySelectorAll('.lang-btn').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-lang') === next ? 'true' : 'false');
     });
@@ -1177,6 +1497,123 @@
       applyLang(b.getAttribute('data-lang'));
     });
   });
+
+  // TAX FREE modal + estimated refund calculator
+  var tfDialog = document.getElementById('taxfreeModal');
+  var tfOpen = document.getElementById('taxfreeOpen');
+  var tfClose = document.getElementById('taxfreeClose');
+  var tfAmount = document.getElementById('tfAmount');
+  var tfKicker = document.getElementById('tfResKicker');
+  var tfMain = document.getElementById('tfResMain');
+  var tfSub = document.getElementById('tfResSub');
+  var tfLastFocus = null;
+  var TF_MIN = 15000;
+  var TF_INSTANT_MAX = 999999;
+  // 즉시환급 구간표(Global Tax Free 공개 기준, 15,000원~999,999원) — [상한, 예상 환급액]
+  var TF_BANDS = [
+    [29999, 1000], [49999, 2000], [74999, 3000], [99999, 5000], [124999, 7000],
+    [149999, 8000], [174999, 9000], [199999, 10000], [224999, 12000], [249999, 13000],
+    [274999, 15000], [299999, 17000], [324999, 19000], [349999, 21000], [374999, 23000],
+    [399999, 25000], [424999, 27000], [449999, 28000], [474999, 30000], [499999, 32000],
+    [549999, 35000], [599999, 37000], [649999, 41000], [699999, 45000], [749999, 50000],
+    [799999, 53000], [849999, 57000], [899999, 60000], [949999, 65000], [999999, 68000]
+  ];
+
+  function fmtKrw(n) {
+    return Math.round(n).toLocaleString('ko-KR');
+  }
+
+  function renderTaxFree() {
+    if (!tfAmount || !tfMain || !tfSub || !tfKicker) return;
+    var raw = tfAmount.value.replace(/[^0-9]/g, '');
+    var amt = raw ? parseInt(raw, 10) : 0;
+    if (!raw || !amt) {
+      tfKicker.hidden = true;
+      tfMain.textContent = t('tf_res_empty');
+      tfSub.hidden = false;
+      tfSub.textContent = t('tf_res_empty_sub');
+      return;
+    }
+    if (amt < TF_MIN) {
+      tfKicker.hidden = true;
+      tfMain.textContent = t('tf_res_low');
+      tfSub.hidden = false;
+      tfSub.textContent = t('tf_res_low_sub');
+      return;
+    }
+    if (amt <= TF_INSTANT_MAX) {
+      var refund = 0;
+      for (var i = 0; i < TF_BANDS.length; i++) {
+        if (amt <= TF_BANDS[i][0]) { refund = TF_BANDS[i][1]; break; }
+      }
+      var rate = (refund / amt * 100).toFixed(1);
+      tfKicker.hidden = false;
+      tfKicker.textContent = t('tf_k_im');
+      tfMain.textContent = t('tf_res_est').replace('{amt}', fmtKrw(refund));
+      tfSub.hidden = false;
+      tfSub.textContent = t('tf_res_rate').replace('{rate}', rate);
+      return;
+    }
+    var vat = amt * 10 / 110;
+    tfKicker.hidden = false;
+    tfKicker.textContent = t('tf_k_gen');
+    tfMain.textContent = t('tf_res_vat').replace('{amt}', fmtKrw(vat));
+    tfSub.hidden = false;
+    tfSub.textContent = t('tf_res_gen_sub');
+  }
+
+  function openTaxFree() {
+    if (!tfDialog) return;
+    tfLastFocus = document.activeElement;
+    if (typeof tfDialog.showModal === 'function') {
+      if (!tfDialog.open) tfDialog.showModal();
+    } else {
+      tfDialog.setAttribute('open', '');
+    }
+    document.documentElement.classList.add('tf-lock');
+    renderTaxFree();
+    if (tfClose) tfClose.focus();
+  }
+
+  function closeTaxFree() {
+    if (!tfDialog) return;
+    if (typeof tfDialog.close === 'function' && tfDialog.open) tfDialog.close();
+    else tfDialog.removeAttribute('open');
+    document.documentElement.classList.remove('tf-lock');
+    if (tfLastFocus && typeof tfLastFocus.focus === 'function') tfLastFocus.focus();
+    else if (tfOpen) tfOpen.focus();
+  }
+
+  if (tfOpen) tfOpen.addEventListener('click', openTaxFree);
+  if (tfClose) tfClose.addEventListener('click', closeTaxFree);
+  if (tfAmount) {
+    tfAmount.addEventListener('input', function () {
+      var digits = tfAmount.value.replace(/[^0-9]/g, '').slice(0, 9);
+      tfAmount.value = digits ? parseInt(digits, 10).toLocaleString('ko-KR') : '';
+      renderTaxFree();
+    });
+  }
+  if (tfDialog) {
+    tfDialog.addEventListener('click', function (e) {
+      if (e.target === tfDialog) closeTaxFree();
+    });
+    tfDialog.addEventListener('cancel', function (e) {
+      e.preventDefault();
+      closeTaxFree();
+    });
+    tfDialog.addEventListener('close', function () {
+      document.documentElement.classList.remove('tf-lock');
+    });
+    tfDialog.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var f = tfDialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])');
+      f = Array.prototype.filter.call(f, function (el) { return el.offsetWidth > 0 || el.offsetHeight > 0; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
 
   function tabFromHash() {
     var h = (location.hash || '').replace('#', '').toLowerCase();
