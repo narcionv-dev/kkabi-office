@@ -24,7 +24,7 @@
   6. 기존 `/fx/`·`/lens/`·`/mark/`·`/contact/`·`/dinner/` 파일은 무수정.
 - **변경 파일**: `hub/index.html`(신규), `sw.js`(v106), `AI/MAP.md`, `AI/CHANGELOG.md`, `AI/CURRENT_TASK.md`
 - **변경 이유**: 사용자가 손그림으로 보여 준 `"이런식으로 페이지정리를 하고싶어"` 요청과 `"만들때 ux ui창고 이용해서 고급스럽게 만둘어봐"` 지시에 따라, 흩어진 렌즈 사이트 5곳을 4개 카테고리로 묶는 통합 허브를 `/hub/`에 신설.
-- **테스트 결과**: 로컬 HTTP Playwright `work/hub-verify/verify_local.py` **532검사 · 실패 0** — 390×844·1440×900 × 라이트/다크 × KO/EN/中文: 콘솔·페이지 오류 0, 외부 요청 0, 가로 넘침 0, 12px 미만 텍스트 0, 44px 미만 터치 타깃 0, 4탭 한 줄·라벨 잘림 없음, 탭 4개 전환(aria-selected·단일 패널·해시·인디케이터·연결선 정렬·링크 주소), 해시 직진입 4종, 키보드 ArrowLeft/Right 순환, 언어 전환·유지, 금지어(공급가·도매가·원가·계정·토큰·연락처) 0. `option-pro/single-vision/` HTTP 200(725,256 bytes) 확인. 스크린샷 `work/hub-verify/shots/`.
+- **테스트 결과**: 로컬 HTTP Playwright `work/hub-verify/verify_local.py` **532검사 · 실패 0** — 390×844·1440×900 × 라이트/다크 × KO/EN/中文: 콘솔·페이지 오류 0, 외부 요청 0, 가로 넘침 0, 12px 미만 텍스트 0, 44px 미만 터치 타깃 0, 4탭 한 줄·라벨 잘림 없음, 탭 4개 전환(aria-selected·단일 패널·해시·인디케이터·연결선 정렬·링크 주소), 해시 직진입 4종, 키보드 ArrowLeft/Right 순환, 언어 전환·유지, 금지어(공급가·도매가·원가·계정·토큰·연락처) 0. `option-pro/single-vision/` HTTP 200(725,256 bytes) 확인. 스크린샷 `work/hub-verify/shots/`. 병합(`26a7c32`, PR #57) 뒤 GitHub Pages 배포(run `50962765280` 성공) 및 **라이브 검증 264검사 · 실패 0** (`work/hub-verify/verify_live.py`, 390×844·1440×900 × 라이트/다크 × KO/EN/中文, 콘솔·페이지 오류 0·외부 요청 0·가로 넘침 0·해시·키보드·언어·오프라인 `/hub/` 폴백). 라이브 스크린샷 `downloads/hub-v106-live-390-progressive.png`·`hub-v106-live-390-single.png`·`hub-v106-live-390-cl.png`·`hub-v106-live-1440.png`.
 - **주의사항**: `sw.js` **v106**(7경로 공용). `/hub/`는 `robots.txt` 차단 대상이 아니며, `../dinner/` 링크는 기존 `noindex`·robots 차단을 그대로 둔다. Rx 칸은 전용 페이지가 생기면 `#panel-rx`의 준비 중 카드를 교체하면 된다.
 
 ---
