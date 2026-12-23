@@ -22,7 +22,7 @@ kkabi-office/
 ├── robots.txt                # 검색엔진 수집 차단 (/kkabi-office/dinner/, /kkabi-office/contact/)
 ├── index.html                # 까비 비서실 메인 페이지 (1,280줄)
 ├── manifest.webmanifest      # PWA 매니페스트(비서실 홈)
-├── sw.js                     # 전체 경로 공용 오프라인 캐시 서비스워커 (현재 v96)
+├── sw.js                     # 전체 경로 공용 오프라인 캐시 서비스워커 (현재 v113)
 ├── favicon.svg               # 빨간 'ㄱ' SVG 파비콘
 ├── icons/                    # PWA PNG 아이콘 4종 (32, 192, 512, maskable-512)
 ├── fx/
@@ -91,6 +91,7 @@ kkabi-office/
 
 1. **단일 서비스워커(`sw.js`) 공유**: `/`, `/fx/`, `/lens/`, `/dinner/`, `/contact/`, `/mark/`가 최상위 `sw.js` 하나를 공유하므로, 한 페이지를 고치고 `CACHE` 버전을 올리면 전체 캐시가 함께 갱신됩니다. (단, `navigate` 요청은 네트워크 우선 전략 사용, 오프라인 폴백은 요청 경로에 맞는 화면 — `/dinner/` → `./dinner/index.html`, `/contact/` → `./contact/index.html`, `/mark/` → `./mark/index.html`)
    - **등록 위치**: `index.html`(홈)은 `2026-12-13 v67`까지 유일한 등록 지점이었고, `https`에서만 등록했습니다. v67부터(현재 v69) `fx/index.html`도 `<head>`의 manifest 링크와 `../sw.js` 등록(같은 `https` 조건)을 가지므로 **`/fx/`만 열어도** 스코프 `/kkabi-office/` 워커가 설치돼 오프라인·홈화면 설치가 됩니다.
+   - **P0 속도 최적화(v113)**: `ASSETS`는 **최소 공용 셸 17개**(각 페이지 `index.html` 7 · 매니페스트 4 · 공용 아이콘 4 · `favicon.svg` · `./`)만 install에서 프리캐시하고, 그 밖의 같은 출처 정적 자산(`/fx/assets/*`·`/lens/assets/*`·`/contact/assets/*`·`/mark/*.js`·`/mark/varilux-symbols/*`·`/hub/assets/*` 등)은 fetch 핸들러가 **cache-first 런타임 캐시**로 처음 요청될 때 같은 `CACHE`에 담습니다. 비-navigation 요청이 오프라인에서 캐시에 없으면 HTML 폴백 대신 `Response.error()`를 돌려줍니다. 그래서 오프라인에서 이미지를 보려면 해당 페이지·탭을 온라인에서 한 번 열어 둔 적이 있어야 합니다(HTML은 프리캐시·`fallbackFor` 폴백 그대로). 새 페이지를 추가할 때는 HTML·매니페스트만 `ASSETS`에 넣으면 됩니다.
 2. **환율 상태와 표시 규칙 (`/fx/`)**: `rateSource`는 `null`(로딩) · `live` · `cached` · `unavailable` 네 값입니다.
    - `rates = { USD:1, KRW:1415, … }`의 하드코딩 값은 `FALLBACK_RATES`(참고용)로만 두고, `unavailable`일 때 이 값으로 환산하지 않습니다(결과 `—`, `ratePill` = `환율 없음`).
    - `cached`는 `localStorage.fx_rates_cache`의 `ts`를 저장 시각으로 보여 주고 계산은 계속합니다.
