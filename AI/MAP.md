@@ -17,10 +17,10 @@
 | `mark/markings.js` | ~2.1MB | 각인 DB 전역 `OPTICIAN_MARKINGS(_KR/_OFFICIAL)` — SEIKO JP spec 118 · CZV 48 · ABDO 전사 155 · JIC VISION 2022 43 · OptoGrid 후보 3 포함 (해외 11,093행) |
 | `mark/price-global-2026.js` | 75KB | 나라별 누진렌즈 가격 1,886건 — 별도 전역 `OPTICIAN_MARK_GLOBAL_PRICES`(기존 price26와 분리) |
 | `mark/hoya-*.js`, `essilor-nikon-2026-kr.js` | | 2026 가격표·국내 각인·레이아웃 데이터(화면에서만 합침) |
-| `dinner/index.html` | 1,668 | 명동점 날짜별 출근·휴무 기반 저녁식사 인원 체크 (2026-12~2027-01 휴무표) |
+| `dinner/index.html` | 1,668 | 명동점 날짜별 출근·휴무 기반 저녁식사 인원 체크 (2026-12~2027-01 휴무표 · 기본 명단 22명) |
 | `contact/index.html` | 2,835 | 콘택트렌즈 도수 변환·매장 판매가·제품 사진·멀티포컬 가이드 |
 | `hub/index.html` | 1,938 | 안경원 통합 허브 — 상단 4칸 카드(누진·단초점·CL·Rx) → 선택 시 아래 사이트 정보 패널·바로가기 (KO/EN/中文, 라이트/다크, `#progressive`/`#single`/`#cl`/`#rx`, 스크롤 시 탭 보드 sticky, 760px+ 벤토 카드) |
-| `sw.js` | | 7경로 공용 서비스워커. `CACHE = 'kkabi-office-v110'` (L2) |
+| `sw.js` | | 7경로 공용 서비스워커. `CACHE = 'kkabi-office-v112'` (L2) |
 | `robots.txt` · `manifest.webmanifest` · `icons/` · `favicon.svg` | | PWA·검색 색인 차단 |
 
 ## 주요 화면 · 심볼 위치
@@ -46,7 +46,7 @@
 - 렌즈 등급·가격표 → `#panelLens` L3655 (브랜드 탭 `data-brand` L3663~) · 체험 `#panelTry` L3928 · 설계 `#panelDesign` L5110
 - 에실로 Transitions 프로모션(GRADE 5~7 ~12월 +110,000원 · 1월부터 +200,000원) → `TRANSITIONS_PROMO`(L~7030)·`transitionsPriceFor()`·`renderLensPromo()` — `endsAt`만 고치면 기간 연장
 - 각인 추가 → `mark/markings.js`(2차 DB) 또는 `mark/*2026*.js`(공식) → `buildAll()` L886에서 합침
-- 근무표 갱신 → `dinner/index.html` 모달 ② 탭 L523 · 기본값 `DEFAULT_SCHEDULE` L622 (2026-12·2027-01, COO=용준·경영자회의=현석 미출근·반차는 `early`)
+- 근무표 갱신 → `dinner/index.html` 모달 ② 탭 L523 · 기본 명단 `DEFAULT_MEMBERS` L607 (22명) · 기본값 `DEFAULT_SCHEDULE` L622 (2026-12·2027-01, COO=용준·경영자회의=현석 미출근·반차는 `early`)
 - 콘택트 가격·사진 → `contact/index.html` `LINES` L1170 + `contact/assets/*.webp`
 - PWA 캐시 목록 → `sw.js` `ASSETS` (새 에셋 추가 시 함께 등록)
 
