@@ -1,5 +1,12 @@
 /* 까비 비서실 - 오프라인 캐시 */
-const CACHE = 'kkabi-office-v112';
+const CACHE = 'kkabi-office-v113';
+/* P0 속도 최적화(v113): 예전에는 install에서 6개 페이지의 이미지·데이터 스크립트까지 176개를
+   한꺼번에 받았다. 이제 install에는 최소 공용 셸(각 페이지의 HTML·매니페스트·공용 아이콘)만 담고,
+   이미지·스크립트 등 나머지 같은 출처 정적 자산은 런타임 캐시(처음 요청될 때 저장)로 맡긴다.
+   · 페이지 HTML: /, /fx/, /lens/, /dinner/, /contact/, /hub/, /mark/ — 7개
+   · ASSETS는 17개 이하 핵심만 유지한다(늘리지 않는다).
+   · /fx/assets/*, /lens/assets/*, /contact/assets/*, /mark/*.js, /mark/varilux-symbols/* 등은
+     페이지가 실제로 요청할 때 아래 fetch 핸들러가 같은 CACHE에 담는다. */
 const ASSETS = [
   './',
   './index.html',
@@ -7,176 +14,17 @@ const ASSETS = [
   './favicon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './fx/',
+  './icons/icon-maskable-512.png',
+  './icons/apple-touch-icon.png',
   './fx/index.html',
   './fx/manifest.webmanifest',
-  './lens/',
   './lens/index.html',
-  './dinner/',
   './dinner/index.html',
   './dinner/manifest.webmanifest',
-  './contact/',
   './contact/index.html',
   './contact/manifest.webmanifest',
-  './hub/',
   './hub/index.html',
-  './hub/assets/tax-refund-qr.png',
-  './contact/assets/myday-spherical.webp',
-  './contact/assets/myday-toric.webp',
-  './contact/assets/clariti-1-day.webp',
-  './contact/assets/clariti-1-day-toric.webp',
-  './contact/assets/biofinity.webp',
-  './contact/assets/biofinity-toric.webp',
-  './contact/assets/dailies-total-one.webp',
-  './contact/assets/dailies-total-one-toric.webp',
-  './contact/assets/total-30-spherical.webp',
-  './contact/assets/total-30-toric.webp',
-  './contact/assets/precision-1-spherical.webp',
-  './contact/assets/precision-1-toric.webp',
-  './contact/assets/acuvue-define-new.webp',
-  './contact/assets/acuvue-define-young.webp',
-  './contact/assets/acuvue-moist-1day.webp',
-  './contact/assets/acuvue-oasys-1day.webp',
-  './contact/assets/acuvue-oasys-2week.webp',
-  './contact/assets/acuvue-oasys-max-1day.webp',
-  './contact/assets/acuvue-vita-spherical.webp',
-  './contact/assets/acuvue-moist-1day-toric.webp',
-  './contact/assets/acuvue-oasys-1day-toric.webp',
-  './contact/assets/acuvue-oasys-2week-toric.webp',
-  './contact/assets/acuvue-oasys-max-1day-toric.webp',
-  './contact/assets/acuvue-vita-toric.webp',
-  './contact/assets/acuvue-moist-1day-multifocal.webp',
-  './contact/assets/acuvue-oasys-max-1day-multifocal.webp',
-  './contact/assets/acuvue-oasys-max-multifocal-toric.webp',
-  './contact/assets/biofinity-energys.webp',
-  './contact/assets/biofinity-xr.webp',
-  './contact/assets/proclear-1day.webp',
-  './contact/assets/myday-multifocal.webp',
-  './contact/assets/proclear-1day-multifocal.webp',
-  './contact/assets/air-optix-night-day.webp',
-  './contact/assets/air-optix-plus-hydraglyde.webp',
-  './contact/assets/precision7-spherical.webp',
-  './contact/assets/precision7-toric.webp',
-  './contact/assets/air-optix-plus-hydraglyde-multifocal.webp',
-  './contact/assets/dailies-total-one-multifocal.webp',
-  './contact/assets/total-30-multifocal.webp',
-  './contact/assets/biotrue-oneday-spherical.webp',
-  './contact/assets/naturelle.webp',
-  './contact/assets/soflens.webp',
-  './contact/assets/ultra-1day.webp',
-  './contact/assets/ultra-monthly-spherical.webp',
-  './contact/assets/biotrue-oneday-toric.webp',
-  './contact/assets/soflens-toric.webp',
-  './contact/assets/ultra-monthly-toric.webp',
-  './contact/assets/biotrue-oneday-multifocal.webp',
-  './contact/assets/clalen-alicia-toric.webp',
-  './contact/assets/davich-air-routine.webp',
-  './contact/assets/davich-aqua-spherical-2p.webp',
-  './contact/assets/davich-balancy.webp',
-  './contact/assets/davich-belle-likeyou.webp',
-  './contact/assets/davich-cloud.webp',
-  './contact/assets/davich-forea-fixing.webp',
-  './contact/assets/davich-merci-scotch.webp',
-  './contact/assets/davich-mute-newrich.webp',
-  './contact/assets/davich-new-miracle.webp',
-  './contact/assets/davich-pure-ring.webp',
-  './contact/assets/davich-selene.webp',
-  './contact/assets/davich-wooju.webp',
-  './contact/assets/davich-air-routine-toric.webp',
-  './contact/assets/lacelle-daily.webp',
-  './contact/assets/lacelle-monthly.webp',
-  './contact/assets/optima-fw.webp',
-  './contact/assets/ultra-1day-multifocal.webp',
-  './contact/assets/ultra-monthly-multifocal.webp',
-  './contact/assets/clalen-o2o2.webp',
-  './contact/assets/clalen-jazz-black.webp',
-  './contact/assets/clalen-rhapsody.webp',
-  './contact/assets/clalen-soul-brown.webp',
-  './contact/assets/clalen-suzy-gray.webp',
-  './contact/assets/clalen-halo-toric.webp',
-  './contact/assets/clalen-o2o2-toric.webp',
-  './contact/assets/davich-aqua.webp',
-  './contact/assets/davich-aqua-toric.webp',
-  './contact/assets/davich-diary.webp',
-  './contact/assets/davich-lovelymix.webp',
-  './contact/assets/davich-dearb.webp',
-  './contact/assets/davich-new-starry.webp',
-  './contact/assets/davich-routine.webp',
-  './mark/',
-  './mark/index.html',
-  './mark/markings.js',
-  './mark/hoya-amplitude-20260401.js',
-  './mark/hoya-2026-kr.js',
-  './mark/hoya-2026-price.js',
-  './mark/essilor-nikon-2026-kr.js',
-  './mark/price-global-2026.js',
-  './mark/varilux-symbols/varilux-comfort-drx.png',
-  './mark/varilux-symbols/varilux-comfort-max-fit.png',
-  './mark/varilux-symbols/varilux-comfort-max.png',
-  './mark/varilux-symbols/varilux-comfort-short-drx.png',
-  './mark/varilux-symbols/varilux-immersia-mid.png',
-  './mark/varilux-symbols/varilux-immersia-room.png',
-  './mark/varilux-symbols/varilux-physio-drx.png',
-  './mark/varilux-symbols/varilux-physio-extensee-ce.png',
-  './mark/varilux-symbols/varilux-physio-extensee-track.png',
-  './mark/varilux-symbols/varilux-physio-extensee.png',
-  './mark/varilux-symbols/varilux-physio-short-drx.png',
-  './mark/varilux-symbols/varilux-physio-w3-plus-eyecode-nasal.png',
-  './mark/varilux-symbols/varilux-physio-w3-plus-eyecode-temporal.png',
-  './mark/varilux-symbols/varilux-physio-w3-plus-fit-nasal.png',
-  './mark/varilux-symbols/varilux-physio-w3-plus-fit-temporal.png',
-  './mark/varilux-symbols/varilux-physio-w3-plus-nasal.png',
-  './mark/varilux-symbols/varilux-physio-w3-plus-temporal.png',
-  './mark/varilux-symbols/varilux-shift.png',
-  './mark/varilux-symbols/varilux-x-4d-nasal.png',
-  './mark/varilux-symbols/varilux-x-4d-temporal.png',
-  './mark/varilux-symbols/varilux-x-design.png',
-  './mark/varilux-symbols/varilux-x-fit-nasal.png',
-  './mark/varilux-symbols/varilux-x-fit-temporal.png',
-  './mark/varilux-symbols/varilux-xr-design.png',
-  './mark/varilux-symbols/varilux-xr-track.png',
-  './fx/assets/scene-daily.webp',
-  './fx/assets/scene-daily.jpg',
-  './fx/assets/scene-drive.webp',
-  './fx/assets/scene-drive.jpg',
-  './lens/assets/scene-daily.webp',
-  './lens/assets/scene-daily.jpg',
-  './lens/assets/scene-drive.webp',
-  './lens/assets/scene-drive.jpg',
-  './fx/assets/coat-night.webp',
-  './fx/assets/coat-night.jpg',
-  './fx/assets/coat-scratch.webp',
-  './fx/assets/coat-scratch.jpg',
-  './fx/assets/coat-fingerprint.webp',
-  './fx/assets/coat-fingerprint.jpg',
-  './lens/assets/coat-night.webp',
-  './lens/assets/coat-night.jpg',
-  './lens/assets/coat-scratch.webp',
-  './lens/assets/coat-scratch.jpg',
-  './lens/assets/coat-fingerprint.webp',
-  './lens/assets/coat-fingerprint.jpg',
-  './fx/assets/scene-water.webp',
-  './fx/assets/scene-water.jpg',
-  './fx/assets/scene-road.webp',
-  './fx/assets/scene-road.jpg',
-  './fx/assets/scene-car.webp',
-  './fx/assets/scene-car.jpg',
-  './fx/assets/scene-street.webp',
-  './fx/assets/scene-street.jpg',
-  './fx/assets/scene-near-far.webp',
-  './fx/assets/scene-near-far.jpg',
-  './fx/assets/scene-road-sun.webp',
-  './fx/assets/scene-indoor.webp',
-  './fx/assets/scene-monitor.webp',
-  './fx/assets/scene-drive-night.webp',
-  './fx/assets/coat-water.webp',
-  './fx/assets/coat-water-spread.webp',
-  './fx/assets/coat-water-bead.webp',
-  './fx/assets/coat-water-mid.webp',
-  './fx/assets/eye-lens.webp',
-  './fx/assets/glare-water.webp',
-  './fx/assets/glare-road.webp',
-  './fx/assets/glare-car.webp'
+  './mark/index.html'
 ];
 
 /* 설치 시에는 브라우저 HTTP 캐시를 건너뛰고 받아, 방금 배포된 화면이 담기게 한다.
@@ -221,18 +69,31 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req).then(res => {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+        if (res.ok && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+        }
         return res;
       }).catch(() => caches.match(req).then(hit => hit || caches.match(fallbackFor(url))))
     );
     return;
   }
+  /* 정적 자산은 캐시 우선(cache-first) — 한 번 받아 두면 다음부터는 캐시에서 즉시 꺼낸다.
+     install에서 미리 받지 않고, 페이지가 실제로 요청할 때 그때 같은 CACHE에 담는다(런타임 캐시). */
   e.respondWith(
-    caches.match(req).then(hit => hit || fetch(req).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
-      return res;
-    }).catch(() => caches.match(fallbackFor(url))))
+    caches.match(req).then(hit => {
+      if (hit) return hit;
+      return fetch(req).then(res => {
+        if (res.ok && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+        }
+        return res;
+      }).catch(() => {
+        /* 오프라인에서 못 꺼낸 이미지·스크립트에 HTML 문서를 돌려주면 안 된다 */
+        if (req.destination === 'document' || req.mode === 'navigate') return caches.match(fallbackFor(url));
+        return Response.error();
+      });
+    })
   );
 });

@@ -4,6 +4,21 @@
 
 ---
 
+## Task (2026-12-23, `/fx/`) — **첫 진입 속도 P0 최적화 (완료)**
+담당 **까비(구현·검증)** · 기준 `origin/main` `9776596` · 브랜치 `perf/fx-p0-speed` · `sw.js` **v112 → v113**
+
+### Goal
+사용자 `"일단 최적화 진행해"` — `/fx/` 첫 진입 속도를 획기적으로 줄이는 P0 최적화. 기존 기능·디자인·데이터·오프라인 지원은 유지.
+
+### Change (`sw.js` v113, `fx/index.html`, `fx/assets/` 삭제 4장, AI docs)
+- `sw.js`: `ASSETS` 프리캐시 **176 → 17개**(최소 공용 셸: 페이지 HTML 7·매니페스트 4·아이콘 4·favicon·루트), 나머지 같은 출처 정적 자산은 **cache-first 런타임 캐시**. 미참조 `glare-road.webp` 항목 제거, 오프라인 비-문서 미스는 `Response.error()`. activate 구버전 캐시 정리 유지.
+- `fx/index.html`: `<img>` **34장 전부 `loading="lazy"`**(+`decoding="async"`), 숨김 체험 탭 코팅 장면 4장 초기 `new Image()` 프리로드를 체험 탭 첫 오픈 때(`coatPreloadScenes`)로 연기.
+- `fx/assets/`: 미참조 `.jpg` 4장 삭제(scene-car·scene-near-far·scene-road·scene-water, 595KB). fallback용 jpg 6장 유지.
+- 에실로 GRADE 5~7 Transitions 프로모션: `TRANSITIONS_PROMO.endsAt` 기준 날짜 자동 전환 확인(수정 없음).
+
+### Test Result (2026-12-23, `work/fx-p0-perf/`)
+- 로컬 HTTP `verify_p0.py` **88/88**, 로컬 HTTPS(SW) `verify_sw.py` **23/23** 통과. 첫 로드 요청 188 → 20건, 이미지 요청 9 → 0건, 프리캐시 176(12.78MiB) → 17(1.65MiB).
+
 ## Task (2026-12-23, `/mark/`) — **OptoGrid 97건 재대조 · 미수록 후보 3행 추가 (PR 제출)**
 담당 **까바(구현·검증)** · 기준 `origin/main` `68415e9`(PR #61 후) · 브랜치 `feat/mark-optogrid-candidates` · `sw.js` **v110 → v111**
 

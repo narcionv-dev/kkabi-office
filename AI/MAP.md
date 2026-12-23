@@ -11,7 +11,7 @@
 | 파일 | 줄 | 역할 |
 | --- | --- | --- |
 | `index.html` | 1,280 | 까비 비서실 홈 — 4개 방 픽셀 맵(canvas)·까비 이동·루틴 카운트다운·메모 |
-| `fx/index.html` | 14,315 | 환율·일반 계산기·렌즈 견적·체험·렌즈 설계 5탭 (KO/EN/中文) |
+| `fx/index.html` | 14,324 | 환율·일반 계산기·렌즈 견적·체험·렌즈 설계 5탭 (KO/EN/中文) · `<img>` 34장 `loading="lazy"` |
 | `lens/index.html` | 4,152 | `/fx/` 초기·호환 버전(렌즈·환율·계산 3탭) |
 | `mark/index.html` | 2,199 | 누진 마크 검색기(카메라 확대경·도형 패드·각인 도식·필터·나라별 가격 패널) |
 | `mark/markings.js` | ~2.1MB | 각인 DB 전역 `OPTICIAN_MARKINGS(_KR/_OFFICIAL)` — SEIKO JP spec 118 · CZV 48 · ABDO 전사 155 · JIC VISION 2022 43 · OptoGrid 후보 3 포함 (해외 11,093행) |
@@ -20,7 +20,7 @@
 | `dinner/index.html` | 1,668 | 명동점 날짜별 출근·휴무 기반 저녁식사 인원 체크 (2026-12~2027-01 휴무표 · 기본 명단 22명) |
 | `contact/index.html` | 2,835 | 콘택트렌즈 도수 변환·매장 판매가·제품 사진·멀티포컬 가이드 |
 | `hub/index.html` | 1,938 | 안경원 통합 허브 — 상단 4칸 카드(누진·단초점·CL·Rx) → 선택 시 아래 사이트 정보 패널·바로가기 (KO/EN/中文, 라이트/다크, `#progressive`/`#single`/`#cl`/`#rx`, 스크롤 시 탭 보드 sticky, 760px+ 벤토 카드) |
-| `sw.js` | | 7경로 공용 서비스워커. `CACHE = 'kkabi-office-v112'` (L2) |
+| `sw.js` | 99 | 7경로 공용 서비스워커. `CACHE = 'kkabi-office-v113'` — `ASSETS` 핵심 셸 17개 프리캐시 + 나머지 같은 출처 정적 자산은 cache-first 런타임 캐시 (L2) |
 | `robots.txt` · `manifest.webmanifest` · `icons/` · `favicon.svg` | | PWA·검색 색인 차단 |
 
 ## 주요 화면 · 심볼 위치
@@ -48,7 +48,7 @@
 - 각인 추가 → `mark/markings.js`(2차 DB) 또는 `mark/*2026*.js`(공식) → `buildAll()` L886에서 합침
 - 근무표 갱신 → `dinner/index.html` 모달 ② 탭 L523 · 기본 명단 `DEFAULT_MEMBERS` L607 (22명) · 기본값 `DEFAULT_SCHEDULE` L622 (2026-12·2027-01, COO=용준·경영자회의=현석 미출근·반차는 `early`)
 - 콘택트 가격·사진 → `contact/index.html` `LINES` L1170 + `contact/assets/*.webp`
-- PWA 캐시 목록 → `sw.js` `ASSETS` (새 에셋 추가 시 함께 등록)
+- PWA 캐시 목록 → `sw.js` `ASSETS` (최소 공용 셸 17개 — 페이지 HTML·매니페스트·공용 아이콘만 등록, 이미지·데이터 JS는 런타임 캐시)
 
 ## localStorage 키 (스키마 깨뜨리지 말 것)
 `/` `kkabi.room.v1` · `kkabi.memo.v1` · `/fx/` `fx_*` · `/lens/` `lens_*` · `/dinner/` `dinner_{sched,members,eat,date}_v1` · `/contact/` `cl_conv_*` · `/mark/` `mark_lang` · `/hub/` `hub_lang`
@@ -57,7 +57,7 @@
 - **공개 저장소** — 개인정보·실명·전화·주소·API 키를 코드에 넣지 않는다.
 - 확인되지 않은 렌즈 브랜드·가격·스펙을 지어내지 않는다.
 - 대용량 인라인 파일(`fx/index.html` 약 710KB) 수정 후에는 JS 구문·콘솔 오류 0을 확인한다.
-- `sw.js` 하나를 7개 경로가 공유한다 — 버전을 올리면 전체 캐시가 갱신된다.
+- `sw.js` 하나를 7개 경로가 공유한다 — 버전을 올리면 캐시가 갱신된다(v113부터 install는 셸 17개만 다시 받고, 자산은 다음 요청 때 런타임 캐시로 채워진다).
 - `/hub/`는 외부 요청 0건(시스템 폰트 스택·인라인 SVG)과 12px 이상 텍스트·44px 이상 터치 타깃을 유지한다. 단초점 카드는 외부 사이트(`option-pro/single-vision/`)로 새 탭(`rel="noopener noreferrer"`) 연결.
 
 ## 갱신 규칙

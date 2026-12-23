@@ -12,6 +12,19 @@
 
 ---
 
+## 2026-12-23 (`/fx/` 첫 진입 속도 P0 최적화 — 프리캐시 176→17개 · 이미지 34장 lazy · `sw.js` v113)
+
+- **날짜**: 2026-12-23
+- **작업 내용**: 사용자 "일단 최적화 진행해" 지시로 `/fx/` 첫 진입 속도를 줄이는 P0 최적화를 적용했다. 기존 기능·디자인·데이터·오프라인 기본 동작은 유지한다.
+  1. **`sw.js` 프리캐시 축소 + 런타임 캐시 (`v112` → `v113`)** — 6개 페이지의 이미지·데이터까지 담던 `ASSETS` 176개를 **최소 공용 셸 17개**(`./`·루트 `index.html`·매니페스트 4·`favicon.svg`·공용 아이콘 4·7개 페이지 `index.html`)로 줄였다. 나머지 같은 출처 정적 자산(`/fx/assets/*`·`/lens/assets/*`·`/contact/assets/*`·`/mark/*.js`·`/mark/varilux-symbols/*`·`/hub/assets/*`)은 fetch 핸들러의 **cache-first 런타임 캐시**(페이지가 처음 요청할 때 같은 `kkabi-office-v113` 캐시에 저장)로 옮겼다. `res.ok && res.status === 200`인 응답만 캐시하고, 오프라인에서 캐시에 없는 이미지·스크립트 요청에는 HTML 문서 대신 `Response.error()`를 돌려준다. `navigate` 네트워크 우선·`fallbackFor()` 오프라인 폴백·`activate` 구버전 캐시 정리·`skipWaiting`/`clients.claim`은 그대로다. 참조 0건이던 `glare-road.webp` 항목은 `ASSETS`에서 함께 사라졌다.
+  2. **`fx/index.html` 이미지 34장 전부 `loading="lazy"`** — 첫 탭(`panelFx`)에는 사진이 없어 `<img>` 34장 전부(렌즈 2·체험 28·크게보기 모달 4)에 `loading="lazy"`를 붙였다(`decoding="async"`는 이미 전부 있어 유지). 함께, 초기화 때 숨겨진 체험 탭의 코팅 비교 장면 4장(약 576KB)을 `new Image()`로 미리 받던 것을 **체험 탭을 처음 열 때 한 번**(`switchTab` → `coatPreloadScenes`)으로 미뤘다.
+  3. **`fx/assets/` 미참조 `.jpg` 4장 삭제** — 저장소 전체 전수 검색으로 `fx/assets/scene-car.jpg`(116,534B)·`scene-near-far.jpg`(131,647B)·`scene-road.jpg`(180,525B)·`scene-water.jpg`(166,387B)가 어디에서도 참조되지 않음을 확인해 삭제했다(합 595,093B · `fx/assets/` 32개 4.41MB → 28개 3.84MB). `scene-daily.jpg`·`scene-drive.jpg`(`<picture>` fallback)·`scene-street.jpg`·`coat-night/scratch/fingerprint.jpg`(webp 오류 시 `.jpg` 폴백)는 그대로 두고 런타임 캐시로 넘겼다.
+  4. **에실로 GRADE 5~7 `Transitions` 프로모션(읽기 전용 점검)** — 수동 하드코딩이 아니라 날짜 자동 전환이다. `TRANSITIONS_PROMO.endsAt = "2027-01-01T00:00:00+09:00"`·`transitionsPromoOn()`(`Date.now() < endsAt`)으로 12월에는 +110,000원, 2027-01-01 00:00(KST)부터는 `LENS_OPTIONS.transitions.price`(+200,000원)로 자동 전환되고 배너·옵션 문구·견적 안내(`renderLensPromo`)도 함께 바뀐다. 수정은 하지 않았다.
+- **변경 파일**: `sw.js`(v113), `fx/index.html`, `fx/assets/scene-car.jpg`·`fx/assets/scene-near-far.jpg`·`fx/assets/scene-road.jpg`·`fx/assets/scene-water.jpg`(삭제), `AI/CHANGELOG.md`, `AI/MAP.md`, `AI/CURRENT_TASK.md`, `AI/TECHNICAL.md`
+- **변경 이유**: `/fx/`를 처음 여는 사용자가 프리캐시 176개(12.78MiB)와 숨은 탭 이미지 9개(약 1.19MB)를 함께 받던 것을 줄여 첫 진입을 빠르게 하고, 페이지 하나를 고칠 때마다 전체 176개를 다시 받던 갱신 비용을 없애기 위해
+- **테스트 결과**: esprima 구문 검사(`sw.js`·`fx/index.html` 인라인 스크립트) 통과. 로컬 HTTP Playwright `work/fx-p0-perf/verify_p0.py` **88/88 통과** — 390×844·1440×900 `/fx/` 5탭 전환·환율/계산(7×8=56)/렌즈 견적(1.6 GRADE5 400,000 → +Transitions 510,000 → +안경테 560,000 → 호야·한미·초기화·EN 금액 유지)/체험(이미지 28장·모달 이미지)·설계(굴절률 전환·두께) · 초기 이미지 요청 0 · 이미지 로드 404 0 · 콘솔·페이지 오류 0 · 390px 가로 넘침 0 · `coat-night.webp` 차단 시 `.jpg` 폴백 성공 · `/`·`/lens/`·`/dinner/`·`/contact/`·`/mark/`·`/hub/` 스모크 오류·404 0. 로컬 HTTPS Playwright `work/fx-p0-perf/verify_sw.py` **23/23 통과** — v113 프리캐시 17개·구버전 v112 캐시 정리·초기 이미지 요청 0·install 서버 히트 17건·탭을 연 자산은 런타임 캐시 저장·재방문 cache-first(자산 서버 히트 0)·오프라인 `/fx/`(견적 포함)와 `/`·`/lens/`·`/dinner/`·`/contact/`·`/hub/`·`/mark/` 열림. 실측(로컬 HTTPS, 1280×900): `/fx/` 첫 로드 요청 **188 → 20건**, 이미지 요청 **9 → 0건**, 프리캐시 **176개(12.78MiB) → 17개(1.65MiB)**.
+- **주의사항**: `sw.js` **v113**(7경로 공용). 이제 오프라인에서 이미지를 보려면 해당 탭·페이지를 온라인에서 한 번 열어 캐시에 담아 둬야 한다(HTML은 프리캐시·오프라인 폴백 그대로). 새 페이지를 추가할 때는 HTML·매니페스트·공용 아이콘만 `ASSETS`에 넣으면 되고, 이미지·데이터 JS는 따로 등록하지 않는다. `fx/assets/scene-road.webp`(참조 0건)는 이번 범위 밖이라 남겨 두었다.
+
 ## 2026-12-23 (`/dinner/` 기본 근무 인원 22명 — 준혁 님 합류 · `sw.js` v112)
 
 - **날짜**: 2026-12-23
