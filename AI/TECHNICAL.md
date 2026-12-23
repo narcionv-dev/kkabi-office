@@ -70,7 +70,7 @@ kkabi-office/
   - `/mark/`: `mark_lang`(KO/EN/中文 선택, v77 추가) 하나뿐 — 검색어·필터는 저장하지 않습니다
   - `/contact/`: 미니앱과 같은 키 — `cl_conv_mode`, `cl_conv_vd`, `cl_conv_highStep`, `cl_conv_rx`(v89 단일 처방 1개 — 이전 `cl_conv_R`/`cl_conv_L`은 첫 저장 때 정리), `cl_conv_history`(localStorage) + `cl_conv_lang`(sessionStorage) + `cl_conv_dominant`(v91 멀티포컬 우위안 `OD`/`OS`/`unknown`)
     - 날짜는 v64까지 `sessionStorage`이었고, v65에서 `localStorage`로 옮기며 기존 값은 1회 이전됩니다.
-    - `DEFAULT_MEMBERS`(21명)·`DEFAULT_SCHEDULE`(2026년 12월)은 코드에 내장된 기본값이며, 저장된 수정값이 있으면 그쪽이 우선합니다.
+    - `DEFAULT_MEMBERS`(22명)·`DEFAULT_SCHEDULE`(2026년 12월~2027년 1월)은 코드에 내장된 기본값이며, 저장된 수정값이 있으면 그쪽이 우선합니다.
     - 저장이 실패하면(생활 보호 모드·용량 초과) `localStorage.setItem`이 예외를 던져 상단 경고 배너(`#saveWarn`)와 토스트로 알립니다.
 
 ---
