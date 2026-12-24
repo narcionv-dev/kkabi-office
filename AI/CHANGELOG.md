@@ -12,6 +12,19 @@
 
 ---
 
+## 2026-12-24 (`sw.js` 프리캐시 추가 축소 — 루트 셸 5개 · `sw.js` v114)
+
+- **날짜**: 2026-12-24
+- **작업 내용**: 사용자가 `/hub/` 경량화로 선택한 **① `sw.js` 프리캐시 축소(첫 로드 1.65MB → 약 100KB대)**를 반영했다. 기존 페이지 HTML/CSS/JS 기능·디자인은 수정하지 않았다.
+  1. **`ASSETS` 17개 → 5개 (`v113` → `v114`)** — install 프리캐시에서 무거운 서브페이지 HTML(`/fx/index.html` 835KB · `/lens/index.html` · `/dinner/index.html` · `/contact/index.html` · `/hub/index.html` · `/mark/index.html`)과 서브 매니페스트(`fx/`·`dinner/`·`contact/`), 아이콘 3종을 빼고 **루트 셸 5개**(`./` · `./index.html` · `./manifest.webmanifest` · `./favicon.svg` · `./icons/icon-192.png`)만 남겼다. 프리캐시 용량 **1,730,796B(1.65MiB) → 117,139B(114.4KiB)**.
+  2. **서브페이지는 런타임 캐시로** — `navigate` 네트워크 우선 → 성공 응답을 같은 `kkabi-office-v114` 캐시에 저장(기존 그대로)하고, 같은 화면의 짝 주소(`/hub/` ↔ `/hub/index.html`)도 함께 담도록 `altUrlFor()`를 추가했다. `fallbackFor()`의 6개 경로(`/dinner/`·`/fx/`·`/lens/`·`/contact/`·`/hub/`·`/mark/`) 오프라인 폴백은 글자 그대로 유지했다.
+  3. **첫 방문 1회로 오프라인 사용 대비(`cacheOpenClients`·`warmPageAssets`)** — 첫 방문에는 서비스워커가 아직 페이지를 제어하지 않아 그 화면이 `fetch` 핸들러를 거치지 않는다. 그래서 `activate`에서 `clients.claim()` 직후 현재 열린 창의 문서 1건을(캐시에 없으면) 런타임 캐시에 담고, 그 HTML이 바로 받는 같은 출처 자원(`<link rel=manifest|icon|stylesheet|preload>` · `<script src>` · `loading="lazy"`가 아닌 `<img src>` — 예: `/hub/assets/tax-refund-qr.png`)만 함께 담는다. lazy 이미지·외부 출처는 건드리지 않는다.
+  4. **`CACHE` `kkabi-office-v113` → `kkabi-office-v114`** · `activate` 구버전 캐시 정리 · `skipWaiting()`/`clients.claim()` · cache-first 자산 캐시 · 오프라인 비-문서 미스 `Response.error()` 유지. `hub/index.html` 등 페이지 파일 무수정.
+- **변경 파일**: `sw.js`(v114), `AI/CHANGELOG.md`, `AI/CURRENT_TASK.md`, `AI/TECHNICAL.md`, `AI/MAP.md`
+- **변경 이유**: `/hub/` 첫 방문만 해도 프리캐시로 6개 서브페이지 전체(1.65MiB)를 내려받던 것을 루트 셸(114.4KiB)만 받도록 줄이고, 방문한 페이지만 런타임 캐시로 담아 오프라인 지원을 유지하기 위해
+- **테스트 결과**: esprima 구문 검사 통과. 로컬 HTTPS Playwright `work/sw-slim-verify/verify.py` **43검사 · 실패 0** — v114 프리캐시 5개(117,139B)·구버전 v113 캐시 삭제·`/hub/` 첫 방문 문서+QR 런타임 캐시 저장·무거운 서브페이지/서브 매니페스트 프리캐시 0·install 서버 히트 5건·1회 방문 후 오프라인 `/hub/` 재오픈·`/hub/index.html` 오프라인 열림·오프라인 루트 `/` 열림·미방문 `/dinner/` 오프라인 미열림(예상)·`/fx/` 첫 방문 문서 런타임 캐시·체험 탭 이미지 `/fx/assets/*` 런타임 캐시(6장+)·오프라인 `/fx/` 재오픈+견적 400,000+체험 이미지 로드·제어 중 `/lens/` 방문 navigate 캐시 저장+오프라인 재오픈·콘솔·페이지 오류 0·서버 404 0. 실측 `work/sw-slim-verify/measure.py`(로컬 HTTPS 1280×900, `/hub/` 첫 로드): 요청 **20 → 10건**, 전송 바이트 **1,834,432B(1.75MiB) → 323,276B(315.7KiB)**, install 프리캐시 **17 → 5개(1,730,796B → 117,139B)**.
+- **주의사항**: `sw.js` **v114**(7경로 공용). 이제 서브페이지 HTML도 프리캐시하지 않으므로 **한 번도 방문하지 않은 서브페이지는 오프라인에서 열리지 않는다** — 온라인에서 1회 방문하면 문서(와 첫 화면 자원)가 런타임 캐시에 담겨 다음부터 오프라인에서 열린다. 실측의 `/hub/` 첫 로드 323KB에는 활성화 직후 현재 화면을 런타임 캐시에 담는 재요청(문서 90,635B+QR 8,675B)이 포함된다(로컬 서버는 HTTP 캐시 헤더가 없어 실제 전송으로 잡힘, 운영 GitHub Pages에서는 HTTP 캐시로 흡수될 수 있음).
+
 ## 2026-12-23 (`/fx/` 첫 진입 속도 P0 최적화 — 프리캐시 176→17개 · 이미지 34장 lazy · `sw.js` v113)
 
 - **날짜**: 2026-12-23

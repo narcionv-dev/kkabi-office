@@ -1,30 +1,19 @@
 /* 까비 비서실 - 오프라인 캐시 */
-const CACHE = 'kkabi-office-v113';
-/* P0 속도 최적화(v113): 예전에는 install에서 6개 페이지의 이미지·데이터 스크립트까지 176개를
-   한꺼번에 받았다. 이제 install에는 최소 공용 셸(각 페이지의 HTML·매니페스트·공용 아이콘)만 담고,
-   이미지·스크립트 등 나머지 같은 출처 정적 자산은 런타임 캐시(처음 요청될 때 저장)로 맡긴다.
-   · 페이지 HTML: /, /fx/, /lens/, /dinner/, /contact/, /hub/, /mark/ — 7개
-   · ASSETS는 17개 이하 핵심만 유지한다(늘리지 않는다).
-   · /fx/assets/*, /lens/assets/*, /contact/assets/*, /mark/*.js, /mark/varilux-symbols/* 등은
-     페이지가 실제로 요청할 때 아래 fetch 핸들러가 같은 CACHE에 담는다. */
+const CACHE = 'kkabi-office-v114';
+/* P0 속도 최적화(v113 → v114): install에서 무거운 서브페이지 HTML과 서브 매니페스트까지
+   미리 받던 것을 더 줄여, install에는 루트 셸 5개만 담는다.
+   · 루트 셸: ./, ./index.html, ./manifest.webmanifest, ./favicon.svg, ./icons/icon-192.png
+   · /fx/, /lens/, /dinner/, /contact/, /hub/, /mark/ 의 HTML·매니페스트·아이콘과
+     /fx/assets/*, /lens/assets/*, /contact/assets/*, /mark/*.js, /mark/varilux-symbols/* 등
+     나머지 같은 출처 자산은 모두 페이지가 실제로 요청할 때 아래 fetch 핸들러가 같은 CACHE에 담는다(런타임 캐시).
+   · 한 번 방문한 서브페이지는 navigate 응답(또는 첫 방문 활성화 시 cacheOpenClients)이 CACHE에 담기므로 오프라인에서도 열린다.
+     아래 fallbackFor()의 페이지별 오프라인 폴백은 그대로 유지한다. */
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './favicon.svg',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png',
-  './fx/index.html',
-  './fx/manifest.webmanifest',
-  './lens/index.html',
-  './dinner/index.html',
-  './dinner/manifest.webmanifest',
-  './contact/index.html',
-  './contact/manifest.webmanifest',
-  './hub/index.html',
-  './mark/index.html'
+  './icons/icon-192.png'
 ];
 
 /* 설치 시에는 브라우저 HTTP 캐시를 건너뛰고 받아, 방금 배포된 화면이 담기게 한다.
@@ -44,6 +33,14 @@ function fallbackFor(url) {
   return './index.html';
 }
 
+/* 같은 화면의 두 주소('/hub/' ↔ '/hub/index.html') 중 한쪽으로 방문했으면,
+   다른 쪽 주소로 오프라인 진입해도 같은 캐시에서 열리도록 짝 주소를 만든다. */
+function altUrlFor(url) {
+  if (/\/index\.html$/.test(url)) return url.replace(/index\.html$/, '');
+  if (/\/$/.test(url)) return url + 'index.html';
+  return '';
+}
+
 self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(CACHE)
@@ -52,10 +49,78 @@ self.addEventListener('install', e => {
   );
 });
 
+/* 첫 방문에는 서비스워커가 아직 페이지를 제어하기 전이라 그 화면(navigation)과 그 안의 자원 요청이
+   아래 fetch 핸들러를 거치지 않는다. 그래도 '한 번 방문한 페이지는 오프라인에서도 열린다'가 유지되도록,
+   활성화 직후 지금 열린 창의 문서 1건과 그 문서가 바로 받는 같은 출처 자원만 런타임 캐시에 담아 둔다
+   (이미 캐시에 있으면 건너뛴다. lazy 이미지는 담지 않는다). */
+function warmPageAssets(cache, docUrl, html) {
+  const base = new URL(docUrl);
+  const list = [];
+  let m;
+  const linkRe = /<link\b[^>]*>/gi;
+  while ((m = linkRe.exec(html))) {
+    if (!/\brel\s*=\s*["'][^"']*(?:manifest|icon|stylesheet|preload)/i.test(m[0])) continue;
+    const hm = /\bhref\s*=\s*["']([^"']+)["']/i.exec(m[0]);
+    if (hm) list.push(hm[1]);
+  }
+  const scriptRe = /<script\b[^>]*\bsrc\s*=\s*["']([^"']+)["'][^>]*>/gi;
+  while ((m = scriptRe.exec(html))) list.push(m[1]);
+  const imgRe = /<img\b[^>]*>/gi;
+  while ((m = imgRe.exec(html))) {
+    if (/\bloading\s*=\s*["']lazy/i.test(m[0])) continue;
+    const sm = /\bsrc\s*=\s*["']([^"']+)["']/i.exec(m[0]);
+    if (sm) list.push(sm[1]);
+  }
+  return Promise.all(list.map(u => {
+    let abs;
+    try {
+      abs = new URL(u, base);
+      if (abs.origin !== base.origin) return null;
+      abs.hash = '';
+    } catch (err) { return null; }
+    return cache.match(abs.href).then(hit => {
+      if (hit) return;
+      return fetch(abs.href).then(res => {
+        if (res && res.ok && res.status === 200) return cache.put(abs.href, res);
+      }).catch(() => {});
+    }).catch(() => {});
+  }));
+}
+
+function cacheOpenClients() {
+  if (!self.clients || !self.clients.matchAll) return Promise.resolve();
+  return self.clients.matchAll({ type: 'window', includeUncontrolled: true })
+    .then(list => Promise.all(list.map(client => {
+      let url;
+      try {
+        const u = new URL(client.url);
+        u.hash = '';
+        url = u.href;
+      } catch (err) { return Promise.resolve(); }
+      if (url.indexOf(self.registration.scope) !== 0) return Promise.resolve();
+      const alt = altUrlFor(url);
+      return caches.open(CACHE)
+        .then(cache => cache.match(url).then(hit => {
+          if (hit) return;
+          return fetch(url).then(res => {
+            if (!res || !res.ok || res.status !== 200) return;
+            const altCopy = alt ? res.clone() : null;
+            return cache.put(url, res.clone())
+              .then(() => alt ? cache.put(alt, altCopy) : null)
+              .then(() => res.text())
+              .then(html => warmPageAssets(cache, url, html))
+              .catch(() => {});
+          }).catch(() => {});
+        }))
+        .catch(() => {});
+    })));
+}
+
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
+      .then(() => cacheOpenClients())
   );
 });
 
@@ -70,8 +135,13 @@ self.addEventListener('fetch', e => {
     e.respondWith(
       fetch(req).then(res => {
         if (res.ok && res.status === 200) {
+          const alt = altUrlFor(req.url);
           const copy = res.clone();
-          caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+          const altCopy = alt ? res.clone() : null;
+          caches.open(CACHE).then(c => {
+            c.put(req, copy).catch(() => {});
+            if (alt) c.put(alt, altCopy).catch(() => {});
+          }).catch(() => {});
         }
         return res;
       }).catch(() => caches.match(req).then(hit => hit || caches.match(fallbackFor(url))))
