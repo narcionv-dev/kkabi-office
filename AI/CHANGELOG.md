@@ -12,6 +12,21 @@
 
 ---
 
+## 2026-12-24 (`/fx/` 1단계 순수 UX 다듬기 — 시선 위계 · 점진적 노출 · 배지 절제 · 1줄 요약 바 · `sw.js` v116)
+
+- **날짜**: 2026-12-24
+- **작업 내용**: 사용자가 "다듬기부터 해줘"로 승인한 순수 UX 6대 개선안(노션 안건 `43f000b8-83c8-81e7-b9ce-f3370b5f1ad6` 하단 `[보강] 순수 UX 관점 핵심 개선안`)의 **1단계(시선 정리)**를 `/fx/`에 적용했다. 기능·계산식·데이터·가격표·프로모션 로직·탭 구조는 무수정.
+  1. **시각 위계 3단(큰 핵심 수치 → 1줄 이유 → 연한 각주)** — `#lensQuoteBox`에 `display:flex; flex-direction:column`과 `order`만 적용해 `견적 합계`(12px, text-sub) → **`#lensTotal`**(`clamp(34px, 9.6vw, 44px)` · 800 · 390px에서 37.4px, 이전 34px) → `#lensSummary`(14px, text-sub) → 내역·외화·환율 각주(연하게) 순으로 재배치. `.quote-box` 배경·테두리 변수(`--quote-bg/--quote-border`, 라이트 #f3f7ff/#d9e5fb · 다크 #172338/#2c3e5f), 거래내역 `.bd-row b`·`quote-promo`는 한 단계 연한 각주 톤. 환율 탭 `.summary-bar` 테두리 제거13→14px 800 한 줄 결론. 설계 탭 `.dsn-float b` 14px(≤430 13px)·`.dsn-metric-v` `clamp(13.5px, 3.6vw, 16px)`(≤360 12px 유지). 데스크톱 ≥1024 `.card:not(.fold-card)` padding 20px · `.panel-title:not(.fold-title)` 16px · `.panel-head` 12px · `.lens-section` 18/14px.
+  2. **점진적 노출(`<details class="ux-more">`)** — 기본 펼쳐져 있던 계산 근거·긴 설명을 `ⓘ … ▸` 접기 토글로 이동(내용·id·data-i18n 불변): 디자인 탭 `#dsnBasis`(`계산 근거 보기` — `#dsnDecentLine` 편심 식 + `dsnDesignNote` + `dsnNote` 사지타 근사, `dsnEstNote`는 연한 각주로 남김) · 실사 시야 카드 `details.viewer-more`(`catalog-note` 뷰어 설명) · 계산기 탭 `details.calc-more`(`calcTip` 환율 연동·키보드 안내) · 체험 카드 6개 `details.try-more`(시야 비교·안팎 시야·유해광선·변색·편광·가입도[hidden]). i18n 키 `uxCalcBasis`(계산 근거 보기 / How it's calculated / 查看计算依据)·`uxDetails`(자세히 보기 / Details / 查看详情) ko·en·zh 추가.
+  3. **이모지·컬러 배지·테두리 절제** — 탭 5개(긴/짧은 라벨)·페이지 제목(`titleFx/Calc/Lens/Try/Design`)·헤더 숏컷·패널/카드 제목(`majorCurrencies`·`recentCalc`·`optTitle`·`frameTitle`·`viewerTitle`·`careTitle`·`nfrTitle`·`evTitle`·`blTitle`·`tryPhotoTitle`·`tryPolarTitle`·`tryAddTitle`·`thickTitle`·`curveTitle`·`aspTitle`·`ccpTitle`·`myoTitle`·`dsnTitle`·`dlTitle`)·모달 제목·`feeToggle`·`applyFrom`·`applyToFx`·`promoBannerEssilor`·확대 모달 제목 등 **44개 키의 ko/en/zh 정의 135곳 + HTML 대체문 38곳** 앞머리 이모지 제거(문구 텍스트 동일). `.fold-meta` 원색 파랑 빵 → 중립 칩(text-sub · chip-bg · 700). `.lens-promo` 파란 원색 → 차분한 앰버 노트(`--promo-bg/--promo-border/--promo-text`, 다크 별도 값). `#lensQuoteBox .quote-promo` 중립 점선.
+  4. **하단 고정 견적 요약 바 1줄 정돈** — `.qbar-main`을 가로 정렬(라벨 text-sub + 요약 말줌임 + 20px/19px 총액), 그림자 완화, 라벨 원색 제거. 기존처럼 렌즈 탭에서 견적 영역이 화면 밖일 때만 뜨고 클릭하면 견적 영역으로 이동하는 동작 유지.
+  5. **조작감·가독성** — `.dsn-row`·`.zone-toggle` 터치 높이 44px 보장, `.ux-more` 요약 44px 터치타깃·focus-visible·열림 상태 표시. 기존 `loading="lazy"` 34 · `decoding="async"` 34 유지.
+  6. **`sw.js` v115 → v116** — `CACHE`만 올림, `ASSETS` 루트 셸 5개(`./`·`./index.html`·`./manifest.webmanifest`·`./favicon.svg`·`./icons/icon-192.png`) 그대로. 다른 페이지(`/lens/`·`/mark/`·`/contact/`·`/dinner/`·`/hub/`·`/`) 무수정.
+- **변경 파일**: `fx/index.html`(+337/−164줄), `sw.js`(v116), `AI/CHANGELOG.md`, `AI/CURRENT_TASK.md`, `AI/MAP.md`
+- **변경 이유**: 사용자 승인 `"다듬기부터 해줘"` — 손님 앞 상담 화면으로서 시선이 핵심 수치에 궁지 않고, 전문 용어·공식·장문 설명이 기본 화면을 어지럽히며 원색 배지가 많은 `/fx/`의 톤을 차분하게 정리하기 위해
+- **테스트 결과**: 전/후 값 동일성 `work/fx-ux-stage1-verify/scenario.py` — main(`1aaaf01`)과 같은 32단계 시나리오(환율·수수료·계산기·브랜드 3종·옵션/환산·등급 7종·체험 6카드·설계 4굴절률/도수·EN/中文)의 출력 31그룹 전부 일치, 차이 1건은 의도한 프로모션 배너 이모지 제거뿐 → **계산값 변화 0**. 로컬 Playwright `verify.py` **107/107 통과** — 390×844·360×740·768×1024·1280×900·1440×900 × KO/EN/中文 + 390 다크: 탭 전환·모든 탭 가로 넘침 0·콘솔/페이지/HTTP≥400/요청실패 0, `ux-more` 기본 닫힘/열림/3언어/내용 보존, 위계(37.4 > 14 > 12px, 순서), qbar 1줄·넓이 넘침 0·클릭 이동, 44px 타깃(gstep/zone-toggle/apply/brand/price/dsn-row/tab), 탭·제목 이모지 0, `lazy` 34/`async` 34, `sw.js` v116·`ASSETS` 5개, 로컬 HTTPS SW 활성·v116 캐시·v115 정리. 스크린샷 43장 `work/fx-ux-stage1-verify/{before,after}_*.png`.
+- **주의사항**: `sw.js` **v116** (7경로 공용). 이미 방문한 기기는 새 SW 활성화 후 새 화면을 받는다. 계산·가격·프로모션(`TRANSITIONS_PROMO`)·탭 로직 무수정. 2단계 후보: 대표값 원탭 칩 + `−`/`+` 스텝 버튼, 도수/Add 공통 처방 공유, 중복 컨트롤 통합.
+
 ## 2026-12-24 (`/mark/` DIO 공식 각인자료 재대조 — 신규 216행 · 기존 38코드 승격 · 15,407건 · `sw.js` v115)
 
 - **날짜**: 2026-12-24

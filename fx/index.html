@@ -3629,13 +3629,138 @@
     @media (max-width: 360px) {
       .lens-table, .lens-table.lens-table--wide { min-width: 320px; }
     }
+
+    /* ══════════════════════════════════════════════════════════════════
+       2026-12-24 /fx/ 1단계 순수 UX 다듬기 (sw v116)
+       기능·계산·데이터는 그대로 두고 시선 위계(핵심 수치 → 1줄 이유 → 연한 각주),
+       점진적 노출(<details>), 배지·테두리 절제, 하단 1줄 요약 바, 조작감만 정돈한다.
+       ══════════════════════════════════════════════════════════════════ */
+    :root {
+      --quote-bg: #f3f7ff;
+      --quote-border: #d9e5fb;
+      --promo-bg: #fff8ec;
+      --promo-border: #f0dfc0;
+      --promo-text: #7c4a03;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --quote-bg: #172338;
+        --quote-border: #2c3e5f;
+        --promo-bg: #342a18;
+        --promo-border: #6b5322;
+        --promo-text: #fcd34d;
+      }
+    }
+
+    /* 여백 — 데스크톱 카드 숨통 · 제목 한 단계 위 */
+    @media (min-width: 1024px) { .card:not(.fold-card) { padding: 20px; } }
+    .panel-title:not(.fold-title) { font-size: 16px; letter-spacing: -0.01em; }
+    .panel-head { margin-bottom: 12px; }
+    .lens-section { margin-top: 18px; padding-top: 14px; }
+
+    /* 1) 결과 카드 3단 위계 — 큰 핵심 수치 → 1줄 이유 → 연한 각주 */
+    .quote-box {
+      display: flex; flex-direction: column;
+      margin-top: 18px; padding: 16px 16px 15px;
+      background: var(--quote-bg); border: 1px solid var(--quote-border);
+    }
+    #lensQuoteBox .quote-label {
+      order: 1; font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+      color: var(--text-sub);
+    }
+    #lensQuoteBox .quote-total {
+      order: 2; font-size: clamp(34px, 9.6vw, 44px); font-weight: 800; line-height: 1.08;
+      letter-spacing: -0.035em; margin: 4px 0 2px;
+    }
+    #lensQuoteBox .quote-total span { font-size: 18px; font-weight: 700; margin-left: 2px; }
+    #lensQuoteBox .quote-summary {
+      order: 3; font-size: 14px; font-weight: 600; line-height: 1.45;
+      color: var(--text-sub); margin: 0 0 4px;
+    }
+    #lensQuoteBox #lensBreakdownWrap { order: 4; }
+    #lensQuoteBox #lensQuotePromo { order: 5; }
+    #lensQuoteBox .quote-fx-label {
+      order: 6; font-size: 12px; font-weight: 700; letter-spacing: 0.02em;
+      color: var(--text-sub); margin: 14px 0 6px;
+    }
+    #lensQuoteBox #lensFxPreview { order: 7; }
+    #lensQuoteBox #lensFxNote { order: 8; }
+    #lensQuoteBox #lensApplyBtn { order: 9; }
+    /* 각주 층(내역·환산 안내)은 한 단계 더 연하게 */
+    #lensQuoteBox .bd-row { font-weight: 600; }
+    #lensQuoteBox .bd-row b { color: var(--text-sub); font-weight: 700; }
+    #lensQuoteBox .quote-promo {
+      background: var(--card); border: 1px dashed var(--border); color: var(--text-sub);
+      font-weight: 600;
+    }
+    #lensQuoteBox .quote-promo b { color: var(--text); }
+    #lensQuoteBox .fx-note { opacity: 0.92; }
+
+    /* 환율 탭 결과 한 줄 — 상자 테두리 없이 한 줄 결론으로 */
+    .summary-bar {
+      margin-top: 14px; padding: 10px 12px; border: none;
+      font-size: 14px; font-weight: 800; letter-spacing: -0.01em;
+    }
+
+    /* 설계 탭 주 결과(무대 위 플로팅 캡션) — 크기 대비 */
+    .dsn-float b { font-size: 14px; }
+    .dsn-metric-v { font-size: clamp(13.5px, 3.6vw, 16px); }
+    @media (max-width: 430px) { .dsn-float b { font-size: 13px; } }
+    @media (max-width: 360px) { .dsn-metric-v { font-size: 12px; } }
+
+    /* 2) 점진적 노출 — 계산 근거·긴 설명은 ⓘ 접기 (내용은 그대로) */
+    details.ux-more { margin-top: 12px; border-top: 1px dashed var(--border); }
+    details.ux-more > summary {
+      display: flex; align-items: center; gap: 6px; min-height: 44px;
+      list-style: none; cursor: pointer; touch-action: manipulation;
+      font-family: inherit; font-size: 12.5px; font-weight: 700; color: var(--text-sub);
+    }
+    details.ux-more > summary::-webkit-details-marker { display: none; }
+    details.ux-more > summary::before { content: "ⓘ"; font-size: 13px; line-height: 1; }
+    details.ux-more > summary::after {
+      content: "▸"; margin-left: auto; font-size: 12px; transition: transform 0.2s ease;
+    }
+    details.ux-more[open] > summary::after { transform: rotate(90deg); }
+    details.ux-more > summary:hover { color: var(--text); }
+    details.ux-more > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+    details.ux-more[open] > summary { color: var(--text); }
+    .ux-more-body { padding: 0 0 4px; }
+    .ux-more-body .catalog-note { margin-bottom: 0; }
+    .ux-more-body .calc-tip { margin-top: 0; border-top: none; padding-top: 0; }
+    .dsn-more { margin-top: 2px; }
+    .dsn-more .dsn-decent { margin: 0 0 6px; }
+    .dsn-more .dsn-note + .dsn-note { margin-top: 4px; }
+    @media (max-width: 719px) { .dsn-more { order: 3; } }
+
+    /* 3) 이모지·배지·테두리 절제 — 요약 배지는 중립 톤, 프로모션은 차분한 노트 톤 */
+    .fold-meta { font-weight: 700; color: var(--text-sub); background: var(--chip-bg); }
+    .lens-promo {
+      background: var(--promo-bg); border-color: var(--promo-border); color: var(--promo-text);
+      font-weight: 600;
+    }
+
+    /* 4) 하단 고정 견적 요약 바 — 1줄 요약으로 정돈 */
+    .qbar {
+      padding-top: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.10);
+    }
+    .qbar-main { flex-direction: row; align-items: baseline; gap: 8px; }
+    .qbar-lab { flex: none; color: var(--text-sub); font-weight: 700; letter-spacing: 0.03em; }
+    .qbar-sum { flex: 1 1 auto; min-width: 0; font-size: 13px; font-weight: 700; }
+    .qbar-total { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; }
+    .qbar-chev { color: var(--text-sub); }
+    @media (max-width: 430px) { .qbar-total { font-size: 19px; } }
+
+    /* 5) 자주 조절하는 컨트롤 조작감 — 터치 타깃·정렬 */
+    .dsn-row { min-height: 44px; }
+    .zone-toggle { min-height: 44px; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
       <div class="title-wrap">
-        <h1 id="pageTitle" data-i18n="titleFx">💱 실시간 환율 계산기</h1>
+        <h1 id="pageTitle" data-i18n="titleFx">실시간 환율 계산기</h1>
         <div class="updated-at" id="updatedAt" data-i18n="loadingRates">실시간 환율 불러오는 중...</div>
         <div class="updated-at" id="calcSubtitle" hidden data-i18n="subCalc">사칙연산 · 괄호 · % · 환율 연동</div>
         <div class="updated-at" id="lensSubtitle" hidden data-i18n="subLens">누진다초점 · 옵션 · 안경테 견적</div>
@@ -3648,8 +3773,8 @@
           <button class="lang-btn" data-lang="en" type="button" aria-pressed="false">🇺🇸 EN</button>
           <button class="lang-btn" data-lang="zh" type="button" aria-pressed="false">🇨🇳 中文</button>
         </div>
-        <a class="shortcut-btn" id="svShortcut" href="https://narcion-spec.github.io/option-pro/single-vision/" target="_blank" rel="noopener noreferrer" data-i18n="shortcutSv">👓 단초점 렌즈</a>
-        <a class="shortcut-btn" id="mkShortcut" href="../mark/" data-i18n="shortcutMk">🔍 마크검색</a>
+        <a class="shortcut-btn" id="svShortcut" href="https://narcion-spec.github.io/option-pro/single-vision/" target="_blank" rel="noopener noreferrer" data-i18n="shortcutSv">단초점 렌즈</a>
+        <a class="shortcut-btn" id="mkShortcut" href="../mark/" data-i18n="shortcutMk">마크검색</a>
         <button class="refresh-btn" id="refreshBtn" type="button">
           <span class="spin">↻</span> <span data-i18n="refresh">새로고침</span>
         </button>
@@ -3657,11 +3782,11 @@
     </div>
 
     <div class="tabbar" role="tablist" aria-label="계산기 선택" data-i18n-aria="tabAria">
-      <button class="tab active" data-tab="fx" type="button" role="tab" aria-selected="true" aria-label="환율 계산기" data-i18n-aria="tabFx"><span class="tab-l" data-i18n="tabFx">💱 환율 계산기</span><span class="tab-s" data-i18n="tabFxShort" aria-hidden="true">💱 환율</span></button>
-      <button class="tab" data-tab="calc" type="button" role="tab" aria-selected="false" aria-label="일반 계산기" data-i18n-aria="tabCalc"><span class="tab-l" data-i18n="tabCalc">🧮 일반 계산기</span><span class="tab-s" data-i18n="tabCalcShort" aria-hidden="true">🧮 계산</span></button>
-      <button class="tab" data-tab="lens" type="button" role="tab" aria-selected="false" aria-label="렌즈 견적" data-i18n-aria="tabLens"><span class="tab-l" data-i18n="tabLens">👓 렌즈 견적</span><span class="tab-s" data-i18n="tabLensShort" aria-hidden="true">👓 견적</span></button>
-      <button class="tab" data-tab="try" type="button" role="tab" aria-selected="false" aria-label="체험" data-i18n-aria="tabTry"><span class="tab-l" data-i18n="tabTry">🧪 체험</span><span class="tab-s" data-i18n="tabTryShort" aria-hidden="true">🧪 체험</span></button>
-      <button class="tab" data-tab="design" type="button" role="tab" aria-selected="false" aria-label="렌즈 설계" data-i18n-aria="tabDesign"><span class="tab-l" data-i18n="tabDesign">🔬 렌즈 설계</span><span class="tab-s" data-i18n="tabDesignShort" aria-hidden="true">🔬 설계</span></button>
+      <button class="tab active" data-tab="fx" type="button" role="tab" aria-selected="true" aria-label="환율 계산기" data-i18n-aria="tabFx"><span class="tab-l" data-i18n="tabFx">환율 계산기</span><span class="tab-s" data-i18n="tabFxShort" aria-hidden="true">환율</span></button>
+      <button class="tab" data-tab="calc" type="button" role="tab" aria-selected="false" aria-label="일반 계산기" data-i18n-aria="tabCalc"><span class="tab-l" data-i18n="tabCalc">일반 계산기</span><span class="tab-s" data-i18n="tabCalcShort" aria-hidden="true">계산</span></button>
+      <button class="tab" data-tab="lens" type="button" role="tab" aria-selected="false" aria-label="렌즈 견적" data-i18n-aria="tabLens"><span class="tab-l" data-i18n="tabLens">렌즈 견적</span><span class="tab-s" data-i18n="tabLensShort" aria-hidden="true">견적</span></button>
+      <button class="tab" data-tab="try" type="button" role="tab" aria-selected="false" aria-label="체험" data-i18n-aria="tabTry"><span class="tab-l" data-i18n="tabTry">체험</span><span class="tab-s" data-i18n="tabTryShort" aria-hidden="true">체험</span></button>
+      <button class="tab" data-tab="design" type="button" role="tab" aria-selected="false" aria-label="렌즈 설계" data-i18n-aria="tabDesign"><span class="tab-l" data-i18n="tabDesign">렌즈 설계</span><span class="tab-s" data-i18n="tabDesignShort" aria-hidden="true">설계</span></button>
     </div>
 
     <section class="panel" id="panelFx">
@@ -3714,7 +3839,7 @@
 
         <div class="fee-section">
           <button class="fee-toggle" id="feeToggle" type="button">
-            <span data-i18n="feeToggle">⚙️ 환전 수수료 · 카드 수수료 반영</span>
+            <span data-i18n="feeToggle">환전 수수료 · 카드 수수료 반영</span>
             <span id="feeArrow">▼</span>
           </button>
           <div class="fee-panel" id="feePanel">
@@ -3732,7 +3857,7 @@
 
       <div class="card">
         <div class="panel-head">
-          <h2 class="panel-title" data-i18n="majorCurrencies">🌍 주요 통화 한눈에 보기</h2>
+          <h2 class="panel-title" data-i18n="majorCurrencies">주요 통화 한눈에 보기</h2>
           <input type="text" class="search-input" id="searchInput" placeholder="통화 검색 (예: 엔, IDR)" data-i18n-ph="searchPh" autocomplete="off" />
         </div>
         <div class="multi-list" id="multiList"></div>
@@ -3778,21 +3903,26 @@
                 <span class="select-arrow">▼</span>
               </div>
             </div>
-            <button class="apply-btn" id="applyFromBtn" type="button" data-i18n="applyFrom">➡️ 보내는 금액으로 적용</button>
+            <button class="apply-btn" id="applyFromBtn" type="button" data-i18n="applyFrom">보내는 금액으로 적용</button>
             <button class="apply-link" id="applyToBtn" type="button" data-i18n="applyTo">받는 금액으로 적용</button>
           </div>
         </div>
 
         <div class="card">
           <div class="panel-head">
-            <h2 class="panel-title" data-i18n="recentCalc">🕘 최근 계산</h2>
+            <h2 class="panel-title" data-i18n="recentCalc">최근 계산</h2>
             <button class="clear-history" id="clearHistoryBtn" type="button" data-i18n="clearAll">전체 지우기</button>
           </div>
           <div class="calc-history" id="calcHistory"></div>
-          <div class="calc-tip" data-i18n-html="calcTip">
-            계산 결과를 위 버튼으로 환율 계산기에 그대로 넘길 수 있어요.<br />
-            키보드: 숫자 · + − × ÷ · Enter(=) · Backspace · Esc
-          </div>
+          <details class="ux-more calc-more">
+            <summary data-i18n="uxDetails">자세히 보기</summary>
+            <div class="ux-more-body">
+              <div class="calc-tip" data-i18n-html="calcTip">
+                계산 결과를 위 버튼으로 환율 계산기에 그대로 넘길 수 있어요.<br />
+                키보드: 숫자 · + − × ÷ · Enter(=) · Backspace · Esc
+              </div>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -3856,7 +3986,7 @@
           <div class="lens-promo" id="lensPromo" hidden></div>
 
           <div class="lens-section">
-            <div class="lens-section-title"><span class="lst-main" data-i18n="optTitle">➕ 옵션</span> <span data-i18n="optExtra">추가 금액</span></div>
+            <div class="lens-section-title"><span class="lst-main" data-i18n="optTitle">옵션</span> <span data-i18n="optExtra">추가 금액</span></div>
             <div class="opt-grid" id="lensOptions">
               <button class="opt-btn" data-opt="transitions" data-brand-opt="essilor" type="button" aria-pressed="false">
                 <span class="opt-top"><span class="opt-name" data-i18n="optTransitionsName">Transitions</span><span class="opt-tick">✓</span></span>
@@ -3874,7 +4004,7 @@
           </div>
 
           <div class="lens-section">
-            <div class="lens-section-title"><span class="lst-main" data-i18n="frameTitle">🕶️ 안경테 / 추가 금액</span> <span data-i18n="frameOpt">선택 · 기본 0원</span></div>
+            <div class="lens-section-title"><span class="lst-main" data-i18n="frameTitle">안경테 / 추가 금액</span> <span data-i18n="frameOpt">선택 · 기본 0원</span></div>
             <div class="extra-row">
               <input type="text" inputmode="numeric" class="extra-input" id="lensExtra" placeholder="0" autocomplete="off" aria-label="안경테 또는 추가 금액" data-i18n-aria="frameAria" />
               <span class="extra-unit" data-i18n="won">원</span>
@@ -3891,13 +4021,13 @@
             <div class="quote-fx-label" data-i18n="fxPreviewLabel">현재 환율 기준 외화 환산</div>
             <div class="fx-preview" id="lensFxPreview"></div>
             <div class="fx-note" id="lensFxNote"></div>
-            <button class="apply-btn" id="lensApplyBtn" type="button" data-i18n="applyToFx">➡️ 환율 계산기에 적용</button>
+            <button class="apply-btn" id="lensApplyBtn" type="button" data-i18n="applyToFx">환율 계산기에 적용</button>
           </div>
         </div>
 
         <details class="card fold-card" id="lensViewerCard" data-fold="viewer">
           <summary class="fold-head">
-            <h2 class="panel-title fold-title" data-i18n="viewerTitle">👓 실사 시야 비교</h2>
+            <h2 class="panel-title fold-title" data-i18n="viewerTitle">실사 시야 비교</h2>
             <span class="fold-meta" id="viewerFoldMeta">Grade 4 · Add +1.50</span>
             <span class="fold-chev" aria-hidden="true"></span>
           </summary>
@@ -3906,7 +4036,12 @@
             <span class="viewer-grade-badge" id="viewerGradeBadge">Grade 4</span>
             <button class="expand-btn" id="viewerExpandBtn" type="button" aria-haspopup="dialog" data-i18n="expand">⛶ 크게 보기</button>
           </div>
-          <div class="catalog-note" data-i18n-html="viewerNote">등급과 <b>Add</b>를 바꾸면 <b>모래시계 모양</b>의 선명 구간(위 원경 · 가운데 좁은 누진대 · 아래 근경)과 구역별 흐림이 함께 바뀌어요. 사진을 좌우로 밀면 시선과 구역 경계가 같이 움직여요.</div>
+          <details class="ux-more viewer-more">
+            <summary data-i18n="uxDetails">자세히 보기</summary>
+            <div class="ux-more-body">
+              <div class="catalog-note" data-i18n-html="viewerNote">등급과 <b>Add</b>를 바꾸면 <b>모래시계 모양</b>의 선명 구간(위 원경 · 가운데 좁은 누진대 · 아래 근경)과 구역별 흐림이 함께 바뀌어요. 사진을 좌우로 밀면 시선과 구역 경계가 같이 움직여요.</div>
+            </div>
+          </details>
 
           <div class="range-viewer">
             <div class="scene-switch" role="group" aria-label="상황 선택" data-i18n-aria="sceneAria">
@@ -4057,7 +4192,7 @@
         <!-- 📖 착용 가이드 · 렌즈 관리 — 누진 렌즈를 쓰는 동안의 기본 안내 -->
         <details class="card fold-card care-card" id="careCard" data-fold="care">
           <summary class="fold-head">
-            <h2 class="panel-title fold-title" data-i18n="careTitle">📖 착용 가이드 · 렌즈 관리</h2>
+            <h2 class="panel-title fold-title" data-i18n="careTitle">착용 가이드 · 렌즈 관리</h2>
             <span class="fold-meta" data-i18n="careFoldMeta">누진 5 · 관리 6</span>
             <span class="fold-chev" aria-hidden="true"></span>
           </summary>
@@ -4093,7 +4228,7 @@
              블러 ↔ 등고선 두 가지 모드. 좁은 화면(≤430px)은 위아래로 쌓아 잘리지 않게 한다. -->
         <details class="card fold-card try-card--wide nfr-card" id="sceneCmpCard" data-fold="scene-cmp">
           <summary class="fold-head">
-            <h2 class="panel-title fold-title" data-i18n="nfrTitle">👁️ 원·중·근 한 장면 비교</h2>
+            <h2 class="panel-title fold-title" data-i18n="nfrTitle">원·중·근 한 장면 비교</h2>
             <span class="fold-meta" id="nfrFoldMeta">G4 ↔ G7</span>
             <span class="fold-chev" aria-hidden="true"></span>
           </summary>
@@ -4144,7 +4279,12 @@
               <span class="nfr-chip"><span data-i18n="nfrLegendNear">근거리 · 40cm 스마트폰</span></span>
             </div>
 
-            <p class="try-note" data-i18n="nfrNote">선명 구역(모래시계) 안은 또렷하게 남기고 주변부는 등급이 낮을수록 더 흐려지거나 등고선이 촘촘해집니다. 실제 착용감은 눈 상태·Add·가공에 따라 달라집니다.</p>
+            <details class="ux-more try-more">
+              <summary data-i18n="uxDetails">자세히 보기</summary>
+              <div class="ux-more-body">
+                <p class="try-note" data-i18n="nfrNote">선명 구역(모래시계) 안은 또렷하게 남기고 주변부는 등급이 낮을수록 더 흐려지거나 등고선이 촘촘해집니다. 실제 착용감은 눈 상태·Add·가공에 따라 달라집니다.</p>
+              </div>
+            </details>
           </div>
         </details>
 
@@ -4152,7 +4292,7 @@
              아래 안구 단면이 지금 렌즈가 향한 거리의 초점을 그린다 -->
         <details class="card fold-card try-card--wide ev-card" id="eyeVisionCard" data-fold="eye-vision">
           <summary class="fold-head">
-            <h2 class="panel-title fold-title" data-i18n="evTitle">🧿 안경 안팎 시야 체험</h2>
+            <h2 class="panel-title fold-title" data-i18n="evTitle">안경 안팎 시야 체험</h2>
             <span class="fold-meta" id="evFoldMeta">원용 단초점 · −2.00</span>
             <span class="fold-chev" aria-hidden="true"></span>
           </summary>
@@ -4244,14 +4384,19 @@
               </div>
             </div>
 
-            <p class="try-note" data-i18n="evNote">설명을 돕기 위한 단순화 모델이에요. 실제 초점 위치는 눈의 조절력·동공 크기·렌즈 설계에 따라 달라집니다.</p>
+            <details class="ux-more try-more">
+              <summary data-i18n="uxDetails">자세히 보기</summary>
+              <div class="ux-more-body">
+                <p class="try-note" data-i18n="evNote">설명을 돕기 위한 단순화 모델이에요. 실제 초점 위치는 눈의 조절력·동공 크기·렌즈 설계에 따라 달라집니다.</p>
+              </div>
+            </details>
           </div>
         </details>
 
         <!-- 🌈 유해광선(UV·청광) 파장 — 스펙트럼 · 3모드 · 일반/차단 렌즈 안구 도달 비교 -->
         <details class="card fold-card try-card--wide bl-card" id="blueLightCard" data-fold="bluelight">
           <summary class="fold-head">
-            <h2 class="panel-title fold-title" data-i18n="blTitle">🌈 유해광선(UV·청광) 파장</h2>
+            <h2 class="panel-title fold-title" data-i18n="blTitle">유해광선(UV·청광) 파장</h2>
             <span class="fold-meta" id="blFoldMeta">자외선 UV400</span>
             <span class="fold-chev" aria-hidden="true"></span>
           </summary>
@@ -4319,14 +4464,19 @@
               </div>
             </div>
 
-            <p class="try-note" data-i18n="blHonest">청광 차단만으로 눈 피로가 100% 예방된다고 단정할 수는 없어요. 20분마다 20초 먼 곳 보기, 화면 밝기·거리 조절을 함께 하는 편이 좋습니다.</p>
+            <details class="ux-more try-more">
+              <summary data-i18n="uxDetails">자세히 보기</summary>
+              <div class="ux-more-body">
+                <p class="try-note" data-i18n="blHonest">청광 차단만으로 눈 피로가 100% 예방된다고 단정할 수는 없어요. 20분마다 20초 먼 곳 보기, 화면 밝기·거리 조절을 함께 하는 편이 좋습니다.</p>
+              </div>
+            </details>
           </div>
         </details>
 
         <!-- 🔎 가입도 시야 (임시 숨김: 롤백 가능) -->
         <details class="card fold-card try-card--hidden" id="tryAddCard" data-fold="try-add" hidden>
           <summary class="fold-head">
-            <h2 class="panel-title fold-title" data-i18n="tryAddTitle">🔎 가입도별 시야 체험</h2>
+            <h2 class="panel-title fold-title" data-i18n="tryAddTitle">가입도별 시야 체험</h2>
             <span class="fold-meta" id="tryAddBadge">Add +1.50 · 시야 59%</span>
             <span class="fold-chev" aria-hidden="true"></span>
           </summary>
@@ -4366,14 +4516,19 @@
                 <span class="rs-sub" data-i18n="tryDistortSub">Add ↑ 높아짐</span>
               </div>
             </div>
-            <p class="try-note" data-i18n="tryAddNote">가입도(Add)는 가까운 곳을 보는 힘이에요. 높일수록 가까운 글씨는 편해지지만, 선명한 영역이 좁아지고 가장자리 울렁임이 커집니다.</p>
+            <details class="ux-more try-more">
+              <summary data-i18n="uxDetails">자세히 보기</summary>
+              <div class="ux-more-body">
+                <p class="try-note" data-i18n="tryAddNote">가입도(Add)는 가까운 곳을 보는 힘이에요. 높일수록 가까운 글씨는 편해지지만, 선명한 영역이 좁아지고 가장자리 울렁임이 커집니다.</p>
+              </div>
+            </details>
           </div>
         </details>
 
         <!-- 🌤️ 변색 -->
         <details class="card fold-card" id="tryTintCard" data-fold="try-tint">
           <summary class="fold-head">
-            <h2 class="panel-title fold-title" data-i18n="tryPhotoTitle">🌤️ 변색 렌즈 체험</h2>
+            <h2 class="panel-title fold-title" data-i18n="tryPhotoTitle">변색 렌즈 체험</h2>
             <span class="fold-meta" id="tryTintFoldMeta">실내 · 0% 착색</span>
             <span class="fold-chev" aria-hidden="true"></span>
           </summary>
@@ -4408,14 +4563,19 @@
                 <div class="tp-cap"><b data-i18n="tryGray">그레이</b><span class="tp-pct" id="tryGrayPct">0%</span></div>
               </div>
             </div>
-            <p class="try-note" data-i18n="tryPhotoNote">자외선을 받으면 진해지고 자외선이 줄면 다시 투명해져요. 차 안은 유리가 자외선을 막아 18% 안팎만 착색되고, 여름처럼 뜨거울 때는 열 때문에 조금 옅어집니다.</p>
+            <details class="ux-more try-more">
+              <summary data-i18n="uxDetails">자세히 보기</summary>
+              <div class="ux-more-body">
+                <p class="try-note" data-i18n="tryPhotoNote">자외선을 받으면 진해지고 자외선이 줄면 다시 투명해져요. 차 안은 유리가 자외선을 막아 18% 안팎만 착색되고, 여름처럼 뜨거울 때는 열 때문에 조금 옅어집니다.</p>
+              </div>
+            </details>
           </div>
         </details>
 
         <!-- 🕶️ 편광 -->
         <details class="card fold-card try-card--wide" id="tryPolarCard" data-fold="try-polar">
           <summary class="fold-head">
-            <h2 class="panel-title fold-title" data-i18n="tryPolarTitle">🕶️ 편광 렌즈 체험</h2>
+            <h2 class="panel-title fold-title" data-i18n="tryPolarTitle">편광 렌즈 체험</h2>
             <span class="try-badge on" id="tryPolarBadge">편광 ON</span>
             <span class="fold-chev" aria-hidden="true"></span>
           </summary>
@@ -4446,7 +4606,12 @@
           </div>
 
           <button class="try-polar-btn on" id="tryPolarToggle" type="button" aria-pressed="true" data-i18n="tryPolarOn">편광 ON · 반사 차단</button>
-          <p class="try-note" data-i18n="tryPolarNote">실제로 촬영한 수면·노면·앞유리 사진 위에 반사광을 얹어 비교한 화면이에요. 편광은 빛이 들어오는 각도에 따라 반사가 거의 사라지기도 하고, 일부만 줄기도 합니다.</p>
+          <details class="ux-more try-more">
+            <summary data-i18n="uxDetails">자세히 보기</summary>
+            <div class="ux-more-body">
+              <p class="try-note" data-i18n="tryPolarNote">실제로 촬영한 수면·노면·앞유리 사진 위에 반사광을 얹어 비교한 화면이에요. 편광은 빛이 들어오는 각도에 따라 반사가 거의 사라지기도 하고, 일부만 줄기도 합니다.</p>
+            </div>
+          </details>
           <p class="tpl-warn" data-i18n="tryLcdNote">⚠️ 액정 화면은 편광 렌즈와 각도가 어긋나면 검게 보일 수 있어요. 내비게이션·스마트폰을 자주 본다면 화면 각도를 확인하세요.</p>
           </div>
         </details>
@@ -4455,7 +4620,7 @@
         <!-- 👓 좌·우 듀얼 원형 렌즈 비교 (임시 숨김: 롤백 가능) -->
         <details class="card fold-card try-card--wide dl-card try-card--hidden" id="dualLensCard" data-fold="dual-lens" hidden>
           <summary class="fold-head">
-            <h2 class="panel-title fold-title" data-i18n="dlTitle">👓 좌·우 렌즈 비교</h2>
+            <h2 class="panel-title fold-title" data-i18n="dlTitle">좌·우 렌즈 비교</h2>
             <span class="fold-meta" id="dlFoldMeta">일반 Basic ↔ 청광 Gray Premium</span>
             <span class="fold-chev" aria-hidden="true"></span>
           </summary>
@@ -4629,7 +4794,7 @@
         <!-- 🔎 렌즈 두께 비교 (임시 숨김: 롤백 가능) -->
         <details class="card fold-card try-card--wide thk-card try-card--hidden" id="thickCard" data-fold="thick" hidden>
           <summary class="fold-head">
-            <h2 class="panel-title fold-title" data-i18n="thickTitle">🔎 렌즈 두께 비교</h2>
+            <h2 class="panel-title fold-title" data-i18n="thickTitle">렌즈 두께 비교</h2>
             <span class="fold-meta" id="thickFoldMeta">7.6 → 5.9mm</span>
             <span class="fold-chev" aria-hidden="true"></span>
           </summary>
@@ -4711,7 +4876,7 @@
         <!-- 🔎 렌즈 커브 비교 (임시 숨김: 롤백 가능) -->
         <details class="card fold-card try-card--wide crv-card try-card--hidden" id="curveCard" data-fold="curve" hidden>
           <summary class="fold-head">
-            <h2 class="panel-title fold-title" data-i18n="curveTitle">🔎 렌즈 커브 비교</h2>
+            <h2 class="panel-title fold-title" data-i18n="curveTitle">렌즈 커브 비교</h2>
             <span class="fold-meta" id="curveFoldMeta">BC 0.50 · 후면 −10.52D</span>
             <span class="fold-chev" aria-hidden="true"></span>
           </summary>
@@ -4768,7 +4933,7 @@
         <!-- 🔍 렌즈 설계 비교 (구면 · 단면 비구면 · 양면 비구면) (임시 숨김: 롤백 가능) -->
         <details class="card fold-card asp-card try-card--hidden" id="aspCard" data-fold="asp" hidden>
           <summary class="fold-head">
-            <h2 class="panel-title fold-title" data-i18n="aspTitle">🔍 렌즈 설계 비교</h2>
+            <h2 class="panel-title fold-title" data-i18n="aspTitle">렌즈 설계 비교</h2>
             <span class="fold-meta" id="aspFoldMeta">−6.00D</span>
             <span class="fold-chev" aria-hidden="true"></span>
           </summary>
@@ -4865,7 +5030,7 @@
         <!-- 🛡️ 렌즈 코팅 비교 (임시 숨김: 롤백 가능) -->
         <details class="card fold-card ccp-card try-card--hidden" id="coatCard" data-fold="coat" hidden>
           <summary class="fold-head">
-            <h2 class="panel-title fold-title" data-i18n="ccpTitle">🛡️ 렌즈 코팅 비교 — 일반 · 초발수 · 고강도</h2>
+            <h2 class="panel-title fold-title" data-i18n="ccpTitle">렌즈 코팅 비교 — 일반 · 초발수 · 고강도</h2>
             <span class="fold-chev" aria-hidden="true"></span>
           </summary>
           <div class="fold-body" id="coatFoldBody">
@@ -4992,7 +5157,7 @@
         <!-- 👶 어린이 근시 관리 — 근시억제 설계 (D 묶음) -->
         <details class="card fold-card myo-card" id="myopiaCard" data-fold="myopia">
           <summary class="fold-head">
-            <h2 class="panel-title fold-title" data-i18n="myoTitle">👶 어린이 근시억제 설계</h2>
+            <h2 class="panel-title fold-title" data-i18n="myoTitle">어린이 근시억제 설계</h2>
             <span class="fold-meta" id="myoFoldMeta">일반 단초점</span>
             <span class="fold-chev" aria-hidden="true"></span>
           </summary>
@@ -5270,7 +5435,7 @@
     <section class="panel" id="panelDesign" hidden>
       <div class="card dsn-card">
         <div class="panel-head">
-          <h2 class="panel-title" data-i18n="dsnTitle">🔬 렌즈 설계 시뮬레이터</h2>
+          <h2 class="panel-title" data-i18n="dsnTitle">렌즈 설계 시뮬레이터</h2>
           <span class="dsn-index-badge" id="dsnIndexBadge">1.56 중굴절</span>
         </div>
         <p class="lens-hint" data-i18n="dsnSub">굴절률과 도수를 바꾸면 단면 두께가 바로 바뀝니다. 두께·무게는 추정치예요.</p>
@@ -5364,10 +5529,15 @@
                 <b class="dsn-calc-v" id="dsnCalcTotal">8.3mm</b>
               </div>
             </div>
-            <p class="dsn-decent" id="dsnDecentLine">편심 = (A 50 + DBL 18 − PD 64) ÷ 2 = 2.0mm</p>
+            <details class="ux-more dsn-more" id="dsnBasis">
+              <summary data-i18n="uxCalcBasis">계산 근거 보기</summary>
+              <div class="ux-more-body">
+                <p class="dsn-decent" id="dsnDecentLine">편심 = (A 50 + DBL 18 − PD 64) ÷ 2 = 2.0mm</p>
+                <p class="dsn-note" data-i18n="dsnDesignNote">설계 기준 두께는 설계 보정값을 반영한 참고값입니다.</p>
+                <p class="dsn-note" data-i18n="dsnNote">사지타(sag) 근사 — 수평 경선 도수 Sph+Cyl·sin²Axis. 설계 보정은 가입도(Add)에 따른 근거리부 두께 몫입니다.</p>
+              </div>
+            </details>
             <div class="dsn-sliders" id="dsnSliders"></div>
-            <p class="dsn-note" data-i18n="dsnDesignNote">설계 기준 두께는 설계 보정값을 반영한 참고값입니다.</p>
-            <p class="dsn-note" data-i18n="dsnNote">사지타(sag) 근사 — 수평 경선 도수 Sph+Cyl·sin²Axis. 설계 보정은 가입도(Add)에 따른 근거리부 두께 몫입니다.</p>
             <p class="dsn-note" data-i18n="dsnEstNote">≈ 표시는 추정치예요. 실제 두께·무게는 테 모양·가공·렌즈 설계에 따라 달라집니다.</p>
           </div>
         </div>
@@ -5379,7 +5549,7 @@
   <div class="viewer-modal" id="viewerModal" hidden role="dialog" aria-modal="true" aria-label="시야 변화 뷰어 크게 보기" data-i18n-aria="modalAria">
     <div class="viewer-modal-card">
       <div class="viewer-modal-bar">
-        <div class="viewer-modal-title"><span data-i18n="modalTitle">👓 실사 시야 비교 ·</span> <b id="modalGradeLabel">Grade 4</b></div>
+        <div class="viewer-modal-title"><span data-i18n="modalTitle">실사 시야 비교 ·</span> <b id="modalGradeLabel">Grade 4</b></div>
         <button class="modal-close-btn" id="viewerModalClose" type="button" data-i18n="close">✕ 닫기</button>
       </div>
       <div class="viewer-modal-body" id="viewerModalBody"></div>
@@ -5390,7 +5560,7 @@
   <div class="ccp-modal" id="coatModal" hidden role="dialog" aria-modal="true" aria-label="코팅 비교 크게 보기" data-i18n-aria="coatModalAria">
     <div class="ccp-modal-card">
       <div class="ccp-modal-bar">
-        <div class="ccp-modal-title" data-i18n="coatModalTitle">🛡️ 렌즈 코팅 비교</div>
+        <div class="ccp-modal-title" data-i18n="coatModalTitle">렌즈 코팅 비교</div>
         <button class="modal-close-btn" id="coatModalClose" type="button" data-i18n="close">✕ 닫기</button>
       </div>
       <div class="ccp-modal-body" id="coatModalBody"></div>
@@ -5400,7 +5570,7 @@
   <div class="dl-modal" id="dlModal" hidden role="dialog" aria-modal="true" aria-label="좌·우 렌즈 비교 크게 보기" data-i18n-aria="dlModalAria">
     <div class="dl-modal-card">
       <div class="dl-modal-bar">
-        <div class="dl-modal-title" data-i18n="dlModalTitle">👓 좌·우 렌즈 비교</div>
+        <div class="dl-modal-title" data-i18n="dlModalTitle">좌·우 렌즈 비교</div>
         <button class="modal-close-btn" id="dlModalClose" type="button" data-i18n="close">✕ 닫기</button>
       </div>
       <div class="dl-modal-body" id="dlModalBody"></div>
@@ -5512,28 +5682,29 @@
     const I18N = {
       ko: {
         refresh: "새로고침", tabAria: "계산기 선택",
-        shortcutSv: "👓 단초점 렌즈",
-        shortcutMk: "🔍 마크검색",
+        shortcutSv: "단초점 렌즈",
+        shortcutMk: "마크검색",
         qbLabel: "견적 요약", qbJumpAria: "견적 영역으로 이동",
-        tabFx: "💱 환율 계산기", tabCalc: "🧮 일반 계산기", tabLens: "👓 렌즈 견적",
-        tabFxShort: "💱 환율", tabCalcShort: "🧮 계산", tabLensShort: "👓 견적",
-        titleFx: "💱 실시간 환율 계산기", titleCalc: "🧮 일반 계산기", titleLens: "👓 렌즈 견적",
+        uxCalcBasis: "계산 근거 보기", uxDetails: "자세히 보기",
+        tabFx: "환율 계산기", tabCalc: "일반 계산기", tabLens: "렌즈 견적",
+        tabFxShort: "환율", tabCalcShort: "계산", tabLensShort: "견적",
+        titleFx: "실시간 환율 계산기", titleCalc: "일반 계산기", titleLens: "렌즈 견적",
         docFx: "실시간 환율 계산기 — 까비 계산기", docCalc: "일반 계산기 — 까비 계산기", docLens: "누진 렌즈 견적 — 까비 계산기",
         subCalc: "사칙연산 · 괄호 · % · 환율 연동",
         subLens: "누진다초점 · 옵션 · 안경테 견적",
         loadingRates: "실시간 환율 불러오는 중...",
         fromAmount: "보내는 금액", toAmount: "받는 금액", clear: "지우기", swap: "통화 바꾸기",
-        feeToggle: "⚙️ 환전 수수료 · 카드 수수료 반영",
+        feeToggle: "환전 수수료 · 카드 수수료 반영",
         feeBase: "기준율 (0%)", fee90: "우대 90% (+0.18%)", fee80: "우대 80% (+0.35%)", feeCard: "해외결제 (+1.2%)", feeNormal: "일반환전 (+1.75%)",
         feeNote0: "현재 매매기준율 그대로 계산 중입니다.",
         feeNoteX: "기준 환율에 +{pct}% 수수료를 반영해 계산 중입니다.",
         feeBadge: "수수료 +{pct}% 적용",
         searchPh: "통화 검색 (예: 엔, IDR)",
-        majorCurrencies: "🌍 주요 통화 한눈에 보기",
+        majorCurrencies: "주요 통화 한눈에 보기",
         calcApplyLabel: "이 결과를 환율 계산기에 적용",
         applyCurrencyAria: "적용 통화",
-        applyFrom: "➡️ 보내는 금액으로 적용", applyTo: "받는 금액으로 적용",
-        recentCalc: "🕘 최근 계산", clearAll: "전체 지우기",
+        applyFrom: "보내는 금액으로 적용", applyTo: "받는 금액으로 적용",
+        recentCalc: "최근 계산", clearAll: "전체 지우기",
         calcTip: "계산 결과를 위 버튼으로 환율 계산기에 그대로 넘길 수 있어요.<br />키보드: 숫자 · + − × ÷ · Enter(=) · Backspace · Esc",
         histEmpty: "아직 계산 이력이 없어요.<br>= 를 누르면 여기에 쌓여요.",
         ariaAc: "전체 지우기", ariaBack: "한 글자 지우기", ariaPct: "퍼센트", ariaDiv: "나누기",
@@ -5553,19 +5724,19 @@
         hoyaClear: "HOYA (일반)", hoyaTran: "HOYA TRAN (변색)",
         hanmiClear: "한미 (일반)", hanmiTran: "한미 TRAN (변색)",
         thIndex: "굴절률",
-        optTitle: "➕ 옵션", optExtra: "추가 금액",
+        optTitle: "옵션", optExtra: "추가 금액",
         optTransitionsSub: "변색 · <b>+{price}</b>", optColorSub: "컬러 · <b>+30,000원</b>",
         optTransitionsName: "변색", optColorName: "컬러", optUpgradeName: "변색 업그레이드",
         optUpgradeSub: "변색 업그레이드 · <b>+40,000원</b>",
-        promoBannerEssilor: "🎁 변색 프로모션 · GRADE 5~7 <b>Transitions</b> 12월까지 <b>{now}</b> (1월부터 <b>{next}</b>)",
+        promoBannerEssilor: "변색 프로모션 · GRADE 5~7 <b>Transitions</b> 12월까지 <b>{now}</b> (1월부터 <b>{next}</b>)",
         optTransitionsPromoNote: "12월까지 · 1월부터 {next}",
         optTransitionsScopeNote: "GRADE 5~7 · 12월까지 (1월부터 {next})",
         optTransitionsGrade4Note: "GRADE 5~7은 12월까지 {now}",
         quotePromoNote: "프로모션 적용 중 · GRADE 5~7 Transitions 12월까지 {now} · 1월부터 {next}",
-        frameTitle: "🕶️ 안경테 / 추가 금액", frameOpt: "선택 · 기본 0원", frameAria: "안경테 또는 추가 금액", won: "원",
+        frameTitle: "안경테 / 추가 금액", frameOpt: "선택 · 기본 0원", frameAria: "안경테 또는 추가 금액", won: "원",
         quoteLabel: "견적 합계", pickPrompt: "가격표에서 굴절률과 GRADE를 선택하세요",
-        fxPreviewLabel: "현재 환율 기준 외화 환산", applyToFx: "➡️ 환율 계산기에 적용",
-        viewerTitle: "👓 실사 시야 비교", expand: "⛶ 크게 보기",
+        fxPreviewLabel: "현재 환율 기준 외화 환산", applyToFx: "환율 계산기에 적용",
+        viewerTitle: "실사 시야 비교", expand: "⛶ 크게 보기",
         viewerNote: "등급과 <b>Add</b>를 바꾸면 <b>모래시계 모양</b>의 선명 구간(위 원경 · 가운데 좁은 누진대 · 아래 근경)과 구역별 흐림이 함께 바뀌어요. 사진을 좌우로 밀면 시선과 구역 경계가 같이 움직여요.",
         sceneAria: "상황 선택", sceneDaily: "🏙️ 일상 · 스마트폰", sceneDrive: "🚗 운전 · 실외",
         zoneFar: "원거리", zoneMid: "중간거리", zoneNear: "근거리",
@@ -5575,7 +5746,7 @@
         altDrive: "운전 장면 — 고속도로 표지판 원경, 내비게이션 화면 중간거리, 계기판 근거리",
         prevGrade: "◀ 이전 등급", nextGrade: "다음 등급 ▶",
         compareSummary: "전체 7단계 한눈에 비교", compareHead: "D·I·N·왜곡",
-        modalAria: "시야 변화 뷰어 크게 보기", modalTitle: "👓 실사 시야 비교 ·", close: "✕ 닫기",
+        modalAria: "시야 변화 뷰어 크게 보기", modalTitle: "실사 시야 비교 ·", close: "✕ 닫기",
         distHigh: "높음", distMid: "보통", distLow: "낮음", distVeryLow: "매우 낮음", distMin: "최소",
         stageCaption: "Grade {g} · 일반 누진 다초점",
         zoneChipsAria: "원거리·중간거리·근거리 구간", rangeAddAria: "가입도(Add) 조절",
@@ -5625,7 +5796,7 @@
         toastRatesOff: "환율을 불러오지 못해 계산을 잠갔어요",
         quickKRW: ["+1만", "+5만", "+10만", "+100만"],
         quickUnit: ["+10", "+50", "+100", "+500"],
-        ccpTitle: "🛡️ 렌즈 코팅 비교 — 일반 · 초발수 · 고강도",
+        ccpTitle: "렌즈 코팅 비교 — 일반 · 초발수 · 고강도",
         ccpSub: "같은 장면을 세 가지 코팅으로 나란히 보세요. 손님께 보여줄 때는 크게 보기가 편해요.",
         ccpSceneAria: "코팅 비교 장면 선택", ccpSceneNight: "🌙 야간 시야", ccpSceneScratch: "✨ 스크래치", ccpScenePrint: "👆 지문·오염", ccpSceneWater: "💧 물방울",
         ccpRowAria: "코팅별 비교",
@@ -5644,8 +5815,8 @@
         coatSpecSlide: "흘러내림 각 (°)", coatSpecHardness: "표면 경도 (H)",
         coatSpecNote: "일반 광학·코팅 표준 범위를 참고한 대표값이에요. 같은 이름의 코팅이라도 제품·제조사에 따라 수치가 달라집니다.",
         coatTapHint: "원을 누르면 크게 볼 수 있어요.",
-        coatModalTitle: "🛡️ 렌즈 코팅 비교", coatModalAria: "코팅 비교 크게 보기",
-        dlTitle: "👓 좌·우 렌즈 비교",
+        coatModalTitle: "렌즈 코팅 비교", coatModalAria: "코팅 비교 크게 보기",
+        dlTitle: "좌·우 렌즈 비교",
         dlSub: "같은 장면 위에 원형 렌즈 두 개를 나란히 놓고, 왼쪽·오른쪽의 종류와 등급을 따로 바꿔 보세요. 원 바깥은 맨눈, 원 안은 렌즈로 본 모습이에요.",
         dlSideAria: "조절할 렌즈 선택", dlSideL: "왼쪽 렌즈", dlSideR: "오른쪽 렌즈",
         dlPickLAria: "왼쪽 렌즈 조절", dlPickRAria: "오른쪽 렌즈 조절",
@@ -5662,7 +5833,7 @@
         dlSpecReflect: "반사율", dlSpecVlt: "광투과율", dlSpecBlue: "청광 차단율",
         dlSpecNote: "AR 코팅 국제기준(ISO 8980-4)과 청광 렌즈 측정값을 참고한 대표 범위예요. 반사율·광투과율은 렌즈 양면 합계, 청광 차단율은 400–455nm 구간 기준이고, 같은 등급·색상이라도 제품·제조사에 따라 달라집니다.",
         dlNote: "청광차단은 푸른 빛을 덜어내 색이 차분하게 보이고, 등급이 올라갈수록 표면 반사가 줄어 대비가 또렷해 보여요. 화면 표현은 실제 착용과 다를 수 있어요.",
-        dlModalAria: "좌·우 렌즈 비교 크게 보기", dlModalTitle: "👓 좌·우 렌즈 비교",
+        dlModalAria: "좌·우 렌즈 비교 크게 보기", dlModalTitle: "좌·우 렌즈 비교",
         dlModeAria: "화면 모드 선택",
         dlModeCompare: "렌즈 비교 모드", dlModeRx: "도수 시뮬레이션 모드",
         dlFoldMetaRxMinus: "SPH {sph} · 가장자리 {t}mm",
@@ -5684,28 +5855,29 @@
       },
       en: {
         refresh: "Refresh", tabAria: "Choose a tab",
-        shortcutSv: "👓 Single Vision",
-        shortcutMk: "🔍 Markings",
+        shortcutSv: "Single Vision",
+        shortcutMk: "Markings",
         qbLabel: "Quote summary", qbJumpAria: "Go to the quote",
-        tabFx: "💱 FX Converter", tabCalc: "🧮 Calculator", tabLens: "👓 Lens Quote",
-        tabFxShort: "💱 FX", tabCalcShort: "🧮 Calc", tabLensShort: "👓 Lens",
-        titleFx: "💱 Live FX Converter", titleCalc: "🧮 Calculator", titleLens: "👓 Lens Quote",
+        uxCalcBasis: "How it's calculated", uxDetails: "Details",
+        tabFx: "FX Converter", tabCalc: "Calculator", tabLens: "Lens Quote",
+        tabFxShort: "FX", tabCalcShort: "Calc", tabLensShort: "Lens",
+        titleFx: "Live FX Converter", titleCalc: "Calculator", titleLens: "Lens Quote",
         docFx: "Live FX converter — Kkabi Calculator", docCalc: "Calculator — Kkabi Calculator", docLens: "Progressive lens quote — Kkabi Calculator",
         subCalc: "Arithmetic · parentheses · % · linked to FX rates",
         subLens: "Progressive lenses · options · frame & quote",
         loadingRates: "Loading live rates...",
         fromAmount: "You send", toAmount: "They receive", clear: "Clear", swap: "Swap currencies",
-        feeToggle: "⚙️ Include exchange & card fees",
+        feeToggle: "Include exchange & card fees",
         feeBase: "Base rate (0%)", fee90: "Preferential 90% (+0.18%)", fee80: "Preferential 80% (+0.35%)", feeCard: "Overseas card (+1.2%)", feeNormal: "Standard exchange (+1.75%)",
         feeNote0: "Calculating at the base rate with no fee.",
         feeNoteX: "Calculating with a +{pct}% fee on the base rate.",
         feeBadge: "Fee +{pct}%",
         searchPh: "Search currency (e.g. yen, IDR)",
-        majorCurrencies: "🌍 Major currencies at a glance",
+        majorCurrencies: "Major currencies at a glance",
         calcApplyLabel: "Send this result to the FX converter",
         applyCurrencyAria: "Currency to apply",
-        applyFrom: "➡️ Apply as amount sent", applyTo: "Apply as amount received",
-        recentCalc: "🕘 Recent calculations", clearAll: "Clear all",
+        applyFrom: "Apply as amount sent", applyTo: "Apply as amount received",
+        recentCalc: "Recent calculations", clearAll: "Clear all",
         calcTip: "Send a result straight to the FX converter with the buttons above.<br />Keyboard: digits · + − × ÷ · Enter(=) · Backspace · Esc",
         histEmpty: "No calculations yet.<br />Press = and they'll stack up here.",
         ariaAc: "Clear all", ariaBack: "Delete one character", ariaPct: "Percent", ariaDiv: "Divide",
@@ -5725,19 +5897,19 @@
         hoyaClear: "HOYA (Clear)", hoyaTran: "HOYA TRAN (Photochromic)",
         hanmiClear: "Hanmi (Clear)", hanmiTran: "Hanmi TRAN (Photochromic)",
         thIndex: "Index",
-        optTitle: "➕ Options", optExtra: "extra cost",
+        optTitle: "Options", optExtra: "extra cost",
         optTransitionsSub: "Photochromic · <b>+{price}</b>", optColorSub: "Tint · <b>+30,000 KRW</b>",
         optTransitionsName: "Transitions", optColorName: "Color", optUpgradeName: "UPGRADE TRANSITION",
         optUpgradeSub: "Upgrade to Transition · <b>+40,000 KRW</b>",
-        promoBannerEssilor: "🎁 Photochromic promo · Grades 5–7 <b>Transitions</b> <b>{now}</b> until Dec (from Jan <b>{next}</b>)",
+        promoBannerEssilor: "Photochromic promo · Grades 5–7 <b>Transitions</b> <b>{now}</b> until Dec (from Jan <b>{next}</b>)",
         optTransitionsPromoNote: "until Dec · from Jan {next}",
         optTransitionsScopeNote: "Grades 5–7 · until Dec (from Jan {next})",
         optTransitionsGrade4Note: "Grades 5–7: {now} until Dec",
         quotePromoNote: "Promo applied · Grades 5–7 Transitions {now} until Dec · {next} from Jan",
-        frameTitle: "🕶️ Frame / Extra", frameOpt: "optional · 0 KRW", frameAria: "Frame or extra amount", won: "KRW",
+        frameTitle: "Frame / Extra", frameOpt: "optional · 0 KRW", frameAria: "Frame or extra amount", won: "KRW",
         quoteLabel: "Estimated total", pickPrompt: "Pick an index and a grade in the price table",
-        fxPreviewLabel: "Converted at today's rate", applyToFx: "➡️ Apply to FX converter",
-        viewerTitle: "👓 Real-scene vision comparison", expand: "⛶ Fullscreen",
+        fxPreviewLabel: "Converted at today's rate", applyToFx: "Apply to FX converter",
+        viewerTitle: "Real-scene vision comparison", expand: "⛶ Fullscreen",
         viewerNote: "Change the grade or <b>Add</b> and the <b>hourglass-shaped clear field</b> — wide distance at the top, a narrow waist in the middle, near vision at the bottom — changes together with the blur of each zone. Drag the photo sideways and your gaze moves with the zone edges.",
         sceneAria: "Choose a scene", sceneDaily: "🏙️ Daily · Smartphone", sceneDrive: "🚗 Driving · Outdoor",
         zoneFar: "Far", zoneMid: "Mid", zoneNear: "Near",
@@ -5747,7 +5919,7 @@
         altDrive: "Driving scene — highway signs far away, navigation screen at mid range, dashboard close up",
         prevGrade: "◀ Previous grade", nextGrade: "Next grade ▶",
         compareSummary: "Compare all 7 grades", compareHead: "D·I·N·Distortion",
-        modalAria: "Enlarged vision viewer", modalTitle: "👓 Real-scene vision ·", close: "✕ Close",
+        modalAria: "Enlarged vision viewer", modalTitle: "Real-scene vision ·", close: "✕ Close",
         distHigh: "High", distMid: "Moderate", distLow: "Low", distVeryLow: "Very low", distMin: "Minimal",
         stageCaption: "Grade {g} · Standard progressive",
         zoneChipsAria: "Far, mid and near ranges", rangeAddAria: "Add power",
@@ -5797,7 +5969,7 @@
         toastRatesOff: "Rates unavailable — conversion is locked",
         quickKRW: ["+10K", "+50K", "+100K", "+1M"],
         quickUnit: ["+10", "+50", "+100", "+500"],
-        ccpTitle: "🛡️ Lens Coating Comparison — Standard · Super-hydrophobic · High-hardness",
+        ccpTitle: "Lens Coating Comparison — Standard · Super-hydrophobic · High-hardness",
         ccpSub: "The same scene through three coatings, side by side. Use Fullscreen when you show a customer.",
         ccpSceneAria: "Choose a coating scene", ccpSceneNight: "🌙 Night vision", ccpSceneScratch: "✨ Scratches", ccpScenePrint: "👆 Fingerprints", ccpSceneWater: "💧 Beading",
         ccpRowAria: "Comparison by coating",
@@ -5816,8 +5988,8 @@
         coatSpecSlide: "Sliding angle (°)", coatSpecHardness: "Surface hardness (H)",
         coatSpecNote: "Typical figures based on general optical and coating standards. Actual values differ by product and manufacturer even under the same coating name.",
         coatTapHint: "Tap a circle to see it larger.",
-        coatModalTitle: "🛡️ Lens coating comparison", coatModalAria: "Enlarged coating comparison",
-        dlTitle: "👓 Left vs Right Lens",
+        coatModalTitle: "Lens coating comparison", coatModalAria: "Enlarged coating comparison",
+        dlTitle: "Left vs Right Lens",
         dlSub: "Two round lenses on one scene — choose the type and grade for each side separately. Outside the circles is the bare scene; inside is the view through the lens.",
         dlSideAria: "Lens side to adjust", dlSideL: "Left lens", dlSideR: "Right lens",
         dlPickLAria: "Adjust the left lens", dlPickRAria: "Adjust the right lens",
@@ -5834,7 +6006,7 @@
         dlSpecReflect: "Reflectance", dlSpecVlt: "Light transmission", dlSpecBlue: "Blue-violet cut",
         dlSpecNote: "Typical ranges based on the AR coating standard (ISO 8980-4) and measured blue-light lenses. Reflectance and transmission are totals for both lens surfaces; blue-violet cut is measured at 400–455 nm. Values differ by product and manufacturer.",
         dlNote: "A blue-light filter takes out some blue-violet light so colors look calmer, and higher grades cut surface reflections for crisper contrast. The on-screen result may differ from real wear.",
-        dlModalAria: "Left and right lens comparison, enlarged", dlModalTitle: "👓 Left vs Right Lens",
+        dlModalAria: "Left and right lens comparison, enlarged", dlModalTitle: "Left vs Right Lens",
         dlModeAria: "Choose a view mode",
         dlModeCompare: "Lens compare", dlModeRx: "Prescription simulation",
         dlFoldMetaRxMinus: "SPH {sph} · edge {t}mm",
@@ -5856,28 +6028,29 @@
       },
       zh: {
         refresh: "刷新", tabAria: "选择计算器",
-        shortcutSv: "👓 单焦点镜片",
-        shortcutMk: "🔍 标记查询",
+        shortcutSv: "单焦点镜片",
+        shortcutMk: "标记查询",
         qbLabel: "报价摘要", qbJumpAria: "跳到报价区域",
-        tabFx: "💱 汇率计算器", tabCalc: "🧮 普通计算器", tabLens: "👓 镜片报价",
-        tabFxShort: "💱 汇率", tabCalcShort: "🧮 计算", tabLensShort: "👓 报价",
-        titleFx: "💱 实时汇率计算器", titleCalc: "🧮 普通计算器", titleLens: "👓 镜片报价",
+        uxCalcBasis: "查看计算依据", uxDetails: "查看详情",
+        tabFx: "汇率计算器", tabCalc: "普通计算器", tabLens: "镜片报价",
+        tabFxShort: "汇率", tabCalcShort: "计算", tabLensShort: "报价",
+        titleFx: "实时汇率计算器", titleCalc: "普通计算器", titleLens: "镜片报价",
         docFx: "实时汇率计算器 — Kkabi 计算器", docCalc: "普通计算器 — Kkabi 计算器", docLens: "渐进镜片报价 — Kkabi 计算器",
         subCalc: "四则运算 · 括号 · % · 联动汇率",
         subLens: "渐进多焦点 · 可选加项 · 镜架报价",
         loadingRates: "正在获取实时汇率...",
         fromAmount: "汇出金额", toAmount: "收款金额", clear: "清除", swap: "互换货币",
-        feeToggle: "⚙️ 计入换汇手续费 · 刷卡手续费",
+        feeToggle: "计入换汇手续费 · 刷卡手续费",
         feeBase: "基准汇率 (0%)", fee90: "优惠 90% (+0.18%)", fee80: "优惠 80% (+0.35%)", feeCard: "境外刷卡 (+1.2%)", feeNormal: "普通换汇 (+1.75%)",
         feeNote0: "当前按基准汇率计算，未计手续费。",
         feeNoteX: "当前按基准汇率加收 +{pct}% 手续费计算。",
         feeBadge: "手续费 +{pct}%",
         searchPh: "搜索货币（例：日元、IDR）",
-        majorCurrencies: "🌍 主要货币一览",
+        majorCurrencies: "主要货币一览",
         calcApplyLabel: "将结果代入汇率计算器",
         applyCurrencyAria: "所套用的货币",
-        applyFrom: "➡️ 作为汇出金额套用", applyTo: "作为收款金额套用",
-        recentCalc: "🕘 最近计算", clearAll: "全部清除",
+        applyFrom: "作为汇出金额套用", applyTo: "作为收款金额套用",
+        recentCalc: "最近计算", clearAll: "全部清除",
         calcTip: "用上方按钮即可把计算结果直接带入汇率计算器。<br />键盘：数字 · + − × ÷ · Enter(=) · Backspace · Esc",
         histEmpty: "还没有计算记录。<br />按 = 后会显示在这里。",
         ariaAc: "全部清除", ariaBack: "删除一位", ariaPct: "百分比", ariaDiv: "除",
@@ -5897,19 +6070,19 @@
         hoyaClear: "HOYA（普通）", hoyaTran: "HOYA TRAN（变色）",
         hanmiClear: "韩美（普通）", hanmiTran: "韩美 TRAN（变色）",
         thIndex: "折射率",
-        optTitle: "➕ 可选加项", optExtra: "附加金额",
+        optTitle: "可选加项", optExtra: "附加金额",
         optTransitionsSub: "变色 · <b>+{price}</b>", optColorSub: "染色 · <b>+30,000 韩元</b>",
         optTransitionsName: "变色", optColorName: "染色", optUpgradeName: "升级变色",
         optUpgradeSub: "升级变色 · <b>+40,000 韩元</b>",
-        promoBannerEssilor: "🎁 变色优惠 · Grade 5~7 <b>Transitions</b> 12月前 <b>{now}</b>（1月起 <b>{next}</b>）",
+        promoBannerEssilor: "变色优惠 · Grade 5~7 <b>Transitions</b> 12月前 <b>{now}</b>（1月起 <b>{next}</b>）",
         optTransitionsPromoNote: "截至12月 · 1月起 {next}",
         optTransitionsScopeNote: "Grade 5~7 · 截至12月（1月起 {next}）",
         optTransitionsGrade4Note: "Grade 5~7 12月前 {now}",
         quotePromoNote: "已适用优惠 · Grade 5~7 Transitions 12月前 {now} · 1月起 {next}",
-        frameTitle: "🕶️ 镜架 / 附加金额", frameOpt: "可选 · 默认 0 韩元", frameAria: "镜架或附加金额", won: "韩元",
+        frameTitle: "镜架 / 附加金额", frameOpt: "可选 · 默认 0 韩元", frameAria: "镜架或附加金额", won: "韩元",
         quoteLabel: "报价合计", pickPrompt: "请在价目表中选择折射率和等级",
-        fxPreviewLabel: "按当前汇率折算外币", applyToFx: "➡️ 套用到汇率计算器",
-        viewerTitle: "👓 实景视野对比", expand: "⛶ 放大查看",
+        fxPreviewLabel: "按当前汇率折算外币", applyToFx: "套用到汇率计算器",
+        viewerTitle: "实景视野对比", expand: "⛶ 放大查看",
         viewerNote: "改变等级或<b>加入度</b>时，<b>沙漏形</b>的清晰区域（上方远距 · 中间较窄的渐进带 · 下方近距）与各区模糊会一起变化。左右拖动照片时，视线和区域边界会一起移动。",
         sceneAria: "选择场景", sceneDaily: "🏙️ 日常 · 看手机", sceneDrive: "🚗 驾驶 · 户外",
         zoneFar: "远距", zoneMid: "中距", zoneNear: "近距",
@@ -5919,7 +6092,7 @@
         altDrive: "驾驶场景——远处高速路牌、中距的导航屏幕、近处的仪表盘",
         prevGrade: "◀ 上一等级", nextGrade: "下一等级 ▶",
         compareSummary: "7 个等级一览对比", compareHead: "远·中·近·变形",
-        modalAria: "放大查看视野变化", modalTitle: "👓 实景视野对比 ·", close: "✕ 关闭",
+        modalAria: "放大查看视野变化", modalTitle: "实景视野对比 ·", close: "✕ 关闭",
         distHigh: "高", distMid: "中", distLow: "低", distVeryLow: "很低", distMin: "极低",
         stageCaption: "Grade {g} · 普通渐进多焦点",
         zoneChipsAria: "远距、中距、近距区间", rangeAddAria: "加入度调节",
@@ -5969,7 +6142,7 @@
         toastRatesOff: "无法获取汇率，计算已锁定",
         quickKRW: ["+1万", "+5万", "+10万", "+100万"],
         quickUnit: ["+10", "+50", "+100", "+500"],
-        ccpTitle: "🛡️ 镜片镀膜对比 — 普通 · 超疏水 · 高强度",
+        ccpTitle: "镜片镀膜对比 — 普通 · 超疏水 · 高强度",
         ccpSub: "同一场景、三种镀膜并排对比。给客人看时请用放大查看。",
         ccpSceneAria: "选择镀膜对比场景", ccpSceneNight: "🌙 夜间视野", ccpSceneScratch: "✨ 划痕", ccpScenePrint: "👆 指纹·污渍", ccpSceneWater: "💧 水滴",
         ccpRowAria: "按镀膜对比",
@@ -5988,8 +6161,8 @@
         coatSpecSlide: "滑落角（°）", coatSpecHardness: "表面硬度（H）",
         coatSpecNote: "以上为参考一般光学与镀膜标准的典型数值，实际会因产品、厂商不同而有差异。",
         coatTapHint: "点击圆形可以放大查看。",
-        coatModalTitle: "🛡️ 镜片镀膜对比", coatModalAria: "放大查看镀膜对比",
-        dlTitle: "👓 左右镜片对比",
+        coatModalTitle: "镜片镀膜对比", coatModalAria: "放大查看镀膜对比",
+        dlTitle: "左右镜片对比",
         dlSub: "在同一画面上并排放置两片圆形镜片，左右两侧的类型与等级可分别设置。圆圈外是裸眼所见，圆圈内是透过镜片所见。",
         dlSideAria: "选择要调节的镜片", dlSideL: "左眼镜片", dlSideR: "右眼镜片",
         dlPickLAria: "调节左眼镜片", dlPickRAria: "调节右眼镜片",
@@ -6006,7 +6179,7 @@
         dlSpecReflect: "反射率", dlSpecVlt: "可见光透过率", dlSpecBlue: "蓝紫光阻隔率",
         dlSpecNote: "参考 AR 镀膜国际标准（ISO 8980-4）与防蓝光镜片实测值的典型范围。反射率、透过率为两面合计，蓝紫光阻隔率按 400–455nm 计；同等级、同色系产品也会因厂商不同而有差异。",
         dlNote: "防蓝光会削弱一部分蓝紫光，画面色调更柔和；等级越高，表面反光越少，对比更清晰。画面效果可能与实际佩戴不同。",
-        dlModalAria: "左右镜片对比放大", dlModalTitle: "👓 左右镜片对比",
+        dlModalAria: "左右镜片对比放大", dlModalTitle: "左右镜片对比",
         dlModeAria: "选择画面模式",
         dlModeCompare: "镜片对比模式", dlModeRx: "度数模拟模式",
         dlFoldMetaRxMinus: "SPH {sph} · 边缘{t}mm",
@@ -8866,12 +9039,12 @@
     /* ───────── 🧪 렌즈 체험 (가입도 시야 · 변색 · 편광) ───────── */
     /* 기존 I18N 블록은 건드리지 않고, 세 언어 팩에 체험 탭 키만 덧붙인다 */
     Object.assign(I18N.ko, {
-      tabTry: "🧪 체험",
-      tabTryShort: "🧪 체험",
-      titleTry: "🧪 렌즈 체험",
+      tabTry: "체험",
+      tabTryShort: "체험",
+      titleTry: "렌즈 체험",
       docTry: "변색 · 편광 · 가입도 체험 — 까비 계산기",
       subTry: "안팎 시야 · 유해광선 · 변색 · 편광",
-      tryAddTitle: "🔎 가입도별 시야 체험",
+      tryAddTitle: "가입도별 시야 체험",
       tryAddSub: "Add를 올리면 선명한 중심 시야가 좁아지고 주변부 흐림이 짙어져요. 사진을 드래그하거나 시선 흔들기를 켜 보세요.",
       tryAddAria: "가입도 시야 체험 — 사진을 드래그하면 시선이 움직입니다",
       tryShake: "시선 흔들기",
@@ -8881,7 +9054,7 @@
       tryDistortSub: "Add ↑ 높아짐",
       tryDistVeryHigh: "매우 높음",
       tryAddNote: "가입도(Add)는 가까운 곳을 보는 힘입니다. 높일수록 가까운 글씨는 편해지지만, 선명한 영역이 좁아지고 가장자리 울렁임이 커집니다.",
-      tryPhotoTitle: "🌤️ 변색 렌즈 체험",
+      tryPhotoTitle: "변색 렌즈 체험",
       tryPhotoSub: "같은 장면을 브라운·그레이로 나란히 비교해요. 환경을 고르면 착색 농도가 부드럽게 바뀝니다.",
       tryEnvAria: "변색 환경 선택",
       tryEnvIndoor: "🏠 실내 0%",
@@ -8895,7 +9068,7 @@
       tryAddFoldMeta: "Add {add} · 시야 {clear}%",
       tryTintFoldMeta: "{name} · {p}% 착색",
       tryPhotoNote: "자외선을 받으면 진해지고 자외선이 줄면 다시 투명해져요. 차 안은 유리가 자외선을 막아 18% 안팎만 착색되고, 여름처럼 뜨거울 때는 열 때문에 조금 옅어집니다.",
-      tryPolarTitle: "🕶️ 편광 렌즈 체험",
+      tryPolarTitle: "편광 렌즈 체험",
       tryPolarSub: "수면·도로·자동차 유리의 수평 반사광이 편광으로 어떻게 사라지는지 비교해요.",
       tryPolarSceneAria: "편광 장면 선택",
       trySceneWater: "🌊 수면 반사",
@@ -8909,12 +9082,12 @@
       tryPolarNote: "실제로 촬영한 수면·노면·앞유리 사진 위에 반사광을 얹어 비교한 화면이에요. 편광은 빛이 들어오는 각도에 따라 반사가 거의 사라지기도 하고, 일부만 줄기도 합니다."
     });
     Object.assign(I18N.en, {
-      tabTry: "🧪 Try",
-      tabTryShort: "🧪 Try",
-      titleTry: "🧪 Lens lab",
+      tabTry: "Try",
+      tabTryShort: "Try",
+      titleTry: "Lens lab",
       docTry: "Photochromic · polarized · Add — Kkabi Calculator",
       subTry: "Outside vs lens · UV and blue light · tint · polarized",
-      tryAddTitle: "🔎 Vision by Add power",
+      tryAddTitle: "Vision by Add power",
       tryAddSub: "Raise Add and the clear centre narrows while the edges blur more. Drag the photo or turn on gaze shake.",
       tryAddAria: "Add-power vision demo — drag the photo to move your gaze",
       tryShake: "Gaze shake",
@@ -8924,7 +9097,7 @@
       tryDistortSub: "higher Add, stronger",
       tryDistVeryHigh: "Very high",
       tryAddNote: "Add is the plus power used for near work. The higher it is, the easier close print gets — but the clear zone narrows and the edges swim more.",
-      tryPhotoTitle: "🌤️ Photochromic lenses",
+      tryPhotoTitle: "Photochromic lenses",
       tryPhotoSub: "Compare brown and gray on the same scene. Pick a scene and the tint fades in smoothly.",
       tryEnvAria: "Choose the lighting",
       tryEnvIndoor: "🏠 Indoor 0%",
@@ -8938,7 +9111,7 @@
       tryAddFoldMeta: "Add {add} · clear {clear}%",
       tryTintFoldMeta: "{name} · {p}% tint",
       tryPhotoNote: "The lenses darken in UV and clear again without it. Car glass blocks most UV, so they tint only about 18% inside a car, and summer heat makes them a little lighter.",
-      tryPolarTitle: "🕶️ Polarized lenses",
+      tryPolarTitle: "Polarized lenses",
       tryPolarSub: "See how horizontal glare from water, road and car glass disappears through a polarizing filter.",
       tryPolarSceneAria: "Choose a glare scene",
       trySceneWater: "🌊 Water glare",
@@ -8952,12 +9125,12 @@
       tryPolarNote: "Real photos of water, road and a windshield with glare laid over them. Depending on the angle of the light, a polarizer can remove the glare almost completely or only reduce it."
     });
     Object.assign(I18N.zh, {
-      tabTry: "🧪 体验",
-      tabTryShort: "🧪 体验",
-      titleTry: "🧪 镜片体验",
+      tabTry: "体验",
+      tabTryShort: "体验",
+      titleTry: "镜片体验",
       docTry: "变色 · 偏光 · 加入度体验 — Kkabi 计算器",
       subTry: "镜片内外 · 有害光线 · 变色 · 偏光",
-      tryAddTitle: "🔎 按加入度的视野",
+      tryAddTitle: "按加入度的视野",
       tryAddSub: "加入度越高，清晰中心越窄、周边越模糊。可拖动照片或开启视线晃动。",
       tryAddAria: "加入度视野体验 — 拖动照片可移动视线",
       tryShake: "视线晃动",
@@ -8967,7 +9140,7 @@
       tryDistortSub: "加入度越高越强",
       tryDistVeryHigh: "很高",
       tryAddNote: "加入度是看近处时的加光。数值越高，近处小字越轻松，但清晰区域变窄、边缘晃动更明显。",
-      tryPhotoTitle: "🌤️ 变色镜片体验",
+      tryPhotoTitle: "变色镜片体验",
       tryPhotoSub: "同一场景对比棕色与灰色。选择环境，染色浓度会平滑变化。",
       tryEnvAria: "选择照明环境",
       tryEnvIndoor: "🏠 室内 0%",
@@ -8981,7 +9154,7 @@
       tryAddFoldMeta: "Add {add} · 清晰视野 {clear}%",
       tryTintFoldMeta: "{name} · 染色 {p}%",
       tryPhotoNote: "遇紫外线变深，紫外线减少后恢复透明。车窗玻璃阻挡紫外线，车内仅约18%染色；夏季高温会因热量而略浅。",
-      tryPolarTitle: "🕶️ 偏光镜片体验",
+      tryPolarTitle: "偏光镜片体验",
       tryPolarSub: "对比水面、路面、车窗的水平反光如何被偏光消除。",
       tryPolarSceneAria: "选择反光场景",
       trySceneWater: "🌊 水面反光",
@@ -9098,8 +9271,8 @@
     /* ───────── 🔍 변색·편광 크게 보기 문구 (KO/EN/中文) ───────── */
     Object.assign(I18N.ko, {
       tryZoomAria: "렌즈 체험 크게 보기",
-      tryZoomTitleTint: "🌤️ 변색 렌즈",
-      tryZoomTitlePolar: "🕶️ 편광 렌즈",
+      tryZoomTitleTint: "변색 렌즈",
+      tryZoomTitlePolar: "편광 렌즈",
       tryZoomSubTint: "{name} · {p}% 착색",
       tryZoomSubPolar: "{name} · 편광 없음 ↔ 있음",
       tryZoomPrev: "이전",
@@ -9126,8 +9299,8 @@
     });
     Object.assign(I18N.en, {
       tryZoomAria: "Lens demo in full screen",
-      tryZoomTitleTint: "🌤️ Photochromic lens",
-      tryZoomTitlePolar: "🕶️ Polarized lens",
+      tryZoomTitleTint: "Photochromic lens",
+      tryZoomTitlePolar: "Polarized lens",
       tryZoomSubTint: "{name} · {p}% tint",
       tryZoomSubPolar: "{name} · plain ↔ polarized",
       tryZoomPrev: "Previous",
@@ -9154,8 +9327,8 @@
     });
     Object.assign(I18N.zh, {
       tryZoomAria: "全屏查看镜片体验",
-      tryZoomTitleTint: "🌤️ 变色镜片",
-      tryZoomTitlePolar: "🕶️ 偏光镜片",
+      tryZoomTitleTint: "变色镜片",
+      tryZoomTitlePolar: "偏光镜片",
       tryZoomSubTint: "{name} · 染色 {p}%",
       tryZoomSubPolar: "{name} · 无偏光 ↔ 偏光",
       tryZoomPrev: "上一个",
@@ -9184,7 +9357,7 @@
     /* ───────── 🔍 렌즈 설계 비교 카드 문구 (KO/EN/中文) ─────────
        상담 탭을 없애면서 함께 빠졌던 카드의 원래 문구를 그대로 되살린다. */
     Object.assign(I18N.ko, {
-      aspTitle: "🔍 렌즈 설계 비교",
+      aspTitle: "렌즈 설계 비교",
       aspSub: "같은 장면을 세 가지 설계로 나란히 비교해요. 도수가 높을수록 차이가 커집니다.",
       aspPower: "도수",
       aspGrid: "격자",
@@ -9217,7 +9390,7 @@
       aspEyeNote: "근시 렌즈는 눈을 작게, 원시 렌즈는 크게 보이게 해요. 설계에 따라 눈 둘레가 흐려지고 늘어나는 정도도 달라집니다. (비교용 시뮬레이션)"
     });
     Object.assign(I18N.en, {
-      aspTitle: "🔍 Lens design comparison",
+      aspTitle: "Lens design comparison",
       aspSub: "The same scene through three designs. The higher the prescription, the bigger the difference.",
       aspPower: "Power",
       aspGrid: "Grid",
@@ -9249,7 +9422,7 @@
       aspEyeNote: "A minus lens makes the eye look smaller and a plus lens larger. How much the outline smears towards the edge depends on the design. (Simulation for comparison)"
     });
     Object.assign(I18N.zh, {
-      aspTitle: "🔍 镜片设计对比",
+      aspTitle: "镜片设计对比",
       aspSub: "同一场景对比三种设计。度数越高差别越明显。",
       aspPower: "度数",
       aspGrid: "网格",
@@ -9283,7 +9456,7 @@
 
     /* ───────── 🔎 렌즈 두께 비교 — 세 언어 문구 ───────── */
     Object.assign(I18N.ko, {
-      thickTitle: "🔎 렌즈 두께 비교",
+      thickTitle: "렌즈 두께 비교",
       thickSub: "Sph·Cyl·Axis·테(A)·DBL·PD를 맞추면 굴절률별 가장자리 두께가 나옵니다. 두께는 추정치예요.",
       thickFoldMeta: "{refMm} → {cmpMm} mm",
       thickChipsRefAria: "기준 굴절률 선택",
@@ -9324,7 +9497,7 @@
       thickSvgAria: "{grade} 렌즈 단면 · {edgeWord} {mm}mm (그림은 비교용 확대)"
     });
     Object.assign(I18N.en, {
-      thickTitle: "🔎 Lens thickness comparison",
+      thickTitle: "Lens thickness comparison",
       thickSub: "Set Sph, Cyl, Axis, frame width (A), DBL and PD to see the edge thickness for each refractive index. Thickness is an estimate.",
       thickFoldMeta: "{refMm} → {cmpMm} mm",
       thickChipsRefAria: "Choose the reference refractive index",
@@ -9365,7 +9538,7 @@
       thickSvgAria: "{grade} lens cross-section · {edgeWord} {mm} mm (drawing enlarged for comparison)"
     });
     Object.assign(I18N.zh, {
-      thickTitle: "🔎 镜片厚度对比",
+      thickTitle: "镜片厚度对比",
       thickSub: "设置 Sph、Cyl、Axis、镜框宽度(A)、DBL、PD 后，即可查看各折射率的边缘厚度。厚度为估算值。",
       thickFoldMeta: "{refMm} → {cmpMm} mm",
       thickChipsRefAria: "选择基准折射率",
@@ -9408,7 +9581,7 @@
 
     /* ───────── 🔎 렌즈 커브 비교 — 세 언어 문구 ───────── */
     Object.assign(I18N.ko, {
-      curveTitle: "🔎 렌즈 커브 비교",
+      curveTitle: "렌즈 커브 비교",
       curveSub: "전면(베이스 커브)과 후면이 도수를 어떻게 나눠 갖는지 단면으로 보여 줍니다. 커브는 렌즈 시계(1.530) 눈금이에요.",
       curveFoldMeta: "BC {bc} · 후면 {back}D",
       curveIndexAria: "굴절률 선택",
@@ -9441,7 +9614,7 @@
       curveNote: "베이스 커브는 렌즈 시계(1.530) 눈금이고, 실제 전면 도수는 눈금 × (n−1)/0.530 입니다. 두께는 사지타(sag) 근사 — 수평 경선 Sph+Cyl·sin²Axis, 근시 중심 1.0mm · 원시 가장자리 1.2mm. 단면은 모양이 보이게 과장해 그렸습니다. (추정)"
     });
     Object.assign(I18N.en, {
-      curveTitle: "🔎 Lens curves",
+      curveTitle: "Lens curves",
       curveSub: "A cross-section of how the front surface (base curve) and back surface share the power. Curves are lens-clock readings at 1.530.",
       curveFoldMeta: "BC {bc} · back {back} D",
       curveIndexAria: "Choose refractive index",
@@ -9474,7 +9647,7 @@
       curveNote: "The base curve is a lens-clock reading at 1.530; the true front power is that reading × (n−1)/0.530. Thickness uses the sag approximation — horizontal power Sph + Cyl·sin²Axis, 1.0 mm centre for minus and 1.2 mm edge for plus. The section is drawn exaggerated so the shape is visible. (estimate)"
     });
     Object.assign(I18N.zh, {
-      curveTitle: "🔎 镜片曲率",
+      curveTitle: "镜片曲率",
       curveSub: "用截面展示前表面（基弧）与后表面如何分担度数。曲率为镜片钟（1.530）读数。",
       curveFoldMeta: "基弧 {bc} · 后表面 {back} D",
       curveIndexAria: "选择折射率",
@@ -9509,7 +9682,7 @@
 
     /* ───────── 👶 어린이 근시억제 설계 — 3개 언어 팩 (D 묶음) ───────── */
     Object.assign(I18N.ko, {
-      myoTitle: "👶 어린이 근시억제 설계",
+      myoTitle: "어린이 근시억제 설계",
       myoSub: "일반 단초점과 근시억제 설계가 망막의 어느 위치에 초점을 맺는지 단면과 착용 시야로 비교해요. 중심 시력은 같고 주변부 초점 위치만 달라집니다.",
       myoPickAria: "렌즈 설계 선택",
       myoSingle: "일반 단초점",
@@ -9653,7 +9826,7 @@
       myoEssSrc: "출처: 에실로코리아 『2026년 10월 소비자가격표』 PDF · 가격은 소비자 가격(Rx)."
     });
     Object.assign(I18N.en, {
-      myoTitle: "👶 Child myopia control",
+      myoTitle: "Child myopia control",
       myoSub: "Compare where a single-vision lens and a defocus-control design focus light on the retina, in cross-section and through the lens. Central vision is the same; only the peripheral focus moves.",
       myoPickAria: "Choose a lens design",
       myoSingle: "Single vision",
@@ -9797,7 +9970,7 @@
       myoEssSrc: "Source: Essilor Korea 「October 2026 Retail Price List」 PDF · retail price (Rx)."
     });
     Object.assign(I18N.zh, {
-      myoTitle: "👶 儿童近视控制",
+      myoTitle: "儿童近视控制",
       myoSub: "对比普通单焦点镜片与离焦控制设计在视网膜上的聚焦位置，包括剖面与佩戴视野。中心视力相同，只有周边焦点位置不同。",
       myoPickAria: "选择镜片设计",
       myoSingle: "普通单焦点",
@@ -9944,7 +10117,7 @@
     /* ───────── 📖 착용 가이드 · 렌즈 관리 + 🛡️ 코팅 FAQ 제목 (KO/EN/中文) ─────────
        목록 본문은 CARE_GUIDE, 코팅 FAQ 본문은 coatFaqQ1~4 · coatFaqA1~4. */
     Object.assign(I18N.ko, {
-      careTitle: "📖 착용 가이드 · 렌즈 관리",
+      careTitle: "착용 가이드 · 렌즈 관리",
       careFoldMeta: "누진 5 · 관리 6",
       careWearTitle: "누진 적응 5원칙",
       careCleanTitle: "렌즈 관리 6수칙",
@@ -9960,7 +10133,7 @@
       coatFaqA4: "표면 경도가 높아 작은 마모에는 강하지만, 흠집이 전혀 생기지 않는 것은 아니에요. 모래 같은 단단한 입자, 뜨거운 열, 알코올·강알칼리 세제에는 오히려 약합니다. 마른 천으로 먼지를 닦는 습관이 코팅 수명을 가장 크게 좌우합니다."
     });
     Object.assign(I18N.en, {
-      careTitle: "📖 Wearing guide · lens care",
+      careTitle: "Wearing guide · lens care",
       careFoldMeta: "5 adapting · 6 care",
       careWearTitle: "5 rules for adapting to progressives",
       careCleanTitle: "6 lens care rules",
@@ -9976,7 +10149,7 @@
       coatFaqA4: "Its higher surface hardness stands up to fine wear, but it does not make the lens scratch-proof. Hard grit like sand, high heat, and alcohol or strong alkaline cleaners do more damage to it. Wiping dust off with a dry cloth is what decides how long a coating lasts."
     });
     Object.assign(I18N.zh, {
-      careTitle: "📖 佩戴指南 · 镜片保养",
+      careTitle: "佩戴指南 · 镜片保养",
       careFoldMeta: "渐进 5 · 保养 6",
       careWearTitle: "渐进适应 5 原则",
       careCleanTitle: "镜片保养 6 守则",
@@ -10532,7 +10705,7 @@
 
     /* 문구 — v61 에서 붙는 안팎 시야·유해광선 카드 키 (KO/EN/中文 동일 키) */
     Object.assign(I18N.ko, {
-      evTitle: "🧿 안경 안팎 시야 체험",
+      evTitle: "안경 안팎 시야 체험",
       evSub: "사진 위에서 안경테를 끌어 옮겨 보세요. 테 안쪽은 렌즈를 통과한 시야, 바깥은 맨눈 시야예요.",
       evShapeAria: "안경테 모양",
       evShapeRound: "원형 테",
@@ -10570,7 +10743,7 @@
       evMgCornea: "각막",
       evMgCrystalline: "수정체",
       evMgRetina: "망막",
-      blTitle: "🌈 유해광선(UV·청광) 파장",
+      blTitle: "유해광선(UV·청광) 파장",
       blSub: "어떤 파장이 눈 어디까지 닿는지, 렌즈가 어디서 막는지 봅니다.",
       blCyanShort: "청록광",
       blVisShort: "가시광",
@@ -10608,7 +10781,7 @@
       blMgRetina: "망막"
     });
     Object.assign(I18N.en, {
-      evTitle: "🧿 Outside vs through the lens",
+      evTitle: "Outside vs through the lens",
       evSub: "Drag the frame over the photo. Inside the rims you see through the lens; outside is the naked eye.",
       evShapeAria: "Frame shape",
       evShapeRound: "Round",
@@ -10646,7 +10819,7 @@
       evMgCornea: "Cornea",
       evMgCrystalline: "Lens",
       evMgRetina: "Retina",
-      blTitle: "🌈 UV and blue light",
+      blTitle: "UV and blue light",
       blSub: "See how far each wavelength reaches and where a lens blocks it.",
       blCyanShort: "Cyan",
       blVisShort: "Visible",
@@ -10684,7 +10857,7 @@
       blMgRetina: "Retina"
     });
     Object.assign(I18N.zh, {
-      evTitle: "🧿 镜片内外视野体验",
+      evTitle: "镜片内外视野体验",
       evSub: "把镜框拖到照片上。镜框内是透过镜片的视野，镜框外是裸眼视野。",
       evShapeAria: "镜框形状",
       evShapeRound: "圆形框",
@@ -10722,7 +10895,7 @@
       evMgCornea: "角膜",
       evMgCrystalline: "晶状体",
       evMgRetina: "视网膜",
-      blTitle: "🌈 有害光线（UV·蓝光）波长",
+      blTitle: "有害光线（UV·蓝光）波长",
       blSub: "看看各波长能到眼睛哪里，镜片在哪里阻挡。",
       blCyanShort: "青光",
       blVisShort: "可见光",
@@ -13797,12 +13970,12 @@
 
     /* 문구 — 기존 I18N 팩은 그대로 두고 렌즈 설계 탭 키만 덧붙인다 */
     Object.assign(I18N.ko, {
-      tabDesign: "🔬 렌즈 설계",
-      tabDesignShort: "🔬 설계",
-      titleDesign: "🔬 렌즈 설계",
+      tabDesign: "렌즈 설계",
+      tabDesignShort: "설계",
+      titleDesign: "렌즈 설계",
       docDesign: "굴절률 · 도수 · 두께 설계 — 까비 계산기",
       subDesign: "굴절률 · 도수 · 두께 · 무게 설계",
-      dsnTitle: "🔬 렌즈 설계 시뮬레이터",
+      dsnTitle: "렌즈 설계 시뮬레이터",
       dsnSub: "굴절률과 도수를 바꾸면 단면 두께가 바로 바뀝니다. 두께·무게는 추정치예요.",
       dsnIndexAria: "굴절률 선택",
       dsnGrade156: "중굴절", dsnGrade160: "고굴절", dsnGrade167: "초고굴절", dsnGrade174: "특고굴절",
@@ -13827,12 +14000,12 @@
       dsnSecAria: "렌즈 단면 — {grade}, {word} 두께 {mm}mm"
     });
     Object.assign(I18N.en, {
-      tabDesign: "🔬 Lens Design",
-      tabDesignShort: "🔬 Design",
-      titleDesign: "🔬 Lens Design",
+      tabDesign: "Lens Design",
+      tabDesignShort: "Design",
+      titleDesign: "Lens Design",
       docDesign: "Index · power · thickness — Kkabi Calculator",
       subDesign: "Index · power · thickness · weight",
-      dsnTitle: "🔬 Lens design simulator",
+      dsnTitle: "Lens design simulator",
       dsnSub: "Change the index or power and the section updates right away. Thickness and weight are estimates.",
       dsnIndexAria: "Choose refractive index",
       dsnGrade156: "Mid-index", dsnGrade160: "High-index", dsnGrade167: "Super-high-index", dsnGrade174: "Ultra-high-index",
@@ -13857,12 +14030,12 @@
       dsnSecAria: "Lens section — {grade}, {word} thickness {mm}mm"
     });
     Object.assign(I18N.zh, {
-      tabDesign: "🔬 镜片设计",
-      tabDesignShort: "🔬 设计",
-      titleDesign: "🔬 镜片设计",
+      tabDesign: "镜片设计",
+      tabDesignShort: "设计",
+      titleDesign: "镜片设计",
       docDesign: "折射率 · 度数 · 厚度 — Kkabi 计算器",
       subDesign: "折射率 · 度数 · 厚度 · 重量",
-      dsnTitle: "🔬 镜片设计模拟器",
+      dsnTitle: "镜片设计模拟器",
       dsnSub: "改变折射率或度数，截面厚度立即变化。厚度与重量为估算值。",
       dsnIndexAria: "选择折射率",
       dsnGrade156: "中折射率", dsnGrade160: "高折射率", dsnGrade167: "超高折射率", dsnGrade174: "特高折射率",
@@ -14193,7 +14366,7 @@
     /* v72 문구 — 원·중·근 비교 · 두께 정면 모눈/추천 · 펜 메모 · 5축(적응 속도) */
     Object.assign(I18N.ko, {
       scoreAdapt: "적응 속도",
-      nfrTitle: "👁️ 원·중·근 한 장면 비교",
+      nfrTitle: "원·중·근 한 장면 비교",
       nfrSub: "같은 사진 한 장을 두 등급으로 나눠 놓았어요. 좌·우 등급을 바꾸면 선명한 구역과 주변부 흐림이 바로 달라집니다.",
       nfrLeftAria: "왼쪽 등급",
       nfrRightAria: "오른쪽 등급",
@@ -14228,7 +14401,7 @@
     });
     Object.assign(I18N.en, {
       scoreAdapt: "Adaptation",
-      nfrTitle: "👁️ Far, mid and near in one scene",
+      nfrTitle: "Far, mid and near in one scene",
       nfrSub: "One photo, split into two grades. Change the left or right grade and the clear zone and peripheral blur change right away.",
       nfrLeftAria: "Left grade",
       nfrRightAria: "Right grade",
@@ -14263,7 +14436,7 @@
     });
     Object.assign(I18N.zh, {
       scoreAdapt: "适应速度",
-      nfrTitle: "👁️ 同一场景看远、中、近",
+      nfrTitle: "同一场景看远、中、近",
       nfrSub: "同一张照片分成两个等级。切换左右等级，清晰区域与周边模糊会立即变化。",
       nfrLeftAria: "左侧等级",
       nfrRightAria: "右侧等级",

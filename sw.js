@@ -1,5 +1,5 @@
 /* 까비 비서실 - 오프라인 캐시 */
-const CACHE = 'kkabi-office-v115';
+const CACHE = 'kkabi-office-v116';
 /* P0 속도 최적화(v113 → v114): install에서 무거운 서브페이지 HTML과 서브 매니페스트까지
    미리 받던 것을 더 줄여, install에는 루트 셸 5개만 담는다.
    · 루트 셸: ./, ./index.html, ./manifest.webmanifest, ./favicon.svg, ./icons/icon-192.png

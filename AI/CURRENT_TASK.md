@@ -4,6 +4,25 @@
 
 ---
 
+## Task (2026-12-24, `/fx/`) — **1단계 순수 UX 다듬기 · 시선 위계 · 점진적 노출 · 배지 절제 · 1줄 요약 바 (완료)**
+담당 **까비(구현·검증·병합·배포)** · 기준 `origin/main` `1aaaf01` · 브랜치 `ux/fx-stage1-polish` · `sw.js` **v115 → v116**
+
+### Goal
+사용자가 "다듬기부터 해줘"로 승인한 `순수 UX 6대 개선안`(노션 `43f000b8-83c8-81e7-b9ce-f3370b5f1ad6` 하단 보강)의 **1단계(시선 정리)**를 `/fx/`에 기능·계산·데이터 변경 없이 적용한다. 기존 기능·계산식·가격표·프로모션 로직(`TRANSITIONS_PROMO` 등)·탭 구조 100% 보존, 다른 페이지 무수정, `sw.js` `ASSETS` 루트 셸 5개 유지.
+
+### Change (`fx/index.html` 1파일 · CSS 블록 1개 + HTML 편집 + i18n 2키, `sw.js` v116, AI docs)
+1. **시각 위계 3단(핵심 수치 → 1줄 이유 → 연한 각주)** — `#lensQuoteBox`를 flex column으로 두고 `order`만 바꿔 `견적 합계`(12px text-sub) → **`#lensTotal`**(`clamp(34px,9.6vw,44px)` 800 · 390에서 37.4px) → `#lensSummary`(14px text-sub) → 내역·외화·각주(연함) 순으로 재배치. 환율 `.summary-bar` 테두리 제거·14px 800 한 줄 결론, 설계 `.dsn-float b` 14px·`.dsn-metric-v` clamp(13.5px,3.6vw,16px). 데스크톱(≥1024) `.card` padding 20px, `.panel-title` 16px, `.lens-section` 간격 18/14px.
+2. **전문 용어·계산 근거·긴 설명 점진적 노출(`<details class="ux-more">`)** — 디자인 탭 `#dsnBasis`(`계산 근거 보기`: 편심 식 `#dsnDecentLine` · 설계 보정·사지타 근사 노트), 실사 시야 카드 `viewer-more`(`catalog-note` 뷰어 설명), 계산기 탭 `calc-more`(`calcTip`), 체험 카드 6개 `.try-more`(시야 비교·안팎 시야·유해광선·변색·편광·가입도[hidden]) — 내용·id·data-i18n 속성 그대로 유지. i18n 키 `uxCalcBasis`(계산 근거 보기/How it's calculated/查看计算依据)·`uxDetails`(자세히 보기/Details/查看详情) ko·en·zh 추가.
+3. **이모지·컬러 배지·테두리 절제** — 탭 5개(짧은 라벨 포함)·페이지 제목·숏컷·패널/카드 제목·모달 제목 등 **44개 i18n 키 × ko/en/zh(정의 135곳 + HTML 대체문 38곳)**의 앞머리 이모지 제거(문구는 그대로). `.fold-meta` 중립 칩(text-sub, chip-bg), `.lens-promo` 파란 원색 → 차분한 앰버 노트 톤(라이트/다크 변수 `--promo-*`), `#lensQuoteBox .quote-promo`는 중립 점선.
+4. **하단 고정 견적 요약 바 1줄 정돈** — `.qbar-main` 가로 정렬(라벨 text-sub + 요약 + 20px 총액), 그림자 완화. 기존처럼 견적 영역이 화면 밖일 때만 표시, 클릭 시 이동 기능 유지.
+5. **조작감·가독성** — `.dsn-row`·`.zone-toggle` 터치 높이 44px, Add·도수 슬라이더 값 정렬(변경 없음 유지), `details.ux-more` 요약 44px 터치타깃·focus-visible·`prefers-reduced-motion` 안전.
+6. **`sw.js` v115 → v116** — `CACHE`만 올림. `ASSETS` 루트 셸 5개 그대로. 다른 페이지(`/lens/`·`/mark/`·`/contact/`·`/dinner/`·`/hub/`·`/`) 무수정. `loading="lazy"` 34 · `decoding="async"` 34 유지.
+
+### Test Result (2026-12-24, `work/fx-ux-stage1-verify/`)
+- `scenario.py` 전/후 동일성: main(`1aaaf01`)과 브랜치에 같은 32단계 시나리오(환율·수수료·계산기·브랜드 3종 가격표·옵션/환산·등급 7종·Add·체험 6카드·설계 4굴절률/도수 변경·EN/中文) → 출력 31그룹 전부 일치, 차이 1건은 의도한 프로모션 배너 이모지(🎁) 제거뿐 → **계산값 변화 0**. 콘솔 오류 0.
+- `verify.py` **107/107 통과** — 390×844·360×740·768×1024·1280×900·1440×900 × KO/EN/中文 + 다크(390): 탭 전환·모든 탭 가로 넘침 0·콘솔/페이지/HTTP≥400/요청 실패 0, `ux-more` 기본 닫힘·클릭 열림·3언어 라벨·내용 보존, 위계(`quote-total 37.4px` > summary 14 > breakdown 12, 순서), qbar 1줄·넓이 넘침 0·클릭 이동, 44px 터치 타깃(gstep/zone-toggle/apply/brand/price/dsn-row/tab), 탭·제목 이모지 0, `lazy` 34/`async` 34, `sw.js` v116·`ASSETS` 5개, 로컬 HTTPS SW 활성·v116 캐시·v115 정리.
+- 전/후 스크린샷 43장 `work/fx-ux-stage1-verify/{before,after}_*.png` (390×844·1280×900 상단·견적·시야·qbar·설계 결과·다크).
+
 ## Task (2026-12-24, `/mark/`) — **DIO 공식 각인자료 재대조 · 신규 216행 · 기존 38코드 승격 (완료)**
 담당 **까비(직접 구현·검증·병합·배포)** · 기준 `origin/main` `295e329` · 브랜치 `feat/mark-dio-official-20261224` · `sw.js` **v114 → v115**
 
