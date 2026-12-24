@@ -222,7 +222,7 @@
   .tabs {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 8px;
   }
   .tab-indicator {
@@ -612,6 +612,161 @@
   .qlink-arrow { flex: none; color: var(--muted); display: inline-flex; }
   .qlink:hover .qlink-arrow { color: var(--accent); }
 
+  /* ── Display clone tool ─────────────────── */
+  .dc-pack .card-body { gap: 10px; }
+  .dl-actions {
+    display: grid;
+    gap: 9px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 218px), 1fr));
+    margin-top: 2px;
+  }
+  .dl-btn {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 56px;
+    padding: 9px 13px;
+    border-radius: 15px;
+    border: 1px solid var(--accent-ring);
+    background: var(--accent);
+    color: var(--accent-ink);
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.16s ease, filter 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  }
+  .dl-btn:hover { filter: brightness(1.06); }
+  .dl-btn:active { transform: scale(0.985); }
+  .dl-btn--ghost { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
+  .dl-btn--ghost:hover { filter: none; background: var(--accent-soft); border-color: var(--accent); }
+  .dl-btn-icon {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.17);
+  }
+  .dl-btn--ghost .dl-btn-icon { background: var(--accent-soft); color: var(--accent); }
+  .dl-btn-text { min-width: 0; display: flex; flex-direction: column; gap: 1px; text-align: left; }
+  .dl-btn-title { font-size: 14px; font-weight: 800; line-height: 1.3; }
+  .dl-btn-file { font-size: 12px; font-weight: 600; line-height: 1.35; opacity: 0.78; word-break: break-all; }
+
+  .dc-tools {
+    margin-top: 12px;
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  }
+  .dc-tool {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 18px 16px;
+    border-radius: var(--radius-lg);
+    background: var(--sheen), var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .dc-tool h3 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.32; word-break: keep-all; }
+  .dc-tool p { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.55; word-break: keep-all; }
+  .dc-cmd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 9px 12px;
+    border-radius: 13px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .dc-cmd code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    word-break: break-all;
+  }
+  .dc-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid var(--accent-ring);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: filter 0.18s ease, transform 0.16s ease, background 0.18s ease, color 0.18s ease;
+  }
+  .dc-copy-btn:hover { filter: brightness(1.06); }
+  .dc-copy-btn:active { transform: scale(0.97); }
+  .dc-copy-btn.is-done { background: var(--gold-soft); color: var(--gold); border-color: var(--gold-ring); }
+  .dc-copy-toast {
+    margin: 0;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-ring);
+    color: var(--accent-strong);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  .dc-hints { margin: 0; padding: 0 0 0 18px; display: grid; gap: 6px; font-size: 13.5px; color: var(--ink-2); line-height: 1.5; word-break: keep-all; }
+  .dc-hints li::marker { color: var(--accent); font-weight: 800; }
+  .dc-steps-label { margin: 18px 0 8px 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); }
+  .dc-steps {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  }
+  .dc-step {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 16px 14px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .dc-step-top { display: flex; align-items: center; gap: 8px; }
+  .dc-step-no {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-ring);
+    color: var(--accent-strong);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .dc-step h3 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35; word-break: keep-all; }
+  .dc-step p { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.55; word-break: keep-all; }
+  .dc-caution {
+    margin: 14px 0 0;
+    padding: 11px 14px;
+    border-radius: 14px;
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-ring);
+    color: var(--ink-2);
+    font-size: 12.5px;
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+
   /* ── Footer aux ─────────────────────────── */
   .aux {
     margin-top: 22px;
@@ -921,7 +1076,11 @@
     .aux { margin-top: 18px; align-items: flex-start; }
   }
   @media (max-width: 400px) {
-    html[lang="en"] .tab-name { font-size: 12px; letter-spacing: -0.02em; }
+    .tab-name { font-size: 12.5px; letter-spacing: -0.02em; }
+  }
+  /* 5탭(화면 복제 추가): 좁은 화면에서 긴 영문 탭 이름이 셀을 넘지 않게 */
+  @media (max-width: 640px) {
+    html[lang="en"] .tab-name { font-size: clamp(8.5px, 2.45vw, 13px); letter-spacing: -0.03em; }
   }
   @media (max-width: 340px) {
     .tabs { gap: 4px; }
@@ -1049,6 +1208,17 @@
             </span>
             <span class="tab-name" data-i18n="tab_rx">Rx</span>
             <span class="tab-sub" data-i18n="tab_rx_sub">영수증 발행</span>
+          </button>
+
+          <button type="button" class="tab" role="tab" id="tab-display" aria-controls="panel-display" aria-selected="false" tabindex="-1" data-tab="display">
+            <span class="tab-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="8.4" y="8.4" width="11.4" height="11" rx="2.2"/>
+                <path d="M15.6 8.4V6.2A2.2 2.2 0 0 0 13.4 4H6.2A2.2 2.2 0 0 0 4 6.2v7.2a2.2 2.2 0 0 0 2.2 2.2h2.2"/>
+              </svg>
+            </span>
+            <span class="tab-name" data-i18n="tab_display">화면 복제</span>
+            <span class="tab-sub" data-i18n="tab_display_sub">Display Clone</span>
           </button>
         </div>
       </div>
@@ -1275,6 +1445,109 @@
           </div>
         </div>
       </section>
+
+      <!-- 화면 복제 고정 -->
+      <section class="panel" id="panel-display" role="tabpanel" aria-labelledby="tab-display" data-panel="display" hidden>
+        <div class="panel-head">
+          <h2 data-i18n="p_display_title">화면 복제 고정</h2>
+          <p data-i18n="p_display_desc">윈도우 화면이 복제에서 확장으로 저절로 바뀔 때 — 원인을 끄고, 한 번에 복제로 되돌려 로그인할 때마다 고정하는 도구예요.</p>
+        </div>
+        <div class="cards">
+          <div class="card dc-pack">
+            <div class="card-top">
+              <span class="badge" data-i18n="dc_badge">윈도우 PC용 · 무료</span>
+              <span class="card-num">01</span>
+            </div>
+            <h3 data-i18n="dc_title">화면 복제 고정 도구 내려받기</h3>
+            <p class="card-desc" data-i18n="dc_desc">복제 모드로 되돌리는 bat 파일, 로그인할 때 자동으로 실행되게 등록하는 스크립트, 원인별 해결 안내 문서를 한 묶음으로 받을 수 있어요.</p>
+            <div class="dl-actions">
+              <a class="dl-btn" href="./assets/display-clone/display-clone-fix.zip" download="화면_복제_고정.zip">
+                <span class="dl-btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10M8 10.5l4 4 4-4"/><path d="M5 17.5v1.3A1.2 1.2 0 0 0 6.2 20h11.6a1.2 1.2 0 0 0 1.2-1.2v-1.3"/></svg>
+                </span>
+                <span class="dl-btn-text">
+                  <span class="dl-btn-title" data-i18n="dc_dl_zip">전체 묶음 (.zip)</span>
+                  <span class="dl-btn-file">화면_복제_고정.zip</span>
+                </span>
+              </a>
+              <a class="dl-btn dl-btn--ghost" href="./assets/display-clone/display-clone-now.bat" download="복제로_돌리기.bat">
+                <span class="dl-btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2.2"/><path d="M8.5 20h7M12 16v4"/><path d="M9.2 8.6l2.6 1.9-2.6 1.9M13.4 12.6h2.4"/></svg>
+                </span>
+                <span class="dl-btn-text">
+                  <span class="dl-btn-title" data-i18n="dc_dl_bat">복제로 바로 돌리기</span>
+                  <span class="dl-btn-file">복제로_돌리기.bat</span>
+                </span>
+              </a>
+              <a class="dl-btn dl-btn--ghost" href="./assets/display-clone/register-clone-task.ps1" download="복제로_고정_작업등록.ps1">
+                <span class="dl-btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 8.5l3 3-3 3M12.5 14.5H16"/></svg>
+                </span>
+                <span class="dl-btn-text">
+                  <span class="dl-btn-title" data-i18n="dc_dl_ps1">로그인 시 자동 등록</span>
+                  <span class="dl-btn-file">복제로_고정_작업등록.ps1</span>
+                </span>
+              </a>
+            </div>
+            <p class="card-note" data-i18n="dc_note">개별 파일도 저장할 때 위 한글 파일 이름 그대로 저장돼요. 원인별 해결 안내는 묶음의 README.md에 들어 있어요.</p>
+          </div>
+        </div>
+
+        <div class="dc-tools">
+          <article class="dc-tool">
+            <div class="card-top">
+              <span class="badge" data-i18n="dc_copy_badge">가장 빠른 방법</span>
+            </div>
+            <h3 data-i18n="dc_copy_title">복제 명령, 한 번 누르고 붙여넣기</h3>
+            <p data-i18n="dc_copy_desc">웹 브라우저에서는 PC 명령을 직접 실행할 수 없어요. 아래 버튼으로 명령을 복사한 뒤 실행 창에 붙여넣으면 바로 복제 모드로 바뀌어요.</p>
+            <div class="dc-cmd">
+              <code>DisplaySwitch.exe /clone</code>
+              <button type="button" class="dc-copy-btn" id="dcCopyBtn">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.2A2.2 2.2 0 0 0 13.3 4H6.2A2.2 2.2 0 0 0 4 6.2v7.1a2.2 2.2 0 0 0 2.2 2.2h2.3"/></svg>
+                <span id="dcCopyLabel" data-i18n="dc_copy_btn">명령 복사</span>
+              </button>
+            </div>
+            <p class="dc-copy-toast" id="dcCopyToast" role="status" aria-live="polite" hidden></p>
+            <p class="card-note" data-i18n="dc_copy_note">복사한 뒤 Win + R → Ctrl + V → Enter 순서로 누르면 돼요.</p>
+          </article>
+
+          <article class="dc-tool">
+            <div class="card-top">
+              <span class="badge badge--gold" data-i18n="dc_key_badge">내 PC 단축키</span>
+            </div>
+            <h3 data-i18n="dc_key_title">키보드 한 번으로 복제하기</h3>
+            <p data-i18n="dc_key_desc">복제로_돌리기.bat의 바로 가기에 단축 키를 정해 두면, 언제든 키 한 번으로 복제 모드로 돌아갈 수 있어요.</p>
+            <ol class="dc-hints">
+              <li data-i18n="dc_key_s1">복제로_돌리기.bat을 바탕화면에 내려받아요.</li>
+              <li data-i18n="dc_key_s2">파일을 우클릭 → 바로 가기 만들기를 눌러요.</li>
+              <li data-i18n="dc_key_s3">바로 가기를 우클릭 → 속성 → 「바로 가기 키」 칸을 누르고 Ctrl + Alt + D를 눌러요.</li>
+              <li data-i18n="dc_key_s4">확인을 누르면 끝 — 이제 Ctrl + Alt + D 한 번이면 즉시 복제 모드예요.</li>
+            </ol>
+            <p class="card-note" data-i18n="dc_key_note">바로 가기 키는 내 PC에서만 동작해요.</p>
+          </article>
+        </div>
+
+        <p class="dc-steps-label" data-i18n="dc_steps_label">더 확실하게 고정하는 방법</p>
+        <div class="dc-steps">
+          <article class="dc-step">
+            <div class="dc-step-top"><span class="dc-step-no">1</span><h3 data-i18n="dc_s1_title">즉시 복제</h3></div>
+            <p data-i18n="dc_s1_desc">Win + P를 누르고 복제를 고르세요. 화면이 이상하면 Win + Ctrl + Shift + B로 그래픽을 다시 시작해요.</p>
+          </article>
+          <article class="dc-step">
+            <div class="dc-step-top"><span class="dc-step-no">2</span><h3 data-i18n="dc_s2_title">로그인 시 자동</h3></div>
+            <p data-i18n="dc_s2_desc">Win + R → shell:startup을 입력해 열린 폴더에 복제로_돌리기.bat을 복사해 두세요. 로그인할 때마다 DisplaySwitch.exe /clone이 실행돼요.</p>
+          </article>
+          <article class="dc-step">
+            <div class="dc-step-top"><span class="dc-step-no">3</span><h3 data-i18n="dc_s3_title">예약 작업 등록</h3></div>
+            <p data-i18n="dc_s3_desc">관리자 PowerShell에서 이 폴더로 이동한 뒤 .\복제로_고정_작업등록.ps1을 실행하세요. 「화면 복제 모드 고정」 작업이 등록되고 로그인 시 자동 실행돼요.</p>
+          </article>
+          <article class="dc-step">
+            <div class="dc-step-top"><span class="dc-step-no">4</span><h3 data-i18n="dc_s4_title">원인 점검</h3></div>
+            <p data-i18n="dc_s4_desc">Teams 설정 → 장치 → 「회의 중일 때 회의실 모드 자동 활성화」를 끄고, 모니터 OSD 입력 자동 전환·HDMI-CEC도 꺼 보세요. 전체 화면 앱과 그래픽 드라이버도 확인해요.</p>
+          </article>
+        </div>
+        <p class="dc-caution" data-i18n="dc_caution">다운로드한 bat·ps1 파일은 Windows SmartScreen(「PC 보호」) 경고가 나올 수 있어요. 파일 속성에서 「차단 해제」를 체크하거나 「추가 정보 → 실행」으로 여세요. 웹 버튼 한 번으로 바로 실행되게 하는 1회 등록(.reg)도 가능하지만 보안 경고가 커서 기본으로는 넣지 않았어요.</p>
+      </section>
     </div>
   </main>
 
@@ -1359,6 +1632,42 @@
       tab_single: '단초점', tab_single_sub: 'Single Vision',
       tab_cl: 'CL', tab_cl_sub: 'Contact Lens',
       tab_rx: 'Rx', tab_rx_sub: '영수증 발행',
+      tab_display: '화면 복제', tab_display_sub: 'Display Clone',
+      p_display_title: '화면 복제 고정',
+      p_display_desc: '윈도우 화면이 복제에서 확장으로 저절로 바뀔 때 — 원인을 끄고, 한 번에 복제로 되돌려 로그인할 때마다 고정하는 도구예요.',
+      dc_badge: '윈도우 PC용 · 무료',
+      dc_title: '화면 복제 고정 도구 내려받기',
+      dc_desc: '복제 모드로 되돌리는 bat 파일, 로그인할 때 자동으로 실행되게 등록하는 스크립트, 원인별 해결 안내 문서를 한 묶음으로 받을 수 있어요.',
+      dc_dl_zip: '전체 묶음 (.zip)',
+      dc_dl_bat: '복제로 바로 돌리기',
+      dc_dl_ps1: '로그인 시 자동 등록',
+      dc_note: '개별 파일도 저장할 때 위 한글 파일 이름 그대로 저장돼요. 원인별 해결 안내는 묶음의 README.md에 들어 있어요.',
+      dc_copy_badge: '가장 빠른 방법',
+      dc_copy_title: '복제 명령, 한 번 누르고 붙여넣기',
+      dc_copy_desc: '웹 브라우저에서는 PC 명령을 직접 실행할 수 없어요. 아래 버튼으로 명령을 복사한 뒤 실행 창에 붙여넣으면 바로 복제 모드로 바뀌어요.',
+      dc_copy_btn: '명령 복사',
+      dc_copy_done: '복사됐어요!',
+      dc_copy_toast: '복사됐어요! Win + R → Ctrl + V → Enter를 누르면 바로 복제 모드로 바뀌어요.',
+      dc_copy_fail: '복사가 안 됐어요. 명령을 길게 눌러 직접 복사해 주세요: DisplaySwitch.exe /clone',
+      dc_copy_note: '복사한 뒤 Win + R → Ctrl + V → Enter 순서로 누르면 돼요.',
+      dc_key_badge: '내 PC 단축키',
+      dc_key_title: '키보드 한 번으로 복제하기',
+      dc_key_desc: '복제로_돌리기.bat의 바로 가기에 단축 키를 정해 두면, 언제든 키 한 번으로 복제 모드로 돌아갈 수 있어요.',
+      dc_key_s1: '복제로_돌리기.bat을 바탕화면에 내려받아요.',
+      dc_key_s2: '파일을 우클릭 → 바로 가기 만들기를 눌러요.',
+      dc_key_s3: '바로 가기를 우클릭 → 속성 → 「바로 가기 키」 칸을 누르고 Ctrl + Alt + D를 눌러요.',
+      dc_key_s4: '확인을 누르면 끝 — 이제 Ctrl + Alt + D 한 번이면 즉시 복제 모드예요.',
+      dc_key_note: '바로 가기 키는 내 PC에서만 동작해요.',
+      dc_steps_label: '더 확실하게 고정하는 방법',
+      dc_s1_title: '즉시 복제',
+      dc_s1_desc: 'Win + P를 누르고 복제를 고르세요. 화면이 이상하면 Win + Ctrl + Shift + B로 그래픽을 다시 시작해요.',
+      dc_s2_title: '로그인 시 자동',
+      dc_s2_desc: 'Win + R → shell:startup을 입력해 열린 폴더에 복제로_돌리기.bat을 복사해 두세요. 로그인할 때마다 DisplaySwitch.exe /clone이 실행돼요.',
+      dc_s3_title: '예약 작업 등록',
+      dc_s3_desc: '관리자 PowerShell에서 이 폴더로 이동한 뒤 .\\복제로_고정_작업등록.ps1을 실행하세요. 「화면 복제 모드 고정」 작업이 등록되고 로그인 시 자동 실행돼요.',
+      dc_s4_title: '원인 점검',
+      dc_s4_desc: 'Teams 설정 → 장치 → 「회의 중일 때 회의실 모드 자동 활성화」를 끄고, 모니터 OSD 입력 자동 전환·HDMI-CEC도 꺼 보세요. 전체 화면 앱과 그래픽 드라이버도 확인해요.',
+      dc_caution: '다운로드한 bat·ps1 파일은 Windows SmartScreen(「PC 보호」) 경고가 나올 수 있어요. 파일 속성에서 「차단 해제」를 체크하거나 「추가 정보 → 실행」으로 여세요. 웹 버튼 한 번으로 바로 실행되게 하는 1회 등록(.reg)도 가능하지만 보안 경고가 커서 기본으로는 넣지 않았어요.',
       p_prog_title: '누진렌즈',
       p_prog_desc: '가까운 곳부터 먼 곳까지 자연스럽게. 내 눈과 라이프스타일에 맞는 누진렌즈를 직접 체험해 보세요.',
       fx_badge: '시야 체험 · 가격',
@@ -1448,6 +1757,42 @@
       tab_single: 'Single Vision', tab_single_sub: 'One focus',
       tab_cl: 'CL', tab_cl_sub: 'Contact Lens',
       tab_rx: 'Rx', tab_rx_sub: 'Receipt',
+      tab_display: 'Display', tab_display_sub: 'Clone Lock',
+      p_display_title: 'Keep Display in Clone Mode',
+      p_display_desc: 'When Windows keeps switching from duplicate to extend — turn off the cause, switch back to duplicate in one click, and lock it at every sign-in.',
+      dc_badge: 'Windows PC · Free',
+      dc_title: 'Display Clone Fix — Download',
+      dc_desc: 'A .bat that switches back to duplicate, a script that registers auto-run at sign-in, and a guide to fixing the cause — all in one bundle.',
+      dc_dl_zip: 'Full bundle (.zip)',
+      dc_dl_bat: 'Switch to duplicate now',
+      dc_dl_ps1: 'Auto-run at sign-in',
+      dc_note: 'Individual files are saved with the Korean file names shown. The troubleshooting guide is in README.md inside the bundle.',
+      dc_copy_badge: 'Fastest way',
+      dc_copy_title: 'Copy the clone command and paste it',
+      dc_copy_desc: 'A web page cannot run a PC command directly. Copy the command below, paste it into the Run dialog, and the display switches to duplicate right away.',
+      dc_copy_btn: 'Copy command',
+      dc_copy_done: 'Copied!',
+      dc_copy_toast: 'Copied! Press Win + R → Ctrl + V → Enter to switch to duplicate mode.',
+      dc_copy_fail: 'Copy failed. Select and copy the command manually: DisplaySwitch.exe /clone',
+      dc_copy_note: 'After copying, press Win + R → Ctrl + V → Enter.',
+      dc_key_badge: 'Keyboard shortcut',
+      dc_key_title: 'Clone with one key press',
+      dc_key_desc: 'Give a shortcut key to the shortcut of 복제로_돌리기.bat and one key press brings the display back to duplicate anytime.',
+      dc_key_s1: 'Download 복제로_돌리기.bat to your desktop.',
+      dc_key_s2: 'Right-click the file → Create shortcut.',
+      dc_key_s3: 'Right-click the shortcut → Properties → click the “Shortcut key” box and press Ctrl + Alt + D.',
+      dc_key_s4: 'Press OK — from now on Ctrl + Alt + D switches to duplicate instantly.',
+      dc_key_note: 'The shortcut key works only on this PC.',
+      dc_steps_label: 'Ways to lock it more firmly',
+      dc_s1_title: 'Switch back now',
+      dc_s1_desc: 'Press Win + P and choose Duplicate. If the screen looks wrong, press Win + Ctrl + Shift + B to restart the graphics driver.',
+      dc_s2_title: 'Auto-run at sign-in',
+      dc_s2_desc: 'Press Win + R, type shell:startup, and copy 복제로_돌리기.bat into the folder that opens. DisplaySwitch.exe /clone runs at every sign-in.',
+      dc_s3_title: 'Register a scheduled task',
+      dc_s3_desc: 'In an administrator PowerShell, move to this folder and run .\\복제로_고정_작업등록.ps1. It registers the task “화면 복제 모드 고정” to run at sign-in.',
+      dc_s4_title: 'Check the cause',
+      dc_s4_desc: 'Turn off Teams → Settings → Devices → “Auto-activate meeting room mode during meetings”, and monitor OSD input auto-switch and HDMI-CEC. Also check full-screen apps and the graphics driver.',
+      dc_caution: 'Downloaded .bat and .ps1 files may show a Windows SmartScreen (“PC 보호”) warning. Tick “Unblock” in file properties or choose More info → Run. A one-time registration (.reg) that lets a web button run it directly is possible, but it triggers strong security warnings, so it is not included by default.',
       p_prog_title: 'Progressive lenses',
       p_prog_desc: 'From nearby to far away, naturally. Experience progressive lenses tailored to your eyes and lifestyle.',
       fx_badge: 'Vision Preview · Pricing',
@@ -1537,6 +1882,42 @@
       tab_single: '单焦点', tab_single_sub: 'Single Vision',
       tab_cl: 'CL', tab_cl_sub: 'Contact Lens',
       tab_rx: 'Rx', tab_rx_sub: '开具收据',
+      tab_display: '屏幕复制', tab_display_sub: 'Display Clone',
+      p_display_title: '固定屏幕为复制模式',
+      p_display_desc: 'Windows 屏幕总是从复制自动变成扩展时——关掉原因、一键切回复制，并在每次登录时固定。',
+      dc_badge: 'Windows PC · 免费',
+      dc_title: '屏幕复制固定工具下载',
+      dc_desc: '切回复制模式的 bat 文件、登录时自动运行的注册脚本，以及按原因排查的说明文档，可一次打包下载。',
+      dc_dl_zip: '全部打包 (.zip)',
+      dc_dl_bat: '立即切回复制',
+      dc_dl_ps1: '登录时自动运行',
+      dc_note: '单独下载时也按上面显示的韩文文件名保存。排查说明在压缩包的 README.md 中。',
+      dc_copy_badge: '最快的方法',
+      dc_copy_title: '复制命令，粘贴即可',
+      dc_copy_desc: '网页浏览器无法直接执行电脑命令。用下面的按钮复制命令后，粘贴到运行窗口即可立即切回复制模式。',
+      dc_copy_btn: '复制命令',
+      dc_copy_done: '已复制！',
+      dc_copy_toast: '已复制！按 Win + R → Ctrl + V → Enter 即可切回复制模式。',
+      dc_copy_fail: '复制失败。请长按命令手动复制：DisplaySwitch.exe /clone',
+      dc_copy_note: '复制后依次按 Win + R → Ctrl + V → Enter 即可。',
+      dc_key_badge: '本机快捷键',
+      dc_key_title: '一个按键即可复制',
+      dc_key_desc: '给 복제로_돌리기.bat 的快捷方式设置快捷键，之后随时按一下键就能切回复制模式。',
+      dc_key_s1: '把 복제로_돌리기.bat 下载到桌面。',
+      dc_key_s2: '右键单击文件 → 创建快捷方式。',
+      dc_key_s3: '右键单击快捷方式 → 属性 → 点击“快捷键”框，按下 Ctrl + Alt + D。',
+      dc_key_s4: '点击确定即可——以后按一次 Ctrl + Alt + D 就立即进入复制模式。',
+      dc_key_note: '快捷键仅在本机有效。',
+      dc_steps_label: '更牢固的固定方法',
+      dc_s1_title: '立即复制',
+      dc_s1_desc: '按 Win + P 并选择“复制”。画面异常时按 Win + Ctrl + Shift + B 重启显卡驱动。',
+      dc_s2_title: '登录时自动运行',
+      dc_s2_desc: '按 Win + R 输入 shell:startup，把 복제로_돌리기.bat 复制到打开的文件夹。每次登录都会运行 DisplaySwitch.exe /clone。',
+      dc_s3_title: '注册计划任务',
+      dc_s3_desc: '在管理员 PowerShell 中进入该文件夹，运行 .\\복제로_고정_작업등록.ps1。会注册“화면 복제 모드 고정”任务，登录时自动运行。',
+      dc_s4_title: '排查原因',
+      dc_s4_desc: '在 Teams 设置 → 设备 中关闭“会议期间自动启用会议室模式”，并关闭显示器的输入自动切换和 HDMI-CEC。还要检查全屏程序与显卡驱动。',
+      dc_caution: '下载的 bat、ps1 文件可能触发 Windows SmartScreen（“PC 보호”）警告。请在文件属性中勾选“解除锁定”，或选择“更多信息 → 运行”。也可以做一次注册(.reg)让网页按钮直接执行，但安全警告较强，因此默认不提供。',
       p_prog_title: '渐进镜片',
       p_prog_desc: '从近处到远方，自然过渡。亲自体验贴合您双眼与生活方式的渐进镜片。',
       fx_badge: '视野体验 · 价格',
@@ -1616,7 +1997,7 @@
     }
   };
 
-  var TAB_KEYS = ['progressive', 'single', 'cl', 'rx'];
+  var TAB_KEYS = ['progressive', 'single', 'cl', 'rx', 'display'];
   var lang = 'ko';
   var current = 'progressive';
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
@@ -1774,6 +2155,55 @@
     card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
     card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
   }, { passive: true });
+
+  // Display clone: copy the DisplaySwitch command (browsers cannot run it directly)
+  var dcCopyBtn = document.getElementById('dcCopyBtn');
+  var dcCopyLabel = document.getElementById('dcCopyLabel');
+  var dcCopyToast = document.getElementById('dcCopyToast');
+  var DC_CMD = 'DisplaySwitch.exe /clone';
+  var dcTimer = 0;
+  function dcDone() {
+    if (!dcCopyToast) return;
+    dcCopyToast.hidden = false;
+    dcCopyToast.textContent = t('dc_copy_toast');
+    if (dcCopyLabel) dcCopyLabel.textContent = t('dc_copy_done');
+    if (dcCopyBtn) dcCopyBtn.classList.add('is-done');
+    clearTimeout(dcTimer);
+    dcTimer = setTimeout(function () {
+      if (dcCopyToast) dcCopyToast.hidden = true;
+      if (dcCopyLabel) dcCopyLabel.textContent = t('dc_copy_btn');
+      if (dcCopyBtn) dcCopyBtn.classList.remove('is-done');
+    }, 7000);
+  }
+  function dcFail() {
+    if (!dcCopyToast) return;
+    dcCopyToast.hidden = false;
+    dcCopyToast.textContent = t('dc_copy_fail');
+  }
+  function dcFallback() {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = DC_CMD;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) dcDone(); else dcFail();
+    } catch (e) { dcFail(); }
+  }
+  if (dcCopyBtn) {
+    dcCopyBtn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(DC_CMD).then(dcDone, dcFallback);
+      } else {
+        dcFallback();
+      }
+    });
+  }
 
   // TAX FREE modal + estimated refund calculator
   var tfDialog = document.getElementById('taxfreeModal');
