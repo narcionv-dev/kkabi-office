@@ -11,7 +11,7 @@
 | 파일 | 줄 | 역할 |
 | --- | --- | --- |
 | `index.html` | 1,280 | 까비 비서실 홈 — 4개 방 픽셀 맵(canvas)·까비 이동·루틴 카운트다운·메모 |
-| `fx/index.html` | 14,324 | 환율·일반 계산기·렌즈 견적·체험·렌즈 설계 5탭 (KO/EN/中文) · `<img>` 34장 `loading="lazy"` |
+| `fx/index.html` | 14,497 | 환율·일반 계산기·렌즈 견적·체험·렌즈 설계 5탭 (KO/EN/中文) · `<img>` 34장 `loading="lazy"` · `details.ux-more` 접기 9개(2026-12-24 1단계 순수 UX) |
 | `lens/index.html` | 4,152 | `/fx/` 초기·호환 버전(렌즈·환율·계산 3탭) |
 | `mark/index.html` | 2,228 | 누진 마크 검색기(카메라 확대경·도형 패드·각인 도식·필터·나라별 가격 패널) |
 | `mark/markings.js` | ~2.1MB | 각인 DB 전역 `OPTICIAN_MARKINGS(_KR/_OFFICIAL)` — SEIKO JP spec 118 · CZV 48 · ABDO 전사 155 · JIC VISION 2022 43 · OptoGrid 후보 3 · DIO 공식 키 포함 (해외 11,093행 · 공식 키 2,228) |
@@ -20,12 +20,12 @@
 | `dinner/index.html` | 1,668 | 명동점 날짜별 출근·휴무 기반 저녁식사 인원 체크 (2026-12~2027-01 휴무표 · 기본 명단 22명) |
 | `contact/index.html` | 2,835 | 콘택트렌즈 도수 변환·매장 판매가·제품 사진·멀티포컬 가이드 |
 | `hub/index.html` | 2,416 | 안경원 통합 허브 — 상단 5칸 카드(누진·단초점·CL·Rx·화면 복제) → 선택 시 아래 사이트 정보 패널·바로가기 (KO/EN/中文, 라이트/다크, `#progressive`/`#single`/`#cl`/`#rx`/`#display`, 스크롤 시 탭 보드 sticky, 760px+ 벤토 카드, `hub/assets/display-clone/` 다운로드·명령 복사·단축키 안내) |
-| `sw.js` | 169 | 7경로 공용 서비스워커. `CACHE = 'kkabi-office-v115'` — `ASSETS` 루트 셸 5개 프리캐시 + 서브페이지 HTML·같은 출처 정적 자산은 런타임 캐시(첫 방문 활성화 시 현재 문서 포함) (L2) |
+| `sw.js` | 169 | 7경로 공용 서비스워커. `CACHE = 'kkabi-office-v116'` — `ASSETS` 루트 셸 5개 프리캐시 + 서브페이지 HTML·같은 출처 정적 자산은 런타임 캐시(첫 방문 활성화 시 현재 문서 포함) (L2) |
 | `robots.txt` · `manifest.webmanifest` · `icons/` · `favicon.svg` | | PWA·검색 색인 차단 |
 
 ## 주요 화면 · 심볼 위치
 **`/` index.html** — `ROOMS` L349 · `ROUTINES` L408 · `seoulNow()` L419 · 픽셀 맵 `draw*` L527~772 · `drawKkabi()` L832 · `goToRoom()` L938 · `updateKkabi()` L956 · `renderPanel()` L1063 · `updateClock()` L1133 · 메모 `MEMO_KEY='kkabi.memo.v1'` L1175
-**`/fx/` fx/index.html** — 탭 버튼 `data-tab="fx|calc|lens|try|design"` L3515~3519 · 패널 `#panelFx` L3522 / `#panelCalc` L3598 / `#panelLens` L3655 / `#panelTry` L3928 / `#panelDesign` L5110 · `I18N` L5352 · `t()` L5843 · 환율 `applyData()` L6180 · `recalculate()` L6048 · 계산기 `tokenizeCalc()` L6417 / `evaluateCalc()` L6453 · `switchTab()` L6349 · 숏컷 `#svShortcut` L3506 · `#mkShortcut` L3507 · CSS 섹션 코팅 L1285 · 체험 L2250 · 유해광선 L3225
+**`/fx/` fx/index.html** — 탭 버튼 `data-tab="fx|calc|lens|try|design"` L3784~3788 · 패널 `#panelFx` L3792 / `#panelCalc` L3868 / `#panelLens` L3930 / `#panelTry` L4223 / `#panelDesign` L5435 · `I18N` L5682 · `t()` L6215 · 환율 `applyData()` L6552 · `recalculate()` L6420 · 계산기 `tokenizeCalc()` L6790 / `evaluateCalc()` L6826 · `switchTab()` L6722 · 숏컷 `#svShortcut` L3776 · `#mkShortcut` L3777 · CSS 섹션 코팅 L1285 · 체험 L2250 · 유해광선 L3225 · 1단계 순수 UX CSS L3633~ · `details.ux-more`(디자인 `#dsnBasis` L5532 · 시야 카고 `viewer-more` · 계산기 `calc-more` · 체험 `try-more` 6개)
 **`/lens/` lens/index.html** — `#panelFx` L1068 · `#panelCalc` L1139 · `#panelLens` L1196
 **`/mark/` mark/index.html** — 데이터 `<script>` 로드 L450~456 · `attachDioOfficial()` L947 · `buildAll()` L967 · `var GP` L1075 · `gpSkeleton()` L1155 · `renderGlobalPrices()` L1184 · `indexTokens` L~1057 · `matches()` L1491 · `runSearch()` L1520 · `diagram()` L1557 · `card()` L1677 · `renderPad()` L1806 · 카메라 `camStop()` L1903 / `camStart()` L1962 · `renderLayout()` L2053 · `renderEnLayout()` L2119 · `applyLang()` L2154
 **`/dinner/` dinner/index.html** — `DEFAULT_SCHEDULE` L622 · 저장 키 `K_SCHED/K_MEMBERS/K_EAT/K_DATE` L657~660 · `computeDay()` L854 · `render()` L876 · `saveDate()` L1010 · `buildShareText()` L1034 · `openModal(tab)` L1111
@@ -41,7 +41,7 @@
 - `/dinner/`·`/contact/`는 `robots.txt` + `noindex` 메타로 색인 차단 유지
 
 ## 자주 찾는 수정 지점
-- 새 문구·다국어 → `fx/index.html` `I18N` L5352 + `t()` L5843 (ko/en/zh) · `mark/index.html` `applyLang()` L1924
+- 새 문구·다국어 → `fx/index.html` `I18N` L5682 + `t()` L6215 (ko/en/zh) · `mark/index.html` `applyLang()` L1924
 - 환율 소스·폴백 → `applyData()` L6180 · `FALLBACK_RATES` L5892 · `open.er-api.com`
 - 렌즈 등급·가격표 → `#panelLens` L3655 (브랜드 탭 `data-brand` L3663~) · 체험 `#panelTry` L3928 · 설계 `#panelDesign` L5110
 - 에실로 Transitions 프로모션(GRADE 5~7 ~12월 +110,000원 · 1월부터 +200,000원) → `TRANSITIONS_PROMO`(L~7030)·`transitionsPriceFor()`·`renderLensPromo()` — `endsAt`만 고치면 기간 연장
