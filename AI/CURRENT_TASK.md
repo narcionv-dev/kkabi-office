@@ -4,6 +4,23 @@
 
 ---
 
+## Task (2026-12-24, `sw.js`) — **프리캐시 추가 축소: 루트 셸 5개 (`sw.js` v114) (완료)**
+담당 **까비(구현·검증·병합·배포)** · 기준 `origin/main` `70babeb` · 브랜치 `perf/sw-precache-slim` · `sw.js` **v113 → v114**
+
+### Goal
+사용자가 `/hub/` 경량화로 선택한 `① sw.js 프리캐시 축소 (첫 로드 1.65MB → 약 100KB대)` — 무거운 서브페이지 HTML·서브 매니페스트를 install 프리캐시에서 빼고 방문 시 런타임 캐시로 저장, 오프라인 폴백과 1회 방문 후 오프라인 사용은 유지.
+
+### Change (`sw.js` v114, AI docs)
+- `ASSETS` **17 → 5개**(`./`·`./index.html`·`./manifest.webmanifest`·`./favicon.svg`·`./icons/icon-192.png`, 1,730,796B → 117,139B). `/fx/`·`/lens/`·`/dinner/`·`/contact/`·`/hub/`·`/mark/` HTML·서브 매니페스트·아이콘 3종 제거.
+- `fallbackFor()` 6경로 오프라인 폴백 그대로 유지 · `navigate` 네트워크 우선 + 성공 응답 캐시 저장 유지 + 짝 주소(`/hub/` ↔ `/hub/index.html`) 저장(`altUrlFor`).
+- 첫 방문(아직 SW가 페이지를 제어하기 전)에도 1회 방문으로 오프라인이 되게 `activate`에서 `clients.claim()` 후 현재 열린 문서+같은 출처 즉시 자원(`cacheOpenClients`·`warmPageAssets`, lazy 이미지 제외)만 런타임 캐시에 담는다.
+- `CACHE` `kkabi-office-v113` → **v114**, `activate` 구버전 캐시 정리·`skipWaiting`/`clients.claim` 유지. 페이지 HTML/CSS/JS 무수정.
+- `AI/CHANGELOG.md`·`AI/CURRENT_TASK.md`·`AI/TECHNICAL.md`·`AI/MAP.md` 갱신.
+
+### Test Result (2026-12-24, `work/sw-slim-verify/`)
+- 로컬 HTTPS Playwright `verify.py` **43/43** — 프리캐시 5개(117,139B)·v113 캐시 자동 삭제·`/hub/`·`/fx/` 첫 방문 문서 런타임 캐시·`/fx/assets/*` 6장+ 런타임 캐시·오프라인 `/hub/`·`/fx/`·`/lens/` 재오픈·오프라인 `/hub/index.html`·루트 `/`·미방문 `/dinner/` 미열림·콘솔 오류 0·404 0.
+- 실측 `measure.py`: `/hub/` 첫 로드 **20 → 10건**, **1,834,432B → 323,276B**; install 프리캐시 **17 → 5개(1,730,796B → 117,139B)**.
+
 ## Task (2026-12-23, `/fx/`) — **첫 진입 속도 P0 최적화 (완료)**
 담당 **까비(구현·검증)** · 기준 `origin/main` `9776596` · 브랜치 `perf/fx-p0-speed` · `sw.js` **v112 → v113**
 
