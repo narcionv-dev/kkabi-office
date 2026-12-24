@@ -12,6 +12,21 @@
 
 ---
 
+## 2026-12-24 (`/hub/` 「화면 복제 고정」 5번째 탭 신설 — 다운로드 3종 · 명령 복사 · 단축키 안내)
+
+- **날짜**: 2026-12-24
+- **작업 내용**: 사용자가 보내온 윈도우 화면 복제 고정 도구 묶음(`화면_복제_고정-*.zip` — `복제로_돌리기.bat`·`복제로_고정_작업등록.ps1`·`설명.md`)을 `/hub/`의 다섯 번째 탭 **「화면 복제」(`data-tab="display"`)** 로 추가했고, 이어서 `#55471` "사이트에서 누르면 자동으로 디스플레이복제가 되게 되는 키 만들수있어?" 요청으로 브라우저에서 `DisplaySwitch.exe`를 직접 실행할 수 없는 대신 쓸 수 있는 대안 2종을 같은 탭에 넣었다.
+  1. **새 탭·패널 `#tab-display` / `#panel-display`** — 기존 4칸 탭 보드를 5칸(`grid-template-columns: repeat(5, ...)`)으로 바꾸고 `TAB_KEYS`에 `display`를 추가. 아이콘·탭 이름(`화면 복제` / `Display Clone` / `Display` / `屏幕复制`)·i18n 30여 키를 ko/en/zh에 추가. 좁은 화면에서 긴 영문 탭 이름(`Progressive`·`Single Vision`)이 넘치지 않게 `≤640px`에서 `html[lang="en"] .tab-name`을 `clamp(8.5px, 2.45vw, 13px)`로 줄이고, `≤400px` 탭 이름은 12.5px로 맞췄다.
+  2. **원클릭 다운로드 3개** — `전체 묶음 (.zip)`(`download="화면_복제_고정.zip"` → `hub/assets/display-clone/display-clone-fix.zip`) · `복제로_돌리기.bat`(`download="복제로_돌리기.bat"` → `display-clone-now.bat`) · `복제로_고정_작업등록.ps1`(`download="복제로_고정_작업등록.ps1"` → `register-clone-task.ps1`). 파일은 영문 URL 이름으로 두어 Pages 호환을 지키고, 한국어 파일 이름은 다운로드될 때 저장된다.
+  3. **`hub/assets/display-clone/` 4파일** — 원본 zip은 파일명이 UTF-8 플래그 없이 CP437로 저장돼 풀 때 깨지므로 `복제로_돌리기.bat`·`복제로_고정_작업등록.ps1`·`설명.md`를 이름 그대로 담은 **UTF-8 플래그(0x800) zip**으로 다시 묶었다. bat은 CRLF, ps1은 **UTF-8 BOM + CRLF**(Windows PowerShell 5.1이 한글 파일 경로 `복제로_돌리기.bat`을 CP949로 오독하지 않게), 내용은 원본과 동일. `README.md`는 `설명.md` 그대로.
+  4. **대안 2종**(steering `#55471`) — **① 명령 복사 버튼**: `DisplaySwitch.exe /clone` 코드와 `명령 복사` 버튼(`#dcCopyBtn`) — 클립보드 복사(`navigator.clipboard` → `execCommand` 폴백) 후 라벨이 `복사됐어요!`로 바뀌고 `#dcCopyToast`(aria-live, 7초 후 숨김)에 "복사됐어요! Win + R → Ctrl + V → Enter를 누르면 바로 복제 모드로 바뀌어요." 표시. **② 내 PC 단축키 지정 카드**: `복제로_돌리기.bat` 바로 가기 → 속성 → `바로 가기 키`에 `Ctrl + Alt + D` 지정 4단계. `.reg` 커스텀 URL 프로토콜은 기본 포함하지 않고 "원하면 1회 등록도 가능하지만 보안 경고가 커서 기본으로는 넣지 않았어요"로만 안내.
+  5. **핵심 사용법 카드 4개** — 즉시 복제(`Win+P` → 복제 · `Win+Ctrl+Shift+B`) · 로그인 시 자동(`Win+R` → `shell:startup` → bat 복사) · 예약 작업 등록(관리자 PowerShell `…\복제로_고정_작업등록.ps1`) · 원인 점검(Teams 회의실 모드 끄기 · 모니터 OSD/HDMI-CEC · 전체화면 앱 · 그래픽 드라이버) + SmartScreen(「PC 보호」) 주의 문구.
+  6. **`sw.js` 무수정** — `v114`, `ASSETS` 루트 셸 5개 그대로. `hub/assets/display-clone/*`는 페이지가 요청할 때 런타임 캐시로 담긴다.
+- **변경 파일**: `hub/index.html`, `hub/assets/display-clone/display-clone-fix.zip`·`display-clone-now.bat`·`register-clone-task.ps1`·`README.md`(신규), `AI/CHANGELOG.md`, `AI/CURRENT_TASK.md`, `AI/MAP.md`
+- **변경 이유**: 사용자가 보낸 화면 복제 고정 도구를 안경원 허브에서 바로 받아 쓰게 하고, 사이트에서 한 번 누르면 복제 명령이 클립보드로 담기게 하며 키보드 단축키로 즉시 복제할 방법을 안내하기 위해
+- **테스트 결과**: 로컬 HTTPS Playwright `work/hub-display-clone-verify/verify.py` **118/118 통과**(390×844·1280×900 포함 320/360/414/768/1024×3언어) — 탭 5개·display 패널/hash/keyboard(ArrowRight→display·Home)·다운로드 3종 실제 파일명·바이트(2,232B·115B·692B)·복사 버튼 클립보드 `DisplaySwitch.exe /clone`·토스트·누진 탭 `../fx/`·`../mark/` 링크·TAX FREE 모달+QR 로드·ko/en/zh 빈 번역 0·가로 넘침 0·탭 이름 셀 넘침 0·콘솔/페이지/HTTP 오류 0·SW v114 활성. zip UTF-8 플래그·CRLF·BOM·`Join-Path` 참조 일치, 인라인 JS `node --check` 통과.
+- **주의사항**: `sw.js` **v114** 유지(7경로 공용). hub `index.html`이 바뀌었으니 이미 방문한 기기는 SW `navigate` 네트워크 우선으로 새 HTML을 받는다. Windows에서 bat/ps1은 SmartScreen 경고·실행 정책에 막힐 수 있어 「차단 해제」/관리자 PowerShell 안내를 화면에 넣었다. `.reg` 프로토콜 자동 실행은 넣지 않았다(원하면 별도 추가 가능).
+
 ## 2026-12-24 (`sw.js` 프리캐시 추가 축소 — 루트 셸 5개 · `sw.js` v114)
 
 - **날짜**: 2026-12-24

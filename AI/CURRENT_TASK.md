@@ -4,6 +4,21 @@
 
 ---
 
+## Task (2026-12-24, `/hub/`) — **「화면 복제 고정」 5번째 탭 추가 (완료)**
+담당 **까비(구현·검증·병합·배포)** · 기준 `origin/main` `2134218` · 브랜치 `feat/hub-display-clone-tool` · `sw.js` **v114 무수정**
+
+### Goal
+사용자가 첨부한 윈도우 화면 복제 고정 도구 zip(`복제로_돌리기.bat`·`복제로_고정_작업등록.ps1`·`설명.md`)을 `/hub/`에 새 탭(다운로드 + 사용법 요약)으로 넣고, 이어서 "사이트에서 누르면 자동으로 디스플레이복제가 되게 되는 키" 요청(`#55471`)의 대안(명령 복사 버튼 + 단축키 지정 안내)을 같은 탭에 추가.
+
+### Change (`hub/index.html`, `hub/assets/display-clone/` 4파일, AI docs)
+- 탭 5개(`#tab-display` / `#panel-display`, `data-tab="display"`, `TAB_KEYS`에 `display`), 5칸 그리드, ko/en/zh i18n, 좁은 화면 EN 탭 이름 스케일.
+- 다운로드 3종: `화면_복제_고정.zip`(2,232B) · `복제로_돌리기.bat`(115B) · `복제로_고정_작업등록.ps1`(692B). zip은 UTF-8 플래그(0x800)로 재포장, bat CRLF, ps1 UTF-8 BOM+CRLF(내용은 원본 그대로).
+- 명령 복사 버튼(`DisplaySwitch.exe /clone` → 클립보드 → 토스트 "복사됐어요! Win + R → Ctrl + V → Enter") · 단축키 지정 카드(`바로 가기 키` → `Ctrl + Alt + D`) · 사용법 카드 4개 · SmartScreen/.reg 안내.
+- `sw.js` 무수정(v114, `ASSETS` 5개).
+
+### Test Result (2026-12-24, `work/hub-display-clone-verify/verify.py`)
+- 로컬 HTTPS Playwright **118/118 통과** — 다운로드 3종 파일명·바이트, 클립보드·토스트, 기존 탭/링크·TAX FREE QR, 3언어, 320~1280px 넘침 0, 탭 이름 넘침 0, 콘솔·HTTP 오류 0, SW v114.
+
 ## Task (2026-12-24, `sw.js`) — **프리캐시 추가 축소: 루트 셸 5개 (`sw.js` v114) (완료)**
 담당 **까비(구현·검증·병합·배포)** · 기준 `origin/main` `70babeb` · 브랜치 `perf/sw-precache-slim` · `sw.js` **v113 → v114**
 
