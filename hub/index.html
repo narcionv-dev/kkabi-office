@@ -651,6 +651,7 @@
   .dl-btn-text { min-width: 0; display: flex; flex-direction: column; gap: 1px; text-align: left; }
   .dl-btn-title { font-size: 14px; font-weight: 800; line-height: 1.3; }
   .dl-btn-file { font-size: 12px; font-weight: 600; line-height: 1.35; opacity: 0.78; word-break: break-all; }
+  .dl-btn-desc { margin-top: 4px; font-size: 12px; font-weight: 600; line-height: 1.45; opacity: 0.86; word-break: keep-all; }
 
   .dc-tools {
     margin-top: 12px;
@@ -722,6 +723,19 @@
   }
   .dc-hints { margin: 0; padding: 0 0 0 18px; display: grid; gap: 6px; font-size: 13.5px; color: var(--ink-2); line-height: 1.5; word-break: keep-all; }
   .dc-hints li::marker { color: var(--accent); font-weight: 800; }
+  .dc-tip {
+    margin: 0;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-ring);
+    color: var(--ink-2);
+    font-size: 12.5px;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .dc-checks { margin: 2px 0 0; padding: 0 0 0 17px; display: grid; gap: 5px; font-size: 12.5px; color: var(--ink-2); line-height: 1.5; word-break: keep-all; }
+  .dc-checks li::marker { color: var(--gold); }
   .dc-steps-label { margin: 18px 0 8px 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); }
   .dc-steps {
     display: grid;
@@ -1468,6 +1482,7 @@
                 <span class="dl-btn-text">
                   <span class="dl-btn-title" data-i18n="dc_dl_zip">전체 묶음 (.zip)</span>
                   <span class="dl-btn-file">화면_복제_고정.zip</span>
+                  <span class="dl-btn-desc" data-i18n="dc_dl_zip_desc">가이드 문서(설명.md) + 즉시 복제(.bat) + 로그인 자동 고정(.ps1) 3종을 한 번에 받는 패키지예요.</span>
                 </span>
               </a>
               <a class="dl-btn dl-btn--ghost" href="./assets/display-clone/display-clone-now.bat" download="복제로_돌리기.bat">
@@ -1477,6 +1492,7 @@
                 <span class="dl-btn-text">
                   <span class="dl-btn-title" data-i18n="dc_dl_bat">복제로 바로 돌리기</span>
                   <span class="dl-btn-file">복제로_돌리기.bat</span>
+                  <span class="dl-btn-desc" data-i18n="dc_dl_bat_desc">더블클릭하면 즉시 화면을 복제 모드로 되돌려요. shell:startup 폴더에 넣으면 로그인할 때마다 자동 실행돼요.</span>
                 </span>
               </a>
               <a class="dl-btn dl-btn--ghost" href="./assets/display-clone/register-clone-task.ps1" download="복제로_고정_작업등록.ps1">
@@ -1486,6 +1502,7 @@
                 <span class="dl-btn-text">
                   <span class="dl-btn-title" data-i18n="dc_dl_ps1">로그인 시 자동 등록</span>
                   <span class="dl-btn-file">복제로_고정_작업등록.ps1</span>
+                  <span class="dl-btn-desc" data-i18n="dc_dl_ps1_desc">관리자 PowerShell에서 한 번 실행하면 작업 스케줄러에 「화면 복제 모드 고정」 작업을 등록해 로그인 시 자동으로 복제해요.</span>
                 </span>
               </a>
             </div>
@@ -1508,7 +1525,7 @@
               </button>
             </div>
             <p class="dc-copy-toast" id="dcCopyToast" role="status" aria-live="polite" hidden></p>
-            <p class="card-note" data-i18n="dc_copy_note">복사한 뒤 Win + R → Ctrl + V → Enter 순서로 누르면 돼요.</p>
+            <p class="dc-tip" data-i18n="dc_copy_note">다운로드 없이 급할 때 쓰는 명령 복사예요 — 복사한 뒤 Win + R → Ctrl + V → Enter를 누르면 즉시 복제돼요.</p>
           </article>
 
           <article class="dc-tool">
@@ -1523,6 +1540,7 @@
               <li data-i18n="dc_key_s3">바로 가기를 우클릭 → 속성 → 「바로 가기 키」 칸을 누르고 Ctrl + Alt + D를 눌러요.</li>
               <li data-i18n="dc_key_s4">확인을 누르면 끝 — 이제 Ctrl + Alt + D 한 번이면 즉시 복제 모드예요.</li>
             </ol>
+            <p class="dc-tip" data-i18n="dc_key_tip">Ctrl + Alt + D — 바로 가기 속성의 「바로 가기 키」에 정해 둔 키예요. 어느 창에 있든 한 번 누르면 즉시 복제 모드로 바뀌어요.</p>
             <p class="card-note" data-i18n="dc_key_note">바로 가기 키는 내 PC에서만 동작해요.</p>
           </article>
         </div>
@@ -1544,6 +1562,12 @@
           <article class="dc-step">
             <div class="dc-step-top"><span class="dc-step-no">4</span><h3 data-i18n="dc_s4_title">원인 점검</h3></div>
             <p data-i18n="dc_s4_desc">Teams 설정 → 장치 → 「회의 중일 때 회의실 모드 자동 활성화」를 끄고, 모니터 OSD 입력 자동 전환·HDMI-CEC도 꺼 보세요. 전체 화면 앱과 그래픽 드라이버도 확인해요.</p>
+            <ul class="dc-checks">
+              <li data-i18n="dc_c1">Teams 회의실 모드: 회의가 시작될 때 화면을 확장으로 바꾸는 기능이에요 — Teams 설정 → 장치에서 끄세요.</li>
+              <li data-i18n="dc_c2">모니터 OSD · HDMI-CEC: 모니터·TV를 켜거나 꽂을 때 입력을 자동 전환하는 기능이에요 — 모니터 설정에서 끄세요.</li>
+              <li data-i18n="dc_c3">전체화면 앱: 게임·영상·원격 프로그램이 해상도·모드를 바꿀 수 있어요 — 끄고 확인해 보세요.</li>
+              <li data-i18n="dc_c4">그래픽 드라이버: 드라이버를 다시 설치하면 해결되는 경우도 많아요.</li>
+            </ul>
           </article>
         </div>
         <p class="dc-caution" data-i18n="dc_caution">다운로드한 bat·ps1 파일은 Windows SmartScreen(「PC 보호」) 경고가 나올 수 있어요. 파일 속성에서 「차단 해제」를 체크하거나 「추가 정보 → 실행」으로 여세요. 웹 버튼 한 번으로 바로 실행되게 하는 1회 등록(.reg)도 가능하지만 보안 경고가 커서 기본으로는 넣지 않았어요.</p>
@@ -1639,8 +1663,11 @@
       dc_title: '화면 복제 고정 도구 내려받기',
       dc_desc: '복제 모드로 되돌리는 bat 파일, 로그인할 때 자동으로 실행되게 등록하는 스크립트, 원인별 해결 안내 문서를 한 묶음으로 받을 수 있어요.',
       dc_dl_zip: '전체 묶음 (.zip)',
+      dc_dl_zip_desc: '가이드 문서(설명.md) + 즉시 복제(.bat) + 로그인 자동 고정(.ps1) 3종을 한 번에 받는 패키지예요.',
       dc_dl_bat: '복제로 바로 돌리기',
+      dc_dl_bat_desc: '더블클릭하면 즉시 화면을 복제 모드로 되돌려요. shell:startup 폴더에 넣으면 로그인할 때마다 자동 실행돼요.',
       dc_dl_ps1: '로그인 시 자동 등록',
+      dc_dl_ps1_desc: '관리자 PowerShell에서 한 번 실행하면 작업 스케줄러에 「화면 복제 모드 고정」 작업을 등록해 로그인 시 자동으로 복제해요.',
       dc_note: '개별 파일도 저장할 때 위 한글 파일 이름 그대로 저장돼요. 원인별 해결 안내는 묶음의 README.md에 들어 있어요.',
       dc_copy_badge: '가장 빠른 방법',
       dc_copy_title: '복제 명령, 한 번 누르고 붙여넣기',
@@ -1649,7 +1676,7 @@
       dc_copy_done: '복사됐어요!',
       dc_copy_toast: '복사됐어요! Win + R → Ctrl + V → Enter를 누르면 바로 복제 모드로 바뀌어요.',
       dc_copy_fail: '복사가 안 됐어요. 명령을 길게 눌러 직접 복사해 주세요: DisplaySwitch.exe /clone',
-      dc_copy_note: '복사한 뒤 Win + R → Ctrl + V → Enter 순서로 누르면 돼요.',
+      dc_copy_note: '다운로드 없이 급할 때 쓰는 명령 복사예요 — 복사한 뒤 Win + R → Ctrl + V → Enter를 누르면 즉시 복제돼요.',
       dc_key_badge: '내 PC 단축키',
       dc_key_title: '키보드 한 번으로 복제하기',
       dc_key_desc: '복제로_돌리기.bat의 바로 가기에 단축 키를 정해 두면, 언제든 키 한 번으로 복제 모드로 돌아갈 수 있어요.',
@@ -1657,6 +1684,7 @@
       dc_key_s2: '파일을 우클릭 → 바로 가기 만들기를 눌러요.',
       dc_key_s3: '바로 가기를 우클릭 → 속성 → 「바로 가기 키」 칸을 누르고 Ctrl + Alt + D를 눌러요.',
       dc_key_s4: '확인을 누르면 끝 — 이제 Ctrl + Alt + D 한 번이면 즉시 복제 모드예요.',
+      dc_key_tip: 'Ctrl + Alt + D — 바로 가기 속성의 「바로 가기 키」에 정해 둔 키예요. 어느 창에 있든 한 번 누르면 즉시 복제 모드로 바뀌어요.',
       dc_key_note: '바로 가기 키는 내 PC에서만 동작해요.',
       dc_steps_label: '더 확실하게 고정하는 방법',
       dc_s1_title: '즉시 복제',
@@ -1667,6 +1695,10 @@
       dc_s3_desc: '관리자 PowerShell에서 이 폴더로 이동한 뒤 .\\복제로_고정_작업등록.ps1을 실행하세요. 「화면 복제 모드 고정」 작업이 등록되고 로그인 시 자동 실행돼요.',
       dc_s4_title: '원인 점검',
       dc_s4_desc: 'Teams 설정 → 장치 → 「회의 중일 때 회의실 모드 자동 활성화」를 끄고, 모니터 OSD 입력 자동 전환·HDMI-CEC도 꺼 보세요. 전체 화면 앱과 그래픽 드라이버도 확인해요.',
+      dc_c1: 'Teams 회의실 모드: 회의가 시작될 때 화면을 확장으로 바꾸는 기능이에요 — Teams 설정 → 장치에서 끄세요.',
+      dc_c2: '모니터 OSD · HDMI-CEC: 모니터·TV를 켜거나 꽂을 때 입력을 자동 전환하는 기능이에요 — 모니터 설정에서 끄세요.',
+      dc_c3: '전체화면 앱: 게임·영상·원격 프로그램이 해상도·모드를 바꿀 수 있어요 — 끄고 확인해 보세요.',
+      dc_c4: '그래픽 드라이버: 드라이버를 다시 설치하면 해결되는 경우도 많아요.',
       dc_caution: '다운로드한 bat·ps1 파일은 Windows SmartScreen(「PC 보호」) 경고가 나올 수 있어요. 파일 속성에서 「차단 해제」를 체크하거나 「추가 정보 → 실행」으로 여세요. 웹 버튼 한 번으로 바로 실행되게 하는 1회 등록(.reg)도 가능하지만 보안 경고가 커서 기본으로는 넣지 않았어요.',
       p_prog_title: '누진렌즈',
       p_prog_desc: '가까운 곳부터 먼 곳까지 자연스럽게. 내 눈과 라이프스타일에 맞는 누진렌즈를 직접 체험해 보세요.',
@@ -1764,8 +1796,11 @@
       dc_title: 'Display Clone Fix — Download',
       dc_desc: 'A .bat that switches back to duplicate, a script that registers auto-run at sign-in, and a guide to fixing the cause — all in one bundle.',
       dc_dl_zip: 'Full bundle (.zip)',
+      dc_dl_zip_desc: 'One package with all three: the guide (설명.md), instant switch (.bat) and auto-run at sign-in (.ps1).',
       dc_dl_bat: 'Switch to duplicate now',
+      dc_dl_bat_desc: 'Double-click to switch the display back to duplicate right away. Copy it into shell:startup to run at every sign-in.',
       dc_dl_ps1: 'Auto-run at sign-in',
+      dc_dl_ps1_desc: 'Run once in an administrator PowerShell to register the “화면 복제 모드 고정” task in Task Scheduler so it clones at sign-in.',
       dc_note: 'Individual files are saved with the Korean file names shown. The troubleshooting guide is in README.md inside the bundle.',
       dc_copy_badge: 'Fastest way',
       dc_copy_title: 'Copy the clone command and paste it',
@@ -1774,7 +1809,7 @@
       dc_copy_done: 'Copied!',
       dc_copy_toast: 'Copied! Press Win + R → Ctrl + V → Enter to switch to duplicate mode.',
       dc_copy_fail: 'Copy failed. Select and copy the command manually: DisplaySwitch.exe /clone',
-      dc_copy_note: 'After copying, press Win + R → Ctrl + V → Enter.',
+      dc_copy_note: 'Command copy for when you need it right now without downloading — after copying, press Win + R → Ctrl + V → Enter to switch to duplicate instantly.',
       dc_key_badge: 'Keyboard shortcut',
       dc_key_title: 'Clone with one key press',
       dc_key_desc: 'Give a shortcut key to the shortcut of 복제로_돌리기.bat and one key press brings the display back to duplicate anytime.',
@@ -1782,6 +1817,7 @@
       dc_key_s2: 'Right-click the file → Create shortcut.',
       dc_key_s3: 'Right-click the shortcut → Properties → click the “Shortcut key” box and press Ctrl + Alt + D.',
       dc_key_s4: 'Press OK — from now on Ctrl + Alt + D switches to duplicate instantly.',
+      dc_key_tip: 'Ctrl + Alt + D — the key you assign in the shortcut’s “Shortcut key” box. Press it once from any window to switch to duplicate instantly.',
       dc_key_note: 'The shortcut key works only on this PC.',
       dc_steps_label: 'Ways to lock it more firmly',
       dc_s1_title: 'Switch back now',
@@ -1792,6 +1828,10 @@
       dc_s3_desc: 'In an administrator PowerShell, move to this folder and run .\\복제로_고정_작업등록.ps1. It registers the task “화면 복제 모드 고정” to run at sign-in.',
       dc_s4_title: 'Check the cause',
       dc_s4_desc: 'Turn off Teams → Settings → Devices → “Auto-activate meeting room mode during meetings”, and monitor OSD input auto-switch and HDMI-CEC. Also check full-screen apps and the graphics driver.',
+      dc_c1: 'Teams meeting room mode: switches the display to extend when a meeting starts — turn it off in Teams Settings → Devices.',
+      dc_c2: 'Monitor OSD · HDMI-CEC: auto-switches the input when a monitor or TV is turned on or plugged in — turn it off in the monitor settings.',
+      dc_c3: 'Full-screen apps: games, video players and remote apps can change the resolution or mode — close them and check.',
+      dc_c4: 'Graphics driver: reinstalling the driver often solves it.',
       dc_caution: 'Downloaded .bat and .ps1 files may show a Windows SmartScreen (“PC 보호”) warning. Tick “Unblock” in file properties or choose More info → Run. A one-time registration (.reg) that lets a web button run it directly is possible, but it triggers strong security warnings, so it is not included by default.',
       p_prog_title: 'Progressive lenses',
       p_prog_desc: 'From nearby to far away, naturally. Experience progressive lenses tailored to your eyes and lifestyle.',
@@ -1889,8 +1929,11 @@
       dc_title: '屏幕复制固定工具下载',
       dc_desc: '切回复制模式的 bat 文件、登录时自动运行的注册脚本，以及按原因排查的说明文档，可一次打包下载。',
       dc_dl_zip: '全部打包 (.zip)',
+      dc_dl_zip_desc: '一次下载三样：说明文档(설명.md) + 立即复制(.bat) + 登录自动固定(.ps1)。',
       dc_dl_bat: '立即切回复制',
+      dc_dl_bat_desc: '双击即可立即把屏幕切回复制模式。放进 shell:startup 文件夹，每次登录时自动运行。',
       dc_dl_ps1: '登录时自动运行',
+      dc_dl_ps1_desc: '在管理员 PowerShell 中运行一次，即在任务计划程序中注册“화면 복제 모드 고정”任务，登录时自动复制。',
       dc_note: '单独下载时也按上面显示的韩文文件名保存。排查说明在压缩包的 README.md 中。',
       dc_copy_badge: '最快的方法',
       dc_copy_title: '复制命令，粘贴即可',
@@ -1899,7 +1942,7 @@
       dc_copy_done: '已复制！',
       dc_copy_toast: '已复制！按 Win + R → Ctrl + V → Enter 即可切回复制模式。',
       dc_copy_fail: '复制失败。请长按命令手动复制：DisplaySwitch.exe /clone',
-      dc_copy_note: '复制后依次按 Win + R → Ctrl + V → Enter 即可。',
+      dc_copy_note: '无需下载、急用时用的命令复制——复制后按 Win + R → Ctrl + V → Enter 即可立即切回复制。',
       dc_key_badge: '本机快捷键',
       dc_key_title: '一个按键即可复制',
       dc_key_desc: '给 복제로_돌리기.bat 的快捷方式设置快捷键，之后随时按一下键就能切回复制模式。',
@@ -1907,6 +1950,7 @@
       dc_key_s2: '右键单击文件 → 创建快捷方式。',
       dc_key_s3: '右键单击快捷方式 → 属性 → 点击“快捷键”框，按下 Ctrl + Alt + D。',
       dc_key_s4: '点击确定即可——以后按一次 Ctrl + Alt + D 就立即进入复制模式。',
+      dc_key_tip: 'Ctrl + Alt + D——在快捷方式属性的“快捷键”框中设置的按键。无论开着什么窗口，按一次就立即切回复制模式。',
       dc_key_note: '快捷键仅在本机有效。',
       dc_steps_label: '更牢固的固定方法',
       dc_s1_title: '立即复制',
@@ -1917,6 +1961,10 @@
       dc_s3_desc: '在管理员 PowerShell 中进入该文件夹，运行 .\\복제로_고정_작업등록.ps1。会注册“화면 복제 모드 고정”任务，登录时自动运行。',
       dc_s4_title: '排查原因',
       dc_s4_desc: '在 Teams 设置 → 设备 中关闭“会议期间自动启用会议室模式”，并关闭显示器的输入自动切换和 HDMI-CEC。还要检查全屏程序与显卡驱动。',
+      dc_c1: 'Teams 会议室模式：会议开始时自动把屏幕切到扩展的功能——在 Teams 设置 → 设备 中关闭。',
+      dc_c2: '显示器 OSD · HDMI-CEC：打开或接入显示器、电视时自动切换输入——在显示器设置中关闭。',
+      dc_c3: '全屏程序：游戏、视频、远程程序可能改变分辨率或模式——关掉后确认。',
+      dc_c4: '显卡驱动：重新安装驱动往往能解决。',
       dc_caution: '下载的 bat、ps1 文件可能触发 Windows SmartScreen（“PC 보호”）警告。请在文件属性中勾选“解除锁定”，或选择“更多信息 → 运行”。也可以做一次注册(.reg)让网页按钮直接执行，但安全警告较强，因此默认不提供。',
       p_prog_title: '渐进镜片',
       p_prog_desc: '从近处到远方，自然过渡。亲自体验贴合您双眼与生活方式的渐进镜片。',
