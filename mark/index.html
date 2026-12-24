@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#2563eb" />
-<meta name="description" content="누진렌즈 제품마크 15,191건 검색 — 카메라 확대경·도형 패드·제조사/굴절률/MFH 필터·각인 도식·나라별 가격 (매장 실무용)" />
+<meta name="description" content="누진렌즈 제품마크 15,407건 검색 — 카메라 확대경·도형 패드·제조사/굴절률/MFH 필터·각인 도식·나라별 가격 (매장 실무용)" />
 <title>🔍 누진 마크 검색기 — 까비오피스</title>
 <link rel="icon" href="../favicon.svg" />
 <style>
@@ -307,7 +307,7 @@
       <span class="brand-ico" aria-hidden="true">🔍</span>
       <div>
         <h1 data-i18n="title">누진 마크 검색기</h1>
-        <p data-i18n="subtitle">누진렌즈 제품마크 대조 · 15,191건 · 100개 제조사</p>
+        <p data-i18n="subtitle">누진렌즈 제품마크 대조 · 15,407건 · 100개 제조사</p>
       </div>
     </div>
     <div class="tools">
@@ -323,7 +323,7 @@
   <p class="data-note" role="note">
     <span aria-hidden="true">⚠️</span>
     <span>
-      <span data-i18n="dataNote">국내 4,098 + 해외 11,093 = 15,191건. 공식 자료 11종으로 대조한 2,310건만 ‘공식 확인’, 나머지 12,881건은 ‘카탈로그 확인 필요’입니다 — 매장에서 실제 렌즈 각인과 한 번 더 대조하세요.</span>
+      <span data-i18n="dataNote">국내 4,314 + 해외 11,093 = 15,407건. 공식 자료 12종으로 대조한 2,624건만 ‘공식 확인’, 나머지 12,783건은 ‘카탈로그 확인 필요’입니다 — 매장에서 실제 렌즈 각인과 한 번 더 대조하세요.</span>
       <span class="stat" id="verifyStat"></span>
       <span class="stat" id="sourceStat"></span>
     </span>
@@ -452,6 +452,7 @@
 <script src="./hoya-2026-kr.js"></script>
 <script src="./hoya-2026-price.js"></script>
 <script src="./essilor-nikon-2026-kr.js"></script>
+<script src="./dio-official-2026.js"></script>
 <script src="./price-global-2026.js"></script>
 <script>
 (function(){
@@ -467,7 +468,7 @@
       dataNote:'국내 {kr} + 해외 {intl} = {total}건. 공식 자료 {pdfs}종으로 대조한 {official}건만 ‘공식 확인’, 나머지 {need}건은 ‘카탈로그 확인 필요’입니다 — 매장에서 실제 각인과 한 번 더 대조하세요.',
       productMark:'제품마크', markPositionUnknown:'위치 미확인', markPositionUnlisted:'위치 미기재', catalogPrice:'카탈로그 권장 소비자가', qtyUnknown:'한 장/한 쌍 단위 미기재', catalogRef:'호야 카탈로그 원문', catalogBadge:'국내 · 호야 카탈로그', catalogNeed:'제품마크와 가격은 카탈로그 대조, 각인 위치는 미확인입니다.',
       verifyStat:'공식 확인 {v}건 · 카탈로그 확인 필요 {u}건',
-      sourceStat:'공식 확인 근거: Varilux 2026 PDF {varilux} · EPIC 2026 PDF {epic} · EPIC 2020 PDF(현행판 미수록) {epic20} · ABDO 2020 PDF {abdo20} · ABDO 2018 PDF {abdo18}(CZV p.342 포함) · SEIKO JP spec {seikoJp} · HOYA Centration Chart Book 2023 {hoya} · HOYA 2026 소비자 가격표 33~39쪽 {hoya26} · 에실로·바리락스·니콘 2026 소비자가격표 {en26} · Shamir SHA-REF-MAR-032725 PDF {shamir} · KODAK Semi-Visible Marks PDF {kodak}. 그 외 Grez Optic·OptoGrid·Clic-Optic 항목은 2차 DB라 ‘확인 필요’.',
+      sourceStat:'공식 확인 근거: Varilux 2026 PDF {varilux} · EPIC 2026 PDF {epic} · EPIC 2020 PDF(현행판 미수록) {epic20} · ABDO 2020 PDF {abdo20} · ABDO 2018 PDF {abdo18}(CZV p.342 포함) · SEIKO JP spec {seikoJp} · HOYA Centration Chart Book 2023 {hoya} · HOYA 2026 소비자 가격표 33~39쪽 {hoya26} · 에실로·바리락스·니콘 2026 소비자가격표 {en26} · Shamir SHA-REF-MAR-032725 PDF {shamir} · KODAK Semi-Visible Marks PDF {kodak} · DIO 공식 각인마크 {dio}. 그 외 Grez Optic·OptoGrid·Clic-Optic 항목은 2차 DB라 ‘확인 필요’.',
       srcKCheck:'국내 유통 · 원문 대조', srcCTitle:'해외 수집 자료 — 출처는 카드 배지 참고', symSingle:'심볼',
       officialEvidence:'근거 {e}',
       needTitle:'제조사 공식 카탈로그와 대조하지 않은 항목입니다', officialTitle:'제조사 공식 카탈로그 대조 완료',
@@ -547,7 +548,7 @@
       dataNote:'{kr} domestic rows + {intl} overseas rows = {total}. Only the {official} rows checked against the {pdfs} official sources are “Official confirmed”; the other {need} are “Catalog check needed” — verify against the real lens in store.',
       productMark:'Product mark', markPositionUnknown:'Position unconfirmed', markPositionUnlisted:'Position not stated', catalogPrice:'Catalog recommended retail price', qtyUnknown:'Per lens/pair not stated', catalogRef:'HOYA catalog source', catalogBadge:'Domestic · HOYA catalog', catalogNeed:'Catalog product mark and price; engraving position unconfirmed.',
       verifyStat:'Official confirmed {v} · Catalog check needed {u}',
-      sourceStat:'Official sources: Varilux 2026 PDF {varilux} · EPIC 2026 PDF {epic} · EPIC 2020 PDF (not in current edition) {epic20} · ABDO 2020 PDF {abdo20} · ABDO 2018 PDF {abdo18} (incl. CZV p.342) · SEIKO JP spec {seikoJp} · HOYA Centration Chart Book 2023 {hoya} · HOYA 2026 consumer price list (p.33~39) {hoya26} · Essilor · Varilux · Nikon 2026 consumer price list {en26} · Shamir SHA-REF-MAR-032725 PDF {shamir} · KODAK Semi-Visible Marks PDF {kodak}. Other Grez Optic, OptoGrid and Clic-Optic rows are secondary databases (“check needed”).',
+      sourceStat:'Official sources: Varilux 2026 PDF {varilux} · EPIC 2026 PDF {epic} · EPIC 2020 PDF (not in current edition) {epic20} · ABDO 2020 PDF {abdo20} · ABDO 2018 PDF {abdo18} (incl. CZV p.342) · SEIKO JP spec {seikoJp} · HOYA Centration Chart Book 2023 {hoya} · HOYA 2026 consumer price list (p.33~39) {hoya26} · Essilor · Varilux · Nikon 2026 consumer price list {en26} · Shamir SHA-REF-MAR-032725 PDF {shamir} · KODAK Semi-Visible Marks PDF {kodak} · DIO official engraving marks {dio}. Other Grez Optic, OptoGrid and Clic-Optic rows are secondary databases (“check needed”).',
       srcKCheck:'Domestic · source-checked', srcCTitle:'Collected overseas source — see the badge on each card', symSingle:'Symbol',
       officialEvidence:'Source {e}',
       needTitle:'Not yet checked against the maker’s official catalog', officialTitle:'Checked against the maker’s official catalog',
@@ -627,7 +628,7 @@
       dataNote:'国内流通 {kr} 条 + 海外 {intl} 条 = {total} 条。只有与 {pdfs} 种官方资料核对过的 {official} 条为“官方确认”，其余 {need} 条为“需核对目录”——请与店内实物镜片再次核对。',
       productMark:'产品标记', markPositionUnknown:'位置未确认', markPositionUnlisted:'位置未注明', catalogPrice:'目录建议零售价', qtyUnknown:'未注明单片/一对', catalogRef:'HOYA 目录原文', catalogBadge:'韩国 · HOYA 目录', catalogNeed:'产品标记和价格已与目录对照；刻印位置未确认。',
       verifyStat:'官方确认 {v} 条 · 需核对目录 {u} 条',
-      sourceStat:'官方来源：Varilux 2026 PDF {varilux} · EPIC 2026 PDF {epic} · EPIC 2020 PDF（现行版未收录）{epic20} · ABDO 2020 PDF {abdo20} · ABDO 2018 PDF {abdo18}（含 CZV p.342） · SEIKO JP spec {seikoJp} · HOYA Centration Chart Book 2023 {hoya} · HOYA 2026 消费者价格表 33~39 页 {hoya26} · 依视路·万里路·尼康 2026 消费者价格表 {en26} · Shamir SHA-REF-MAR-032725 PDF {shamir} · KODAK Semi-Visible Marks PDF {kodak}。其余 Grez Optic、OptoGrid、Clic-Optic 为二手资料（需核对）。',
+      sourceStat:'官方来源：Varilux 2026 PDF {varilux} · EPIC 2026 PDF {epic} · EPIC 2020 PDF（现行版未收录）{epic20} · ABDO 2020 PDF {abdo20} · ABDO 2018 PDF {abdo18}（含 CZV p.342） · SEIKO JP spec {seikoJp} · HOYA Centration Chart Book 2023 {hoya} · HOYA 2026 消费者价格表 33~39 页 {hoya26} · 依视路·万里路·尼康 2026 消费者价格表 {en26} · Shamir SHA-REF-MAR-032725 PDF {shamir} · KODAK Semi-Visible Marks PDF {kodak} · DIO 官方刻印 {dio}。其余 Grez Optic、OptoGrid、Clic-Optic 为二手资料（需核对）。',
       srcKCheck:'国内流通 · 原文核对', srcCTitle:'海外收集资料 — 详见卡片徽章', symSingle:'符号',
       officialEvidence:'来源 {e}',
       needTitle:'尚未与厂商官方目录核对', officialTitle:'已与厂商官方目录核对',
@@ -938,6 +939,31 @@
     });
   }
 
+  /* ── DIO 공식 각인마크(2026-12-24) ────────────────────────────────
+     `mark/dio-official-2026.js` — 디오 공식 사이트 각인 찾기 data.xlsx 256행 중
+     기존 국내 디오 코드와 겹치지 않는 신규 216행(123토큰)을 국내(k) 행으로 넣습니다.
+     같은 브랜드(디오)에 같은 제품명·각인이 이미 있으면 건너뜁니다(중복 카드 0).
+     공식 표에 비측/이측 위치 표기가 없어 posUnknown(‘제품마크 … · 위치 미기재’)으로 둡니다. */
+  function attachDioOfficial(out){
+    var d = window.OPTICIAN_DIO_OFFICIAL;
+    if (!d || !Array.isArray(d.rows)) return;
+    var have = Object.create(null);
+    out.forEach(function(it){
+      var bk = brandKey(it.b);
+      if (bk === brandKey('디오')) have[norm(it.n) + '|' + norm(it.mk || it.markRaw || '')] = 1;
+    });
+    d.rows.forEach(function(r){
+      var mk = (r.ns || [])[0];
+      if (!mk) return;
+      var k = norm(r.n) + '|' + norm(mk);
+      if (have[k]) return;
+      have[k] = 1;
+      var item = makeItem({ kind:'k', b:r.b || '디오', n:r.n, idx:r.i || '', corr:'', mk:mk, tx:r.tx || '' });
+      item.posUnknown = true;
+      out.push(item);
+    });
+  }
+
   function buildAll(){
     var out = [];
     var KR = window.OPTICIAN_MARKINGS_KR;
@@ -959,6 +985,7 @@
     attachHoyaCatalog(out);
     attachHoya2026(out);
     attachEssilorNikon2026(out);
+    attachDioOfficial(out);
     return out;
   }
 
@@ -1190,6 +1217,7 @@
   /* 화면 문구에 박아 두지 않고 데이터에서 바로 센 숫자(원본 수치) */
   var H26_EVID = (window.OPTICIAN_HOYA_2026 || {}).evidence || '';
   var EN26_EVID = (window.OPTICIAN_ESSILOR_NIKON_2026 || {}).evidence || '';
+  var DIO_EVID = (window.OPTICIAN_DIO_OFFICIAL || {}).evidence || '';
   var STATS = (function(){
     var kr = 0, official = 0, brandSet = Object.create(null);
     for (var i = 0; i < ALL.length; i++){
@@ -1197,7 +1225,7 @@
       if (ALL[i].verified) official++;
       if (ALL[i].bk) brandSet[ALL[i].bk] = 1;
     }
-    var ev = { varilux:0, epic:0, epic20:0, abdo20:0, abdo18:0, seikoJp:0, hoya:0, hoya26:0, en26:0, shamir:0, kodak:0 };
+    var ev = { varilux:0, epic:0, epic20:0, abdo20:0, abdo18:0, seikoJp:0, hoya:0, hoya26:0, en26:0, shamir:0, kodak:0, dio:0 };
     /* 항목 수 기준 — 같은 근거 키를 여러 굴절률 행이 공유할 수 있어(예: CZV Easy EN 4행 = 키 1개) 행 단위로 센다. */
     for (var j = 0; j < ALL.length; j++){
       var it = ALL[j];
@@ -1215,6 +1243,7 @@
       else if (evd === 'KODAK Semi-Visible Marks PDF') ev.kodak++;
       else if (H26_EVID && evd === H26_EVID) ev.hoya26++;
       else if (EN26_EVID && evd === EN26_EVID) ev.en26++;
+      else if (DIO_EVID && evd === DIO_EVID) ev.dio++;
     }
     var pdfs = 0;
     for (var e in ev){ if (ev[e]) pdfs++; }
@@ -1226,7 +1255,7 @@
              official:num(STATS.official), need:num(STATS.need), pdfs:num(STATS.pdfs),
              varilux:num(STATS.ev.varilux), epic:num(STATS.ev.epic), epic20:num(STATS.ev.epic20),
              abdo20:num(STATS.ev.abdo20), abdo18:num(STATS.ev.abdo18), seikoJp:num(STATS.ev.seikoJp),
-             hoya:num(STATS.ev.hoya), hoya26:num(STATS.ev.hoya26), en26:num(STATS.ev.en26), shamir:num(STATS.ev.shamir), kodak:num(STATS.ev.kodak) };
+             hoya:num(STATS.ev.hoya), hoya26:num(STATS.ev.hoya26), en26:num(STATS.ev.en26), shamir:num(STATS.ev.shamir), kodak:num(STATS.ev.kodak), dio:num(STATS.ev.dio) };
   }
 
   /* ══════════════════════════════════════════════════════════
