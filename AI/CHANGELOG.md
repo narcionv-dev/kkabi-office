@@ -12,6 +12,18 @@
 
 ---
 
+## 2026-12-27 (`/mark/`·`/lens/` 모바일 접근성·가독성 UI/UX 개선 · `sw.js` v118)
+
+- **날짜**: 2026-12-27
+- **작업 내용**: 사용자가 `1순위 /mark/ + 2순위 /lens/ 같이 PR 진행 (추천)`을 선택해, 두 페이지의 모바일 기본기·접근성을 1단계로 정비했다(다른 페이지 무수정).
+  - **`/mark/`**: ① `.lang-btn`·`.nav-btn`·`.copy-btn`·`.q-clear`·`.tg` 터치 타깃 최소 44px(기존 40~42px). ② 12px 미만 글자 1,466곳 → 0(표 헤더 10px, 카드 브랜드·배지·각인 코드 11px, SVG 도식 라벨 7.6~10.5px, 라벨·힌트 11.5px 등 전부 12px 이상, 도식 라벨 폭·상자 높이 보정). ③ 다크 대비: `--on-accent` 도입(다크 선택 칩·버튼 글자 #0f172a on #3b82f6 = 4.85:1)으로 `.chip.on`·`.cnt` 3.68:1 → 4.85:1, `.chip .cnt` opacity 제거, 라이트 `--text-sub` #6b7280 → #4b5563(보조문구 4.39~4.47:1 → 6.87:1+). ④ 빈 결과에 “찾는 각인이 아직 자료에 없나요? → GitHub에 제보하기” 1줄 추가(공개 저장소 이슈 새 작성 링크, 제목·본문 서식만 사전 입력, 개인정보 미포함, KO/EN/中文). ⑤ 검색어 URL 동기화: 입력·도형 패드·초기화·× 지우기 시 `history.replaceState`로 `?q=` 반영, 첫 로드 `?q=` 복원, 초기화 시 `?q` 제거, `popstate` 복원, 값은 `value`/`textContent`만 사용(XSS 안전).
+  - **`/lens/`**: ① 320px 가로 넘침 33px(scrollWidth 353) → 0: ≤360px `.card` padding 12px·`.lens-table` `min-width:0`·행 머리 26px·헤더 자간·줄바꿈 보정. ② 320px `.ltc-chip` 41px → ≥44px(`.ltc-idx` `repeat(auto-fit, minmax(44px,1fr))`, `.ltc-chip` min-width 44px), `.grade-steps` `auto-fit/minmax(44px,1fr)`로 320px에서 줄바꿈(터치 44px 유지). ③ 다크 대비: `.gstep.on`·`.apply-grade-btn`·`.grade-tag`(현재 등급)·`.ltc-go`·`.price-cell.selected`·`.fee-chip.active`·`.key-eq` 등 흰 글자 on 파랑 3.68:1 → `--on-accent`(#0f172a) 4.85:1; `.apply-btn`은 `--good-fill`/`--on-good`(라이트 #047857+흰색 5.48:1, 다크 #34d399+#0f172a 9.29:1); 라이트 `.pros-title.pro/con` 3.46/2.93:1 → 5.04/4.61:1(다크 별도 #34d399/#f59e0b).
+  - **`sw.js`**: `kkabi-office-v117` → **v118**(`ASSETS` 루트 셸 5개 유지).
+- **변경 파일**: `mark/index.html`, `lens/index.html`, `sw.js`(v118), `AI/CHANGELOG.md`, `AI/CURRENT_TASK.md`, `AI/MAP.md`, `AI/TECHNICAL.md`
+- **변경 이유**: UX/UI 감사(2026-12-27, `work/ux-audit/`)에서 나온 `/mark/`·`/lens/` 모바일 12px 미만·44px 미만·다크 대비 미달·320px 넘침·빈 결과 제보 경로 부재·검색어 URL 미동기화 항목을 1단계로 해소
+- **테스트 결과**: esprima 인라인 스크립트 구문 검사 통과. **데스크톱 웹 기준(1280×800·1440×900 × 라이트/다크) `work/mark-lens-verify/verify_desktop.py` 72/72 통과** — `/mark/`·`/lens/` 페이지 가로 넘침 0(화면 밖 요소 0), 12px 미만 0, 44px 미만 버튼 0, 대비 미달 0(다크 12→0·4→0, 라이트 5→0·2→0), 콘솔/페이지 오류 0. `/mark/` 데스크톱 흐름: 결과 2열 그리드, `?q=DIO` 복원(239건 중 24건 표시)·URL 유지, 입력→URL 반영, 초기화→`?q` 제거, 빈 결과 제보 링크(44px·GitHub 이슈 URL·새 탭·3언어), 펼침(필터·레이아웃·가격) 상태 라이트/다크 0 결함. `/lens/` 데스크톱: 2열 레이아웃·한미 5열·등급 적용·가격 선택·두께 계산 상태 포함 0 결함. 모바일 기본 확인 `verify.py` **96/96 통과**(320×640·390×844 × 라이트/다크 — 넘침 0, 12px 미만 0, 44px 미만 0, 대비 미달 0, `?q=` XSS 미실행). 스크린샷 `work/mark-lens-verify/shots/`.
+- **주의사항**: `sw.js` **v118**. 이미 방문한 기기는 새 SW 활성화 후 새 화면을 받는다. `/mark/` 제보 링크는 공개 저장소 `narcionv-dev/kkabi-office` GitHub 이슈 새 작성 화면으로 연결된다(제목 `[누진 마크 제보]`, 본문에 제품명·제조사·각인 코드·찾는 방법만 적도록 안내, 개인정보 금지 문구 포함). `/fx/`·`/contact/`·`/dinner/`·`/hub/`·`/` 무수정.
+
 ## 2026-12-27 (`/dinner/` 명동점 12·1월 휴무표 최신본 대조 반영 · `sw.js` v117)
 
 - **날짜**: 2026-12-27

@@ -4,6 +4,20 @@
 
 ---
 
+## Task (2026-12-27, `/mark/`·`/lens/`) — **모바일 접근성·가독성 UI/UX 1단계 개선 (PR 제출)**
+담당 **까비(직접 구현·검증)** · 기준 `origin/main` `30efba2` · 브랜치 `feat/ux-mark-lens-mobile-a11y` · `sw.js` **v117 → v118**
+
+### Goal
+UX/UI 감사(`work/ux-audit/`)의 `/mark/`·`/lens/` 모바일 결함을 1단계로 개선한다 — 12px 미만 글자, 44px 미만 터치 타깃, 다크 모드 대비 4.5:1 미달, `/lens/` 320px 가로 넘침, `/mark/` 빈 결과 제보 경로 부재, `/mark/` 검색어 URL 동기화. 다른 페이지는 무수정, PR만 생성(병합은 사용자 확인 후).
+
+### Change (`mark/index.html`, `lens/index.html`, `sw.js` v118, AI docs)
+- **`/mark/`**: `.lang-btn`·`.nav-btn`·`.copy-btn`·`.q-clear`·`.tg` 44px; 12px 미만 1,466곳 → 0(CSS 26개 선언 12px+ 및 SVG 도식 라벨·상자 보정); `--on-accent` 도입으로 다크 선택 칩/버튼 3.68:1 → 4.85:1, 라이트 `--text-sub` #6b7280 → #4b5563; 빈 결과 “GitHub에 제보하기” 링크(KO/EN/中文, 44px, 새 탭); `?q=` URL 동기화(로드 복원·입력 반영·초기화/지우기 제거·popstate, XSS 안전).
+- **`/lens/`**: 320px 넘침 33px → 0(≤360 카드 padding 12·표 `min-width:0`·행 머리 26px·헤더 자간/줄바꿈); `.ltc-idx`·`.grade-steps` `auto-fit minmax(44px,1fr)`로 320px 터치 44px 확보; `--on-accent`·`--good-fill`/`--on-good`로 다크 `.gstep.on`·`.apply-grade-btn`·`.grade-tag`·`.ltc-go` 등 3.68:1 → 4.85:1, 라이트 `.pros-title` 3.46/2.93 → 5.04/4.61:1.
+- **`sw.js`** v118(`ASSETS` 루트 셸 5개 유지).
+
+### Test Result (2026-12-27, `work/mark-lens-verify/`)
+- esprima 인라인 스크립트 구문 검사 통과. **데스크톱 웹 기준 `verify_desktop.py` 72/72 통과**(1280×800·1440×900 × 라이트/다크) — `/mark/`·`/lens/` 넘침 0, 12px 미만 0, 44px 미만 버튼 0, 대비 미달 0, 콘솔/페이지 오류 0, `/mark/` `?q=DIO` 복원·URL 반영/제거·2열 결과·빈 결과 제보 링크·펼침 상태, `/lens/` 2열·한미 5열·등급 적용/가격 선택/두께 계산 상태. 모바일 기본 확인 `verify.py` **96/96 통과**(320×640·390×844 × 라이트/다크 — `?q=` XSS 미실행 포함). 스크린샷 `work/mark-lens-verify/shots/`.
+
 ## Task (2026-12-27, `/dinner/`) — **명동점 12·1월 휴무표 최신본 대조 반영 (완료)**
 담당 **까비(직접 구현·검증)** · 기준 `origin/main` `2ed71ee` · 브랜치 `feat/dinner-off-schedule-20261227` · `sw.js` **v116 → v117**
 

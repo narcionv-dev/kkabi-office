@@ -22,7 +22,7 @@ kkabi-office/
 ├── robots.txt                # 검색엔진 수집 차단 (/kkabi-office/dinner/, /kkabi-office/contact/)
 ├── index.html                # 까비 비서실 메인 페이지 (1,280줄)
 ├── manifest.webmanifest      # PWA 매니페스트(비서실 홈)
-├── sw.js                     # 전체 경로 공용 오프라인 캐시 서비스워커 (현재 v117)
+├── sw.js                     # 전체 경로 공용 오프라인 캐시 서비스워커 (현재 v118)
 ├── favicon.svg               # 빨간 'ㄱ' SVG 파비콘
 ├── icons/                    # PWA PNG 아이콘 4종 (32, 192, 512, maskable-512)
 ├── fx/
@@ -92,6 +92,7 @@ kkabi-office/
 
 1. **단일 서비스워커(`sw.js`) 공유**: `/`, `/fx/`, `/lens/`, `/dinner/`, `/contact/`, `/hub/`, `/mark/`가 최상위 `sw.js` 하나를 공유하므로, 한 페이지를 고치고 `CACHE` 버전을 올리면 전체 캐시가 함께 갱신됩니다. (단, `navigate` 요청은 네트워크 우선 전략 사용, 오프라인 폴백은 요청 경로에 맞는 화면 — `/dinner/` → `./dinner/index.html`, `/contact/` → `./contact/index.html`, `/mark/` → `./mark/index.html`)
    - **등록 위치**: `index.html`(홈)은 `2026-12-13 v67`까지 유일한 등록 지점이었고, `https`에서만 등록했습니다. v67부터(현재 v69) `fx/index.html`도 `<head>`의 manifest 링크와 `../sw.js` 등록(같은 `https` 조건)을 가지므로 **`/fx/`만 열어도** 스코프 `/kkabi-office/` 워커가 설치돼 오프라인·홈화면 설치가 됩니다.
+   - **`/mark/`·`/lens/` 모바일 접근성·가독성 UI/UX(v118, 2026-12-27)**: `mark/index.html`·`lens/index.html`만 수정. `/mark/` 44px 터치 타깃(`.lang-btn`·`.nav-btn`·`.copy-btn`·`.q-clear`·`.tg`)·12px 미만 0·`--on-accent` 다크 대비·빈 결과 GitHub 제보 링크·`?q=` URL 동기화, `/lens/` 320px 넘침 0(`≤360 .card padding 12px`, `.lens-table min-width:0`)·`.ltc-idx`/`.grade-steps` `auto-fit minmax(44px,1fr)`·`--on-accent`/`--good-fill`·`.pros-title` 대비. `CACHE` v117 → **v118**(`ASSETS` 루트 셸 5개 유지).
    - **명동점 12·1월 휴무표 최신본 대조(v117, 2026-12-27)**: `dinner/index.html`의 `DEFAULT_SCHEDULE`만 갱신(12월 16·20·21·23·24·25·27·28·29·30일, 1월 1·2·4·5·7·8·9·12·13·14·15·16·17·18·19·20·21·22·23·25·26·27·29일), `CACHE` v116 → **v117**(`ASSETS` 루트 셸 5개 유지)
    - **DIO 공식 각인자료(v115, 2026-12-24)**: `mark/dio-official-2026.js` + `attachDioOfficial()` — 공식 256행 재대조, 기존 38코드(98행) 승격 + 신규 216행(123토큰), OPTIMA DOK/DOM 보류. `CACHE` v114 → **v115**(`ASSETS` 루트 셸 5개 유지, 새 JS는 런타임 캐시).
    - **P0 속도 최적화(v113 → v114)**: `ASSETS`는 **루트 셸 5개**(`./` · `./index.html` · `./manifest.webmanifest` · `./favicon.svg` · `./icons/icon-192.png`, 117,139B)만 install에서 프리캐시합니다. 6개 서브페이지 `/fx/`·`/lens/`·`/dinner/`·`/contact/`·`/hub/`·`/mark/`의 HTML·서브 매니페스트·나머지 아이콘과 `/fx/assets/*`·`/lens/assets/*`·`/contact/assets/*`·`/mark/*.js`·`/mark/varilux-symbols/*`·`/hub/assets/*` 등은 모두 **런타임 캐시**로, 페이지가 실제로 요청할 때(navigate 성공 응답·cache-first 정적 자산) 같은 `CACHE`에 담깁니다. `navigate`는 네트워크 우선이고 성공 시 요청 주소와 짝 주소(`/hub/` ↔ `/hub/index.html`, `altUrlFor()`)를 함께 저장하며, `fallbackFor()` 6경로 오프라인 폴백은 그대로입니다. 첫 방문에는 SW가 아직 페이지를 제어하지 않으므로 `activate`에서 `clients.claim()` 뒤 현재 열린 창의 문서 1건과 그 HTML이 바로 받는 같은 출처 자원(`link rel=manifest|icon|stylesheet|preload`, `script src`, `loading="lazy"`가 아닌 `img src`)만 `cacheOpenClients`·`warmPageAssets`로 담아 '한 번 방문한 페이지는 오프라인에서 열린다'를 유지합니다(lazy 이미지·외부 출처는 담지 않음). 비-navigation 요청이 오프라인에서 캐시에 없으면 HTML 폴백 대신 `Response.error()`를 돌려줍니다. 그래서 오프라인에서 이미지를 보려면 해당 탭·페이지를 온라인에서 한 번 열어 둔 적이 있어야 하고, 한 번도 방문하지 않은 서브페이지는 오프라인에서 열리지 않습니다. 새 페이지를 추가할 때는 `fallbackFor()`에 경로만 정규식으로 넣으면 되고 `ASSETS`는 늘리지 않습니다(루트 셸 5개 유지).
