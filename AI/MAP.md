@@ -12,15 +12,15 @@
 | --- | --- | --- |
 | `index.html` | 1,280 | 까비 비서실 홈 — 4개 방 픽셀 맵(canvas)·까비 이동·루틴 카운트다운·메모 |
 | `fx/index.html` | 14,497 | 환율·일반 계산기·렌즈 견적·체험·렌즈 설계 5탭 (KO/EN/中文) · `<img>` 34장 `loading="lazy"` · `details.ux-more` 접기 9개(2026-12-24 1단계 순수 UX) |
-| `lens/index.html` | 4,152 | `/fx/` 초기·호환 버전(렌즈·환율·계산 3탭) |
-| `mark/index.html` | 2,228 | 누진 마크 검색기(카메라 확대경·도형 패드·각인 도식·필터·나라별 가격 패널) |
+| `lens/index.html` | 4,163 | `/fx/` 초기·호환 버전(렌즈·환율·계산 3탭) |
+| `mark/index.html` | 2,255 | 누진 마크 검색기(카메라 확대경·도형 패드·각인 도식·필터·나라별 가격 패널) |
 | `mark/markings.js` | ~2.1MB | 각인 DB 전역 `OPTICIAN_MARKINGS(_KR/_OFFICIAL)` — SEIKO JP spec 118 · CZV 48 · ABDO 전사 155 · JIC VISION 2022 43 · OptoGrid 후보 3 · DIO 공식 키 포함 (해외 11,093행 · 공식 키 2,228) |
 | `mark/price-global-2026.js` | 75KB | 나라별 누진렌즈 가격 1,886건 — 별도 전역 `OPTICIAN_MARK_GLOBAL_PRICES`(기존 price26와 분리) |
 | `mark/hoya-*.js`, `essilor-nikon-2026-kr.js`, `dio-official-2026.js` | | 2026 가격표·국내 각인·레이아웃·DIO 공식 각인 216행(화면에서만 합침) |
 | `dinner/index.html` | 1,668 | 명동점 날짜별 출근·휴무 기반 저녁식사 인원 체크 (2026-12~2027-01 휴무표 2026-12-27 최신본 대조 · 기본 명단 22명) |
 | `contact/index.html` | 2,835 | 콘택트렌즈 도수 변환·매장 판매가·제품 사진·멀티포컬 가이드 |
 | `hub/index.html` | 2,416 | 안경원 통합 허브 — 상단 5칸 카드(누진·단초점·CL·Rx·화면 복제) → 선택 시 아래 사이트 정보 패널·바로가기 (KO/EN/中文, 라이트/다크, `#progressive`/`#single`/`#cl`/`#rx`/`#display`, 스크롤 시 탭 보드 sticky, 760px+ 벤토 카드, `hub/assets/display-clone/` 다운로드·명령 복사·단축키 안내) |
-| `sw.js` | 169 | 7경로 공용 서비스워커. `CACHE = 'kkabi-office-v117'` — `ASSETS` 루트 셸 5개 프리캐시 + 서브페이지 HTML·같은 출처 정적 자산은 런타임 캐시(첫 방문 활성화 시 현재 문서 포함) (L2) |
+| `sw.js` | 169 | 7경로 공용 서비스워커. `CACHE = 'kkabi-office-v118'` — `ASSETS` 루트 셸 5개 프리캐시 + 서브페이지 HTML·같은 출처 정적 자산은 런타임 캐시(첫 방문 활성화 시 현재 문서 포함) (L2) |
 | `robots.txt` · `manifest.webmanifest` · `icons/` · `favicon.svg` | | PWA·검색 색인 차단 |
 
 ## 주요 화면 · 심볼 위치

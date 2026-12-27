@@ -22,6 +22,9 @@
       --chip-bg: #f3f4f6;
       --chip-hover: #e5e7eb;
       --good: #059669;
+      --good-fill: #047857;
+      --on-good: #ffffff;
+      --on-accent: #ffffff;
       --shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
       --radius: 18px;
     }
@@ -39,6 +42,9 @@
         --chip-bg: #273449;
         --chip-hover: #334155;
         --good: #34d399;
+        --good-fill: #34d399;
+        --on-good: #0f172a;
+        --on-accent: #0f172a;
         --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
       }
     }
@@ -139,7 +145,7 @@
       font-family: inherit; font-size: 12px; font-weight: 600;
       padding: 6px 10px; border-radius: 9px; cursor: pointer;
     }
-    .fee-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .fee-chip.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
     .fee-note { font-size: 12px; color: var(--text-sub); margin-top: 8px; }
     .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
     .panel-title { font-size: 15px; font-weight: 800; margin: 0; }
@@ -218,7 +224,7 @@
     .key:active { transform: scale(0.95); opacity: 0.78; }
     .key-fn { background: var(--chip-bg); color: var(--text-sub); font-size: 17px; font-weight: 800; }
     .key-op { background: var(--accent-soft); border-color: transparent; color: var(--accent-text); }
-    .key-eq { background: var(--accent); border-color: transparent; color: #fff; }
+    .key-eq { background: var(--accent); border-color: transparent; color: var(--on-accent); }
     @media (min-width: 820px) {
       .key { min-height: 64px; font-size: 23px; }
     }
@@ -227,7 +233,7 @@
     .transfer-label { font-size: 12px; font-weight: 700; color: var(--text-sub); }
     .currency-select-sm { font-size: 12.5px; padding: 5px 26px 5px 9px; border-radius: 9px; max-width: 180px; }
     .apply-btn {
-      width: 100%; border: none; background: var(--good); color: #fff;
+      width: 100%; border: none; background: var(--good-fill); color: var(--on-good);
       font-family: inherit; font-size: 14.5px; font-weight: 800;
       padding: 13px 12px; border-radius: 13px; cursor: pointer; touch-action: manipulation;
       transition: transform 0.06s ease, opacity 0.12s ease;
@@ -285,7 +291,7 @@
     }
     .price-cell:active { transform: scale(0.96); }
     .price-cell.selected {
-      background: var(--accent); border-color: var(--accent); color: #fff;
+      background: var(--accent); border-color: var(--accent); color: var(--on-accent);
       box-shadow: 0 3px 10px rgba(37, 99, 235, 0.32);
     }
     .lens-section { margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px; }
@@ -393,7 +399,7 @@
       background: var(--chip-bg); color: var(--text-sub); white-space: nowrap;
     }
     .grade-card.selectable .grade-tag { color: var(--accent-text); background: var(--accent-soft); }
-    .grade-card.selected .grade-tag { background: var(--accent); color: #fff; }
+    .grade-card.selected .grade-tag { background: var(--accent); color: var(--on-accent); }
     .scores { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 12px; margin: 10px 0 8px; }
     .score-label { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 700; color: var(--text-sub); margin-bottom: 3px; }
     .score-label b { color: var(--text); font-weight: 800; }
@@ -403,13 +409,15 @@
     .grade-line .k { display: block; font-size: 12px; font-weight: 800; color: var(--text-sub); letter-spacing: 0.05em; text-transform: uppercase; }
     .pros-block { margin-top: 9px; }
     .pros-title { font-size: 12px; font-weight: 800; letter-spacing: 0.04em; margin-bottom: 3px; }
-    .pros-title.pro { color: var(--good); }
-    .pros-title.con { color: #d97706; }
+    .pros-title.pro { color: #047857; }
+    .pros-title.con { color: #b45309; }
+    @media (prefers-color-scheme: dark) { .pros-title.pro { color: var(--good); } .pros-title.con { color: #f59e0b; } }
     .pros { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
     .pros li { position: relative; padding-left: 14px; font-size: 12px; line-height: 1.45; color: var(--text); word-break: keep-all; }
     .pros li::before { position: absolute; left: 0; top: 0; font-weight: 900; font-size: 12px; }
-    .pros.pro li::before { content: "✔"; color: var(--good); }
-    .pros.con li::before { content: "▪"; color: #d97706; }
+    .pros.pro li::before { content: "✔"; color: #047857; }
+    .pros.con li::before { content: "▪"; color: #b45309; }
+    @media (prefers-color-scheme: dark) { .pros.pro li::before { color: var(--good); } .pros.con li::before { color: #f59e0b; } }
     .catalog-option {
       margin-top: 12px; padding: 10px 12px; border: 1px dashed var(--border); border-radius: 12px;
       font-size: 12px; color: var(--text-sub); line-height: 1.5;
@@ -600,7 +608,7 @@
     }
     .gnav-btn:active { transform: scale(0.98); }
     .gnav-btn:disabled { opacity: 0.4; cursor: default; }
-    .grade-steps { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 8px; }
+    .grade-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 5px; margin-top: 8px; }
     .gstep {
       border: 1.5px solid var(--border); background: var(--card-sub); color: var(--text-sub);
       font-family: inherit; font-size: 12.5px; font-weight: 800; padding: 9px 0;
@@ -610,13 +618,13 @@
     .gstep.ref { border-style: dashed; }
     .gstep:active { transform: scale(0.96); }
     .gstep.on {
-      background: var(--accent); border-color: var(--accent); border-style: solid; color: #fff;
+      background: var(--accent); border-color: var(--accent); border-style: solid; color: var(--on-accent);
       box-shadow: 0 3px 10px rgba(37, 99, 235, 0.3); transform: translateY(-1px);
     }
     .apply-grade-btn {
       width: 100%; margin-top: 10px; border: none; border-radius: 12px; padding: 12px;
       font-family: inherit; font-size: 13.5px; font-weight: 800;
-      background: var(--accent); color: #fff; cursor: pointer;
+      background: var(--accent); color: var(--on-accent); cursor: pointer;
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
       transition: transform 0.06s ease, background 0.2s ease;
     }
@@ -625,7 +633,7 @@
     .range-tip { font-size: 12px; color: var(--text-sub); margin-top: 6px; text-align: center; word-break: keep-all; }
     .viewer-detail { margin-top: 14px; }
     .grade-card.current { border-color: var(--accent); background: var(--accent-soft); }
-    .grade-card.current .grade-tag { background: var(--accent); color: #fff; }
+    .grade-card.current .grade-tag { background: var(--accent); color: var(--on-accent); }
     .grade-price { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .grade-price span {
       font-size: 12px; font-weight: 600; color: var(--text-sub);
@@ -696,14 +704,14 @@
     .ltc-chip {
       border: 1px solid var(--border); background: var(--card); color: var(--text-sub);
       font-family: inherit; font-size: 12px; font-weight: 800; padding: 5px 9px; border-radius: 999px;
-      cursor: pointer; touch-action: manipulation; font-variant-numeric: tabular-nums;
+      min-width: 44px; cursor: pointer; touch-action: manipulation; font-variant-numeric: tabular-nums;
     }
     .ltc-chip.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
-    .ltc-idx { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+    .ltc-idx { display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 5px; }
     .ltc-idx .ltc-chip { padding: 8px 0; border-radius: 10px; font-size: 12.5px; text-align: center; }
     .ltc-go {
       width: 100%; margin-top: 14px; border: none; border-radius: 12px;
-      background: var(--accent); color: #fff; font-family: inherit; font-size: 15px; font-weight: 800;
+      background: var(--accent); color: var(--on-accent); font-family: inherit; font-size: 15px; font-weight: 800;
       padding: 12px; cursor: pointer; touch-action: manipulation; letter-spacing: -0.01em;
     }
     .ltc-go:active { transform: scale(0.99); }
@@ -1128,7 +1136,10 @@
       .price-cell { letter-spacing: -0.08em; }
     }
     @media (max-width: 360px) {
-      .lens-table, .lens-table.lens-table--wide { min-width: 320px; }
+      .card { padding: 12px; }
+      .lens-table, .lens-table.lens-table--wide { min-width: 0; }
+      .lens-table th { letter-spacing: -0.09em; overflow-wrap: anywhere; }
+      .lens-table th.row-head { width: 26px; }
     }
   </style>
 </head>
